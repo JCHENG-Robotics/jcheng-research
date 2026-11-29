@@ -1,0 +1,42 @@
+[fp16-attn] patched expert attention, RoPE, and vision attention
+[load] policy
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  49%|████▊     | 238/489 [00:00<00:00, 2376.29it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 2802.42it/s]
+Reducing the number of VLM layers to 16 ...
+[load] done in 4.5s device=cuda:0
+[steps] num_steps 10 -> 5
+[cast] fp16 params/buffers (490 tensors, fp32 heads kept) in 0.1s
+[ref] eager fp16 (1, 50, 32) torch.float32 844.9 ms absmax=1.8571
+[bin] inputs saved
+[export] dynamo=True optimize=False -> /home/ckw/smolvla-trt/onnx/smolvla_full_fp16_attn5_op20.onnx
+[torch.onnx] Obtain model graph for `FullPolicy([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `FullPolicy([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[export] OK dynamo=True optimize=False in 78.5s
+[export] onnx size 0.03 GiB
+[export] external data 0.74 GiB
+[0;93m2026-11-29 14:50:40.465663844 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1446'[m
+[0;93m2026-11-29 14:50:40.467942322 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1445'[m
+[0;93m2026-11-29 14:50:40.469988191 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1648'[m
+[0;93m2026-11-29 14:50:40.470096735 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1647'[m
+[0;93m2026-11-29 14:50:40.470203040 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1644'[m
+[0;93m2026-11-29 14:50:40.470267488 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1643'[m
+[0;93m2026-11-29 14:50:41.845170100 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1446'[m
+[0;93m2026-11-29 14:50:41.845376086 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1445'[m
+[0;93m2026-11-29 14:50:41.845502230 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1648'[m
+[0;93m2026-11-29 14:50:41.845571831 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1647'[m
+[0;93m2026-11-29 14:50:41.845635287 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1644'[m
+[0;93m2026-11-29 14:50:41.845694904 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1643'[m
+[0;93m2026-11-29 14:50:41.968131821 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1446'[m
+[0;93m2026-11-29 14:50:41.968313326 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1445'[m
+[0;93m2026-11-29 14:50:41.968437743 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1648'[m
+[0;93m2026-11-29 14:50:41.968510927 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1647'[m
+[0;93m2026-11-29 14:50:41.968623344 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1644'[m
+[0;93m2026-11-29 14:50:41.968684816 [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold CastLike node 'node_CastLike_1643'[m
+[ort] session 6.1s inputs=[('image0', 'tensor(float16)', [1, 3, 512, 512]), ('image1', 'tensor(float16)', [1, 3, 512, 512]), ('image2', 'tensor(float16)', [1, 3, 512, 512]), ('lang_tokens', 'tensor(int64)', [1, 48]), ('lang_masks', 'tensor(bool)', [1, 48]), ('state', 'tensor(float)', [1, 32]), ('noise', 'tensor(float)', [1, 50, 32])]
+[ort] run 4987 ms out=(1, 50, 32) float32 max_abs=0.0261532 mean_abs=0.00231691 rel_mean=0.0136 finite=True
+[done] result saved
