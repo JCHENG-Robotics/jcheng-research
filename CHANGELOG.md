@@ -10,6 +10,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Draft investigation report
+  `reports/20261129-smolvla-trt-fp16-attention.md` (SmolVLA `lerobot/smolvla_base`
+  on an AGX Orin, TensorRT 11.4.1): moving the attention/RoPE fp32 upcast to
+  fp16 (lerobot's custom `eager_attention_forward`, `apply_rope`, and the vision
+  SDPA math fallback) takes the 10-step engine from 105.5 to **99.41 ms**
+  (10.06 Hz), with `max_abs` 0.0061/0.0028 vs same-graph eager and 0.0106 vs
+  production bf16 on the true bf16 fixture; the 5-step engine is 82.93 ms
+  (12.06 Hz) but moves actions by 0.12–0.14 max / ~9e-3 mean (10–20× the fp16
+  error), so it is built but not the default; whole-graph CUDA graph 99.42 vs
+  99.41 ms without, so splitting prefix/step engines is rejected. Adds the
+  experiment record (`experiments/20261129-smolvla-trt/`, scripts/data/logs) and
+  the source record `references/manipulation/smolvla-tensorrt.md`.
+- Draft investigation report
   `reports/20261128-contact-harness.md` (Contact Harness, arXiv:2611.29377 v1,
   and `NTUMARS/Contact-Harness` at `5827438`: frozen-VLM agent + textual skills +
   force-aware motion clipping; 136/150 real connector insertions and 96.7%

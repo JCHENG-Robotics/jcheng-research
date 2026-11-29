@@ -1,0 +1,12 @@
+{
+ "engine": "engines/smolvla_full_fp16_attn5.engine",
+ "p50_ms": 82.80118299444439,
+ "min_ms": 82.69836800172925,
+ "max_ms": 83.28723399608862,
+ "iters": 50,
+ "max_abs_vs_fp32": 0.003581664524972439,
+ "mean_abs_vs_fp32": 0.0003935734275728464,
+ "max_abs_vs_bf16": 0.12175455689430237,
+ "mean_abs_vs_bf16": 0.008836290799081326,
+ "finite": true
+}

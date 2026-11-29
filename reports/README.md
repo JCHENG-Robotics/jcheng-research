@@ -21,6 +21,7 @@ draft is never upgraded by appearing here. Themes follow
 | [Mibot-RUA on the RoboDojo agent track](20261127-mibot-rua-robodojo-agent-track.md) | datasets-benchmarks (cross: manipulation) | whether Mibot-RUA is a Xiaomi VLA signal, a rule-flagged single-seed agent result, or a reproducible reference; which RoboDojo protocol rules to adopt | draft; review pending; MVE-0 (metric recomputation) and MVE-1 (task-routing/priors audit) pass; MVE-2 (RoboDojo reproduction) and MVE-3 (benchmark protocol audit) not run | none — MVEs are in-report; no experiment directory yet |
 | [Eden (embodied-ai-nexus) Genesis-based robot-learning framework](20261128-eden-genesis-robot-learning-framework.md) | datasets-benchmarks (cross: manipulation, simulation) | whether Eden is an offline training/simulation tool, a design reference only, or rejected for the fixed-cell Piper program; how it maps to the L2/L3 boundaries | draft; review pending; provenance corrected (Genesis application-layer example, not a Genesis-org release); MVE-0 (Piper URDF + 256-env training + ONNX on 6 GB) designed in §11, not run | none — MVE-0 is in-report; no experiment directory yet |
 | [Contact Harness — frozen-VLM contact-rich manipulation](20261128-contact-harness.md) | manipulation | whether to adopt, borrow or reject Contact Harness for contact-rich manipulation, and which part (if any) to prototype first | draft; review pending | MVE-0 (Contact-4 sim smoke test) and MVE-1 (harness-to-gateway mapping) designed in §11; not run |
+| [SmolVLA TensorRT fp16 attention/RoPE and 5-step denoising](20261129-smolvla-trt-fp16-attention.md) | manipulation | which Orin engine to use as the default (10-step fp16-attention 99.4 ms vs old 105.5 ms), whether to accept 5-step denoising (82.9 ms; action delta 0.12–0.14 max), and whether to split prefix/step engines with per-step CUDA graphs (0 gain) | draft; review pending; 10-step 5.9% faster with ≤0.011 bf16 max_abs; 5-step built, not default; split rejected | [SmolVLA TRT experiment](../experiments/20261129-smolvla-trt/result.md) |
 
 Chinese edition: [GloVLA report DOCX](20261125-glovla-hybrid-factorization-eval.zh-CN.docx);
 the Markdown report remains the traceable version.
@@ -37,6 +38,7 @@ the Markdown report remains the traceable version.
 | [Ultralytics runtime audit MVE-1…3](../experiments/20261126-ultralytics-runtime-audit/design.md) | perception | pre-registered design; not run | Ultralytics report above |
 | [SAM3 6 GB feasibility MVE-0…3](../experiments/20261126-sam3-6gb-feasibility/design.md) | perception | pre-registered design; not run (MVE-0 blocked on HF gated weights) | SAM3 / SST report above |
 | [AGX Orin stack probe MVE-0…4](../experiments/20261126-agx-orin-stack-probe/design.md) | perception | MVE-0/1/2 run; MVE-3 partial; judge template sensitivity found | AGX Orin report above |
+| [SmolVLA TRT fp16 attention / 5-step](../experiments/20261129-smolvla-trt/result.md) | manipulation | MVE-1…4 run 2026-11-29; 10-step 99.41 ms, 5-step 82.93 ms (not default), CUDA graph 0 gain | SmolVLA report above |
 
 ## Themes with no report yet
 
