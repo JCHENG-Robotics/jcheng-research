@@ -8,7 +8,7 @@ draft is never upgraded by appearing here. Themes follow
 
 ## Investigation reports
 
-| Report | Theme | Decision it informs | Status (2026-11-28) | Related experiment |
+| Report | Theme | Decision it informs | Status (2026-11-30) | Related experiment |
 |---|---|---|---|---|
 | [LingBot-VLA 2.0 / SST foreground-prompting evaluation](20261125-lingbot-vla-sst-foreground-prompting.md) | manipulation | whether to adopt the RoboTwin post-training recipe: foreground prompting, module learning rates, data repair | draft; review pending | [MVE-0 desk re-analysis](../experiments/20261125-lingbot-sst-reanalysis/result.md) |
 | [GloVLA factorization assessment](20261125-glovla-hybrid-factorization-eval.md) | manipulation | whether to adopt the geometry-move + local-VLA factorization; GPU and demo prerequisites | reviewed (self-review only); independent review pending | [MVE-0 handoff budget](../experiments/20261125-glovla-handoff-budget/result.md) |
@@ -23,6 +23,7 @@ draft is never upgraded by appearing here. Themes follow
 | [Contact Harness — frozen-VLM contact-rich manipulation](20261128-contact-harness.md) | manipulation | whether to adopt, borrow or reject Contact Harness for contact-rich manipulation, and which part (if any) to prototype first | draft; review pending | MVE-0 (Contact-4 sim smoke test) and MVE-1 (harness-to-gateway mapping) designed in §11; not run |
 | [RoboUniverse-10K agent-benchmark assessment](20261128-robouniverse-10k-agent-benchmark.md) | datasets-benchmarks (cross: manipulation) | whether to adopt RoboUniverse-10K as an offline coding-agent benchmark, a Piper Isaac Sim asset source, or a design reference only | draft; review pending; MVE-0 partial (one Franka package audited, S), MVE-1/2 not run (no ≥24 GB GPU) | none — MVEs are in-report |
 | [SmolVLA TensorRT fp16 attention/RoPE and 5-step denoising](20261129-smolvla-trt-fp16-attention.md) | manipulation | which Orin engine to use as the default (10-step fp16-attention 99.4 ms vs old 105.5 ms), whether to accept 5-step denoising (82.9 ms; action delta 0.12–0.14 max), and whether to split prefix/step engines with per-step CUDA graphs (0 gain) | draft; review pending; 10-step 5.9% faster with ≤0.011 bf16 max_abs; 5-step built, not default; split rejected | [SmolVLA TRT experiment](../experiments/20261129-smolvla-trt/result.md) |
+| [nanoAstra — VLM semantic-action release assessment](20261130-nanoastra-vlm-manipulation.md) | manipulation | whether to adopt, borrow or reject nanoAstra for the Piper X fixed-cell program, and which part (if any) to prototype first | draft; review pending; headline 17.8% is the paused protocol and simulation-only; closed-loop 11.2%/12.9% use a simulated H20 latency model; no real-robot experiment or ablation | [MVE-0 primitive expressiveness audit](../experiments/20261130-nanoastra-primitive-audit/design.md) designed, not run; MVE-1 (prompt-only 9B probe) blocked |
 
 Chinese edition: [GloVLA report DOCX](20261125-glovla-hybrid-factorization-eval.zh-CN.docx);
 the Markdown report remains the traceable version.
@@ -40,6 +41,7 @@ the Markdown report remains the traceable version.
 | [SAM3 6 GB feasibility MVE-0…3](../experiments/20261126-sam3-6gb-feasibility/design.md) | perception | pre-registered design; not run (MVE-0 blocked on HF gated weights) | SAM3 / SST report above |
 | [AGX Orin stack probe MVE-0…4](../experiments/20261126-agx-orin-stack-probe/design.md) | perception | MVE-0/1/2 run; MVE-3 partial; judge template sensitivity found | AGX Orin report above |
 | [SmolVLA TRT fp16 attention / 5-step](../experiments/20261129-smolvla-trt/result.md) | manipulation | MVE-1…4 run 2026-11-29; 10-step 99.41 ms, 5-step 82.93 ms (not default), CUDA graph 0 gain | SmolVLA report above |
+| [nanoAstra primitive expressiveness audit MVE-0](../experiments/20261130-nanoastra-primitive-audit/design.md) | manipulation | pre-registered design; not run (dataset on Orin; MVE-1 blocked on a 9B serving host) | nanoAstra report above |
 
 ## Themes with no report yet
 
