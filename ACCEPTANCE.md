@@ -1,10 +1,10 @@
 # Acceptance — jcheng-research
 
-> Status: **pass (L0 only)** — v0.1.0, 2026-11-25.
+> Status: **pass (L0 only)** — v0.1.0, 2026-11-30.
 > Operator: `JerichoCheng`. Reviewer: `pending`.
 > This report covers repository structure and document gates only. It accepts no
-> research or hardware claim, because the first report is a draft and has not been
-> reviewed.
+> research or hardware claim: 13 investigation reports are drafts and 9
+> experiment records exist, but none has been independently reviewed.
 
 ## 1. Scope
 
@@ -13,7 +13,9 @@ Claims covered:
 - the required document set, investigation protocol, report template and output
   directories exist;
 - no `LICENSE` is present while the ecosystem license review is open;
-- no secrets, model weights, recorded data or files larger than 5 MB are tracked.
+- no secrets, model weights, recorded data or files larger than 5 MB are tracked;
+- the repository contains dated draft reports and experiment records, without
+  accepting their conclusions.
 
 Not covered: any technical conclusion, any accuracy or latency number, any
 hardware behaviour.
@@ -22,7 +24,7 @@ hardware behaviour.
 
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
-| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | local run 2026-11-25; CI job `research-gate` |
+| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | local run 2026-11-30; CI job `research-gate` |
 
 ## 3. Verified claims
 
@@ -31,14 +33,16 @@ hardware behaviour.
 | Document set, protocol, template, output directories present | L0 | gate output |
 | No `LICENSE` while the review is open | L0 | gate output |
 | No secrets, model weights, recorded data, files > 5 MB tracked | L0 | gate output |
+| 13 dated reports and 9 experiment records are present with indexes | L0 | `reports/README.md`; `experiments/` |
 
 ## 4. Not verified
 
 | Item | Reason | Risk |
 |---|---|---|
-| Any research conclusion | A draft report exists; not reviewed; conclusions are author-assigned grades | The draft must be reviewed before its conclusions are cited. |
-| Any hardware claim | The repository has no hardware path | Cannot arise here; must be accepted by the owning repository |
-| Report accuracy | Draft report only; reviewer pending | The draft must be reviewed before its conclusions are cited elsewhere |
+| Any research conclusion | 13 draft reports; none independently reviewed; conclusions are author-assigned grades | A draft must be reviewed before its conclusions are cited. |
+| Any hardware claim | The repository has no robot hardware path | Cannot arise here; must be accepted by the owning repository |
+| Compute-host measurements (AGX Orin, laptop) | Recorded in experiments, not robot validation and not task-success results | Must not be cited as hardware or product validation |
+| Report accuracy | Draft reports only; reviewer pending | A draft must be reviewed before its conclusions are cited elsewhere |
 
 ## 5. Limitations
 
@@ -48,8 +52,11 @@ hardware behaviour.
   status check and blocks force-push and deletion, but cannot require an
   approving review; self-approval is impossible on GitHub. Any exception must be
   written down.
-- **Self-assessed grades.** Evidence grades in future reports are assigned by the
+- **Self-assessed grades.** Evidence grades in the reports are assigned by the
   author. They become citable only after the reviewer line is signed.
+- **Draft backlog.** Thirteen reports are drafts and several contain S-grade
+  measurements from compute hosts; draft status is not acceptance and does not
+  make a product or robot claim.
 - **No runtime path.** Nothing in this repository is validated on the robot, and
   nothing here may be cited as robot validation.
 
@@ -58,4 +65,5 @@ hardware behaviour.
 | Role | Name | Date | Signature |
 |---|---|---|---|
 | Operator | `JerichoCheng` | 2026-11-25 | local gate run |
+| Documentation sync | ZCode agent | 2026-11-30 | gate re-run only; no research acceptance |
 | Reviewer | `pending` | — | — |
