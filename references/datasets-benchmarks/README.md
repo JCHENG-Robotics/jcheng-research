@@ -14,4 +14,10 @@ protocol that inform training and evaluation across the other themes.
 | [robouniverse-10k.md](robouniverse-10k.md) | RoboUniverse-10K (arXiv:2611.31002v1), HF dataset, one task pack | 2026-11-28 |
 
 Used mainly by the VLA work in [manipulation/](../manipulation/).
+
+Cross-theme record used by this theme:
+[Manifold AI / WorldScape](../manipulation/manifold-ai-worldscape.md)
+(manipulation) — WorldScore, WorldArena and RoboDojo evidence for the
+2026-11-30 report.
+
 Filing and naming rules: [references/README.md](../README.md).
