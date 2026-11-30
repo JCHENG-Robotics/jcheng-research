@@ -10,6 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Draft investigation report
+  `reports/20261130-manifold-ai-worldscape-policy.md` (Manifold AI /
+  WorldScape Policy 2.0): assesses the open-weight world-action model and its
+  event-grounded data pipeline against the PiPER X cell, using WorldScore,
+  WorldArena and RoboDojo evidence. Recommendation: a design reference, not a
+  deployable component. MVE-0 (event-label check), MVE-1 (checkpoint load +
+  7-D adapter) and MVE-2 (small fine-tune vs BC) are designed in §11 and not
+  run. Adds `references/manipulation/manifold-ai-worldscape.md` and a
+  cross-theme pointer from `references/datasets-benchmarks/README.md`. The
+  report remains a draft with the reviewer pending.
+- Draft investigation report
   `reports/20261128-robouniverse-10k-agent-benchmark.md` (RoboUniverse-10K,
   arXiv:2611.31002v1): an evaluation corpus and Harbor/Docker harness for LLM
   coding agents in Isaac Sim, with 10,807 environments (4,132 Franka, 6,675

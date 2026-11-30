@@ -3,7 +3,7 @@
 > Status: **pass (L0 only)** — v0.1.0, 2026-11-30.
 > Operator: `JerichoCheng`. Reviewer: `pending`.
 > This report covers repository structure and document gates only. It accepts no
-> research or hardware claim: 13 investigation reports are drafts and 9
+> research or hardware claim: 14 investigation reports are drafts and 9
 > experiment records exist, but none has been independently reviewed.
 
 ## 1. Scope
@@ -33,13 +33,13 @@ hardware behaviour.
 | Document set, protocol, template, output directories present | L0 | gate output |
 | No `LICENSE` while the review is open | L0 | gate output |
 | No secrets, model weights, recorded data, files > 5 MB tracked | L0 | gate output |
-| 13 dated reports and 9 experiment records are present with indexes | L0 | `reports/README.md`; `experiments/` |
+| 14 dated reports and 9 experiment records are present with indexes | L0 | `reports/README.md`; `experiments/` |
 
 ## 4. Not verified
 
 | Item | Reason | Risk |
 |---|---|---|
-| Any research conclusion | 13 draft reports; none independently reviewed; conclusions are author-assigned grades | A draft must be reviewed before its conclusions are cited. |
+| Any research conclusion | 14 draft reports; none independently reviewed; conclusions are author-assigned grades | A draft must be reviewed before its conclusions are cited. |
 | Any hardware claim | The repository has no robot hardware path | Cannot arise here; must be accepted by the owning repository |
 | Compute-host measurements (AGX Orin, laptop) | Recorded in experiments, not robot validation and not task-success results | Must not be cited as hardware or product validation |
 | Report accuracy | Draft reports only; reviewer pending | A draft must be reviewed before its conclusions are cited elsewhere |
