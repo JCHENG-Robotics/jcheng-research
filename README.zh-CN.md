@@ -7,10 +7,11 @@
 不会被机器人导入、部署或执行。
 
 > 状态：**Experimental** — v0.1.0，2026-11-30。仓库包含调研规范、报告模板和产出
-> 目录约定，以及 **13 份带日期的调研报告和 9 份实验记录**（5 份含 `result.md`，
+> 目录约定，以及 **14 份带日期的调研报告和 9 份实验记录**（5 份含 `result.md`，
 > 4 份仅设计）。近期草案覆盖 Contact Harness、Mibot-RUA / RoboDojo、Eden、
-> RoboUniverse-10K 与 SmolVLA TensorRT。**所有报告仍是草案，评审人待定；没有任何
-> 报告被接受为技术、产品或硬件结论。** 仓库为公开，且不在运行时依赖图中。
+> RoboUniverse-10K、SmolVLA TensorRT 与 Manifold AI WorldScape。**所有报告仍是
+> 草案，评审人待定；没有任何报告被接受为技术、产品或硬件结论。** 仓库为公开，
+> 且不在运行时依赖图中。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 ---
@@ -129,7 +130,7 @@ mkdir -p experiments/$(date +%Y%m%d)-<slug>/{data,logs}
 |---|---|---|
 | 必需的文档集、规范、模板与产出目录齐备 | Verified（L0，2026-11-30） | `scripts/check_repo_gate.sh`、CI `research-gate` |
 | 未跟踪密钥、模型权重、录制数据或 > 5 MB 的文件 | Verified（L0，2026-11-30） | 同一门禁 |
-| 调研报告存在，采用 13 节结构并登记来源 | 13 份草案，评审人待定（2026-11-27 至 2026-11-29） | [报告索引](reports/README.md) |
+| 调研报告存在，采用 13 节结构并登记来源 | 14 份草案，评审人待定（2026-11-27 至 2026-11-30） | [报告索引](reports/README.md) |
 | 最小可行实验已预注册设计、数据与日志 | 9 份记录：5 份含 `result.md`，4 份仅设计（2026-11-29） | [experiments](experiments/) |
 | 任何调研结论 | 草案，未经评审（2026-11-30） | [reports/README.md](reports/README.md)；本表不会升级报告状态 |
 
