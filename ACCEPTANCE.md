@@ -1,10 +1,13 @@
 # Acceptance — jcheng-research
 
-> Status: **pass (L0 only)** — v0.1.0, 2026-11-30.
+> Status: **pass (L0 only)** — v0.1.0, 2026-12-02.
 > Operator: `JerichoCheng`. Reviewer: `pending`.
 > This report covers repository structure and document gates only. It accepts no
-> research or hardware claim: 13 investigation reports are drafts and 9
-> experiment records exist, but none has been independently reviewed.
+> research or hardware claim: 15 investigation reports are drafts and 9
+> experiment records exist, but none has been independently reviewed. The two
+> newest drafts — Manifold AI WorldScape and time quality / clock domains — add
+> no accepted conclusion; the time-quality MVE-0 (17 unit tests) is a local
+> behavior check, and its cross-host drift experiments are design-only.
 
 ## 1. Scope
 
@@ -33,13 +36,13 @@ hardware behaviour.
 | Document set, protocol, template, output directories present | L0 | gate output |
 | No `LICENSE` while the review is open | L0 | gate output |
 | No secrets, model weights, recorded data, files > 5 MB tracked | L0 | gate output |
-| 13 dated reports and 9 experiment records are present with indexes | L0 | `reports/README.md`; `experiments/` |
+| 15 dated reports and 9 experiment records are present with indexes | L0 | `reports/README.md`; `experiments/` |
 
 ## 4. Not verified
 
 | Item | Reason | Risk |
 |---|---|---|
-| Any research conclusion | 13 draft reports; none independently reviewed; conclusions are author-assigned grades | A draft must be reviewed before its conclusions are cited. |
+| Any research conclusion | 15 draft reports; none independently reviewed; conclusions are author-assigned grades | A draft must be reviewed before its conclusions are cited. |
 | Any hardware claim | The repository has no robot hardware path | Cannot arise here; must be accepted by the owning repository |
 | Compute-host measurements (AGX Orin, laptop) | Recorded in experiments, not robot validation and not task-success results | Must not be cited as hardware or product validation |
 | Report accuracy | Draft reports only; reviewer pending | A draft must be reviewed before its conclusions are cited elsewhere |
@@ -54,7 +57,7 @@ hardware behaviour.
   written down.
 - **Self-assessed grades.** Evidence grades in the reports are assigned by the
   author. They become citable only after the reviewer line is signed.
-- **Draft backlog.** Thirteen reports are drafts and several contain S-grade
+- **Draft backlog.** Fifteen reports are drafts and several contain S-grade
   measurements from compute hosts; draft status is not acceptance and does not
   make a product or robot claim.
 - **No runtime path.** Nothing in this repository is validated on the robot, and
