@@ -10,6 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Draft investigation report
+  `reports/20261202-time-quality-and-clock-domains.md` (R5): the ecosystem has
+  capture and receipt stamps but no propagated timestamp quality/uncertainty,
+  and `RobotState` has no observation mask. Recommendation: keep a local clock
+  registry/quality enum in `jcheng-perception` (MVE-0 run, 17 tests), propose
+  C3/C4 without changing `jcheng-interfaces`, and make no PTP/sub-millisecond
+  claim. Source record:
+  `references/perception/time-synchronization.md` (ROS 2 clock design,
+  `message_filters` ApproximateTime, RFC 5905, `clock_gettime(2)`, IEEE 1588
+  landing page); cross-host drift experiments are designed, not run.
+- Draft investigation report
   `reports/20261128-robouniverse-10k-agent-benchmark.md` (RoboUniverse-10K,
   arXiv:2611.31002v1): an evaluation corpus and Harbor/Docker harness for LLM
   coding agents in Isaac Sim, with 10,807 environments (4,132 Franka, 6,675
