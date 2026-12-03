@@ -10,5 +10,6 @@ runtime design belong here.
 | Record | Source | Access | Local copy |
 |---|---|---|---|
 | [piper-x-thor-deploy.md](piper-x-thor-deploy.md) | 5090 colleague tree: Jetson Thor π₀.₅/FlashRT notes and dual-PiPER driver interface | 2026-12-03 | — |
+| [ercs-k27-event-stream.md](ercs-k27-event-stream.md) | 3090 colleague tree: ERCS K27 canonical event stream, Episode truth and Dataset-ON/OFF | 2026-12-03 | — |
 
 Filing and naming rules: [references/README.md](../README.md).

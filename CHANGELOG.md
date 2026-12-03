@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Draft report `reports/20261203-ercs-k27-event-stream.md` and source record
+  `references/system/ercs-k27-event-stream.md` (3090 colleague tree: K27 control
+  service owns lease/safety/admission/execution/Episode truth; Dataset-ON/OFF
+  share one canonical event semantics; event read+ACK bound to episode identity
+  and consumer token; an unacked episode blocks the next; buffer-full fails
+  closed; native contract 7 / wire 31 / ROS2 contract 9; self-reported state is
+  PREQUAL/TARGET_REQUIRED with hardware, cameras and cross-machine unverified,
+  and the producer has no persistent spool). Recommends absorbing four recording
+  semantics into jcheng-learning and no code; the MVE in §11 is designed, not run.
+
 - Two absorbed source records from the 5090 colleague tree (read-only audit,
   nothing executed): `references/manipulation/piper-x-rlt.md` (π₀.₅ + RL-token
   stage 1; the vision-tower key mismatch that silently left the policy blind,
