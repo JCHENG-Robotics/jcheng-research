@@ -1,13 +1,15 @@
 # Acceptance — jcheng-research
 
-> Status: **pass (L0 only)** — v0.1.0, 2026-12-02.
+> Status: **pass (L0 only)** — v0.1.0, 2026-12-03.
 > Operator: `JerichoCheng`. Reviewer: `pending`.
 > This report covers repository structure and document gates only. It accepts no
-> research or hardware claim: 15 investigation reports are drafts and 9
-> experiment records exist, but none has been independently reviewed. The two
-> newest drafts — Manifold AI WorldScape and time quality / clock domains — add
-> no accepted conclusion; the time-quality MVE-0 (17 unit tests) is a local
-> behavior check, and its cross-host drift experiments are design-only.
+> research or hardware claim: 18 investigation reports are drafts and 12
+> experiment records exist, but none has been independently reviewed. The newest
+> drafts — Xiaomi-Robotics-U1, the sanitized K27-AGX instruction-grasp absorption,
+> the ERCS K27 event stream and the 5090 π₀.₅/RL-token + AGX Thor records — add
+> no accepted conclusion; the K27-AGX reference numbers are the delivery docs'
+> own, not re-run, and the 5090 audit is static reading only (no training, no
+> weights loaded, no metric reproduced).
 
 ## 1. Scope
 
@@ -36,16 +38,18 @@ hardware behaviour.
 | Document set, protocol, template, output directories present | L0 | gate output |
 | No `LICENSE` while the review is open | L0 | gate output |
 | No secrets, model weights, recorded data, files > 5 MB tracked | L0 | gate output |
-| 15 dated reports and 9 experiment records are present with indexes | L0 | `reports/README.md`; `experiments/` |
+| 18 dated reports and 12 experiment records are present with indexes | L0 | `reports/README.md`; `experiments/` |
 
 ## 4. Not verified
 
 | Item | Reason | Risk |
 |---|---|---|
-| Any research conclusion | 15 draft reports; none independently reviewed; conclusions are author-assigned grades | A draft must be reviewed before its conclusions are cited. |
+| Any research conclusion | 18 draft reports; none independently reviewed; conclusions are author-assigned grades | A draft must be reviewed before its conclusions are cited. |
 | Any hardware claim | The repository has no robot hardware path | Cannot arise here; must be accepted by the owning repository |
 | Compute-host measurements (AGX Orin, laptop) | Recorded in experiments, not robot validation and not task-success results | Must not be cited as hardware or product validation |
 | Report accuracy | Draft reports only; reviewer pending | A draft must be reviewed before its conclusions are cited elsewhere |
+| K27-AGX instruction-grasp numbers on hardware | The delivery docs report detection 99.83% and wrist verification 93.7%, but the repository only absorbed sanitized docs; nothing was re-run and no weights/datasets are present | The numbers are the delivery team's, not independently reproduced here |
+| 5090 π₀.₅/RL-token + AGX Thor behavior | Static read-only audit of an untracked working tree; no training, weight load or metric reproduction | The record is a code-reading note, not a measured result |
 
 ## 5. Limitations
 
@@ -57,7 +61,7 @@ hardware behaviour.
   written down.
 - **Self-assessed grades.** Evidence grades in the reports are assigned by the
   author. They become citable only after the reviewer line is signed.
-- **Draft backlog.** Fifteen reports are drafts and several contain S-grade
+- **Draft backlog.** Eighteen reports are drafts and several contain S-grade
   measurements from compute hosts; draft status is not acceptance and does not
   make a product or robot claim.
 - **No runtime path.** Nothing in this repository is validated on the robot, and

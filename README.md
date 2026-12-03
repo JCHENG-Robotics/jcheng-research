@@ -7,17 +7,19 @@ technology selection, root-cause analysis and pre-registered experiment design f
 the ArmPi Ultra platform. This repository produces **reports and decisions, not
 runtime code**: nothing here is imported by, shipped to, or executed on the robot.
 
-> Status: **Experimental** — v0.1.0 as of 2026-12-02. The repository contains the
+> Status: **Experimental** — v0.1.0 as of 2026-12-03. The repository contains the
 > investigation protocol, the report template and the output-directory contract,
-> plus **15 dated investigation reports and 9 experiment records** (5 with
-> `result.md`, 4 design-only). Recent drafts cover Contact Harness, Mibot-RUA /
-> RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT, Manifold AI WorldScape and
-> time quality / clock domains (the last with a run MVE-0, 17 tests; its
-> cross-host drift experiments are design-only). **Every report remains a
+> plus **18 dated investigation reports and 12 experiment records** (6 with
+> `result.md`, 6 design-only). Recent drafts cover Xiaomi-Robotics-U1, the
+> sanitized K27-AGX instruction-grasp delivery (detection 99.83%, real robot
+> unverified), the ERCS K27 event stream, and the 5090 π₀.₅/RL-token + Jetson
+> AGX Thor deployment records (a read-only working-tree audit: no training, no
+> weights loaded, no metric reproduced). Earlier drafts cover Contact Harness,
+> Mibot-RUA / RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT, Manifold AI
+> WorldScape and time quality / clock domains. **Every report remains a
 > draft with the reviewer pending; none is accepted as a technical, product or
 > hardware claim.** The repository is public and sits outside the runtime
 > dependency graph.
-> English canonical; the Chinese README is a translation.
 > English canonical; the Chinese README is a translation.
 
 ---
