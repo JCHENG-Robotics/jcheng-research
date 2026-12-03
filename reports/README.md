@@ -20,6 +20,7 @@ draft is never upgraded by appearing here. Themes follow
 | [Ultralytics repository review](20261126-ultralytics-repository-review.md) | perception | whether to keep Ultralytics as the perception detector backend/training tool, and under which license, version and runtime boundary | draft; review pending | [MVE-1…3 designed](../experiments/20261126-ultralytics-runtime-audit/design.md); not run |
 | [Mibot-RUA on the RoboDojo agent track](20261127-mibot-rua-robodojo-agent-track.md) | datasets-benchmarks (cross: manipulation) | whether Mibot-RUA is a Xiaomi VLA signal, a rule-flagged single-seed agent result, or a reproducible reference; which RoboDojo protocol rules to adopt | draft; review pending; MVE-0 (metric recomputation) and MVE-1 (task-routing/priors audit) pass; MVE-2 (RoboDojo reproduction) and MVE-3 (benchmark protocol audit) not run | none — MVEs are in-report; no experiment directory yet |
 | [Eden (embodied-ai-nexus) Genesis-based robot-learning framework](20261128-eden-genesis-robot-learning-framework.md) | datasets-benchmarks (cross: manipulation, simulation) | whether Eden is an offline training/simulation tool, a design reference only, or rejected for the fixed-cell Piper program; how it maps to the L2/L3 boundaries | draft; review pending; provenance corrected (Genesis application-layer example, not a Genesis-org release); MVE-0 (Piper URDF + 256-env training + ONNX on 6 GB) designed in §11, not run | none — MVE-0 is in-report; no experiment directory yet |
+| [ERCS / K27 event stream — what to absorb into JCHENG](20261203-ercs-k27-event-stream.md) | system (cross: datasets-benchmarks) | whether to adopt Episode identity + consumer-ACK + unacked-blocks-next + buffer-full fail-closed recording semantics, and whether a producer spool is warranted | draft; review pending | MVE in §11 (two consumers + SIGKILL); not run |
 | [Contact Harness — frozen-VLM contact-rich manipulation](20261128-contact-harness.md) | manipulation | whether to adopt, borrow or reject Contact Harness for contact-rich manipulation, and which part (if any) to prototype first | draft; review pending | MVE-0 (Contact-4 sim smoke test) and MVE-1 (harness-to-gateway mapping) designed in §11; not run |
 | [RoboUniverse-10K agent-benchmark assessment](20261128-robouniverse-10k-agent-benchmark.md) | datasets-benchmarks (cross: manipulation) | whether to adopt RoboUniverse-10K as an offline coding-agent benchmark, a Piper Isaac Sim asset source, or a design reference only | draft; review pending; MVE-0 partial (one Franka package audited, S), MVE-1/2 not run (no ≥24 GB GPU) | none — MVEs are in-report |
 | [SmolVLA TensorRT fp16 attention/RoPE and 5-step denoising](20261129-smolvla-trt-fp16-attention.md) | manipulation | which Orin engine to use as the default (10-step fp16-attention 99.4 ms vs old 105.5 ms), whether to accept 5-step denoising (82.9 ms; action delta 0.12–0.14 max), and whether to split prefix/step engines with per-step CUDA graphs (0 gain) | draft; review pending; 10-step 5.9% faster with ≤0.011 bf16 max_abs; 5-step built, not default; split rejected | [SmolVLA TRT experiment](../experiments/20261129-smolvla-trt/result.md) |
@@ -28,6 +29,7 @@ draft is never upgraded by appearing here. Themes follow
 
 | [Xiaomi-Robotics-U1 — multi-view editing data engine](20261202-xiaomi-robotics-u1.md) | manipulation (cross: datasets-benchmarks, perception) | whether to use U1-generated multi-view edits for PiPER-cell data augmentation, defer until a smaller/validated variant, or reject it | draft; review pending; MVE-0 (2-view coherence) and MVE-1 (SmolVLA augmentation) designed in §11, not run | none — MVEs are in-report |
 | [Historical experience mining and integration — K27 dual-arm corpus](20261203-hxm-historical-experience.md) | datasets-benchmarks (cross: manipulation, system) | whether the legacy K27 corpus is a reusable asset: data truth, primitive grammar, action/visual learning, runtime compatibility and cross-embodiment limits | draft; self-review only; independent review passes all checks; CV beats neural at h8, ACT underfit, SE(3) orientation fails | HXM-20261202 + HXI-20261203 in `jcheng-learning`
+| [K27-AGX instruction-grasp absorption](20261203-k27-instruction-grasp-absorption.md) | system (cross: manipulation, learning) | whether to absorb the K27-AGX instruction-grasp delivery and what remains restricted | draft; reference absorption; docs sanitized; real robot not verified | [20261031-k27-instruction-grasp-agx](../experiments/20261031-k27-instruction-grasp-agx/README.md) |
 
 Chinese edition: [GloVLA report DOCX](20261125-glovla-hybrid-factorization-eval.zh-CN.docx);
 the Markdown report remains the traceable version.
@@ -45,11 +47,12 @@ the Markdown report remains the traceable version.
 | [SAM3 6 GB feasibility MVE-0…3](../experiments/20261126-sam3-6gb-feasibility/design.md) | perception | pre-registered design; not run (MVE-0 blocked on HF gated weights) | SAM3 / SST report above |
 | [AGX Orin stack probe MVE-0…4](../experiments/20261126-agx-orin-stack-probe/design.md) | perception | MVE-0/1/2 run; MVE-3 partial; judge template sensitivity found | AGX Orin report above |
 | [SmolVLA TRT fp16 attention / 5-step](../experiments/20261129-smolvla-trt/result.md) | manipulation | MVE-1…4 run 2026-11-29; 10-step 99.41 ms, 5-step 82.93 ms (not default), CUDA graph 0 gain | SmolVLA report above |
+| [K27-AGX instruction-grasp delivery docs](../experiments/20261031-k27-instruction-grasp-agx/README.md) | system (cross: manipulation) | docs absorbed 2026-12-03; no re-run | K27-AGX absorption report above |
 
 ## Themes with no report yet
 
-- [system/](../references/system/README.md) — safety, arbitration, motion
-  execution; no investigation report yet.
+- [system/](../references/system/README.md) — the K27-AGX absorption report
+  exists (see above); no other investigation report yet.
 - [mobile/](../references/mobile/README.md) — LiDAR, ICP odometry, SLAM, Nav2; no
   investigation report yet.
 - [ops/](../references/ops/README.md) — probes, watchdog, self-healing; no
