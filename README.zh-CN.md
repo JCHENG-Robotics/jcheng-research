@@ -6,12 +6,14 @@
 预注册实验设计。本仓库产出**报告与决策，而不是运行时代码**：本目录中的任何内容都
 不会被机器人导入、部署或执行。
 
-> 状态：**Experimental** — v0.1.0，2026-12-02。仓库包含调研规范、报告模板和产出
-> 目录约定，以及 **15 份带日期的调研报告和 9 份实验记录**（5 份含 `result.md`，
-> 4 份仅设计）。近期草案覆盖 Contact Harness、Mibot-RUA / RoboDojo、Eden、
-> RoboUniverse-10K、SmolVLA TensorRT、Manifold AI WorldScape 以及时间质量/时钟域
-> （后者运行了 MVE-0，17 项测试；跨主机漂移实验仅为设计）。**所有报告仍是草案，
-> 评审人待定；没有任何
+> 状态：**Experimental** — v0.1.0，2026-12-03。仓库包含调研规范、报告模板和产出
+> 目录约定，以及 **18 份带日期的调研报告和 12 份实验记录**（6 份含 `result.md`，
+> 6 份仅设计）。近期草案覆盖 Xiaomi-Robotics-U1、净化后的 K27-AGX 指令抓取交付
+> 文档（检测 99.83%，实机未验证）、ERCS K27 事件流，以及 5090 π₀.₅/RL-token 与
+> Jetson AGX Thor 部署记录（只读工作树审计：未训练、未加载权重、未复现指标）。
+> 早期草案覆盖 Contact Harness、Mibot-RUA / RoboDojo、Eden、RoboUniverse-10K、
+> SmolVLA TensorRT、Manifold AI WorldScape 以及时间质量/时钟域。**所有报告仍是
+> 草案，评审人待定；没有任何
 > 报告被接受为技术、产品或硬件结论。** 仓库为公开，且不在运行时依赖图中。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
