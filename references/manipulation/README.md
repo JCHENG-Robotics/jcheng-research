@@ -29,6 +29,7 @@ gripper control strategies, adapting learned policies to the 5-DoF platform.
 | [contact-harness.md](contact-harness.md) | Contact Harness (arXiv:2611.29377) + `NTUMARS/Contact-Harness` | 2026-11-28 | — |
 | [smolvla-tensorrt.md](smolvla-tensorrt.md) | SmolVLA `lerobot/smolvla_base` + TensorRT 11.4.1 / lerobot 0.7.1 / transformers 5.22.2 (source record) | 2026-11-29 | — |
 | [manifold-ai-worldscape.md](manifold-ai-worldscape.md) | Manifold AI / WorldScape Policy 2.0, ManipEvent-5M, WorldArena/WorldScore/RoboDojo | 2026-11-30 | — |
+| [xiaomi-robotics-u1.md](xiaomi-robotics-u1.md) | Xiaomi-Robotics-U1 / U1-ScanAR (arXiv:2612.01730v1, repo @ `47cac37f`) | 2026-12-02 | — |
 
 Cross-theme records used by this theme:
 [SAM 3](../perception/sam3.md) (perception),

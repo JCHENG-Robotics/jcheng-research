@@ -1,15 +1,15 @@
 # ROADMAP
 
-> Status: v0.1.0, last updated 2026-11-30. English canonical.
+> Status: v0.1.0, last updated 2026-12-02. English canonical.
 
 ## Current state
 
 | Item | State | Evidence |
 |---|---|---|
 | Repository skeleton, protocol, report template, gate | Complete | `scripts/check_repo_gate.sh`; CI `research-gate` |
-| Investigation reports | 14 drafts, reviewer pending (2026-11-25 to 2026-11-30) | [reports index](reports/README.md) |
+| Investigation reports | 15 drafts, reviewer pending (2026-11-25 to 2026-12-02) | [reports index](reports/README.md) |
 | Experiment records | 9 records: 5 with `result.md`, 4 design-only (2026-11-29) | `experiments/`; [reports index](reports/README.md) |
-| Recent investigation batch | Drafts: Contact Harness, Mibot-RUA / RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT, Manifold AI WorldScape (2026-11-27 to 2026-11-30) | [reports](reports/README.md) |
+| Recent investigation batch | Drafts: Manifold AI WorldScape, time quality / clock domains (2026-11-30 to 2026-12-02); earlier Contact Harness, Mibot-RUA / RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT | [reports](reports/README.md) |
 | Any accepted research conclusion | None; no independent review has signed off | `ACCEPTANCE.md` |
 
 ## Milestones
@@ -17,15 +17,14 @@
 | Milestone | Scope | State | Exit criterion | Evidence |
 |---|---|---|---|---|
 | R0 | Protocol, report template, output contract, repository gate | Complete (2026-11-25) | Gate passes locally and in CI | `ACCEPTANCE.md` |
-| R1 | First investigation report | In progress: 14 drafts, none reviewed | `reports/` contains a 13-section report whose key conclusions carry S–D grades, whose sources are recorded in `references/`, and which ends in a decision or a minimum viable experiment. This is met in form by several drafts; review and sign-off are outstanding | [reports/index](reports/README.md) |
+| R1 | First investigation report | In progress: 15 drafts, none reviewed | `reports/` contains a 13-section report whose key conclusions carry S–D grades, whose sources are recorded in `references/`, and which ends in a decision or a minimum viable experiment. This is met in form by several drafts; review and sign-off are outstanding | [reports/index](reports/README.md) |
 | R2 | First minimum viable experiment | In progress: 5 run records, 4 design-only | `experiments/<id>/` contains design, data, logs and result, with the rollback statement and the actual run date | [SmolVLA TRT result](experiments/20261129-smolvla-trt/result.md); [AGX Orin probe result](experiments/20261126-agx-orin-stack-probe/result.md) |
 
 ## Next
 
-1. **Review the draft backlog.** Fourteen reports are drafts with the reviewer
+1. **Review the draft backlog.** Fifteen reports are drafts with the reviewer
    pending. Prioritise the newest batch (Contact Harness, Mibot-RUA / RoboDojo,
-   Eden, RoboUniverse-10K, SmolVLA TensorRT, Manifold AI WorldScape) and record
-   an explicit
+   Eden, RoboUniverse-10K, SmolVLA TensorRT) and record an explicit
    adopt/borrow/defer/reject decision. A draft is never cited as accepted.
 2. **Run the design-only experiments where a host exists.** VP-VLA ArmPi,
    RLinf PICO→Piper X, SAM3 6 GB and Ultralytics runtime audit are

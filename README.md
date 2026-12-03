@@ -7,15 +7,17 @@ technology selection, root-cause analysis and pre-registered experiment design f
 the ArmPi Ultra platform. This repository produces **reports and decisions, not
 runtime code**: nothing here is imported by, shipped to, or executed on the robot.
 
-> Status: **Experimental** — v0.1.0 as of 2026-11-30. The repository contains the
+> Status: **Experimental** — v0.1.0 as of 2026-12-02. The repository contains the
 > investigation protocol, the report template and the output-directory contract,
-> plus **14 dated investigation reports and 9 experiment records** (5 with
+> plus **15 dated investigation reports and 9 experiment records** (5 with
 > `result.md`, 4 design-only). Recent drafts cover Contact Harness, Mibot-RUA /
-> RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT and Manifold AI
-> WorldScape. **Every report remains a
+> RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT, Manifold AI WorldScape and
+> time quality / clock domains (the last with a run MVE-0, 17 tests; its
+> cross-host drift experiments are design-only). **Every report remains a
 > draft with the reviewer pending; none is accepted as a technical, product or
 > hardware claim.** The repository is public and sits outside the runtime
 > dependency graph.
+> English canonical; the Chinese README is a translation.
 > English canonical; the Chinese README is a translation.
 
 ---
@@ -144,7 +146,7 @@ firmware, third-party confidential material, secrets, and the private plan.
 |---|---|---|
 | Required document set, protocol, template and output directories exist | Verified (L0, 2026-11-30) | `scripts/check_repo_gate.sh`, CI `research-gate` |
 | No secrets, model weights, recorded data or files > 5 MB are tracked | Verified (L0, 2026-11-30) | same gate |
-| Investigation reports exist with the 13-section structure and recorded sources | 14 drafts, reviewer pending (2026-11-27 to 2026-11-30) | [reports index](reports/README.md) |
+| Investigation reports exist with the 13-section structure and recorded sources | 13 drafts, reviewer pending (2026-11-27 to 2026-11-29) | [reports index](reports/README.md) |
 | Minimum viable experiments are pre-registered with design, data and logs | 9 records: 5 with `result.md`, 4 design-only (2026-11-29) | [experiments](experiments/) |
 | Any research conclusion | Draft, not reviewed (2026-11-30) | [reports/README.md](reports/README.md); no report is upgraded by this table |
 

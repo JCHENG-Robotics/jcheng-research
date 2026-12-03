@@ -15,9 +15,12 @@ protocol that inform training and evaluation across the other themes.
 
 Used mainly by the VLA work in [manipulation/](../manipulation/).
 
-Cross-theme record used by this theme:
+Cross-theme records used by this theme:
 [Manifold AI / WorldScape](../manipulation/manifold-ai-worldscape.md)
 (manipulation) — WorldScore, WorldArena and RoboDojo evidence for the
-2026-11-30 report.
+2026-11-30 report;
+[Xiaomi-Robotics-U1](../manipulation/xiaomi-robotics-u1.md) (manipulation) —
+three-view editing/scene generation; its RoboDojo numbers are XR-1 policy
+generalization, not the agent leaderboard.
 
 Filing and naming rules: [references/README.md](../README.md).

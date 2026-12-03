@@ -10,6 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Draft investigation report
+  `reports/20261202-time-quality-and-clock-domains.md` (R5): the ecosystem has
+  capture and receipt stamps but no propagated timestamp quality/uncertainty,
+  and `RobotState` has no observation mask. Recommendation: keep a local clock
+  registry/quality enum in `jcheng-perception` (MVE-0 run, 17 tests), propose
+  C3/C4 without changing `jcheng-interfaces`, and make no PTP/sub-millisecond
+  claim. Source record:
+  `references/perception/time-synchronization.md` (ROS 2 clock design,
+  `message_filters` ApproximateTime, RFC 5905, `clock_gettime(2)`, IEEE 1588
+  landing page); cross-host drift experiments are designed, not run.
+- Draft investigation report
   `reports/20261130-manifold-ai-worldscape-policy.md` (Manifold AI / 流形空间,
   WorldScape and WorldScape Policy): an open-weight world-action model and an
   event-grounded data pipeline; the assessment keeps it as a design reference
