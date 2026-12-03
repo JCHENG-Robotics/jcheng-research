@@ -1,0 +1,13 @@
+{
+ "dtype": "fp16",
+ "opset": 20,
+ "onnx": "/home/ckw/smolvla-trt/onnx/smolvla_full_fp16_attn5_op20.onnx",
+ "size_gib": 0.027084928937256336,
+ "eager_ref_ms": 844.8514938354492,
+ "attempts": [],
+ "ort_ms": 4987.281084060669,
+ "ort_max_abs": 0.026153206825256348,
+ "ort_mean_abs": 0.002316912868991494,
+ "ort_rel_mean": 0.013575567863881588,
+ "ort_finite": true
+}

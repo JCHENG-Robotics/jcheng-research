@@ -11,6 +11,16 @@ protocol that inform training and evaluation across the other themes.
 | [competition-rules.md](competition-rules.md) | Robbyant embodied-AI challenge rules (secondary source, grade B) | 2026-11-25 |
 | [robodojo-mibot-rua.md](robodojo-mibot-rua.md) | RoboDojo leaderboard + Mibot_RSI PR #204 (agent track) | 2026-11-27 |
 | [eden-framework.md](eden-framework.md) | Eden (embodied-ai-nexus/Eden v0.1.1, a Genesis application-layer framework) | 2026-11-28 |
+| [robouniverse-10k.md](robouniverse-10k.md) | RoboUniverse-10K (arXiv:2611.31002v1), HF dataset, one task pack | 2026-11-28 |
 
 Used mainly by the VLA work in [manipulation/](../manipulation/).
+
+Cross-theme records used by this theme:
+[Manifold AI / WorldScape](../manipulation/manifold-ai-worldscape.md)
+(manipulation) — WorldScore, WorldArena and RoboDojo evidence for the
+2026-11-30 report;
+[Xiaomi-Robotics-U1](../manipulation/xiaomi-robotics-u1.md) (manipulation) —
+three-view editing/scene generation; its RoboDojo numbers are XR-1 policy
+generalization, not the agent leaderboard.
+
 Filing and naming rules: [references/README.md](../README.md).

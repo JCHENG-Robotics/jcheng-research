@@ -51,6 +51,55 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   not reproduced); no weights, caches or vendor assets were copied.
 
 - Draft investigation report
+  `reports/20261202-time-quality-and-clock-domains.md` (R5): the ecosystem has
+  capture and receipt stamps but no propagated timestamp quality/uncertainty,
+  and `RobotState` has no observation mask. Recommendation: keep a local clock
+  registry/quality enum in `jcheng-perception` (MVE-0 run, 17 tests), propose
+  C3/C4 without changing `jcheng-interfaces`, and make no PTP/sub-millisecond
+  claim. Source record:
+  `references/perception/time-synchronization.md` (ROS 2 clock design,
+  `message_filters` ApproximateTime, RFC 5905, `clock_gettime(2)`, IEEE 1588
+  landing page); cross-host drift experiments are designed, not run.
+- Draft investigation report
+  `reports/20261128-robouniverse-10k-agent-benchmark.md` (RoboUniverse-10K,
+  arXiv:2611.31002v1): an evaluation corpus and Harbor/Docker harness for LLM
+  coding agents in Isaac Sim, with 10,807 environments (4,132 Franka, 6,675
+  AgileX Piper dual-arm) and a 500-task zero-shot benchmark, not a robotics
+  framework. Recommendation: no runtime or training dependency; keep as a
+  design reference and one asset pointer under license review. The 18–44 GiB
+  per-simulation requirement and 67 GB model server are far above this host;
+  the Real2Sim builder is unreleased and the dataset card has no license field.
+  Adds `references/datasets-benchmarks/robouniverse-10k.md`; MVE-0 is partial
+  (one Franka package audited), MVE-1/2 are not run.
+- Draft investigation report
+  `reports/20261127-mibot-rua-robodojo-agent-track.md` (RoboDojo agent track):
+  the 83.94 / 79.33% `Avg. (w/o Open)` entry is a rule-flagged, single-seed
+  agent-track data point, not Xiaomi's VLA; its public adapter drives an ARX X5
+  through GPT-6-Astra, and the task-routed RSI priors are documented. Adds
+  `references/datasets-benchmarks/robodojo-mibot-rua.md`; MVE-0 (metric
+  recomputation) and MVE-1 (task-routing/priors audit) pass, MVE-2/3 are not
+  run.
+- Draft investigation report
+  `reports/20261128-eden-genesis-robot-learning-framework.md` (Eden,
+  `embodied-ai-nexus/Eden` v0.1.1, Apache-2.0): a substantial GPU-RL framework
+  built on Genesis, but an application-layer project, not a Genesis-org release.
+  It has no ROS 2 package, no Piper/ArmPi asset and a vendor-SDK deployment
+  path, so the recommendation is design reference only, not a dependency. Adds
+  `references/datasets-benchmarks/eden-framework.md`; the Piper 6 GB MVE-0 is
+  designed, not run.
+- Draft investigation report
+  `reports/20261129-smolvla-trt-fp16-attention.md` (SmolVLA `lerobot/smolvla_base`
+  on an AGX Orin, TensorRT 11.4.1): moving the attention/RoPE fp32 upcast to
+  fp16 (lerobot's custom `eager_attention_forward`, `apply_rope`, and the vision
+  SDPA math fallback) takes the 10-step engine from 105.5 to **99.41 ms**
+  (10.06 Hz), with `max_abs` 0.0061/0.0028 vs same-graph eager and 0.0106 vs
+  production bf16 on the true bf16 fixture; the 5-step engine is 82.93 ms
+  (12.06 Hz) but moves actions by 0.12–0.14 max / ~9e-3 mean (10–20× the fp16
+  error), so it is built but not the default; whole-graph CUDA graph 99.42 vs
+  99.41 ms without, so splitting prefix/step engines is rejected. Adds the
+  experiment record (`experiments/20261129-smolvla-trt/`, scripts/data/logs) and
+  the source record `references/manipulation/smolvla-tensorrt.md`.
+- Draft investigation report
   `reports/20261128-contact-harness.md` (Contact Harness, arXiv:2611.29377 v1,
   and `NTUMARS/Contact-Harness` at `5827438`: frozen-VLM agent + textual skills +
   force-aware motion clipping; 136/150 real connector insertions and 96.7%

@@ -7,10 +7,17 @@ technology selection, root-cause analysis and pre-registered experiment design f
 the ArmPi Ultra platform. This repository produces **reports and decisions, not
 runtime code**: nothing here is imported by, shipped to, or executed on the robot.
 
-> Status: **Experimental** — v0.1.0 as of 2026-11-25. The repository contains the
-> investigation protocol, the report template and the output-directory contract;
-> **no investigation is complete**, so it makes no technical claim. It is public
-> and sits outside the runtime dependency graph.
+> Status: **Experimental** — v0.1.0 as of 2026-12-02. The repository contains the
+> investigation protocol, the report template and the output-directory contract,
+> plus **15 dated investigation reports and 9 experiment records** (5 with
+> `result.md`, 4 design-only). Recent drafts cover Contact Harness, Mibot-RUA /
+> RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT, Manifold AI WorldScape and
+> time quality / clock domains (the last with a run MVE-0, 17 tests; its
+> cross-host drift experiments are design-only). **Every report remains a
+> draft with the reviewer pending; none is accepted as a technical, product or
+> hardware claim.** The repository is public and sits outside the runtime
+> dependency graph.
+> English canonical; the Chinese README is a translation.
 > English canonical; the Chinese README is a translation.
 
 ---
@@ -137,12 +144,16 @@ firmware, third-party confidential material, secrets, and the private plan.
 
 | Claim | Status | Evidence |
 |---|---|---|
-| Required document set, protocol, template and output directories exist | Verified (L0, 2026-11-25) | `scripts/check_repo_gate.sh`, CI `research-gate` |
-| No secrets, model weights, recorded data or files > 5 MB are tracked | Verified (L0, 2026-11-25) | same gate |
-| Any research conclusion | Draft produced, not reviewed (2026-11-25) | [report](reports/20261125-lingbot-vla-sst-foreground-prompting.md) |
+| Required document set, protocol, template and output directories exist | Verified (L0, 2026-11-30) | `scripts/check_repo_gate.sh`, CI `research-gate` |
+| No secrets, model weights, recorded data or files > 5 MB are tracked | Verified (L0, 2026-11-30) | same gate |
+| Investigation reports exist with the 13-section structure and recorded sources | 13 drafts, reviewer pending (2026-11-27 to 2026-11-29) | [reports index](reports/README.md) |
+| Minimum viable experiments are pre-registered with design, data and logs | 9 records: 5 with `result.md`, 4 design-only (2026-11-29) | [experiments](experiments/) |
+| Any research conclusion | Draft, not reviewed (2026-11-30) | [reports/README.md](reports/README.md); no report is upgraded by this table |
 
-There is no hardware path in this repository, so no L1–L5 result can originate
-here. Details and limitations: [ACCEPTANCE.md](ACCEPTANCE.md).
+There is no robot hardware path in this repository, so no L1–L5 robot result can
+originate here. The AGX Orin and laptop runs recorded in some experiments are
+compute-host measurements, not robot validation. Details and limitations:
+[ACCEPTANCE.md](ACCEPTANCE.md).
 
 ## 8. Related repositories
 
