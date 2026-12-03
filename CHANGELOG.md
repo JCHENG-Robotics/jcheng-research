@@ -20,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `message_filters` ApproximateTime, RFC 5905, `clock_gettime(2)`, IEEE 1588
   landing page); cross-host drift experiments are designed, not run.
 - Draft investigation report
+  `reports/20261130-manifold-ai-worldscape-policy.md` (Manifold AI / 流形空间,
+  WorldScape and WorldScape Policy): an open-weight world-action model and an
+  event-grounded data pipeline; the assessment keeps it as a design reference
+  and pre-registers MVE-0 (event labels), MVE-1 (checkpoint load + 7-D adapter)
+  and MVE-2 (small fine-tune vs BC), none run. No runtime, training or hardware
+  dependency; the report remains a draft with the reviewer pending.
+- Draft investigation report
   `reports/20261128-robouniverse-10k-agent-benchmark.md` (RoboUniverse-10K,
   arXiv:2611.31002v1): an evaluation corpus and Harbor/Docker harness for LLM
   coding agents in Isaac Sim, with 10,807 environments (4,132 Franka, 6,675
