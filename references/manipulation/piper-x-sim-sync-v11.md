@@ -293,6 +293,23 @@
 （412–414 vs 419–422）和释放高度（416–419 vs 417–419）几乎一致，所以不是台面差；更可能是
 那一次的关节零位/姿态解释与模型不同。**bench +28 mm 是已验证的 workaround（3/5），不是根因修复。**
 
+### 5.9 可复现：bench 偏移已参数化
+
+`tools/replay_kit.py` 增加 `--bench-dz`（默认 0），实现上把 `table`、`tray` 两个固定 body 的
+`body_pos[2]` 与全局 `TABLE_Z` **一起**平移，再 `mj_forward`。用参数重跑 1124-100：
+
+```
+python tools/replay_kit.py --data .../1124-100 --episodes 0 1 2 3 4 \
+       --out runs/param28 --goal tray --bench-dz 0.028
+```
+
+结果与手工改文件**逐字段一致**：ep0/ep3/ep4 `picked+placed`，接触帧 421/350/225；
+ep1 271、ep2 53。
+
+补丁（含盒子改为 128×86×44、垫片 28.5 mm、距离/高度日志）已导出为
+`3P1_renew/phase1-piperx-absorb/verify-a1/replay_kit_bench_dz.patch`（115 行，54 行增删），
+可对 `piper_kit` 基线做代码评审后再决定是否合并。**基线本体未被修改。**
+
 ## 6. 与 JCHENG 的关系
 
 | 内容 | 落位建议 | 状态 |
