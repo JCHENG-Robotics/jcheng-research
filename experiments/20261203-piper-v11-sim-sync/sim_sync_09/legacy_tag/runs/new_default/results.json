@@ -1,0 +1,154 @@
+{
+  "data": "/home/ums-5090/dataset/1123-50",
+  "fps": 30,
+  "python": "/home/ums-5090/wyt/envs/lr_mj317/bin/python",
+  "mujoco": "3.17.0",
+  "expected_episodes": [
+    1
+  ],
+  "source_hashes": {
+    "mujoco/envs/grasp_env.py": "c738decb05026fbb794602c29145256975ca4d8e7b77ea194ab46876b8aac75f",
+    "mujoco/scenes/single_arm_box.xml": "358b13e5e9b77ba1d4fd46dbb2a6aaf59eb9fe6579794ca52dc15087c6b80cef",
+    "mujoco/scenes/single_arm_box_photo.xml": "43582144cca8fef098660f6ee1cb0c58ed0b56222cbe0f27f0a4b51ae0f4325e"
+  },
+  "results": [
+    {
+      "episode": 1,
+      "frames": 797,
+      "status": "ok",
+      "picked": true,
+      "placed": true,
+      "dropped": false,
+      "final_err_xy": 0.008643720854956384,
+      "release_xy": [
+        0.9704139690063847,
+        0.20555887548557045
+      ],
+      "joint_rms_deg": [
+        0.35091436426869205,
+        1.4181703227825444,
+        1.6114693487280785,
+        0.8772995261246344,
+        1.5405097044018776,
+        2.0209977456954817
+      ],
+      "gripper_rms_mm": 4.597721557647192,
+      "initial_xy": [
+        0.8513059756682839,
+        -0.06881007253609567
+      ],
+      "initial_yaw_rad": 0.20324493264889876,
+      "t_c": 376,
+      "t_g": 386,
+      "t_release": 618,
+      "hold_pct": 81.2060317993164,
+      "initial_yaw_deg": 11.64507684820257,
+      "grasp_fk_mid_xyz": [
+        0.8513059756682839,
+        -0.06881007253609567,
+        0.4374590669110412
+      ],
+      "release_xyz": [
+        0.9704139690063847,
+        0.20555887548557045,
+        0.4374829818821493
+      ],
+      "final_err_actual_center_xy": 0.008643720854956384,
+      "final_box_xyz": [
+        0.9714924577575895,
+        0.20391520129250743,
+        0.4023922445797833
+      ],
+      "final_tilt_deg": 2.4148365394514667e-06,
+      "final_in_inner": true,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {
+        "picked": 413
+      },
+      "max_bottom_lift_cm": 16.4488211237772,
+      "both_contact_frames": 254,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.8881651310948655,
+      "reason": "成功：盒子松开、中心在内框内且平放。"
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "simulated": 1,
+    "counts": {
+      "picked": 1,
+      "placed": 1,
+      "dropped": 0
+    },
+    "no_grasp": 0,
+    "errors": 0,
+    "rms_episode_ids": [
+      1
+    ],
+    "goal": {
+      "inner_xy": [
+        0.9099999999999999,
+        1.035,
+        0.16,
+        0.265
+      ],
+      "actual_center_xy": [
+        0.9724999999999999,
+        0.21250000000000002
+      ],
+      "reference_center_xy": [
+        0.9724999999999999,
+        0.21250000000000002
+      ]
+    },
+    "joint_rms_median_deg": [
+      0.35091436426869205,
+      1.4181703227825444,
+      1.6114693487280785,
+      0.8772995261246344,
+      1.5405097044018776,
+      2.0209977456954817
+    ],
+    "joint_rms_max_deg": [
+      0.35091436426869205,
+      1.4181703227825444,
+      1.6114693487280785,
+      0.8772995261246344,
+      1.5405097044018776,
+      2.0209977456954817
+    ],
+    "gripper_rms_median_mm": 4.597721557647192,
+    "gripper_rms_max_mm": 4.597721557647192,
+    "release": {
+      "n": 1,
+      "mean_xy": [
+        0.9704139690063847,
+        0.20555887548557045
+      ],
+      "std_xy": [
+        0.0,
+        0.0
+      ],
+      "min_xy": [
+        0.9704139690063847,
+        0.20555887548557045
+      ],
+      "max_xy": [
+        0.9704139690063847,
+        0.20555887548557045
+      ],
+      "offset_reference_cm": [
+        -0.2086030993615262,
+        -0.6941124514429575
+      ],
+      "offset_actual_cm": [
+        -0.2086030993615262,
+        -0.6941124514429575
+      ],
+      "distance_reference_cm": 0.7247808967621779,
+      "distance_actual_cm": 0.7247808967621779
+    }
+  }
+}

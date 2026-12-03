@@ -7,4 +7,11 @@ MoveIt plan-only, hardware bridge, gateways, read-only telemetry, DDS domain
 separation. Sources on safety standards, real-time arbitration or privileged
 runtime design belong here.
 
-No records yet. Filing and naming rules: [references/README.md](../README.md).
+| Record | Source | Access | Local copy |
+|---|---|---|---|
+| [k27-agx-docs.md](k27-agx-docs.md) | 5090 owner working tree: K27-AGX instruction-grasp delivery docs (10 records, sanitized) | 2026-12-03 | [experiments/20261031-k27-instruction-grasp-agx/](../../experiments/20261031-k27-instruction-grasp-agx/README.md) |
+| [k27-5090-handoff.md](k27-5090-handoff.md) | 5090 owner working tree: K27-Agent 1015 handoff (sanitized) | 2026-12-03 | — |
+| [piper-x-thor-deploy.md](piper-x-thor-deploy.md) | 5090 owner working tree: Jetson Thor π₀.₅/FlashRT notes and dual-PiPER driver interface | 2026-12-03 | — |
+| [ercs-k27-event-stream.md](ercs-k27-event-stream.md) | 3090 owner working tree: ERCS K27 canonical event stream, Episode truth and Dataset-ON/OFF | 2026-12-03 | — |
+
+Filing and naming rules: [references/README.md](../README.md).

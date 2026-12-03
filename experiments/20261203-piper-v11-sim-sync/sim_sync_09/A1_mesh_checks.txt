@@ -1,0 +1,20 @@
+2026-11-09 11:48:41.8502862240 /home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_base.stl
+2026-11-09 11:48:41.8502862240 /home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_link1.stl.stock
+2026-11-09 11:48:41.8502862240 /home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_link2.stl.stock
+2026-11-24 18:25:27.1346207910 /home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_link1.stl
+2026-11-24 18:25:27.1346207910 /home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_link2.stl
+2026-11-24 18:25:27.1350345670 /home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_pad_v11.stl
+52ea0aa4f191823c48fd858178c3988b  /home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_base.stl
+0a50b3fd423122a018767685fd966fe6  /home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_link1.stl
+c9b94bd523cecbaea1494d4b2c9e38bc  /home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_link1.stl.stock
+0a50b3fd423122a018767685fd966fe6  /home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_link2.stl
+c03f1ba9998087cbeed342b012109a21  /home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_link2.stl.stock
+a0bd410d27d9ee5dbf5965fffc648441  /home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_pad_v11.stl
+2026-11-09 11:48:41.8502862240 /home/ums-5090/wyt/piper_kit/agx_arm_urdf/agx_gripper/meshes/gripper_base.stl
+2026-11-09 11:48:41.8502862240 /home/ums-5090/wyt/piper_kit/agx_arm_urdf/agx_gripper/meshes/gripper_link1.stl
+2026-11-09 11:48:41.8502862240 /home/ums-5090/wyt/piper_kit/agx_arm_urdf/agx_gripper/meshes/gripper_link2.stl
+52ea0aa4f191823c48fd858178c3988b  /home/ums-5090/wyt/piper_kit/agx_arm_urdf/agx_gripper/meshes/gripper_base.stl
+c9b94bd523cecbaea1494d4b2c9e38bc  /home/ums-5090/wyt/piper_kit/agx_arm_urdf/agx_gripper/meshes/gripper_link1.stl
+c03f1ba9998087cbeed342b012109a21  /home/ums-5090/wyt/piper_kit/agx_arm_urdf/agx_gripper/meshes/gripper_link2.stl
+2026-11-25 09:02:54.108516891 +0800 assets/plate/kongban_plate.stl
+753d21cb308f64f8f8668a06417d298e  assets/plate/kongban_plate.stl

@@ -1,0 +1,61 @@
+{
+  "center_flat_released": {
+    "replay": true,
+    "evaluation": true,
+    "on_tray_tilted": false,
+    "qualifying_frames": 15,
+    "bottom_mm": 383.96000000000004,
+    "tilt": 0.0,
+    "touch": [
+      false,
+      false
+    ],
+    "tray_geoms": [
+      "tray_floor_end_hi",
+      "tray_floor_end_lo",
+      "tray_floor_mid"
+    ]
+  },
+  "outside": {
+    "replay": false,
+    "evaluation": false,
+    "on_tray_tilted": false,
+    "qualifying_frames": 0,
+    "bottom_mm": 379.96000000000004,
+    "tilt": 0.0,
+    "touch": [
+      false,
+      false
+    ],
+    "tray_geoms": []
+  },
+  "on_corner": {
+    "replay": false,
+    "evaluation": false,
+    "on_tray_tilted": true,
+    "qualifying_frames": 0,
+    "bottom_mm": 388.85,
+    "tilt": 20.00000000000001,
+    "touch": [
+      false,
+      false
+    ],
+    "tray_geoms": [
+      "tray_corner_lo_hi_along_x"
+    ]
+  },
+  "above_floor_beyond_tolerance": {
+    "replay": false,
+    "evaluation": false,
+    "on_tray_tilted": false,
+    "qualifying_frames": 0,
+    "bottom_mm": 390.0,
+    "tilt": 0.0,
+    "touch": [
+      false,
+      false
+    ],
+    "tray_geoms": []
+  },
+  "interrupt_resets_counter": true
+}

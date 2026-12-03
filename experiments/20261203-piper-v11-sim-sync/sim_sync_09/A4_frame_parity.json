@@ -1,0 +1,45 @@
+{
+  "episode": 1,
+  "frames": 797,
+  "byte_equal": true,
+  "byte_equal_npz_arrays": [
+    "actions",
+    "angles_rad",
+    "box_bottom_z",
+    "box_quat_wxyz",
+    "box_xyz",
+    "finger_contact",
+    "fps",
+    "frame_index",
+    "gripper_m",
+    "initial_qpos",
+    "joint_names",
+    "joint_qposadr",
+    "qpos",
+    "real_state"
+  ],
+  "status_fields_equal_except_wall_time": true,
+  "qpos_sha256": "71c07675fd9cfb2937955aa28b4c9a00480bb46f95aeed6c495393d07b7d5406",
+  "historical_and_tag": {
+    "picked": true,
+    "placed": true,
+    "dropped": false,
+    "final_box_xyz": [
+      0.9714924577575895,
+      0.20391520129250743,
+      0.4023922445797833
+    ],
+    "both_contact_frames": 254
+  },
+  "new_gripper_old_frame": {
+    "picked": true,
+    "placed": true,
+    "dropped": false,
+    "final_box_xyz": [
+      0.9703197015532938,
+      0.2046277491962861,
+      0.4023922445797843
+    ],
+    "both_contact_frames": 253
+  }
+}
