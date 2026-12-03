@@ -1,0 +1,561 @@
+diff -ru backup/fingers_v11_20261124_181144/parts/robot_left.xml parts/robot_left.xml
+--- backup/fingers_v11_20261124_181144/parts/robot_left.xml	2026-11-23 14:24:35.350635982 +0800
++++ parts/robot_left.xml	2026-11-24 18:25:27.641028731 +0800
+@@ -46,7 +46,7 @@
+                   <geom quat="1 0 0 0" type="mesh" mesh="link6" material="joint_metal" contype="1" conaffinity="1" friction="0.6000 0.0200 0.0010" condim="3" />
+                   <geom quat="1 0 0 0" type="mesh" mesh="flange" material="joint_metal" contype="1" conaffinity="1" friction="0.6000 0.0200 0.0010" condim="3" />
+                   <frame pos="0 0 0.0045" quat="0.707107 0 0 0.707107">
+-                    <geom quat="1 0 0 0" type="mesh" mesh="gripper_base" material="finger_metal" />
++                    <geom quat="1 0 0 0" type="mesh" mesh="gripper_base" />
+                     <body name="gripper_link" gravcomp="1">
+                       <inertial pos="0 0 0" mass="0.02" diaginertia="2e-05 2e-05 2e-05" />
+                       <joint name="gripper" type="slide" range="0 0.1" actuatorfrcrange="-10 10" damping="0.6" armature="0.005" frictionloss="0.0" />
+@@ -55,37 +55,27 @@
+                       <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.532982 0.46647 -0.433158 0.557413" mass="0.025" diaginertia="1.45229e-05 1.08509e-05 5.07976e-06" />
+                       <joint name="gripper_joint1" type="slide" range="0 0.05" actuatorfrcrange="-10 10" damping="1.0" armature="0.005" frictionloss="0" solreflimit="0.005 1" />
+                       <geom pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="gripper_link1" material="finger_metal" contype="0" conaffinity="0" friction="0.8000 0.0200 0.0010" condim="3" group="2" />
+-                      <geom type="box" size="0.0111 0.0045 0.0030" pos="0 -0.0045 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0134 0.0045 0.0030" pos="0 -0.0135 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0156 0.0045 0.0030" pos="0 -0.0225 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0179 0.0045 0.0030" pos="0 -0.0315 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0201 0.0045 0.0030" pos="0 -0.0405 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0224 0.0045 0.0030" pos="0 -0.0495 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0246 0.0045 0.0030" pos="0 -0.0585 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0269 0.0045 0.0030" pos="0 -0.0675 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="mesh" mesh="finger_pad" material="pad_rubber" contype="0" conaffinity="0" group="2" friction="0.8000 0.0200 0.0010" condim="3" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="-0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="+0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+                     </body>
+                     <body name="gripper_link2" pos="0 0 0.138" quat="1.89469e-08 1.89469e-08 -0.707107 -0.707107" gravcomp="1">
+                       <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.532982 0.46647 -0.433158 0.557413" mass="0.025" diaginertia="1.45229e-05 1.08509e-05 5.07976e-06" />
+                       <joint name="gripper_joint2" type="slide" range="-0.05 0" actuatorfrcrange="-10 10" axis="0 0 -1" damping="1.0" armature="0.005" frictionloss="0" solreflimit="0.005 1" />
+                       <geom pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="gripper_link2" material="finger_metal" contype="0" conaffinity="0" friction="0.8000 0.0200 0.0010" condim="3" group="2" />
+-                      <geom type="box" size="0.0111 0.0045 0.0030" pos="0 -0.0045 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0134 0.0045 0.0030" pos="0 -0.0135 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0156 0.0045 0.0030" pos="0 -0.0225 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0179 0.0045 0.0030" pos="0 -0.0315 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0201 0.0045 0.0030" pos="0 -0.0405 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0224 0.0045 0.0030" pos="0 -0.0495 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0246 0.0045 0.0030" pos="0 -0.0585 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0269 0.0045 0.0030" pos="0 -0.0675 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="mesh" mesh="finger_pad" material="pad_rubber" contype="0" conaffinity="0" group="2" friction="0.8000 0.0200 0.0010" condim="3" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="-0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="+0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+                     </body>
+                   </frame>
+-                  <body name="cam_pivot" pos="0.0000 -0.045000 0.04500" quat="0.000000 1.000000 0.000000 0.000000">
++                  <body name="cam_pivot" pos="0.00000 -0.04500 0.04900" quat="0.000000 1.000000 0.000000 0.000000">
+                     <geom name="cam_pivot_geom" type="mesh" mesh="mount_pivot" pos="-0.0140 -0.0110 -0.0050" rgba="0.550 0.570 0.600 1.000" density="500.0" contype="0" conaffinity="0" group="2" />
+-                    <body name="cam_plate" pos="-0.0015 0.02800 0.014" quat="0.258819 0.965926 0 0">
++                    <body name="cam_plate" pos="0.00000 0.02500 -0.01100" quat="0.965926 -0.258819 0.000000 0.000000">
+                       <geom name="cam_plate_geom" type="mesh" mesh="mount_plate" pos="-0.0210 -0.0270 -0.0050" rgba="0.450 0.470 0.500 1.000" density="500.0" contype="0" conaffinity="0" group="2" />
+                     </body>
+-                    <body name="wrist_cam_body" pos="0.0000 0.02000 -0.01200" quat="0.965926 -0.258819 0.000000 0.000000">
+-                      <geom name="wrist_cam_housing" type="box" size="0.0210 0.0210 0.0115" pos="0 0 0.0115" rgba="0.92 0.92 0.90 1" mass="0.0680" contype="0" conaffinity="0" group="2" />
+-                      <camera name="wrist_cam" pos="0 0 0" quat="0.991445 0.130526 0 0" fovy="64.0" />
++                    <body name="wrist_cam_body" pos="0.00000 0.02000 -0.03500" quat="0.965926 -0.258819 0.000000 0.000000">
++                      <geom name="wrist_cam_housing" type="box" size="0.0210 0.0210 0.0115" pos="0 0 0.0115" rgba="0.130 0.130 0.150 1.000" mass="0.0680" contype="0" conaffinity="0" group="2" />
++                      <camera name="wrist_cam" pos="0 0 0" quat="1 0 0 0" fovy="64.0" />
+                     </body>
+                   </body>
+                 </body>
+diff -ru backup/fingers_v11_20261124_181144/parts/robot_right.xml parts/robot_right.xml
+--- backup/fingers_v11_20261124_181144/parts/robot_right.xml	2026-11-23 14:25:18.203344243 +0800
++++ parts/robot_right.xml	2026-11-24 18:25:27.641284944 +0800
+@@ -1,4 +1,4 @@
+-<?xml version='1.0' encoding='utf-8'?>
++<?xml version="1.0" encoding="utf-8"?>
+ <mujoco model="robot_right">
+   <actuator>
+     <position name="act_joint1_R" joint="joint1_R" kp="80.0" kv="5.0" ctrlrange="-3.14 3.14" forcerange="-100.0 100.0" />
+@@ -46,7 +46,7 @@
+                   <geom quat="1 0 0 0" type="mesh" mesh="link6" material="joint_metal" contype="1" conaffinity="1" friction="0.6000 0.0200 0.0010" condim="3" />
+                   <geom quat="1 0 0 0" type="mesh" mesh="flange" material="joint_metal" contype="1" conaffinity="1" friction="0.6000 0.0200 0.0010" condim="3" />
+                   <frame pos="0 0 0.0045" quat="0.707107 0 0 0.707107">
+-                    <geom quat="1 0 0 0" type="mesh" mesh="gripper_base" material="finger_metal" />
++                    <geom quat="1 0 0 0" type="mesh" mesh="gripper_base" />
+                     <body name="gripper_link_R" gravcomp="1">
+                       <inertial pos="0 0 0" mass="0.02" diaginertia="2e-05 2e-05 2e-05" />
+                       <joint name="gripper_R" type="slide" range="0 0.1" actuatorfrcrange="-10 10" damping="0.6" armature="0.005" frictionloss="0.0" />
+@@ -55,37 +55,27 @@
+                       <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.532982 0.46647 -0.433158 0.557413" mass="0.025" diaginertia="1.45229e-05 1.08509e-05 5.07976e-06" />
+                       <joint name="gripper_joint1_R" type="slide" range="0 0.05" actuatorfrcrange="-10 10" damping="1.0" armature="0.005" frictionloss="0" solreflimit="0.005 1" />
+                       <geom pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="gripper_link1" material="finger_metal" contype="0" conaffinity="0" friction="0.8000 0.0200 0.0010" condim="3" group="2" />
+-                      <geom type="box" size="0.0111 0.0045 0.0030" pos="0 -0.0045 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0134 0.0045 0.0030" pos="0 -0.0135 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0156 0.0045 0.0030" pos="0 -0.0225 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0179 0.0045 0.0030" pos="0 -0.0315 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0201 0.0045 0.0030" pos="0 -0.0405 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0224 0.0045 0.0030" pos="0 -0.0495 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0246 0.0045 0.0030" pos="0 -0.0585 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0269 0.0045 0.0030" pos="0 -0.0675 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="mesh" mesh="finger_pad" material="pad_rubber" contype="0" conaffinity="0" group="2" friction="0.8000 0.0200 0.0010" condim="3" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="-0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="+0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+                     </body>
+                     <body name="gripper_link2_R" pos="0 0 0.138" quat="1.89469e-08 1.89469e-08 -0.707107 -0.707107" gravcomp="1">
+                       <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.532982 0.46647 -0.433158 0.557413" mass="0.025" diaginertia="1.45229e-05 1.08509e-05 5.07976e-06" />
+                       <joint name="gripper_joint2_R" type="slide" range="-0.05 0" actuatorfrcrange="-10 10" axis="0 0 -1" damping="1.0" armature="0.005" frictionloss="0" solreflimit="0.005 1" />
+                       <geom pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="gripper_link2" material="finger_metal" contype="0" conaffinity="0" friction="0.8000 0.0200 0.0010" condim="3" group="2" />
+-                      <geom type="box" size="0.0111 0.0045 0.0030" pos="0 -0.0045 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0134 0.0045 0.0030" pos="0 -0.0135 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0156 0.0045 0.0030" pos="0 -0.0225 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0179 0.0045 0.0030" pos="0 -0.0315 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0201 0.0045 0.0030" pos="0 -0.0405 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0224 0.0045 0.0030" pos="0 -0.0495 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0246 0.0045 0.0030" pos="0 -0.0585 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0269 0.0045 0.0030" pos="0 -0.0675 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="mesh" mesh="finger_pad" material="pad_rubber" contype="0" conaffinity="0" group="2" friction="0.8000 0.0200 0.0010" condim="3" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="-0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="+0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+                     </body>
+                   </frame>
+-                  <body name="cam_pivot_R" pos="0.0000 -0.045000 0.04500" quat="0.000000 1.000000 0.000000 0.000000">
++                  <body name="cam_pivot_R" pos="0.00000 -0.04500 0.04900" quat="0.000000 1.000000 0.000000 0.000000">
+                     <geom name="cam_pivot_geom_R" type="mesh" mesh="mount_pivot" pos="-0.0140 -0.0110 -0.0050" rgba="0.550 0.570 0.600 1.000" density="500.0" contype="0" conaffinity="0" group="2" />
+-                    <body name="cam_plate_R" pos="-0.0015 0.02800 0.014" quat="0.258819 0.965926 0 0">
++                    <body name="cam_plate_R" pos="0.00000 0.02500 -0.01100" quat="0.965926 -0.258819 0.000000 0.000000">
+                       <geom name="cam_plate_geom_R" type="mesh" mesh="mount_plate" pos="-0.0210 -0.0270 -0.0050" rgba="0.450 0.470 0.500 1.000" density="500.0" contype="0" conaffinity="0" group="2" />
+                     </body>
+-                    <body name="wrist_cam_body_R" pos="0.0000 0.02000 -0.01200" quat="0.965926 -0.258819 0.000000 0.000000">
+-                      <geom name="wrist_cam_housing_R" type="box" size="0.0210 0.0210 0.0115" pos="0 0 0.0115" rgba="0.92 0.92 0.90 1" mass="0.0680" contype="0" conaffinity="0" group="2" />
+-                      <camera name="wrist_cam_R" pos="0 0 0" quat="0.991445 0.130526 0 0" fovy="64.0" />
++                    <body name="wrist_cam_body_R" pos="0.00000 0.02000 -0.03500" quat="0.965926 -0.258819 0.000000 0.000000">
++                      <geom name="wrist_cam_housing_R" type="box" size="0.0210 0.0210 0.0115" pos="0 0 0.0115" rgba="0.130 0.130 0.150 1.000" mass="0.0680" contype="0" conaffinity="0" group="2" />
++                      <camera name="wrist_cam_R" pos="0 0 0" quat="1 0 0 0" fovy="64.0" />
+                     </body>
+                   </body>
+                 </body>
+@@ -96,4 +86,4 @@
+       </body>
+     </body>
+   </worldbody>
+-</mujoco>
+\ No newline at end of file
++</mujoco>
+diff -ru backup/fingers_v11_20261124_181144/parts/table.xml parts/table.xml
+--- backup/fingers_v11_20261124_181144/parts/table.xml	2026-11-20 11:18:45.642481486 +0800
++++ parts/table.xml	2026-11-24 18:25:27.641361902 +0800
+@@ -1,4 +1,4 @@
+-<?xml version='1.0' encoding='utf-8'?>
++<?xml version="1.0" encoding="utf-8"?>
+ <mujoco model="table">
+   <worldbody>
+     <body name="table" pos="0.65 -0.225 0">
+@@ -9,4 +9,4 @@
+       <geom name="table_leg_pxp" type="box" size="0.02 0.02 0.17" pos="0.61 0.615 0.17" material="table_mat" friction="1.0 0.02 0.001" />
+     </body>
+   </worldbody>
+-</mujoco>
+\ No newline at end of file
++</mujoco>
+diff -ru backup/fingers_v11_20261124_181144/custom/pads.xml custom/pads.xml
+--- backup/fingers_v11_20261124_181144/custom/pads.xml	2026-11-20 10:52:52.716852336 +0800
++++ custom/pads.xml	2026-11-24 18:25:27.157039749 +0800
+@@ -1,40 +1,32 @@
+ <!--
+-  手指碰撞垫片（手改文件，不会被 scripts/build_scene.py 覆盖）
++  手指接触片 (自定义爪 v1.1)
+ 
+-  本文件内容会被插入 gripper_link1 和 gripper_link2 两个 body（左右臂自动都包含），
+-  容器里只能写 body 的子元素，也就是 <geom>。
++  本文件由 scripts/build/build_scene.py 读取, 内容会被注入 gripper_link1 /
++  gripper_link2 两个 body, 并自动设置好优先级.
+ 
+   规则
+-  1. 必须有单一根元素 <mujocoinclude>
+-  2. 注释里不能出现连续两个减号
+-
+-  接触面是梯形（实测）
+-      y=0    处宽约 20 mm
+-      y=-72  处宽约 56 mm
+-  单个 box 做不出梯形，这里用 8 片递增宽度的薄片近似。
+-  外表面统一在 z=0（手指最突出的内表面），每片往里 6 mm。
+-
+-  手指 body 本地尺寸（网格实测）
+-      x: -28.0 ~ +28.0 mm
+-      y: -76.5 ~   0.0 mm   指尖在 -76.5
+-      z:   0.0 ~  26.5 mm   z=0 是面向另一根手指的抓取面
+-
+-  要改形状就改下表的 size 第 1 个数（半宽）和第 2 个数（半长），
+-  或者增删 <geom> 行。
+-
+-  改完执行
+-      python scripts/make_scene.py
+-      DISPLAY=:0 python scripts/view.py
+-  查看垫片：viewer 右侧 Rendering → Geom Group → 勾选 3
++  1. 文件只有一个顶层元素 mujocoinclude
++  2. 只写 body 内的元素 (也就是 geom)
++  3. XML 注释里不能出现两个连续的连字符, 所以下面的分隔线用等号
++
++  == 自定义爪 v1.1 实测几何 (body 坐标系, 米) ==
++  垫片 (gripper_pad_v11.stl, 原 STL 54 x 20 x 3 mm)
++      x: -0.0270 .. +0.0270      宽 54 mm (爪宽 56 mm, 两侧各让 1 mm)
++      y: -0.0221 .. -0.0021      长 20 mm, 位于爪尖段 (爪尖 y=0)
++      z:  0.0000 .. +0.0030      厚 3 mm, z=0 是抓取面 (贴向另一片爪)
++  爪体 (gripper_link1/2.stl, 原 STL 56 x 75 x 25 mm)
++      x: -0.0280 .. +0.0280      宽 56 mm
++      y: -0.0765 .. -0.0015      长 75 mm, 安装端在 -y (接关节), 爪尖在 y=0
++      z:  0.0000 .. +0.0145      凸台已裁到抓取面 (实物里藏在滑块内)
++
++  == 碰撞体 ==
++  爪体网格与垫片网格都是 visual (contype=0), 真正参与碰撞的只有下面的 box.
++  垫片是平面, 所以用 2 片 box 沿宽度对半分, 取代原装的 8 片阶梯拟合.
++  摩擦/软度参数沿用原 pads.xml.
+ -->
+ <mujocoinclude>
+-  <!-- 8 片梯形近似：从指根到指尖，半宽 11.1 -> 26.9 mm -->
+-  <geom type="box" size="0.0111 0.0045 0.0030" pos="0 -0.0045 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1"/>
+-  <geom type="box" size="0.0134 0.0045 0.0030" pos="0 -0.0135 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1"/>
+-  <geom type="box" size="0.0156 0.0045 0.0030" pos="0 -0.0225 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1"/>
+-  <geom type="box" size="0.0179 0.0045 0.0030" pos="0 -0.0315 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1"/>
+-  <geom type="box" size="0.0201 0.0045 0.0030" pos="0 -0.0405 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1"/>
+-  <geom type="box" size="0.0224 0.0045 0.0030" pos="0 -0.0495 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1"/>
+-  <geom type="box" size="0.0246 0.0045 0.0030" pos="0 -0.0585 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1"/>
+-  <geom type="box" size="0.0269 0.0045 0.0030" pos="0 -0.0675 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1"/>
++  <!-- 垫片左半: x -27 .. 0 mm -->
++  <geom type="box" size="0.0135 0.0100 0.0015" pos="-0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1"/>
++  <!-- 垫片右半: x 0 .. +27 mm -->
++  <geom type="box" size="0.0135 0.0100 0.0015" pos="+0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1"/>
+ </mujocoinclude>
+diff -ru backup/fingers_v11_20261124_181144/models/piper_x.xml models/piper_x.xml
+--- backup/fingers_v11_20261124_181144/models/piper_x.xml	2026-11-19 17:31:59.840740058 +0800
++++ models/piper_x.xml	2026-11-24 18:25:27.372851049 +0800
+@@ -25,6 +25,8 @@
+     <material name="link_metal" rgba="0.78 0.79 0.81 1" specular="0.6" shininess="0.75" />
+     <material name="joint_metal" rgba="0.55 0.57 0.62 1" specular="0.7" shininess="0.8" />
+     <material name="finger_metal" rgba="0.35 0.36 0.38 1" specular="0.55" shininess="0.6" />
++    <mesh name="finger_pad" file="agx_gripper/meshes/gripper_pad_v11.stl" />
++    <material name="pad_rubber" rgba="0.10 0.10 0.11 1" specular="0.10" shininess="0.3" />
+   </asset>
+   <worldbody>
+     <light name="key" directional="true" pos="0.6 -0.9 1.6" dir="-0.5 0.7 -1" diffuse="0.75 0.74 0.7" specular="0.3 0.3 0.3" castshadow="true" />
+diff -ru backup/fingers_v11_20261124_181144/models/piper_x_gripper.xml models/piper_x_gripper.xml
+--- backup/fingers_v11_20261124_181144/models/piper_x_gripper.xml	2026-11-19 17:31:59.928848837 +0800
++++ models/piper_x_gripper.xml	2026-11-24 18:25:27.467881498 +0800
+@@ -29,6 +29,8 @@
+     <material name="link_metal" rgba="0.78 0.79 0.81 1" specular="0.6" shininess="0.75" />
+     <material name="joint_metal" rgba="0.55 0.57 0.62 1" specular="0.7" shininess="0.8" />
+     <material name="finger_metal" rgba="0.35 0.36 0.38 1" specular="0.55" shininess="0.6" />
++    <mesh name="finger_pad" file="agx_gripper/meshes/gripper_pad_v11.stl" />
++    <material name="pad_rubber" rgba="0.10 0.10 0.11 1" specular="0.10" shininess="0.3" />
+   </asset>
+   <worldbody>
+     <light name="key" directional="true" pos="0.6 -0.9 1.6" dir="-0.5 0.7 -1" diffuse="0.75 0.74 0.7" specular="0.3 0.3 0.3" castshadow="true" />
+@@ -72,27 +74,17 @@
+                       <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.532982 0.46647 -0.433158 0.557413" mass="0.025" diaginertia="1.45229e-05 1.08509e-05 5.07976e-06" />
+                       <joint name="gripper_joint1" type="slide" range="0 0.05" actuatorfrcrange="-10 10" damping="1.0" armature="0.005" frictionloss="0" solreflimit="0.005 1" />
+                       <geom pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="gripper_link1" material="finger_metal" contype="0" conaffinity="0" friction="0.8000 0.0200 0.0010" condim="3" group="2" />
+-                      <geom type="box" size="0.0111 0.0045 0.0030" pos="0 -0.0045 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0134 0.0045 0.0030" pos="0 -0.0135 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0156 0.0045 0.0030" pos="0 -0.0225 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0179 0.0045 0.0030" pos="0 -0.0315 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0201 0.0045 0.0030" pos="0 -0.0405 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0224 0.0045 0.0030" pos="0 -0.0495 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0246 0.0045 0.0030" pos="0 -0.0585 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0269 0.0045 0.0030" pos="0 -0.0675 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="mesh" mesh="finger_pad" material="pad_rubber" contype="0" conaffinity="0" group="2" friction="0.8000 0.0200 0.0010" condim="3" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="-0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="+0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+                     </body>
+                     <body name="gripper_link2" pos="0 0 0.138" quat="1.89469e-08 1.89469e-08 -0.707107 -0.707107" gravcomp="1">
+                       <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.532982 0.46647 -0.433158 0.557413" mass="0.025" diaginertia="1.45229e-05 1.08509e-05 5.07976e-06" />
+                       <joint name="gripper_joint2" type="slide" range="-0.05 0" actuatorfrcrange="-10 10" axis="0 0 -1" damping="1.0" armature="0.005" frictionloss="0" solreflimit="0.005 1" />
+                       <geom pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="gripper_link2" material="finger_metal" contype="0" conaffinity="0" friction="0.8000 0.0200 0.0010" condim="3" group="2" />
+-                      <geom type="box" size="0.0111 0.0045 0.0030" pos="0 -0.0045 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0134 0.0045 0.0030" pos="0 -0.0135 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0156 0.0045 0.0030" pos="0 -0.0225 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0179 0.0045 0.0030" pos="0 -0.0315 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0201 0.0045 0.0030" pos="0 -0.0405 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0224 0.0045 0.0030" pos="0 -0.0495 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0246 0.0045 0.0030" pos="0 -0.0585 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0269 0.0045 0.0030" pos="0 -0.0675 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="mesh" mesh="finger_pad" material="pad_rubber" contype="0" conaffinity="0" group="2" friction="0.8000 0.0200 0.0010" condim="3" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="-0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="+0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+                     </body>
+                   </frame>
+                 </body>
+diff -ru backup/fingers_v11_20261124_181144/scenes/_full_scene.xml scenes/_full_scene.xml
+--- backup/fingers_v11_20261124_181144/scenes/_full_scene.xml	2026-11-23 14:00:25.993998171 +0800
++++ scenes/_full_scene.xml	2026-11-24 18:25:27.640110761 +0800
+@@ -27,6 +27,8 @@
+     <material name="link_metal" rgba="0.78 0.79 0.81 1" specular="0.6" shininess="0.75" />
+     <material name="joint_metal" rgba="0.55 0.57 0.62 1" specular="0.7" shininess="0.8" />
+     <material name="finger_metal" rgba="0.35 0.36 0.38 1" specular="0.55" shininess="0.6" />
++    <mesh name="finger_pad" file="agx_gripper/meshes/gripper_pad_v11.stl" />
++    <material name="pad_rubber" rgba="0.10 0.10 0.11 1" specular="0.10" shininess="0.3" />
+     <material name="table_mat" rgba="0.620 0.620 0.640 1.000" specular="0.15" shininess="0.25" />
+     <material name="target_obj" rgba="0.900 0.550 0.650 1.000" specular="0.15" shininess="0.25" />
+     <mesh name="mount_pivot" file="/home/ums-5090/rjx/piper_x/mujoco/assets/camera_mount/cam_pivot_v2.stl" scale="0.001 0.001 0.001" />
+@@ -74,27 +76,17 @@
+                       <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.532982 0.46647 -0.433158 0.557413" mass="0.025" diaginertia="1.45229e-05 1.08509e-05 5.07976e-06" />
+                       <joint name="gripper_joint1" type="slide" range="0 0.05" actuatorfrcrange="-10 10" damping="1.0" armature="0.005" frictionloss="0" solreflimit="0.005 1" />
+                       <geom pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="gripper_link1" material="finger_metal" contype="0" conaffinity="0" friction="0.8000 0.0200 0.0010" condim="3" group="2" />
+-                      <geom type="box" size="0.0111 0.0045 0.0030" pos="0 -0.0045 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0134 0.0045 0.0030" pos="0 -0.0135 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0156 0.0045 0.0030" pos="0 -0.0225 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0179 0.0045 0.0030" pos="0 -0.0315 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0201 0.0045 0.0030" pos="0 -0.0405 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0224 0.0045 0.0030" pos="0 -0.0495 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0246 0.0045 0.0030" pos="0 -0.0585 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0269 0.0045 0.0030" pos="0 -0.0675 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="mesh" mesh="finger_pad" material="pad_rubber" contype="0" conaffinity="0" group="2" friction="0.8000 0.0200 0.0010" condim="3" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="-0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="+0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+                     </body>
+                     <body name="gripper_link2" pos="0 0 0.138" quat="1.89469e-08 1.89469e-08 -0.707107 -0.707107" gravcomp="1">
+                       <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.532982 0.46647 -0.433158 0.557413" mass="0.025" diaginertia="1.45229e-05 1.08509e-05 5.07976e-06" />
+                       <joint name="gripper_joint2" type="slide" range="-0.05 0" actuatorfrcrange="-10 10" axis="0 0 -1" damping="1.0" armature="0.005" frictionloss="0" solreflimit="0.005 1" />
+                       <geom pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="gripper_link2" material="finger_metal" contype="0" conaffinity="0" friction="0.8000 0.0200 0.0010" condim="3" group="2" />
+-                      <geom type="box" size="0.0111 0.0045 0.0030" pos="0 -0.0045 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0134 0.0045 0.0030" pos="0 -0.0135 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0156 0.0045 0.0030" pos="0 -0.0225 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0179 0.0045 0.0030" pos="0 -0.0315 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0201 0.0045 0.0030" pos="0 -0.0405 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0224 0.0045 0.0030" pos="0 -0.0495 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0246 0.0045 0.0030" pos="0 -0.0585 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0269 0.0045 0.0030" pos="0 -0.0675 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="mesh" mesh="finger_pad" material="pad_rubber" contype="0" conaffinity="0" group="2" friction="0.8000 0.0200 0.0010" condim="3" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="-0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="+0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+                     </body>
+                   </frame>
+                   <body name="cam_pivot" pos="0.00000 -0.04500 0.04900" quat="0.000000 1.000000 0.000000 0.000000">
+@@ -152,27 +144,17 @@
+                       <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.532982 0.46647 -0.433158 0.557413" mass="0.025" diaginertia="1.45229e-05 1.08509e-05 5.07976e-06" />
+                       <joint name="gripper_joint1_R" type="slide" range="0 0.05" actuatorfrcrange="-10 10" damping="1.0" armature="0.005" frictionloss="0" solreflimit="0.005 1" />
+                       <geom pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="gripper_link1" material="finger_metal" contype="0" conaffinity="0" friction="0.8000 0.0200 0.0010" condim="3" group="2" />
+-                      <geom type="box" size="0.0111 0.0045 0.0030" pos="0 -0.0045 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0134 0.0045 0.0030" pos="0 -0.0135 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0156 0.0045 0.0030" pos="0 -0.0225 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0179 0.0045 0.0030" pos="0 -0.0315 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0201 0.0045 0.0030" pos="0 -0.0405 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0224 0.0045 0.0030" pos="0 -0.0495 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0246 0.0045 0.0030" pos="0 -0.0585 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0269 0.0045 0.0030" pos="0 -0.0675 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="mesh" mesh="finger_pad" material="pad_rubber" contype="0" conaffinity="0" group="2" friction="0.8000 0.0200 0.0010" condim="3" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="-0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="+0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+                     </body>
+                     <body name="gripper_link2_R" pos="0 0 0.138" quat="1.89469e-08 1.89469e-08 -0.707107 -0.707107" gravcomp="1">
+                       <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.532982 0.46647 -0.433158 0.557413" mass="0.025" diaginertia="1.45229e-05 1.08509e-05 5.07976e-06" />
+                       <joint name="gripper_joint2_R" type="slide" range="-0.05 0" actuatorfrcrange="-10 10" axis="0 0 -1" damping="1.0" armature="0.005" frictionloss="0" solreflimit="0.005 1" />
+                       <geom pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="gripper_link2" material="finger_metal" contype="0" conaffinity="0" friction="0.8000 0.0200 0.0010" condim="3" group="2" />
+-                      <geom type="box" size="0.0111 0.0045 0.0030" pos="0 -0.0045 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0134 0.0045 0.0030" pos="0 -0.0135 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0156 0.0045 0.0030" pos="0 -0.0225 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0179 0.0045 0.0030" pos="0 -0.0315 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0201 0.0045 0.0030" pos="0 -0.0405 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0224 0.0045 0.0030" pos="0 -0.0495 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0246 0.0045 0.0030" pos="0 -0.0585 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+-                      <geom type="box" size="0.0269 0.0045 0.0030" pos="0 -0.0675 0.0030" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="mesh" mesh="finger_pad" material="pad_rubber" contype="0" conaffinity="0" group="2" friction="0.8000 0.0200 0.0010" condim="3" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="-0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
++                      <geom type="box" size="0.0135 0.0100 0.0015" pos="+0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1" />
+                     </body>
+                   </frame>
+                   <body name="cam_pivot_R" pos="0.00000 -0.04500 0.04900" quat="0.000000 1.000000 0.000000 0.000000">
+@@ -212,7 +194,7 @@
+         <camera name="main_cam" pos="0 0 0" quat="1 0 0 0" fovy="64.0" />
+       </body>
+     </body>
+-    <body name="target" pos="0.994 -0.195 0.40750000000000003">
++    <body name="target" pos="0.994 -0.045 0.40750000000000003">
+       <freejoint name="target_free" />
+       <geom name="target_geom" type="cylinder" size="0.0255 0.0750" mass="0.07" material="target_obj" friction="3.000 0.150 0.020" condim="3" quat="0.7071 0 0.7071 0" />
+     </body>
+diff -ru backup/fingers_v11_20261124_181144/scenes/single_arm_box.xml scenes/single_arm_box.xml
+--- backup/fingers_v11_20261124_181144/scenes/single_arm_box.xml	2026-11-23 14:00:25.991030821 +0800
++++ scenes/single_arm_box.xml	2026-11-25 09:15:28.501962603 +0800
+@@ -34,6 +34,10 @@
+     <mesh name="tabletop_skin" vertex="0.0 -0.88 0.3806  1.3 -0.88 0.3806  1.3 0.43 0.3806  0.0 0.43 0.3806" face="0 1 2  0 2 3" inertia="shell" />
+     <material name="mat_box" rgba="0.90 0.86 0.52 1" specular="0.04" shininess="0.05" />
+     <material name="mat_red_line" rgba="0.85 0.12 0.10 1" specular="0.05" shininess="0.1" />
++    <mesh name="finger_pad" file="/home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_pad_v11.stl" />
++    <material name="pad_rubber" rgba="0.10 0.10 0.11 1" specular="0.10" shininess="0.3" />
++    <mesh name="plate_kongban" file="/home/ums-5090/rjx/piper_x/mujoco/assets/plate/kongban_plate.stl" scale="0.001 0.001 0.001" />
++    <material name="mat_mount_plate" rgba="0.06 0.06 0.07 1" specular="0.25" shininess="0.35" />
+   </asset>
+   <include file="../parts/robot_left.xml" />
+   <include file="../parts/robot_right.xml" />
+@@ -53,11 +57,8 @@
+       <freejoint name="target_free" />
+       <geom name="target_geom" type="box" size="0.0620 0.0410 0.0225" mass="0.05" material="mat_box" friction="1.0 0.02 0.001" condim="3" />
+     </body>
+-    <body name="goal_frame" pos="0 0 0">
+-      <geom name="line_x0" type="box" size="0.0075 0.0675 0.0008" pos="0.9025 0.2155 0.3812" material="mat_red_line" contype="0" conaffinity="0" group="1" mass="0" />
+-      <geom name="line_x1" type="box" size="0.0075 0.0675 0.0008" pos="1.0425 0.2155 0.3812" material="mat_red_line" contype="0" conaffinity="0" group="1" mass="0" />
+-      <geom name="line_y0" type="box" size="0.0775 0.0075 0.0008" pos="0.9725 0.1555 0.3812" material="mat_red_line" contype="0" conaffinity="0" group="1" mass="0" />
+-      <geom name="line_y1" type="box" size="0.0775 0.0075 0.0008" pos="0.9725 0.2755 0.3812" material="mat_red_line" contype="0" conaffinity="0" group="1" mass="0" />
++    <body name="kongban_plate" quat="1 0 0 0" pos="0.9260 0.1480 0.3823">
++      <geom name="kongban_plate_geom" type="mesh" mesh="plate_kongban" material="mat_mount_plate" contype="1" conaffinity="1" friction="1.0 0.02 0.001" condim="3" />
+     </body>
+   </worldbody>
+   <contact>
+diff -ru backup/fingers_v11_20261124_181144/scenes/single_arm_box_photo.xml scenes/single_arm_box_photo.xml
+--- backup/fingers_v11_20261124_181144/scenes/single_arm_box_photo.xml	2026-11-23 14:00:25.991143149 +0800
++++ scenes/single_arm_box_photo.xml	2026-11-25 09:15:28.444829809 +0800
+@@ -26,7 +26,7 @@
+     <material name="base_metal" rgba="0.055 0.055 0.060 1" specular="0.35" shininess="0.7" />
+     <material name="link_metal" rgba="0.045 0.045 0.050 1" specular="0.35" shininess="0.75" />
+     <material name="joint_metal" rgba="0.080 0.080 0.085 1" specular="0.35" shininess="0.8" />
+-    <material name="finger_metal" rgba="0.120 0.120 0.130 1" specular="0.1" shininess="0.6" />
++    <material name="finger_metal" rgba="0.93 0.93 0.91 1" specular="0.12" shininess="0.35" />
+     <material name="table_mat" rgba="0.620 0.620 0.640 1.000" specular="0.15" shininess="0.25" />
+     <material name="target_obj" rgba="0.880 0.420 0.450 1" specular="0.1" shininess="0.25" />
+     <mesh name="mount_pivot" file="/home/ums-5090/rjx/piper_x/mujoco/assets/camera_mount/cam_pivot_v2.stl" scale="0.001 0.001 0.001" />
+@@ -46,6 +46,10 @@
+     <material name="mat_wood" rgba="0.600 0.450 0.300 1" specular="0.05" shininess="0.1" />
+     <material name="mat_box" rgba="0.96 0.93 0.62 1" specular="0.05" shininess="0.1" />
+     <material name="mat_red_line" rgba="0.85 0.12 0.10 1" specular="0.05" shininess="0.1" />
++    <mesh name="finger_pad" file="/home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_pad_v11.stl" />
++    <material name="pad_rubber" rgba="0.10 0.10 0.11 1" specular="0.10" shininess="0.3" />
++    <mesh name="plate_kongban" file="/home/ums-5090/rjx/piper_x/mujoco/assets/plate/kongban_plate.stl" scale="0.001 0.001 0.001" />
++    <material name="mat_mount_plate" rgba="0.06 0.06 0.07 1" specular="0.25" shininess="0.35" />
+   </asset>
+   <include file="../parts/robot_left.xml" />
+   <include file="../parts/robot_right.xml" />
+@@ -90,11 +94,8 @@
+       <freejoint name="target_free" />
+       <geom name="target_geom" type="box" size="0.0620 0.0410 0.0225" mass="0.05" material="mat_box" friction="1.0 0.02 0.001" condim="3" />
+     </body>
+-    <body name="goal_frame" pos="0 0 0">
+-      <geom name="line_x0" type="box" size="0.0075 0.0675 0.0008" pos="0.9025 0.2155 0.3812" material="mat_red_line" contype="0" conaffinity="0" group="1" mass="0" />
+-      <geom name="line_x1" type="box" size="0.0075 0.0675 0.0008" pos="1.0425 0.2155 0.3812" material="mat_red_line" contype="0" conaffinity="0" group="1" mass="0" />
+-      <geom name="line_y0" type="box" size="0.0775 0.0075 0.0008" pos="0.9725 0.1555 0.3812" material="mat_red_line" contype="0" conaffinity="0" group="1" mass="0" />
+-      <geom name="line_y1" type="box" size="0.0775 0.0075 0.0008" pos="0.9725 0.2755 0.3812" material="mat_red_line" contype="0" conaffinity="0" group="1" mass="0" />
++    <body name="kongban_plate" quat="1 0 0 0" pos="0.9260 0.1480 0.3823">
++      <geom name="kongban_plate_geom" type="mesh" mesh="plate_kongban" material="mat_mount_plate" contype="1" conaffinity="1" friction="1.0 0.02 0.001" condim="3" />
+     </body>
+   </worldbody>
+   <contact>
+diff -ru backup/fingers_v11_20261124_181144/scenes/table_grasp.xml scenes/table_grasp.xml
+--- backup/fingers_v11_20261124_181144/scenes/table_grasp.xml	2026-11-23 14:00:25.991183029 +0800
++++ scenes/table_grasp.xml	2026-11-24 18:25:27.641591134 +0800
+@@ -1,4 +1,5 @@
+-<?xml version='1.0' encoding='utf-8'?>
++<?xml version="1.0" encoding="utf-8"?>
++<!-- 场景拼装: parts/*.xml 通过 <include> 合并 -->
+ <mujoco model="table_grasp">
+   <compiler angle="radian" meshdir="../../agx_arm_urdf" autolimits="true" />
+   <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10.0" jacobian="dense" />
+@@ -23,15 +24,16 @@
+     <mesh name="link6" file="piper_x/meshes/link6.stl" />
+     <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.30 0.32 0.35" rgb2="0.22 0.24 0.27" />
+     <material name="grid" texture="grid" texrepeat="8 8" texuniform="true" reflectance="0.03" />
+-    <material name="base_metal" rgba="0.055 0.055 0.060 1" specular="0.35" shininess="0.7" />
+-    <material name="link_metal" rgba="0.045 0.045 0.050 1" specular="0.35" shininess="0.75" />
+-    <material name="joint_metal" rgba="0.080 0.080 0.085 1" specular="0.35" shininess="0.8" />
+-    <material name="finger_metal" rgba="0.120 0.120 0.130 1" specular="0.1" shininess="0.6" />
++    <material name="base_metal" rgba="0.22 0.23 0.25 1" specular="0.65" shininess="0.7" />
++    <material name="link_metal" rgba="0.78 0.79 0.81 1" specular="0.6" shininess="0.75" />
++    <material name="joint_metal" rgba="0.55 0.57 0.62 1" specular="0.7" shininess="0.8" />
++    <material name="finger_metal" rgba="0.35 0.36 0.38 1" specular="0.55" shininess="0.6" />
++    <mesh name="finger_pad" file="agx_gripper/meshes/gripper_pad_v11.stl" />
++    <material name="pad_rubber" rgba="0.10 0.10 0.11 1" specular="0.10" shininess="0.3" />
+     <material name="table_mat" rgba="0.620 0.620 0.640 1.000" specular="0.15" shininess="0.25" />
+-    <material name="target_obj" rgba="0.880 0.420 0.450 1" specular="0.1" shininess="0.25" />
++    <material name="target_obj" rgba="0.900 0.550 0.650 1.000" specular="0.15" shininess="0.25" />
+     <mesh name="mount_pivot" file="/home/ums-5090/rjx/piper_x/mujoco/assets/camera_mount/cam_pivot_v2.stl" scale="0.001 0.001 0.001" />
+     <mesh name="mount_plate" file="/home/ums-5090/rjx/piper_x/mujoco/assets/camera_mount/cam_plate_v2.stl" scale="0.001 0.001 0.001" />
+-    <mesh name="tabletop_skin" vertex="0.0 -0.88 0.3806  1.3 -0.88 0.3806  1.3 0.43 0.3806  0.0 0.43 0.3806" face="0 1 2  0 2 3" inertia="shell" />
+   </asset>
+   <include file="../parts/robot_left.xml" />
+   <include file="../parts/robot_right.xml" />
+@@ -47,12 +49,12 @@
+     <body name="robot_plate_R" pos="1.2415 0.0 0.3800">
+       <geom name="robot_plate_R_geom" type="box" size="0.0500 0.0500 0.0055" pos="0 0 0.0055" rgba="0.450 0.450 0.480 1.000" />
+     </body>
+-    <body name="target" pos="0.994 -0.195 0.40750000000000003">
++    <body name="target" pos="0.994 -0.045 0.40750000000000003">
+       <freejoint name="target_free" />
+-      <geom name="target_geom" type="cylinder" size="0.0255 0.0750" mass="0.07" material="target_obj" friction="3.000 0.150 0.003" condim="6" quat="0.7071 0 0.7071 0" />
++      <geom name="target_geom" type="cylinder" size="0.0255 0.0750" mass="0.07" material="target_obj" friction="3.000 0.150 0.020" condim="3" quat="0.7071 0 0.7071 0" />
+     </body>
+   </worldbody>
+   <contact>
+     <exclude body1="base_link" body2="link1" />
+   </contact>
+-</mujoco>
+\ No newline at end of file
++</mujoco>
+diff -ru backup/fingers_v11_20261124_181144/scenes/table_grasp_photo.xml scenes/table_grasp_photo.xml
+--- backup/fingers_v11_20261124_181144/scenes/table_grasp_photo.xml	2026-11-23 14:00:25.991226805 +0800
++++ scenes/table_grasp_photo.xml	2026-11-25 09:15:28.360156806 +0800
+@@ -26,7 +26,7 @@
+     <material name="base_metal" rgba="0.055 0.055 0.060 1" specular="0.35" shininess="0.7" />
+     <material name="link_metal" rgba="0.045 0.045 0.050 1" specular="0.35" shininess="0.75" />
+     <material name="joint_metal" rgba="0.080 0.080 0.085 1" specular="0.35" shininess="0.8" />
+-    <material name="finger_metal" rgba="0.120 0.120 0.130 1" specular="0.1" shininess="0.6" />
++    <material name="finger_metal" rgba="0.93 0.93 0.91 1" specular="0.12" shininess="0.35" />
+     <material name="table_mat" rgba="0.620 0.620 0.640 1.000" specular="0.15" shininess="0.25" />
+     <material name="target_obj" rgba="0.880 0.420 0.450 1" specular="0.1" shininess="0.25" />
+     <mesh name="mount_pivot" file="/home/ums-5090/rjx/piper_x/mujoco/assets/camera_mount/cam_pivot_v2.stl" scale="0.001 0.001 0.001" />
+@@ -44,6 +44,8 @@
+     <material name="mat_red" rgba="0.720 0.080 0.080 1" specular="0.05" shininess="0.1" />
+     <material name="mat_basket" rgba="0.930 0.895 0.620 1" specular="0.08" shininess="0.15" />
+     <material name="mat_wood" rgba="0.600 0.450 0.300 1" specular="0.05" shininess="0.1" />
++    <mesh name="finger_pad" file="/home/ums-5090/rjx/piper_x/agx_arm_urdf/agx_gripper/meshes/gripper_pad_v11.stl" />
++    <material name="pad_rubber" rgba="0.10 0.10 0.11 1" specular="0.10" shininess="0.3" />
+   </asset>
+   <include file="../parts/robot_left.xml" />
+   <include file="../parts/robot_right.xml" />
+@@ -63,18 +65,12 @@
+       <freejoint name="target_free" />
+       <geom name="target_geom" type="cylinder" size="0.0255 0.0750" mass="0.07" material="mat_obj_photo" friction="3.000 0.150 0.003" condim="6" quat="0.7071 0 0.7071 0" />
+     </body>
+-    <!-- BASKET -->
+     <body name="basket" pos="0.35 0.25 0.3806">
+-      <geom name="basket_bottom" type="box" size="0.09 0.07 0.003" pos="0 0 0.003"
+-            material="mat_basket" friction="0.9 0.01 0.001" condim="3" />
+-      <geom name="basket_wx1" type="box" size="0.004 0.07 0.055" pos="-0.086 0 0.061"
+-            material="mat_basket" friction="0.9 0.01 0.001" condim="3" />
+-      <geom name="basket_wx2" type="box" size="0.004 0.07 0.055" pos="0.086 0 0.061"
+-            material="mat_basket" friction="0.9 0.01 0.001" condim="3" />
+-      <geom name="basket_wy1" type="box" size="0.09 0.004 0.055" pos="0 -0.066 0.061"
+-            material="mat_basket" friction="0.9 0.01 0.001" condim="3" />
+-      <geom name="basket_wy2" type="box" size="0.09 0.004 0.055" pos="0 0.066 0.061"
+-            material="mat_basket" friction="0.9 0.01 0.001" condim="3" />
++      <geom name="basket_bottom" type="box" size="0.09 0.07 0.003" pos="0 0 0.003" material="mat_basket" friction="0.9 0.01 0.001" condim="3" />
++      <geom name="basket_wx1" type="box" size="0.004 0.07 0.055" pos="-0.086 0 0.061" material="mat_basket" friction="0.9 0.01 0.001" condim="3" />
++      <geom name="basket_wx2" type="box" size="0.004 0.07 0.055" pos="0.086 0 0.061" material="mat_basket" friction="0.9 0.01 0.001" condim="3" />
++      <geom name="basket_wy1" type="box" size="0.09 0.004 0.055" pos="0 -0.066 0.061" material="mat_basket" friction="0.9 0.01 0.001" condim="3" />
++      <geom name="basket_wy2" type="box" size="0.09 0.004 0.055" pos="0 0.066 0.061" material="mat_basket" friction="0.9 0.01 0.001" condim="3" />
+     </body>
+     <body name="table_skin" pos="0 0 0">
+       <geom name="table_skin_geom" type="mesh" mesh="table_skin_mesh" material="mat_table_photo" contype="0" conaffinity="0" group="1" mass="0" />
+--- backup/fingers_v11_20261124_181144/build_scene.py	2026-11-23 13:41:05.046122585 +0800
++++ scripts/build/build_scene.py	2026-11-24 18:14:21.572558494 +0800
+@@ -225,6 +225,31 @@
+                 print("  joint seen:", j.get("name"))
+ 
+     # ---- 手指垫片: 从此处读取手改文件 custom/pads.xml, 插入两指 ----------------
++    # ---- 自定义手指垫片 (custom, v1.1) ---------------------------------
++    # 垫片不在 URDF 里, 这里补一个 mesh 资源 + 两个爪 body 的 visual geom;
++    # 接触面由 custom/pads.xml 的 box 提供 (见下面的手指垫片注入块).
++    PAD_STL = "agx_gripper/meshes/gripper_pad_v11.stl"
++    if os.path.exists(os.path.join(MESH_ROOT, PAD_STL)):
++        if asset.find("mesh[@name='finger_pad']") is None:
++            asset.append(ET.Element("mesh", {"name": "finger_pad", "file": PAD_STL}))
++        if asset.find("material[@name='pad_rubber']") is None:
++            # 深色哑光, 和爪体的 finger_metal 区分开
++            asset.append(ET.fromstring(
++                '<material name="pad_rubber" rgba="0.10 0.10 0.11 1"'
++                ' specular="0.10" shininess="0.3"/>'))
++        for body in wb.iter("body"):
++            if body.get("name") not in ("gripper_link1", "gripper_link2"):
++                continue
++            if any(g.get("mesh") == "finger_pad" for g in body.findall("geom")):
++                continue
++            ET.SubElement(body, "geom", {
++                "type": "mesh", "mesh": "finger_pad", "material": "pad_rubber",
++                "contype": "0", "conaffinity": "0", "group": "2",
++                "friction": "%.4f %.4f %.4f" % tuple(CFG["friction"]["finger"]),
++                "condim": str(CFG["contact"]["condim"]),
++            })
++        print("  手指垫片: finger_pad -> gripper_link1/2 (visual, 碰撞体见 custom/pads.xml)")
++
+     PAD_FILE = os.path.join(PROJECT, "custom", "pads.xml")
+     FINGER_BODIES = ("gripper_link1", "gripper_link2")
+     if os.path.exists(PAD_FILE):

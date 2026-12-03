@@ -1,0 +1,6619 @@
+{
+  "data": "/home/ums-5090/wyt/datasets/1124-100",
+  "fps": 30,
+  "python": "/home/ums-5090/wyt/envs/lr_mj317/bin/python",
+  "mujoco": "3.17.0",
+  "expected_episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+  ],
+  "source_hashes": {
+    "mujoco/envs/grasp_env.py": "c738decb05026fbb794602c29145256975ca4d8e7b77ea194ab46876b8aac75f",
+    "mujoco/scenes/single_arm_tray.xml": "acc47037f459d6db89c9f2f857835f57fcf296a814f9a0db0e2489edecf80f37",
+    "mujoco/scenes/single_arm_tray_photo.xml": "418e9224c83dbe2f6c1185580bed4deb9a7f881cb1c71552cc6a409404bd5a71",
+    "mujoco/parts/tray.xml": "2471b5824c99cae35357675353cf5fa29fb9432119cccdd23c9cb72f9cf8f73e"
+  },
+  "results": [
+    {
+      "episode": 0,
+      "frames": 1083,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.22125741498338605,
+      "release_xy": [
+        0.9987272528371133,
+        0.03169087125366406
+      ],
+      "joint_rms_deg": [
+        0.15099466305571202,
+        2.521663825635887,
+        1.7845436245453672,
+        0.9251636748933477,
+        1.0690798806706232,
+        0.8945030155937153
+      ],
+      "gripper_rms_mm": 34.96617223275405,
+      "initial_xy": [
+        0.8621811788554807,
+        -0.14815472892510712
+      ],
+      "initial_yaw_rad": 0.0912418692340482,
+      "t_c": 377,
+      "t_g": 387,
+      "t_release": 779,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": 5.227774021995515,
+      "grasp_fk_mid_xyz": [
+        0.8621811788554807,
+        -0.14815472892510712,
+        0.41879776678936687
+      ],
+      "release_xyz": [
+        0.9987272528371133,
+        0.03169087125366406,
+        0.41900321755489206
+      ],
+      "final_err_actual_center_xy": 0.22125741498338605,
+      "final_box_xyz": [
+        0.8621811678300475,
+        -0.1481546072202675,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.9619513750076294,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 1,
+      "frames": 785,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.22390266831987374,
+      "release_xy": [
+        1.0016141806046952,
+        0.03282157990086055
+      ],
+      "joint_rms_deg": [
+        0.15957607849122057,
+        2.4643992779291266,
+        1.9417900471662084,
+        1.042274241817999,
+        1.2011584015117853,
+        1.1542444052602492
+      ],
+      "gripper_rms_mm": 33.400783040401855,
+      "initial_xy": [
+        0.8920280555515891,
+        -0.16855351683822722
+      ],
+      "initial_yaw_rad": 0.13431460977393783,
+      "t_c": 321,
+      "t_g": 331,
+      "t_release": 586,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": 7.695660266993234,
+      "grasp_fk_mid_xyz": [
+        0.8920280555515891,
+        -0.16855351683822722,
+        0.419544324466251
+      ],
+      "release_xyz": [
+        1.0016141806046952,
+        0.03282157990086055,
+        0.41688812807839787
+      ],
+      "final_err_actual_center_xy": 0.22390266831987374,
+      "final_box_xyz": [
+        0.8920280359473822,
+        -0.1685533717426903,
+        0.4023922445797846
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021534967,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.7019505099160597,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 2,
+      "frames": 728,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.22221344669058143,
+      "release_xy": [
+        0.9989778432816788,
+        0.029851121147081945
+      ],
+      "joint_rms_deg": [
+        0.1918489548273516,
+        2.378411296902626,
+        1.944962725727546,
+        1.096509705857154,
+        1.4121999639860845,
+        1.3973565658952465
+      ],
+      "gripper_rms_mm": 32.88710240799716,
+      "initial_xy": [
+        0.9715520553665165,
+        -0.18806630362544108
+      ],
+      "initial_yaw_rad": -0.018082461066777356,
+      "t_c": 305,
+      "t_g": 315,
+      "t_release": 548,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": -1.0360487023359708,
+      "grasp_fk_mid_xyz": [
+        0.9715520553665165,
+        -0.18806630362544108,
+        0.4220323326431678
+      ],
+      "release_xyz": [
+        0.9989778432816788,
+        0.029851121147081945,
+        0.41771608849214215
+      ],
+      "final_err_actual_center_xy": 0.22221344669058143,
+      "final_box_xyz": [
+        0.971552038980265,
+        -0.1880662034412772,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.651523255975917,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 3,
+      "frames": 835,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.24978849869701877,
+      "release_xy": [
+        1.0007008340079167,
+        0.02974408572590833
+      ],
+      "joint_rms_deg": [
+        0.26093503362789505,
+        2.200057005785248,
+        1.5690755900833684,
+        1.2146558589719254,
+        1.6095289366953391,
+        1.3497883042267558
+      ],
+      "gripper_rms_mm": 36.64210896474304,
+      "initial_xy": [
+        0.9509799483092805,
+        -0.21345448406994844
+      ],
+      "initial_yaw_rad": 0.9389577819567507,
+      "t_c": 295,
+      "t_g": 305,
+      "t_release": 635,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 53.798318047086816,
+      "grasp_fk_mid_xyz": [
+        0.9509799483092805,
+        -0.21345448406994844,
+        0.4198895016151043
+      ],
+      "release_xyz": [
+        1.0007008340079167,
+        0.02974408572590833,
+        0.40836273843361703
+      ],
+      "final_err_actual_center_xy": 0.24978849869701877,
+      "final_box_xyz": [
+        0.9509800547146697,
+        -0.2134545459939873,
+        0.40239224457978456
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021540518,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.6649587750434875,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 4,
+      "frames": 647,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.23623484912913728,
+      "release_xy": [
+        1.0004673584073476,
+        0.03317449604716619
+      ],
+      "joint_rms_deg": [
+        0.2494957720124603,
+        3.0062082136908774,
+        4.018186887195568,
+        1.1215286135544358,
+        1.725935527761447,
+        1.433575724694791
+      ],
+      "gripper_rms_mm": 31.790317414111676,
+      "initial_xy": [
+        0.988769786314354,
+        -0.20273470246861391
+      ],
+      "initial_yaw_rad": 0.07609134272911611,
+      "t_c": 234,
+      "t_g": 244,
+      "t_release": 451,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 4.3597127958618165,
+      "grasp_fk_mid_xyz": [
+        0.988769786314354,
+        -0.20273470246861391,
+        0.42252213112486336
+      ],
+      "release_xyz": [
+        1.0004673584073476,
+        0.03317449604716619,
+        0.4172777133215215
+      ],
+      "final_err_actual_center_xy": 0.23623484912913728,
+      "final_box_xyz": [
+        0.9887698849440427,
+        -0.20273469496495058,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.48285714292433113,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 5,
+      "frames": 740,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.1446745116289197,
+      "release_xy": [
+        1.0007611024551109,
+        0.03260015807445086
+      ],
+      "joint_rms_deg": [
+        0.15912636829546056,
+        2.0425722581914743,
+        1.5521719378247283,
+        1.6555587435175074,
+        1.2291549403728117,
+        1.1225292421719257
+      ],
+      "gripper_rms_mm": 32.09022180113326,
+      "initial_xy": [
+        0.9707442394270751,
+        -0.11008095246383488
+      ],
+      "initial_yaw_rad": 0.225524226829793,
+      "t_c": 287,
+      "t_g": 297,
+      "t_release": 531,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 12.921586375298185,
+      "grasp_fk_mid_xyz": [
+        0.9707442394270751,
+        -0.11008095246383488,
+        0.421098312452479
+      ],
+      "release_xyz": [
+        1.0007611024551109,
+        0.03260015807445086,
+        0.42775738633385163
+      ],
+      "final_err_actual_center_xy": 0.1446745116289197,
+      "final_box_xyz": [
+        0.9707442114028033,
+        -0.11008080054923115,
+        0.4023922445797843
+      ],
+      "final_tilt_deg": 2.2588727439225506e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021568274,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5521793230436742,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 6,
+      "frames": 1,
+      "status": "no_grasp",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": null,
+      "release_xy": null,
+      "joint_rms_deg": null,
+      "gripper_rms_mm": null,
+      "initial_xy": null,
+      "initial_yaw_rad": null,
+      "t_c": null,
+      "t_g": null,
+      "t_release": null,
+      "hold_pct": null,
+      "reason": "没找到方案指定的夹持段，未做物理回放。",
+      "on_tray_tilted": false
+    },
+    {
+      "episode": 7,
+      "frames": 772,
+      "status": "ok",
+      "picked": false,
+      "placed": true,
+      "dropped": false,
+      "final_err_xy": 0.027472244828745072,
+      "release_xy": null,
+      "joint_rms_deg": [
+        0.29513150670470034,
+        2.5647729150011065,
+        1.783065207971294,
+        1.2143658358391065,
+        1.7113253377379445,
+        1.2042614280997745
+      ],
+      "gripper_rms_mm": 22.613097781502823,
+      "initial_xy": [
+        0.967908508568318,
+        0.019121280771616803
+      ],
+      "initial_yaw_rad": -0.0002059316688687307,
+      "t_c": 677,
+      "t_g": 687,
+      "t_release": null,
+      "hold_pct": 51.55778884887695,
+      "initial_yaw_deg": -0.011799015494263874,
+      "grasp_fk_mid_xyz": [
+        0.967908508568318,
+        0.019121280771616803,
+        0.5514870366090276
+      ],
+      "final_err_actual_center_xy": 0.027472244828745072,
+      "final_box_xyz": [
+        0.9672278206638364,
+        0.016115563793421432,
+        0.4096842833389734
+      ],
+      "final_tilt_deg": 2.635656248266056,
+      "final_in_inner": true,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {
+        "placed": 14,
+        "on_tray_tilted": 588
+      },
+      "max_bottom_lift_cm": 0.38584599310044765,
+      "both_contact_frames": 7,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5885212940629572,
+      "on_tray_tilted": false,
+      "tray_contact": true,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 151,
+      "reason": "成功：盒子松开，在托盘放盒区内平放满 15 帧。"
+    },
+    {
+      "episode": 8,
+      "frames": 593,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.21611453098660696,
+      "release_xy": [
+        1.0013596969950065,
+        0.032574510119967634
+      ],
+      "joint_rms_deg": [
+        0.22858502667992922,
+        2.118690068868209,
+        1.7218542852169059,
+        0.9468218935011308,
+        1.0408418030907194,
+        1.0131214560050152
+      ],
+      "gripper_rms_mm": 30.391296032944833,
+      "initial_xy": [
+        1.0041129157287558,
+        -0.1820498979527334
+      ],
+      "initial_yaw_rad": 0.6430410379294575,
+      "t_c": 248,
+      "t_g": 258,
+      "t_release": 443,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 36.843537527069806,
+      "grasp_fk_mid_xyz": [
+        1.0041129157287558,
+        -0.1820498979527334,
+        0.42603471436785445
+      ],
+      "release_xyz": [
+        1.0013596969950065,
+        0.032574510119967634,
+        0.4236650298053687
+      ],
+      "final_err_actual_center_xy": 0.21611453098660696,
+      "final_box_xyz": [
+        1.0041128683653018,
+        -0.18204982914622989,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 1.7075472925031877e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4417147249914706,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 9,
+      "frames": 709,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.2229650663093768,
+      "release_xy": [
+        0.9915262535592613,
+        0.030042247995380886
+      ],
+      "joint_rms_deg": [
+        0.19926618791111939,
+        2.832542164741061,
+        3.6686478290292643,
+        2.3426976352527413,
+        1.2365180151683444,
+        1.2973248604314218
+      ],
+      "gripper_rms_mm": 30.426284472187962,
+      "initial_xy": [
+        0.9783192280776478,
+        -0.18923244161834907
+      ],
+      "initial_yaw_rad": 0.11149835576386247,
+      "t_c": 303,
+      "t_g": 313,
+      "t_release": 537,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": 6.388385207917476,
+      "grasp_fk_mid_xyz": [
+        0.9783192280776478,
+        -0.18923244161834907,
+        0.411668829542575
+      ],
+      "release_xyz": [
+        0.9915262535592613,
+        0.030042247995380886,
+        0.41258375772222877
+      ],
+      "final_err_actual_center_xy": 0.2229650663093768,
+      "final_box_xyz": [
+        0.978319215401059,
+        -0.18923251316162798,
+        0.4023922445797843
+      ],
+      "final_tilt_deg": 1.4787793334710982e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021568274,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5310074599692598,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 10,
+      "frames": 648,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.23623380011288078,
+      "release_xy": [
+        1.004818035913985,
+        0.035211253217307226
+      ],
+      "joint_rms_deg": [
+        0.22687297464969963,
+        2.832051676040587,
+        2.9993853833940936,
+        1.741187200974492,
+        1.27005366219626,
+        0.9057545594753499
+      ],
+      "gripper_rms_mm": 27.4798954964678,
+      "initial_xy": [
+        0.9240410504298574,
+        -0.19376943138839686
+      ],
+      "initial_yaw_rad": 0.44828244852036736,
+      "t_c": 263,
+      "t_g": 273,
+      "t_release": 441,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 25.684692330007646,
+      "grasp_fk_mid_xyz": [
+        0.9240410504298574,
+        -0.19376943138839686,
+        0.41938910441699445
+      ],
+      "release_xyz": [
+        1.004818035913985,
+        0.035211253217307226,
+        0.4084169471364672
+      ],
+      "final_err_actual_center_xy": 0.23623380011288078,
+      "final_box_xyz": [
+        0.9240411211149643,
+        -0.19376957836159422,
+        0.40239224457978406
+      ],
+      "final_tilt_deg": 1.2074182697257333e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021590478,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.48371892503928393,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 11,
+      "frames": 584,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.2455806812196413,
+      "release_xy": [
+        1.003727460565419,
+        0.034965177484783706
+      ],
+      "joint_rms_deg": [
+        0.25586409546487426,
+        2.574758715587328,
+        2.725103402364476,
+        2.6350522112876695,
+        1.524194058331216,
+        1.1360186998823978
+      ],
+      "gripper_rms_mm": 30.033731464404394,
+      "initial_xy": [
+        0.9282821855958425,
+        -0.20458329936942105
+      ],
+      "initial_yaw_rad": 0.6479179467874059,
+      "t_c": 271,
+      "t_g": 281,
+      "t_release": 431,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 37.12296382170021,
+      "grasp_fk_mid_xyz": [
+        0.9282821855958425,
+        -0.20458329936942105,
+        0.4190442004916226
+      ],
+      "release_xyz": [
+        1.003727460565419,
+        0.034965177484783706,
+        0.4070412273409093
+      ],
+      "final_err_actual_center_xy": 0.2455806812196413,
+      "final_box_xyz": [
+        0.9282822652011081,
+        -0.20458337910067015,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.43954230402596295,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 12,
+      "frames": 563,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.21549931247051493,
+      "release_xy": [
+        1.0061966744815256,
+        0.031053369642088175
+      ],
+      "joint_rms_deg": [
+        0.22211809097860483,
+        4.329457976521404,
+        4.042472206757071,
+        3.6904531140670236,
+        1.5610421145971063,
+        1.1930411850364315
+      ],
+      "gripper_rms_mm": 32.279591270224245,
+      "initial_xy": [
+        0.9185299512002685,
+        -0.17032376153979534
+      ],
+      "initial_yaw_rad": 0.4821717166398676,
+      "t_c": 213,
+      "t_g": 223,
+      "t_release": 411,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 27.62640436404226,
+      "grasp_fk_mid_xyz": [
+        0.9185299512002685,
+        -0.17032376153979534,
+        0.4206033117568371
+      ],
+      "release_xyz": [
+        1.0061966744815256,
+        0.031053369642088175,
+        0.40805929341831015
+      ],
+      "final_err_actual_center_xy": 0.21549931247051493,
+      "final_box_xyz": [
+        0.9185300091564211,
+        -0.17032383093400566,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 3.4150945850063763e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.42274479602929205,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 13,
+      "frames": 576,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.2277095219123259,
+      "release_xy": [
+        0.9928350647897644,
+        0.03755801154043451
+      ],
+      "joint_rms_deg": [
+        0.28864534702802663,
+        2.720721380125519,
+        4.521900366622542,
+        4.081905018197716,
+        1.6623188572640106,
+        2.1038750729344664
+      ],
+      "gripper_rms_mm": 31.688256878057594,
+      "initial_xy": [
+        0.9828188514758737,
+        -0.19381082613049921
+      ],
+      "initial_yaw_rad": -0.2867916485419977,
+      "t_c": 237,
+      "t_g": 247,
+      "t_release": 410,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": -16.431951061055695,
+      "grasp_fk_mid_xyz": [
+        0.9828188514758737,
+        -0.19381082613049921,
+        0.4114813980037708
+      ],
+      "release_xyz": [
+        0.9928350647897644,
+        0.03755801154043451,
+        0.39818971347934373
+      ],
+      "final_err_actual_center_xy": 0.2277095219123259,
+      "final_box_xyz": [
+        0.9827851279653287,
+        -0.1941377969651951,
+        0.40239224457978334
+      ],
+      "final_tilt_deg": 2.831646840510158e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021534967,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.43776784802321345,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 14,
+      "frames": 511,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.2654196514838412,
+      "release_xy": [
+        1.0088807063055008,
+        0.0369638065625995
+      ],
+      "joint_rms_deg": [
+        0.24311590024022992,
+        3.543407522704075,
+        4.534063895784597,
+        6.729419388268197,
+        1.23320616227811,
+        1.7552397532980795
+      ],
+      "gripper_rms_mm": 33.030096931726426,
+      "initial_xy": [
+        0.931972702857125,
+        -0.20625012281040045
+      ],
+      "initial_yaw_rad": 0.06473606922933772,
+      "t_c": 203,
+      "t_g": 213,
+      "t_release": 370,
+      "hold_pct": 57.98994827270508,
+      "initial_yaw_deg": 3.709103549107767,
+      "grasp_fk_mid_xyz": [
+        0.931972702857125,
+        -0.20625012281040045,
+        0.41083788552807615
+      ],
+      "release_xyz": [
+        1.0088807063055008,
+        0.0369638065625995,
+        0.40323457635722715
+      ],
+      "final_err_actual_center_xy": 0.2654196514838412,
+      "final_box_xyz": [
+        0.9342721444877069,
+        -0.22632095966326815,
+        0.4023922445797833
+      ],
+      "final_tilt_deg": 3.306651113363206e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": 0.012227189102081981,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.3848316159565002,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 15,
+      "frames": 719,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.24533142736654445,
+      "release_xy": [
+        0.9960478560381322,
+        0.02762800030673389
+      ],
+      "joint_rms_deg": [
+        0.22102648815460377,
+        2.4004767337780186,
+        1.7256042245890182,
+        1.0866138485176489,
+        1.3826249496065157,
+        1.2843771167584435
+      ],
+      "gripper_rms_mm": 34.614344414062444,
+      "initial_xy": [
+        0.9508286951234425,
+        -0.20892206781525618
+      ],
+      "initial_yaw_rad": 0.15315444932538136,
+      "t_c": 272,
+      "t_g": 282,
+      "t_release": 534,
+      "hold_pct": 57.58794021606445,
+      "initial_yaw_deg": 8.77510355999459,
+      "grasp_fk_mid_xyz": [
+        0.9508286951234425,
+        -0.20892206781525618,
+        0.41593113050046304
+      ],
+      "release_xyz": [
+        0.9960478560381322,
+        0.02762800030673389,
+        0.4130154304418861
+      ],
+      "final_err_actual_center_xy": 0.24533142736654445,
+      "final_box_xyz": [
+        0.9508286700289796,
+        -0.2089219052641914,
+        0.40239224457978406
+      ],
+      "final_tilt_deg": 2.699869328381916e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021590478,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5380689050070941,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 16,
+      "frames": 822,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.29961063071836014,
+      "release_xy": [
+        1.0091870408677845,
+        0.03169998102812848
+      ],
+      "joint_rms_deg": [
+        0.21072705599055272,
+        2.5238905472204682,
+        2.0598403158002654,
+        1.1316482734140638,
+        1.808237497974052,
+        2.0184629555721263
+      ],
+      "gripper_rms_mm": 35.535465056892384,
+      "initial_xy": [
+        0.941449641573102,
+        -0.2623931364411818
+      ],
+      "initial_yaw_rad": -1.3383993937450573,
+      "t_c": 334,
+      "t_g": 344,
+      "t_release": 672,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": -76.68463656445985,
+      "grasp_fk_mid_xyz": [
+        0.941449641573102,
+        -0.2623931364411818,
+        0.46303757863737866
+      ],
+      "release_xyz": [
+        1.0091870408677845,
+        0.03169998102812848,
+        0.4078428494818715
+      ],
+      "final_err_actual_center_xy": 0.29961063071836014,
+      "final_box_xyz": [
+        0.9414496538378896,
+        -0.2623932154772718,
+        0.40239224457978434
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021562723,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.6227198580745608,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 17,
+      "frames": 593,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.24595775011140444,
+      "release_xy": [
+        1.0064670328865384,
+        0.03551059504344425
+      ],
+      "joint_rms_deg": [
+        0.29431153642353935,
+        3.227678825362626,
+        3.725502394155795,
+        1.2829656481698752,
+        1.15476952587597,
+        1.3394671931343607
+      ],
+      "gripper_rms_mm": 28.83296089584553,
+      "initial_xy": [
+        0.946120807661352,
+        -0.20877928960168163
+      ],
+      "initial_yaw_rad": 0.6706068602977324,
+      "t_c": 272,
+      "t_g": 282,
+      "t_release": 443,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 38.422942807579275,
+      "grasp_fk_mid_xyz": [
+        0.946120807661352,
+        -0.20877928960168163,
+        0.41945508796232606
+      ],
+      "release_xyz": [
+        1.0064670328865384,
+        0.03551059504344425,
+        0.41397113412412967
+      ],
+      "final_err_actual_center_xy": 0.24595775011140444,
+      "final_box_xyz": [
+        0.9461208973002833,
+        -0.20877923248646582,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 3.4150945850063763e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4445999580202624,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 18,
+      "frames": 739,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.1841427878064843,
+      "release_xy": [
+        0.9953554844459309,
+        0.02918604412653148
+      ],
+      "joint_rms_deg": [
+        0.3888648861920505,
+        1.9088235571963488,
+        1.6661154130441946,
+        1.2704313596979526,
+        1.8995508295090102,
+        2.1913614864109094
+      ],
+      "gripper_rms_mm": 29.47596414600404,
+      "initial_xy": [
+        0.9882760730714908,
+        0.217514525728561
+      ],
+      "initial_yaw_rad": 0.39934237891304614,
+      "t_c": 269,
+      "t_g": 279,
+      "t_release": 464,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": 22.880632892431667,
+      "grasp_fk_mid_xyz": [
+        0.9882760730714908,
+        0.217514525728561,
+        0.41941184921306385
+      ],
+      "release_xyz": [
+        0.9953554844459309,
+        0.02918604412653148,
+        0.4162232358862761
+      ],
+      "final_err_actual_center_xy": 0.1841427878064843,
+      "final_box_xyz": [
+        0.9883020740222451,
+        0.21764268143602997,
+        0.4023922445797833
+      ],
+      "final_tilt_deg": 2.4148365394514667e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021573825,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5516321039758623,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 19,
+      "frames": 641,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.14643354389419247,
+      "release_xy": [
+        1.0028464808648407,
+        0.031160548224794325
+      ],
+      "joint_rms_deg": [
+        0.1297133928439679,
+        2.5031088893735163,
+        2.8071835609250892,
+        1.4391174365277561,
+        1.1597598170098125,
+        0.7419161309905843
+      ],
+      "gripper_rms_mm": 30.10087562243911,
+      "initial_xy": [
+        0.8420955155013978,
+        0.03641612882135208
+      ],
+      "initial_yaw_rad": 0.1546835454012545,
+      "t_c": 268,
+      "t_g": 278,
+      "t_release": 444,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": 8.862714311612137,
+      "grasp_fk_mid_xyz": [
+        0.8420955155013978,
+        0.03641612882135208,
+        0.4157357169625276
+      ],
+      "release_xyz": [
+        1.0028464808648407,
+        0.031160548224794325,
+        0.40175856145802435
+      ],
+      "final_err_actual_center_xy": 0.14643354389419247,
+      "final_box_xyz": [
+        0.8420954977650035,
+        0.03641624805790719,
+        0.4023922445797845
+      ],
+      "final_tilt_deg": 8.537736462515939e-07,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202154607,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.48005264694802463,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 20,
+      "frames": 645,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.12457099996470189,
+      "release_xy": [
+        0.9887888168797481,
+        0.03640630336436342
+      ],
+      "joint_rms_deg": [
+        0.22521013107579,
+        2.068759218210961,
+        2.254966882598484,
+        1.7698277575717722,
+        1.7222530405901675,
+        1.5054903341168109
+      ],
+      "gripper_rms_mm": 28.846803437848376,
+      "initial_xy": [
+        1.0741907310832859,
+        -0.061000941370154126
+      ],
+      "initial_yaw_rad": 0.07824713106151848,
+      "t_c": 274,
+      "t_g": 284,
+      "t_release": 450,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 4.483230368832018,
+      "grasp_fk_mid_xyz": [
+        1.0741907310832859,
+        -0.061000941370154126,
+        0.4237719758871906
+      ],
+      "release_xyz": [
+        0.9887888168797481,
+        0.03640630336436342,
+        0.42054422159744687
+      ],
+      "final_err_actual_center_xy": 0.12457099996470189,
+      "final_box_xyz": [
+        1.0441124436149147,
+        -0.07796833697236052,
+        0.40239224457978334
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {
+        "on_tray_tilted": 288
+      },
+      "max_bottom_lift_cm": 0.8186123980052584,
+      "both_contact_frames": 55,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5090506148990244,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 21,
+      "frames": 815,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.27647437731690033,
+      "release_xy": [
+        1.0026629767329553,
+        0.02978737211993493
+      ],
+      "joint_rms_deg": [
+        0.2474238153871794,
+        3.284381093253702,
+        4.531680867099134,
+        1.0496557845143024,
+        1.1851055215810402,
+        0.9536148708435717
+      ],
+      "gripper_rms_mm": 34.05898131869947,
+      "initial_xy": [
+        0.889177165048014,
+        -0.2245176301344407
+      ],
+      "initial_yaw_rad": 0.6596731360402495,
+      "t_c": 308,
+      "t_g": 318,
+      "t_release": 594,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": 37.796486553265694,
+      "grasp_fk_mid_xyz": [
+        0.889177165048014,
+        -0.2245176301344407,
+        0.41816864597732656
+      ],
+      "release_xyz": [
+        1.0026629767329553,
+        0.02978737211993493,
+        0.42107173644129214
+      ],
+      "final_err_actual_center_xy": 0.27647437731690033,
+      "final_box_xyz": [
+        0.8891770757131782,
+        -0.22451751495563635,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.6097277530934662,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 22,
+      "frames": 551,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.20540456734528928,
+      "release_xy": [
+        0.9953041727196564,
+        0.02748804458644269
+      ],
+      "joint_rms_deg": [
+        0.2087056656818041,
+        4.511231996271026,
+        4.417502495487281,
+        1.1105164384311725,
+        1.75493556545256,
+        1.174206218008344
+      ],
+      "gripper_rms_mm": 36.30480727607865,
+      "initial_xy": [
+        0.8267118788981053,
+        -0.09305298811865789
+      ],
+      "initial_yaw_rad": 0.27141020426062124,
+      "t_c": 185,
+      "t_g": 195,
+      "t_release": 402,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 15.55065922091719,
+      "grasp_fk_mid_xyz": [
+        0.8267118788981053,
+        -0.09305298811865789,
+        0.42723512866164604
+      ],
+      "release_xyz": [
+        0.9953041727196564,
+        0.02748804458644269,
+        0.42326323612983957
+      ],
+      "final_err_actual_center_xy": 0.20540456734528928,
+      "final_box_xyz": [
+        0.8267118477044555,
+        -0.0930528745746186,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4143111000303179,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 23,
+      "frames": 741,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.11607096737144955,
+      "release_xy": null,
+      "joint_rms_deg": [
+        0.2123284241113646,
+        3.138127229584659,
+        2.855311016713436,
+        1.027670547955002,
+        1.3362321416906333,
+        1.1749319247791248
+      ],
+      "gripper_rms_mm": 16.299816731181966,
+      "initial_xy": [
+        0.8998812999021195,
+        0.018945440517667694
+      ],
+      "initial_yaw_rad": 0.0423201558074513,
+      "t_c": 645,
+      "t_g": 655,
+      "t_release": null,
+      "hold_pct": 34.02009963989258,
+      "initial_yaw_deg": 2.42476631610302,
+      "grasp_fk_mid_xyz": [
+        0.8998812999021195,
+        0.018945440517667694,
+        0.7621978117847128
+      ],
+      "final_err_actual_center_xy": 0.11607096737144955,
+      "final_box_xyz": [
+        0.8850147540078375,
+        -0.019066846286282857,
+        0.4081539773113975
+      ],
+      "final_tilt_deg": 5.39799211375843,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {
+        "on_tray_tilted": 0
+      },
+      "max_bottom_lift_cm": 0.6970490845323474,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5538124890299514,
+      "on_tray_tilted": true,
+      "tray_contact": true,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "盒子碰到了托盘，但没有平放进放盒区。"
+    },
+    {
+      "episode": 24,
+      "frames": 664,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.17188439826723823,
+      "release_xy": [
+        1.0125959402307183,
+        0.03569135195655485
+      ],
+      "joint_rms_deg": [
+        0.09701855051201466,
+        3.6928839703204464,
+        5.309198739102427,
+        1.1297007936946222,
+        1.2840864490031638,
+        0.8757097802707634
+      ],
+      "gripper_rms_mm": 32.801739855880925,
+      "initial_xy": [
+        0.8386687564446755,
+        0.11773098315965327
+      ],
+      "initial_yaw_rad": -0.19493918644024166,
+      "t_c": 245,
+      "t_g": 255,
+      "t_release": 466,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": -11.169192644739734,
+      "grasp_fk_mid_xyz": [
+        0.8386687564446755,
+        0.11773098315965327,
+        0.42481649576883174
+      ],
+      "release_xyz": [
+        1.0125959402307183,
+        0.03569135195655485,
+        0.4146577768147424
+      ],
+      "final_err_actual_center_xy": 0.17188439826723823,
+      "final_box_xyz": [
+        0.8386687316918154,
+        0.11773085779482077,
+        0.4023922445797847
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021529416,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.49408640898764133,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 25,
+      "frames": 724,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.27975902105571054,
+      "release_xy": [
+        0.9914314533265896,
+        0.028396601566775224
+      ],
+      "joint_rms_deg": [
+        0.24412662601117996,
+        3.528927295958129,
+        4.1842306934503,
+        1.2099986545326569,
+        1.4042031390075356,
+        0.9816114145491007
+      ],
+      "gripper_rms_mm": 36.47597061183156,
+      "initial_xy": [
+        0.8517224023255275,
+        -0.21054290751770643
+      ],
+      "initial_yaw_rad": 0.3809894086349661,
+      "t_c": 244,
+      "t_g": 254,
+      "t_release": 536,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 21.82908515396864,
+      "grasp_fk_mid_xyz": [
+        0.8517224023255275,
+        -0.21054290751770643,
+        0.4236899559910523
+      ],
+      "release_xyz": [
+        0.9914314533265896,
+        0.028396601566775224,
+        0.4110600860510811
+      ],
+      "final_err_actual_center_xy": 0.27975902105571054,
+      "final_box_xyz": [
+        0.8517224454910141,
+        -0.21054305039191518,
+        0.4023922445797843
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021568274,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.536726000951603,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 26,
+      "frames": 670,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.26235431985749946,
+      "release_xy": [
+        0.9955258535087786,
+        0.031147822031921294
+      ],
+      "joint_rms_deg": [
+        0.2735030625468585,
+        2.9237677274113296,
+        1.7737442310903841,
+        4.321976399049427,
+        1.3816952673779177,
+        1.485841678594386
+      ],
+      "gripper_rms_mm": 32.214516592230275,
+      "initial_xy": [
+        0.9377115570406196,
+        -0.22389138138184217
+      ],
+      "initial_yaw_rad": 0.24778524963067383,
+      "t_c": 270,
+      "t_g": 280,
+      "t_release": 478,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": 14.19704902943315,
+      "grasp_fk_mid_xyz": [
+        0.9377115570406196,
+        -0.22389138138184217,
+        0.418462139662968
+      ],
+      "release_xyz": [
+        0.9955258535087786,
+        0.031147822031921294,
+        0.4103839749331036
+      ],
+      "final_err_actual_center_xy": 0.26235431985749946,
+      "final_box_xyz": [
+        0.9377115570406196,
+        -0.22389138138184217,
+        0.4023922445828248
+      ],
+      "final_tilt_deg": 8.537736462515939e-07,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775541716434578,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.496503084897995,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 27,
+      "frames": 595,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.1766989690935734,
+      "release_xy": [
+        1.0152596757861458,
+        0.029953868992264557
+      ],
+      "joint_rms_deg": [
+        0.24728207632925392,
+        3.1279760680524635,
+        3.2113970613446106,
+        1.2329138919602638,
+        1.81683849933367,
+        1.178372883917112
+      ],
+      "gripper_rms_mm": 33.49046094933852,
+      "initial_xy": [
+        0.9004461059303411,
+        -0.11969601698189494
+      ],
+      "initial_yaw_rad": 0.46494462351817845,
+      "t_c": 231,
+      "t_g": 241,
+      "t_release": 434,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 26.639364634890622,
+      "grasp_fk_mid_xyz": [
+        0.9004461059303411,
+        -0.11969601698189494,
+        0.42586864035012323
+      ],
+      "release_xyz": [
+        1.0152596757861458,
+        0.029953868992264557,
+        0.4087154628725237
+      ],
+      "final_err_actual_center_xy": 0.1766989690935734,
+      "final_box_xyz": [
+        0.9004461737754038,
+        -0.11969611406932039,
+        0.4023922445797845
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202154607,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.44730935897678137,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 28,
+      "frames": 839,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.3478859263858653,
+      "release_xy": [
+        0.9983360235695181,
+        0.023220768601657723
+      ],
+      "joint_rms_deg": [
+        0.2442792725729594,
+        3.2990561183024423,
+        1.7641766867908724,
+        1.0273687252464816,
+        1.9468569164898677,
+        1.3497126044882255
+      ],
+      "gripper_rms_mm": 31.30187239201552,
+      "initial_xy": [
+        0.8608885813131963,
+        -0.29013557590472816
+      ],
+      "initial_yaw_rad": 0.44141250689749834,
+      "t_c": 348,
+      "t_g": 358,
+      "t_release": 605,
+      "hold_pct": 57.18592834472656,
+      "initial_yaw_deg": 25.291073669515995,
+      "grasp_fk_mid_xyz": [
+        0.8608885813131963,
+        -0.29013557590472816,
+        0.43445977339784386
+      ],
+      "release_xyz": [
+        0.9983360235695181,
+        0.023220768601657723,
+        0.434475918054813
+      ],
+      "final_err_actual_center_xy": 0.3478859263858653,
+      "final_box_xyz": [
+        0.8608885432802809,
+        -0.29013549541300776,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 1.2074182697257333e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.6316460919333622,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 29,
+      "frames": 729,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.31769450261610727,
+      "release_xy": [
+        1.0129625890873095,
+        0.03509470720607254
+      ],
+      "joint_rms_deg": [
+        0.46815431200384816,
+        2.3026759632348175,
+        2.9590637922995393,
+        1.119673822993954,
+        2.2155690177922676,
+        1.5748133605124517
+      ],
+      "gripper_rms_mm": 34.495559586253805,
+      "initial_xy": [
+        1.0773819049678106,
+        -0.27150776644012475
+      ],
+      "initial_yaw_rad": 1.1127484626722701,
+      "t_c": 301,
+      "t_g": 311,
+      "t_release": 552,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": 63.7557905707917,
+      "grasp_fk_mid_xyz": [
+        1.0773819049678106,
+        -0.27150776644012475,
+        0.4912794782058382
+      ],
+      "release_xyz": [
+        1.0129625890873095,
+        0.03509470720607254,
+        0.4263315633248148
+      ],
+      "final_err_actual_center_xy": 0.31769450261610727,
+      "final_box_xyz": [
+        1.077382028922639,
+        -0.2715078391239986,
+        0.40239224457978456
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021540518,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5452608539490029,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 30,
+      "frames": 798,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.3220748751838994,
+      "release_xy": [
+        0.9852493659196752,
+        0.03116890123703598
+      ],
+      "joint_rms_deg": [
+        0.24096500152454667,
+        2.806876090999535,
+        4.689831917632289,
+        2.5612298328572236,
+        1.4671438033005835,
+        1.1667347916507773
+      ],
+      "gripper_rms_mm": 35.34863928764422,
+      "initial_xy": [
+        0.8746093214597843,
+        -0.2677659747556997
+      ],
+      "initial_yaw_rad": 0.5501056340078421,
+      "t_c": 346,
+      "t_g": 356,
+      "t_release": 652,
+      "hold_pct": 57.58794021606445,
+      "initial_yaw_deg": 31.51873111501768,
+      "grasp_fk_mid_xyz": [
+        0.8746093214597843,
+        -0.2677659747556997,
+        0.42766936633154123
+      ],
+      "release_xyz": [
+        0.9852493659196752,
+        0.03116890123703598,
+        0.42634778098473564
+      ],
+      "final_err_actual_center_xy": 0.3220748751838994,
+      "final_box_xyz": [
+        0.8746092419989967,
+        -0.2677658634274406,
+        0.4023922445797847
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021512763,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5964776690816507,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 31,
+      "frames": 871,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.3235738770176783,
+      "release_xy": [
+        0.9880640892453874,
+        0.03699420129599532
+      ],
+      "joint_rms_deg": [
+        0.16716506545235463,
+        3.2351563198834166,
+        4.735245285718568,
+        0.973229079669424,
+        1.3232989439529856,
+        1.109501858740832
+      ],
+      "gripper_rms_mm": 35.89826287217716,
+      "initial_xy": [
+        0.7573400427563454,
+        -0.19291810284054564
+      ],
+      "initial_yaw_rad": 0.28732662501331907,
+      "t_c": 335,
+      "t_g": 345,
+      "t_release": 692,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 16.462602955001213,
+      "grasp_fk_mid_xyz": [
+        0.7573400427563454,
+        -0.19291810284054564,
+        0.4320221178396854
+      ],
+      "release_xyz": [
+        0.9880640892453874,
+        0.03699420129599532,
+        0.4149438411309263
+      ],
+      "final_err_actual_center_xy": 0.3235738770176783,
+      "final_box_xyz": [
+        0.7573400154331776,
+        -0.19291801037752723,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.6553589599207044,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 32,
+      "frames": 621,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.20557665417373203,
+      "release_xy": [
+        1.0015245615838164,
+        0.03333412903700338
+      ],
+      "joint_rms_deg": [
+        0.22283386063695051,
+        3.117927302035588,
+        3.188982970038816,
+        0.9269455017770947,
+        1.4610140553193387,
+        1.078746215013052
+      ],
+      "gripper_rms_mm": 32.95904941320119,
+      "initial_xy": [
+        0.889462470273719,
+        -0.14664806110534578
+      ],
+      "initial_yaw_rad": 0.4113615207459249,
+      "t_c": 235,
+      "t_g": 245,
+      "t_release": 440,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 23.569278992824753,
+      "grasp_fk_mid_xyz": [
+        0.889462470273719,
+        -0.14664806110534578,
+        0.4168437097543918
+      ],
+      "release_xyz": [
+        1.0015245615838164,
+        0.03333412903700338,
+        0.40681022781433795
+      ],
+      "final_err_actual_center_xy": 0.20557665417373203,
+      "final_box_xyz": [
+        0.8894626021767407,
+        -0.14664814618436592,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4690195359289646,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 33,
+      "frames": 638,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.1959715899265254,
+      "release_xy": [
+        0.9779007686466921,
+        0.031659583014826104
+      ],
+      "joint_rms_deg": [
+        0.29540109613609355,
+        2.124356065635437,
+        2.8068209724831266,
+        1.0113842906881771,
+        1.4984505056478439,
+        1.5267308217587914
+      ],
+      "gripper_rms_mm": 33.797562178922284,
+      "initial_xy": [
+        1.057229593207137,
+        -0.1500240137899757
+      ],
+      "initial_yaw_rad": 0.5823186256797808,
+      "t_c": 253,
+      "t_g": 263,
+      "t_release": 477,
+      "hold_pct": 57.18592834472656,
+      "initial_yaw_deg": 33.36439958330984,
+      "grasp_fk_mid_xyz": [
+        1.057229593207137,
+        -0.1500240137899757,
+        0.4302520738051797
+      ],
+      "release_xyz": [
+        0.9779007686466921,
+        0.031659583014826104,
+        0.4224321181491141
+      ],
+      "final_err_actual_center_xy": 0.1959715899265254,
+      "final_box_xyz": [
+        1.057229671678511,
+        -0.1500241027475529,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4756080190418288,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 34,
+      "frames": 573,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.20629578608046636,
+      "release_xy": [
+        0.9791265521441139,
+        0.031261610232492736
+      ],
+      "joint_rms_deg": [
+        0.26371732446193435,
+        2.505891798903217,
+        1.65811098606342,
+        1.8304513817512749,
+        1.5910299245843433,
+        1.022145921629214
+      ],
+      "gripper_rms_mm": 31.679419001751004,
+      "initial_xy": [
+        0.8964116259608055,
+        -0.1511013781774937
+      ],
+      "initial_yaw_rad": 0.3794423860058429,
+      "t_c": 251,
+      "t_g": 261,
+      "t_release": 425,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 21.740447286508648,
+      "grasp_fk_mid_xyz": [
+        0.8964116259608055,
+        -0.1511013781774937,
+        0.42126427608426015
+      ],
+      "release_xyz": [
+        0.9791265521441139,
+        0.031261610232492736,
+        0.4183508511814188
+      ],
+      "final_err_actual_center_xy": 0.20629578608046636,
+      "final_box_xyz": [
+        0.8964116681115412,
+        -0.15110143684315835,
+        0.40239224457978434
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021562723,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.434015917009674,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 35,
+      "frames": 478,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.24378653284076926,
+      "release_xy": [
+        0.9897781043875096,
+        0.029896444919217034
+      ],
+      "joint_rms_deg": [
+        0.2881375669469727,
+        3.628960825330845,
+        5.399441365347192,
+        1.7622413787781426,
+        1.3654663872135506,
+        2.7347020865336362
+      ],
+      "gripper_rms_mm": 33.033298447124395,
+      "initial_xy": [
+        0.9052123371287489,
+        -0.19561790707332394
+      ],
+      "initial_yaw_rad": 0.7851763418650446,
+      "t_c": 195,
+      "t_g": 205,
+      "t_release": 352,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 44.98729056238815,
+      "grasp_fk_mid_xyz": [
+        0.9052123371287489,
+        -0.19561790707332394,
+        0.4293217530132803
+      ],
+      "release_xyz": [
+        0.9897781043875096,
+        0.029896444919217034,
+        0.4243903289789648
+      ],
+      "final_err_actual_center_xy": 0.24378653284076926,
+      "final_box_xyz": [
+        0.9052124187565792,
+        -0.19561798795630178,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 1.9090959104164224e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.3596204649657011,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 36,
+      "frames": 624,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.28759175137571835,
+      "release_xy": [
+        0.9771942542130545,
+        0.032629809223057395
+      ],
+      "joint_rms_deg": [
+        0.2996785710011505,
+        2.4287628654785114,
+        1.6152843223970956,
+        1.0361887613256722,
+        1.3064753600052195,
+        1.0094191383626896
+      ],
+      "gripper_rms_mm": 31.309582432004685,
+      "initial_xy": [
+        0.946439892520774,
+        -0.25099945061727
+      ],
+      "initial_yaw_rad": 0.8813502901066124,
+      "t_c": 280,
+      "t_g": 290,
+      "t_release": 466,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 50.4976518957396,
+      "grasp_fk_mid_xyz": [
+        0.946439892520774,
+        -0.25099945061727,
+        0.434632088232269
+      ],
+      "release_xyz": [
+        0.9771942542130545,
+        0.032629809223057395,
+        0.4299906761194881
+      ],
+      "final_err_actual_center_xy": 0.28759175137571835,
+      "final_box_xyz": [
+        0.946439987955219,
+        -0.250999509395264,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 1.4787793334710982e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.47078020591288805,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 37,
+      "frames": 578,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.3246677055619611,
+      "release_xy": [
+        0.9786025402050975,
+        0.032270489881986886
+      ],
+      "joint_rms_deg": [
+        0.43060069317493505,
+        2.617757119894038,
+        1.6865358415913814,
+        1.1680544495939622,
+        1.9451566873688468,
+        0.9108121407571078
+      ],
+      "gripper_rms_mm": 30.493392985442767,
+      "initial_xy": [
+        0.889558127043476,
+        -0.27572414289075936
+      ],
+      "initial_yaw_rad": 0.7687209510528539,
+      "t_c": 230,
+      "t_g": 240,
+      "t_release": 386,
+      "hold_pct": 58.190956115722656,
+      "initial_yaw_deg": 44.04446611861126,
+      "grasp_fk_mid_xyz": [
+        0.889558127043476,
+        -0.27572414289075936,
+        0.4361632465370988
+      ],
+      "release_xyz": [
+        0.9786025402050975,
+        0.032270489881986886,
+        0.43098046831996717
+      ],
+      "final_err_actual_center_xy": 0.3246677055619611,
+      "final_box_xyz": [
+        0.8895581845372391,
+        -0.2757242490294079,
+        0.40239224457978456
+      ],
+      "final_tilt_deg": 2.4148365394514667e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021540518,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.440089393989183,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 38,
+      "frames": 687,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.32528061338532915,
+      "release_xy": [
+        0.9716273978945064,
+        0.02936316407336615
+      ],
+      "joint_rms_deg": [
+        0.33520131931709596,
+        3.0081180957587876,
+        3.7896505318498432,
+        2.2520500216539654,
+        1.6538940478004207,
+        0.8881093501327819
+      ],
+      "gripper_rms_mm": 37.683024993455476,
+      "initial_xy": [
+        0.9866327582867106,
+        -0.29177532856422206
+      ],
+      "initial_yaw_rad": 0.8940553442906229,
+      "t_c": 227,
+      "t_g": 237,
+      "t_release": 525,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 51.225597878968436,
+      "grasp_fk_mid_xyz": [
+        0.9866327582867106,
+        -0.29177532856422206,
+        0.43088943658516665
+      ],
+      "release_xyz": [
+        0.9716273978945064,
+        0.02936316407336615,
+        0.41669182414760814
+      ],
+      "final_err_actual_center_xy": 0.32528061338532915,
+      "final_box_xyz": [
+        0.9866326652233238,
+        -0.2917752534472425,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 2.4148365394514667e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5120412119431421,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 39,
+      "frames": 596,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.22353230098769197,
+      "release_xy": [
+        0.9775758982344782,
+        0.0312873565965306
+      ],
+      "joint_rms_deg": [
+        0.3073871567140349,
+        2.4082338546055375,
+        2.0382868154360048,
+        1.814274621416816,
+        1.4150072497391908,
+        1.2869858683766366
+      ],
+      "gripper_rms_mm": 32.58279400262023,
+      "initial_xy": [
+        0.942423820892096,
+        -0.18523185778795753
+      ],
+      "initial_yaw_rad": 0.421800044743037,
+      "t_c": 274,
+      "t_g": 284,
+      "t_release": 467,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 24.167362362205306,
+      "grasp_fk_mid_xyz": [
+        0.942423820892096,
+        -0.18523185778795753,
+        0.42338304560906936
+      ],
+      "release_xyz": [
+        0.9775758982344782,
+        0.0312873565965306,
+        0.41970870945490374
+      ],
+      "final_err_actual_center_xy": 0.22353230098769197,
+      "final_box_xyz": [
+        0.9424239217709397,
+        -0.18523199262998002,
+        0.402392244579784
+      ],
+      "final_tilt_deg": 3.306651113363206e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202159603,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4889029279584065,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 40,
+      "frames": 522,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.11043980569714056,
+      "release_xy": [
+        0.9987931679405638,
+        0.03026682666747959
+      ],
+      "joint_rms_deg": [
+        0.24538458153346585,
+        2.144002619736029,
+        2.3466281327028913,
+        1.1401218757241132,
+        1.4156469963531766,
+        1.0333629872959018
+      ],
+      "gripper_rms_mm": 30.680625530033723,
+      "initial_xy": [
+        0.9877672986904409,
+        -0.07508017994762223
+      ],
+      "initial_yaw_rad": 0.1029431867929782,
+      "t_c": 208,
+      "t_g": 218,
+      "t_release": 378,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 5.898210132864527,
+      "grasp_fk_mid_xyz": [
+        0.9877672986904409,
+        -0.07508017994762223,
+        0.4237517078591993
+      ],
+      "release_xyz": [
+        0.9987931679405638,
+        0.03026682666747959,
+        0.4125120383590243
+      ],
+      "final_err_actual_center_xy": 0.11043980569714056,
+      "final_box_xyz": [
+        0.9877474084337217,
+        -0.07693724140142465,
+        0.4023922445797833
+      ],
+      "final_tilt_deg": 8.537736462515939e-07,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.0010173668471058495,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4637149029877037,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 41,
+      "frames": 440,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.11669558461087062,
+      "release_xy": [
+        0.989200474899601,
+        0.03021893489568444
+      ],
+      "joint_rms_deg": [
+        0.26605983377559433,
+        2.4709887880069115,
+        3.148027371952136,
+        1.638454752124602,
+        1.213128736772414,
+        0.9560473665117988
+      ],
+      "gripper_rms_mm": 29.86058648647593,
+      "initial_xy": [
+        0.9896590170407047,
+        -0.08318977072185382
+      ],
+      "initial_yaw_rad": 0.24139900010716353,
+      "t_c": 179,
+      "t_g": 189,
+      "t_release": 297,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 13.831143884818578,
+      "grasp_fk_mid_xyz": [
+        0.9896590170407047,
+        -0.08318977072185382,
+        0.4279214669327817
+      ],
+      "release_xyz": [
+        0.989200474899601,
+        0.03021893489568444,
+        0.422870976020184
+      ],
+      "final_err_actual_center_xy": 0.11669558461087062,
+      "final_box_xyz": [
+        0.989659095387321,
+        -0.08318982802950724,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 1.9090959104164224e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.3924738320056349,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 42,
+      "frames": 521,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.22089015409810314,
+      "release_xy": [
+        0.9871013174001104,
+        0.032951756179560095
+      ],
+      "joint_rms_deg": [
+        0.32434635706486775,
+        3.619411833907984,
+        5.9856945867360976,
+        3.24638944822248,
+        1.5250759793825714,
+        1.0640241549726628
+      ],
+      "gripper_rms_mm": 33.30879218085021,
+      "initial_xy": [
+        0.8923932941282514,
+        -0.16538673909417104
+      ],
+      "initial_yaw_rad": 0.42436135165649835,
+      "t_c": 201,
+      "t_g": 211,
+      "t_release": 374,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 24.314114438384323,
+      "grasp_fk_mid_xyz": [
+        0.8923932941282514,
+        -0.16538673909417104,
+        0.42046543286381477
+      ],
+      "release_xyz": [
+        0.9871013174001104,
+        0.032951756179560095,
+        0.40834286516735796
+      ],
+      "final_err_actual_center_xy": 0.22089015409810314,
+      "final_box_xyz": [
+        0.892393332310749,
+        -0.1653868236036556,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 2.561320938754782e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4704030560096726,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 43,
+      "frames": 510,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.12706508406444667,
+      "release_xy": [
+        1.012466950631872,
+        0.036897269385389155
+      ],
+      "joint_rms_deg": [
+        0.2949740996073196,
+        2.257085137781875,
+        4.392628833710556,
+        1.963821721384991,
+        1.6079891144345586,
+        1.204937426186123
+      ],
+      "gripper_rms_mm": 32.22635793401913,
+      "initial_xy": [
+        1.0084708105964089,
+        -0.09198591551282853
+      ],
+      "initial_yaw_rad": 0.8038842260875159,
+      "t_c": 200,
+      "t_g": 210,
+      "t_release": 363,
+      "hold_pct": 56.884422302246094,
+      "initial_yaw_deg": 46.05917337195513,
+      "grasp_fk_mid_xyz": [
+        1.0084708105964089,
+        -0.09198591551282853,
+        0.43307514837654
+      ],
+      "release_xyz": [
+        1.012466950631872,
+        0.036897269385389155,
+        0.43487117580324464
+      ],
+      "final_err_actual_center_xy": 0.12706508406444667,
+      "final_box_xyz": [
+        1.0084707336516345,
+        -0.09198587723612722,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 3.1945284701301985e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4580438690027222,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 44,
+      "frames": 489,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.21085313896625063,
+      "release_xy": [
+        0.9723601164057492,
+        0.030578595126934283
+      ],
+      "joint_rms_deg": [
+        0.33715301102375966,
+        3.3908961156292294,
+        4.465174655842227,
+        6.153274083323212,
+        1.6316628853793407,
+        1.454347873505524
+      ],
+      "gripper_rms_mm": 35.49984311787643,
+      "initial_xy": [
+        0.9099130328184976,
+        -0.1621607259315174
+      ],
+      "initial_yaw_rad": 0.3358582147153799,
+      "t_c": 161,
+      "t_g": 171,
+      "t_release": 356,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": 19.24325821798987,
+      "grasp_fk_mid_xyz": [
+        0.9099130328184976,
+        -0.1621607259315174,
+        0.4230095996711455
+      ],
+      "release_xyz": [
+        0.9723601164057492,
+        0.030578595126934283,
+        0.41133598722848497
+      ],
+      "final_err_actual_center_xy": 0.21085313896625063,
+      "final_box_xyz": [
+        0.9099131026255761,
+        -0.1621607926309785,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.3852264459710568,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 45,
+      "frames": 481,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.223968401067441,
+      "release_xy": [
+        0.9725547455993362,
+        0.029584266320486507
+      ],
+      "joint_rms_deg": [
+        0.3715057004629131,
+        3.9975898543959993,
+        6.614793597076639,
+        3.9098783512870887,
+        1.4503627724682473,
+        1.6127758485629493
+      ],
+      "gripper_rms_mm": 35.47452409083319,
+      "initial_xy": [
+        0.8818292089575375,
+        -0.16343439484262418
+      ],
+      "initial_yaw_rad": 0.403946349797462,
+      "t_c": 162,
+      "t_g": 172,
+      "t_release": 345,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 23.14442099310981,
+      "grasp_fk_mid_xyz": [
+        0.8818292089575375,
+        -0.16343439484262418,
+        0.4327516830603413
+      ],
+      "release_xyz": [
+        0.9725547455993362,
+        0.029584266320486507,
+        0.41519575653463736
+      ],
+      "final_err_actual_center_xy": 0.223968401067441,
+      "final_box_xyz": [
+        0.8818292436846389,
+        -0.16343449272236427,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.36354712897446007,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 46,
+      "frames": 630,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.11162295085340468,
+      "release_xy": [
+        0.980104242353266,
+        0.03449342043020792
+      ],
+      "joint_rms_deg": [
+        0.35149847963211694,
+        1.9160739625819265,
+        3.8765383815855525,
+        4.011182489771688,
+        2.0426782021098853,
+        2.165530543230738
+      ],
+      "gripper_rms_mm": 36.10216788752861,
+      "initial_xy": [
+        1.1040943461249975,
+        0.026565571792485903
+      ],
+      "initial_yaw_rad": -1.5080865285947116,
+      "t_c": 210,
+      "t_g": 220,
+      "t_release": 461,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": -86.40699322901231,
+      "grasp_fk_mid_xyz": [
+        1.1040943461249975,
+        0.026565571792485903,
+        0.43103654776401423
+      ],
+      "release_xyz": [
+        0.980104242353266,
+        0.03449342043020792,
+        0.4183953764099597
+      ],
+      "final_err_actual_center_xy": 0.11162295085340468,
+      "final_box_xyz": [
+        1.0998131878529562,
+        0.02518992375281001,
+        0.4023922445797833
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {
+        "on_tray_tilted": 135
+      },
+      "max_bottom_lift_cm": -0.000159758823142786,
+      "both_contact_frames": 19,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.48307036492042243,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 47,
+      "frames": 509,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.13789954115748942,
+      "release_xy": [
+        0.9932324972105091,
+        0.031041755271707515
+      ],
+      "joint_rms_deg": [
+        0.10554529622690437,
+        3.0273919066902346,
+        3.1515885917344235,
+        1.4335609216400782,
+        1.389203717034121,
+        0.9205543058696982
+      ],
+      "gripper_rms_mm": 32.11699201478601,
+      "initial_xy": [
+        0.8506914653080135,
+        0.02849346061317869
+      ],
+      "initial_yaw_rad": 0.054714522938240195,
+      "t_c": 199,
+      "t_g": 209,
+      "t_release": 366,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": 3.1349112424328953,
+      "grasp_fk_mid_xyz": [
+        0.8506914653080135,
+        0.02849346061317869,
+        0.4256932663816179
+      ],
+      "release_xyz": [
+        0.9932324972105091,
+        0.031041755271707515,
+        0.4102744714576702
+      ],
+      "final_err_actual_center_xy": 0.13789954115748942,
+      "final_box_xyz": [
+        0.850691376117715,
+        0.028493340922634166,
+        0.40239224457978484
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021512763,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.3823841989506036,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 48,
+      "frames": 407,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.12973557425903703,
+      "release_xy": [
+        1.0031320742221626,
+        0.029577743778020835
+      ],
+      "joint_rms_deg": [
+        0.22425694606562432,
+        2.685306817565419,
+        3.200659823217033,
+        1.6929969365282185,
+        1.432152176057169,
+        1.3841228618258994
+      ],
+      "gripper_rms_mm": 32.29708248108959,
+      "initial_xy": [
+        0.8933774339860898,
+        -0.05168115234034486
+      ],
+      "initial_yaw_rad": 0.37396203714347953,
+      "t_c": 167,
+      "t_g": 177,
+      "t_release": 305,
+      "hold_pct": 57.58794021606445,
+      "initial_yaw_deg": 21.426446426435906,
+      "grasp_fk_mid_xyz": [
+        0.8933774339860898,
+        -0.05168115234034486,
+        0.4332951688555696
+      ],
+      "release_xyz": [
+        1.0031320742221626,
+        0.029577743778020835,
+        0.4356042773550077
+      ],
+      "final_err_actual_center_xy": 0.12973557425903703,
+      "final_box_xyz": [
+        0.891248332964859,
+        -0.05236869328927833,
+        0.4076684021633144
+      ],
+      "final_tilt_deg": 4.9420598732919645,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {
+        "on_tray_tilted": 0
+      },
+      "max_bottom_lift_cm": -0.01634893785410485,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.2907255800673738,
+      "on_tray_tilted": true,
+      "tray_contact": true,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "盒子碰到了托盘，但没有平放进放盒区。"
+    },
+    {
+      "episode": 49,
+      "frames": 695,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.1586424728284552,
+      "release_xy": [
+        0.9904019519531363,
+        0.0335970716526883
+      ],
+      "joint_rms_deg": [
+        0.16272887944154057,
+        4.040294464135602,
+        10.060433142089988,
+        2.3634333404523002,
+        1.573526191354317,
+        1.1774154841107198
+      ],
+      "gripper_rms_mm": 41.612913681138096,
+      "initial_xy": [
+        0.8562031320500534,
+        0.12104971229283903
+      ],
+      "initial_yaw_rad": -0.09109132342391169,
+      "t_c": 211,
+      "t_g": 221,
+      "t_release": 572,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": -5.219148382451315,
+      "grasp_fk_mid_xyz": [
+        0.8562031320500534,
+        0.12104971229283903,
+        0.4179156727675182
+      ],
+      "release_xyz": [
+        0.9904019519531363,
+        0.0335970716526883,
+        0.4099829629597611
+      ],
+      "final_err_actual_center_xy": 0.1586424728284552,
+      "final_box_xyz": [
+        0.8562030147324086,
+        0.12104965376421423,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 2.561320938754782e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5170053360052407,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 50,
+      "frames": 647,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.1475320674134812,
+      "release_xy": [
+        0.986462680374605,
+        0.03338865723393185
+      ],
+      "joint_rms_deg": [
+        0.2769369123083913,
+        2.558197804683098,
+        4.715937697684467,
+        3.721674195291129,
+        1.5879312327349142,
+        1.5567734822074293
+      ],
+      "gripper_rms_mm": 29.069728585998075,
+      "initial_xy": [
+        1.1004406029511262,
+        -0.06302612084067968
+      ],
+      "initial_yaw_rad": 0.18336258466974598,
+      "t_c": 340,
+      "t_g": 350,
+      "t_release": 497,
+      "hold_pct": 58.0904541015625,
+      "initial_yaw_deg": 10.505902222186654,
+      "grasp_fk_mid_xyz": [
+        1.1004406029511262,
+        -0.06302612084067968,
+        0.43551625834269286
+      ],
+      "release_xyz": [
+        0.986462680374605,
+        0.03338865723393185,
+        0.4287916975595709
+      ],
+      "final_err_actual_center_xy": 0.1475320674134812,
+      "final_box_xyz": [
+        1.0992431861860696,
+        -0.06397644653275744,
+        0.40239224457978334
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.0107755417167954,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4929274879395962,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 51,
+      "frames": 518,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.11758728752811766,
+      "release_xy": [
+        0.9859639644203143,
+        0.029852260529040667
+      ],
+      "joint_rms_deg": [
+        0.2004478940853973,
+        3.2131043234658128,
+        5.799793400463203,
+        5.0295947733883555,
+        1.3506998849084175,
+        1.4121441889605812
+      ],
+      "gripper_rms_mm": 32.282531033371,
+      "initial_xy": [
+        0.9550838884393403,
+        -0.08573841383842264
+      ],
+      "initial_yaw_rad": 0.355589921801736,
+      "t_c": 236,
+      "t_g": 246,
+      "t_release": 395,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 20.37380175662645,
+      "grasp_fk_mid_xyz": [
+        0.9550838884393403,
+        -0.08573841383842264,
+        0.41467974133734015
+      ],
+      "release_xyz": [
+        0.9859639644203143,
+        0.029852260529040667,
+        0.4217303020661672
+      ],
+      "final_err_actual_center_xy": 0.11758728752811766,
+      "final_box_xyz": [
+        0.9445906826345934,
+        -0.07558135512874883,
+        0.40239224457978334
+      ],
+      "final_tilt_deg": 3.4150945850063763e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.009400466625170134,
+      "both_contact_frames": 1,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4027835780289024,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 52,
+      "frames": 580,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.16890657109073132,
+      "release_xy": [
+        0.9430583063486049,
+        0.03434551783364275
+      ],
+      "joint_rms_deg": [
+        0.2929632974018999,
+        4.786827354336001,
+        11.056249325918667,
+        3.6282062038123604,
+        1.8204916104119864,
+        1.272541623292064
+      ],
+      "gripper_rms_mm": 39.65533366261736,
+      "initial_xy": [
+        0.9173310673610228,
+        -0.12064357274686888
+      ],
+      "initial_yaw_rad": 0.31851540122537036,
+      "t_c": 182,
+      "t_g": 192,
+      "t_release": 456,
+      "hold_pct": 57.63819122314453,
+      "initial_yaw_deg": 18.24958820012977,
+      "grasp_fk_mid_xyz": [
+        0.9173310673610228,
+        -0.12064357274686888,
+        0.40554751969192554
+      ],
+      "release_xyz": [
+        0.9430583063486049,
+        0.03434551783364275,
+        0.4142454478156372
+      ],
+      "final_err_actual_center_xy": 0.16890657109073132,
+      "final_box_xyz": [
+        0.9169726049156004,
+        -0.11951392586973406,
+        0.4023922445797833
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021512763,
+      "both_contact_frames": 10,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.44273657898884267,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 53,
+      "frames": 457,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.08578439870236713,
+      "release_xy": [
+        0.9989602405074929,
+        0.036759704175488225
+      ],
+      "joint_rms_deg": [
+        0.1699868881402952,
+        2.185626468490603,
+        1.6338656960127964,
+        6.96479766629279,
+        1.4246424864363962,
+        1.2285007879690548
+      ],
+      "gripper_rms_mm": 25.606441347992064,
+      "initial_xy": [
+        0.9969283214048785,
+        -0.04556056879200757
+      ],
+      "initial_yaw_rad": 0.07102271842681906,
+      "t_c": 262,
+      "t_g": 272,
+      "t_release": 348,
+      "hold_pct": 58.39196014404297,
+      "initial_yaw_deg": 4.069302015402754,
+      "grasp_fk_mid_xyz": [
+        0.9969283214048785,
+        -0.04556056879200757,
+        0.4330582221478072
+      ],
+      "release_xyz": [
+        0.9989602405074929,
+        0.036759704175488225,
+        0.4284406825382193
+      ],
+      "final_err_actual_center_xy": 0.08578439870236713,
+      "final_box_xyz": [
+        0.989654209534222,
+        -0.052276633537798683,
+        0.40722198653307745
+      ],
+      "final_tilt_deg": 4.525818567369713,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {
+        "on_tray_tilted": 1
+      },
+      "max_bottom_lift_cm": -0.018520994826298764,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.33432687702588737,
+      "on_tray_tilted": true,
+      "tray_contact": true,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "盒子碰到了托盘，但没有平放进放盒区。"
+    },
+    {
+      "episode": 54,
+      "frames": 736,
+      "status": "ok",
+      "picked": false,
+      "placed": true,
+      "dropped": false,
+      "final_err_xy": 0.0555694123766893,
+      "release_xy": [
+        0.9795863089154393,
+        0.03468880172615357
+      ],
+      "joint_rms_deg": [
+        0.9148752484276735,
+        3.7782004748943967,
+        3.6941937498409967,
+        2.842014567184354,
+        2.341628043909414,
+        1.6324294162153015
+      ],
+      "gripper_rms_mm": 34.403067575641366,
+      "initial_xy": [
+        0.9118372603016288,
+        -0.0065885900478113366
+      ],
+      "initial_yaw_rad": 0.2395698691186845,
+      "t_c": 250,
+      "t_g": 260,
+      "t_release": 576,
+      "hold_pct": 58.59296417236328,
+      "initial_yaw_deg": 13.726342399002137,
+      "grasp_fk_mid_xyz": [
+        0.9118372603016288,
+        -0.0065885900478113366,
+        0.4188554100865667
+      ],
+      "release_xyz": [
+        0.9795863089154393,
+        0.03468880172615357,
+        0.40523772708827427
+      ],
+      "final_err_actual_center_xy": 0.0555694123766893,
+      "final_box_xyz": [
+        0.939364493429814,
+        0.059454991542702125,
+        0.41066132181689247
+      ],
+      "final_tilt_deg": 3.75601552326616,
+      "final_in_inner": true,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {
+        "on_tray_tilted": 0,
+        "placed": 628
+      },
+      "max_bottom_lift_cm": 0.6648895550476486,
+      "both_contact_frames": 249,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.6461528990184888,
+      "on_tray_tilted": false,
+      "tray_contact": true,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 122,
+      "reason": "成功：盒子松开，在托盘放盒区内平放满 15 帧。"
+    },
+    {
+      "episode": 55,
+      "frames": 481,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.17602693703359346,
+      "release_xy": [
+        0.9880091251003246,
+        0.02772206125783397
+      ],
+      "joint_rms_deg": [
+        0.345348879626665,
+        2.843318545817256,
+        8.349498113529414,
+        2.474816969733995,
+        1.213574220871533,
+        1.4349829934682223
+      ],
+      "gripper_rms_mm": 31.7000462598048,
+      "initial_xy": [
+        0.9043572415239812,
+        -0.12111406389144062
+      ],
+      "initial_yaw_rad": 0.2451331470305893,
+      "t_c": 204,
+      "t_g": 214,
+      "t_release": 350,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 14.045094743612635,
+      "grasp_fk_mid_xyz": [
+        0.9043572415239812,
+        -0.12111406389144062,
+        0.4263540416449705
+      ],
+      "release_xyz": [
+        0.9880091251003246,
+        0.02772206125783397,
+        0.42927136752190753
+      ],
+      "final_err_actual_center_xy": 0.17602693703359346,
+      "final_box_xyz": [
+        0.9043572158600357,
+        -0.12111395292341515,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.36389600997790694,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 56,
+      "frames": 676,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.19125614809499855,
+      "release_xy": [
+        1.0044218321286809,
+        0.030841907109625904
+      ],
+      "joint_rms_deg": [
+        0.5576489411681768,
+        2.3544927680668226,
+        5.014455745808406,
+        6.344138163692032,
+        1.5901550518434835,
+        1.445519281690215
+      ],
+      "gripper_rms_mm": 38.85940100492345,
+      "initial_xy": [
+        1.144502291859461,
+        -0.0785215383781041
+      ],
+      "initial_yaw_rad": 1.533235740283899,
+      "t_c": 214,
+      "t_g": 224,
+      "t_release": 521,
+      "hold_pct": 57.58794021606445,
+      "initial_yaw_deg": 87.84793691688382,
+      "grasp_fk_mid_xyz": [
+        1.144502291859461,
+        -0.0785215383781041,
+        0.4264872774142424
+      ],
+      "release_xyz": [
+        1.0044218321286809,
+        0.030841907109625904,
+        0.4103038262183628
+      ],
+      "final_err_actual_center_xy": 0.19125614809499855,
+      "final_box_xyz": [
+        1.14328004955146,
+        -0.07884789915696556,
+        0.40239224457978334
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5165240180213004,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 57,
+      "frames": 501,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.19384598040343823,
+      "release_xy": [
+        0.9957539806800064,
+        0.029500039583975464
+      ],
+      "joint_rms_deg": [
+        0.23708245148776674,
+        3.361785761046688,
+        1.8090036630196014,
+        1.6400016096299515,
+        1.777673703235211,
+        1.5627893347153359
+      ],
+      "gripper_rms_mm": 31.851726987548005,
+      "initial_xy": [
+        0.9623610646034642,
+        -0.15857564797974436
+      ],
+      "initial_yaw_rad": 0.40117511116614035,
+      "t_c": 230,
+      "t_g": 240,
+      "t_release": 385,
+      "hold_pct": 57.085426330566406,
+      "initial_yaw_deg": 22.98564071551147,
+      "grasp_fk_mid_xyz": [
+        0.9623610646034642,
+        -0.15857564797974436,
+        0.4330959409637222
+      ],
+      "release_xyz": [
+        0.9957539806800064,
+        0.029500039583975464,
+        0.4286822136712596
+      ],
+      "final_err_actual_center_xy": 0.19384598040343823,
+      "final_box_xyz": [
+        0.9623609296636447,
+        -0.15857554014116748,
+        0.4023922445797842
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021579376,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.37528474093414843,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 58,
+      "frames": 512,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.08038253206437088,
+      "release_xy": [
+        0.9871292158064269,
+        0.02916069278314804
+      ],
+      "joint_rms_deg": [
+        0.28362382943554737,
+        2.185723863197157,
+        3.586918716450913,
+        3.2909212666610013,
+        1.7756502646035388,
+        1.4162031469746204
+      ],
+      "gripper_rms_mm": 32.205384175730686,
+      "initial_xy": [
+        0.9443332986532076,
+        0.02095834688779258
+      ],
+      "initial_yaw_rad": 0.17460406497586733,
+      "t_c": 215,
+      "t_g": 225,
+      "t_release": 374,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 10.004076008945194,
+      "grasp_fk_mid_xyz": [
+        0.9443332986532076,
+        0.02095834688779258,
+        0.43426216691722463
+      ],
+      "release_xyz": [
+        0.9871292158064269,
+        0.02916069278314804,
+        0.41558119565098933
+      ],
+      "final_err_actual_center_xy": 0.08038253206437088,
+      "final_box_xyz": [
+        0.95343944980856,
+        -0.03883332068523556,
+        0.42089224457978336
+      ],
+      "final_tilt_deg": 90.000000001291,
+      "final_in_inner": false,
+      "final_flat": false,
+      "final_any_finger_contact": false,
+      "first": {
+        "placed": 14,
+        "on_tray_tilted": 379
+      },
+      "max_bottom_lift_cm": 0.38155086338981237,
+      "both_contact_frames": 28,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.38414459209889174,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 59,
+      "frames": 598,
+      "status": "ok",
+      "picked": false,
+      "placed": true,
+      "dropped": false,
+      "final_err_xy": 0.013195897548475487,
+      "release_xy": [
+        1.0035247357056836,
+        0.03706977621462244
+      ],
+      "joint_rms_deg": [
+        0.20692696169544225,
+        2.9954293927367246,
+        3.8183543879324016,
+        2.3910500526439584,
+        1.3670963313839164,
+        1.1740104734239822
+      ],
+      "gripper_rms_mm": 38.58678610777534,
+      "initial_xy": [
+        1.0024782956602594,
+        0.03654048711895636
+      ],
+      "initial_yaw_rad": 0.016658699252102727,
+      "t_c": 207,
+      "t_g": 217,
+      "t_release": 479,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 0.9544731593232272,
+      "grasp_fk_mid_xyz": [
+        1.0024782956602594,
+        0.03654048711895636,
+        0.42069129445560083
+      ],
+      "release_xyz": [
+        1.0035247357056836,
+        0.03706977621462244,
+        0.40407060794223415
+      ],
+      "final_err_actual_center_xy": 0.013195897548475487,
+      "final_box_xyz": [
+        1.00169384906264,
+        0.033267494038482295,
+        0.4091861642015976
+      ],
+      "final_tilt_deg": 2.541096232019955,
+      "final_in_inner": true,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {
+        "placed": 14
+      },
+      "max_bottom_lift_cm": 0.3951065077776039,
+      "both_contact_frames": 177,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5188343620393425,
+      "on_tray_tilted": false,
+      "tray_contact": true,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 93,
+      "reason": "成功：盒子松开，在托盘放盒区内平放满 15 帧。"
+    },
+    {
+      "episode": 60,
+      "frames": 537,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.18244578651350485,
+      "release_xy": [
+        0.9914242803676481,
+        0.028066692022998836
+      ],
+      "joint_rms_deg": [
+        0.3513716277508085,
+        3.6039553261935615,
+        7.727794160321878,
+        1.872854553383758,
+        2.0357750510095283,
+        1.702696010829881
+      ],
+      "gripper_rms_mm": 38.65775518310105,
+      "initial_xy": [
+        0.9147170208432573,
+        -0.13336075842528292
+      ],
+      "initial_yaw_rad": 0.455013951640308,
+      "t_c": 185,
+      "t_g": 195,
+      "t_release": 422,
+      "hold_pct": 58.0904541015625,
+      "initial_yaw_deg": 26.07037904855939,
+      "grasp_fk_mid_xyz": [
+        0.9147170208432573,
+        -0.13336075842528292,
+        0.43887609672789724
+      ],
+      "release_xyz": [
+        0.9914242803676481,
+        0.028066692022998836,
+        0.41576328216753555
+      ],
+      "final_err_actual_center_xy": 0.18244578651350485,
+      "final_box_xyz": [
+        0.9147170926585765,
+        -0.13336086299902172,
+        0.40239224457978473
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021523865,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.40493895194958895,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 61,
+      "frames": 496,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.20304404791859246,
+      "release_xy": [
+        0.9887800102185487,
+        0.03451057868674109
+      ],
+      "joint_rms_deg": [
+        0.22955659359513464,
+        3.252102209214303,
+        4.2333529292892,
+        4.660505243060505,
+        1.561198871705515,
+        1.2121996114477096
+      ],
+      "gripper_rms_mm": 33.79741857486549,
+      "initial_xy": [
+        0.9349018776940801,
+        -0.16234197231359532
+      ],
+      "initial_yaw_rad": 0.31981353844991034,
+      "t_c": 174,
+      "t_g": 184,
+      "t_release": 347,
+      "hold_pct": 57.18592834472656,
+      "initial_yaw_deg": 18.32396598432474,
+      "grasp_fk_mid_xyz": [
+        0.9349018776940801,
+        -0.16234197231359532,
+        0.4294830382066791
+      ],
+      "release_xyz": [
+        0.9887800102185487,
+        0.03451057868674109,
+        0.4163815802274398
+      ],
+      "final_err_actual_center_xy": 0.20304404791859246,
+      "final_box_xyz": [
+        0.9349019657461625,
+        -0.16234212039112558,
+        0.40239224457978395
+      ],
+      "final_tilt_deg": 2.4148365394514667e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202160158,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.43256121093872935,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 62,
+      "frames": 516,
+      "status": "ok",
+      "picked": false,
+      "placed": true,
+      "dropped": false,
+      "final_err_xy": 0.056218685561371,
+      "release_xy": [
+        1.0065121379274244,
+        0.03558168479025298
+      ],
+      "joint_rms_deg": [
+        0.5137070113280953,
+        2.504850964930456,
+        2.20492327594681,
+        2.01877629817859,
+        2.3014226538278386,
+        1.194537181859034
+      ],
+      "gripper_rms_mm": 31.293465687010166,
+      "initial_xy": [
+        1.0401975579462193,
+        0.058835221942442104
+      ],
+      "initial_yaw_rad": -0.09528700576984561,
+      "t_c": 191,
+      "t_g": 201,
+      "t_release": 344,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": -5.459543273050877,
+      "grasp_fk_mid_xyz": [
+        1.0401975579462193,
+        0.058835221942442104,
+        0.4416446567916509
+      ],
+      "release_xyz": [
+        1.0065121379274244,
+        0.03558168479025298,
+        0.4096190911888494
+      ],
+      "final_err_actual_center_xy": 0.056218685561371,
+      "final_box_xyz": [
+        1.0374017473687256,
+        0.06123372875279586,
+        0.41074945965143445
+      ],
+      "final_tilt_deg": 3.592407526375218,
+      "final_in_inner": true,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {
+        "placed": 14,
+        "on_tray_tilted": 348
+      },
+      "max_bottom_lift_cm": 0.39424136397867016,
+      "both_contact_frames": 22,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.45979656104464084,
+      "on_tray_tilted": false,
+      "tray_contact": true,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 130,
+      "reason": "成功：盒子松开，在托盘放盒区内平放满 15 帧。"
+    },
+    {
+      "episode": 63,
+      "frames": 491,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.22561733678459986,
+      "release_xy": [
+        0.9905767261480093,
+        0.030595363921330748
+      ],
+      "joint_rms_deg": [
+        0.2604496359177987,
+        3.0650614555459845,
+        4.201154085068864,
+        4.367151950926867,
+        1.7278770498901928,
+        1.573090515534482
+      ],
+      "gripper_rms_mm": 31.010037162998152,
+      "initial_xy": [
+        0.882575102845126,
+        -0.16570626032809194
+      ],
+      "initial_yaw_rad": 0.34380605258551267,
+      "t_c": 210,
+      "t_g": 220,
+      "t_release": 348,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 19.69863578420272,
+      "grasp_fk_mid_xyz": [
+        0.882575102845126,
+        -0.16570626032809194,
+        0.4211394504170706
+      ],
+      "release_xyz": [
+        0.9905767261480093,
+        0.030595363921330748,
+        0.41316703106993424
+      ],
+      "final_err_actual_center_xy": 0.22561733678459986,
+      "final_box_xyz": [
+        0.8825750665946763,
+        -0.16570615236697206,
+        0.4023922445797845
+      ],
+      "final_tilt_deg": 2.091309789151873e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202154607,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4432077739620581,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 64,
+      "frames": 549,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.299264275444669,
+      "release_xy": [
+        0.9874314847906068,
+        0.03126777533533165
+      ],
+      "joint_rms_deg": [
+        0.38193746177198223,
+        4.062071242713757,
+        5.552936627814584,
+        3.2590126183805017,
+        1.9101438657031165,
+        1.3434561441985713
+      ],
+      "gripper_rms_mm": 34.117383417132956,
+      "initial_xy": [
+        0.9561276004423096,
+        -0.26400825519690874
+      ],
+      "initial_yaw_rad": 0.7646202720379698,
+      "t_c": 228,
+      "t_g": 238,
+      "t_release": 420,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 43.80951451792054,
+      "grasp_fk_mid_xyz": [
+        0.9561276004423096,
+        -0.26400825519690874,
+        0.43019284798495966
+      ],
+      "release_xyz": [
+        0.9874314847906068,
+        0.03126777533533165,
+        0.41080989751589575
+      ],
+      "final_err_actual_center_xy": 0.299264275444669,
+      "final_box_xyz": [
+        0.9561274368352736,
+        -0.2640081909991195,
+        0.4023922445797841
+      ],
+      "final_tilt_deg": 2.9575586669421963e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021584927,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4969227169640362,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 65,
+      "frames": 561,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.202176424187805,
+      "release_xy": [
+        0.985243627863189,
+        0.030662171165632822
+      ],
+      "joint_rms_deg": [
+        0.2410801792512744,
+        3.158143621349989,
+        2.9698425975275784,
+        2.815478195674172,
+        1.104913069987668,
+        1.115074228899241
+      ],
+      "gripper_rms_mm": 32.09069818268361,
+      "initial_xy": [
+        0.8539961910365494,
+        -0.11744386714545803
+      ],
+      "initial_yaw_rad": 0.43419126728148827,
+      "t_c": 270,
+      "t_g": 280,
+      "t_release": 440,
+      "hold_pct": 57.58794021606445,
+      "initial_yaw_deg": 24.877327116665946,
+      "grasp_fk_mid_xyz": [
+        0.8539961910365494,
+        -0.11744386714545803,
+        0.4132217834243931
+      ],
+      "release_xyz": [
+        0.985243627863189,
+        0.030662171165632822,
+        0.4139080648396316
+      ],
+      "final_err_actual_center_xy": 0.202176424187805,
+      "final_box_xyz": [
+        0.8539961405763522,
+        -0.11744375872327688,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 8.537736462515939e-07,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.48607292398810387,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 66,
+      "frames": 572,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.2336871707573985,
+      "release_xy": [
+        1.0106879426088047,
+        0.028800903749022746
+      ],
+      "joint_rms_deg": [
+        0.2014810901013717,
+        2.7372218755916857,
+        1.6642795119376623,
+        1.221654242007931,
+        1.2848584837980621,
+        0.975622764751551
+      ],
+      "gripper_rms_mm": 33.073406582578336,
+      "initial_xy": [
+        0.8613556215068305,
+        -0.16257146003300757
+      ],
+      "initial_yaw_rad": 0.370089689191037,
+      "t_c": 237,
+      "t_g": 247,
+      "t_release": 442,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 21.204577231954822,
+      "grasp_fk_mid_xyz": [
+        0.8613556215068305,
+        -0.16257146003300757,
+        0.42487811848925555
+      ],
+      "release_xyz": [
+        1.0106879426088047,
+        0.028800903749022746,
+        0.4159251485322649
+      ],
+      "final_err_actual_center_xy": 0.2336871707573985,
+      "final_box_xyz": [
+        0.8613555751519345,
+        -0.16257138752671726,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 3.1945284701301985e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4268489219248295,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 67,
+      "frames": 528,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.26258521202156443,
+      "release_xy": [
+        0.9853106974971619,
+        0.03854952200451863
+      ],
+      "joint_rms_deg": [
+        0.25847889302160676,
+        2.4729342128752654,
+        3.301929005240322,
+        4.569421624302295,
+        1.7268951741615406,
+        1.4393468694983707
+      ],
+      "gripper_rms_mm": 33.17354657617089,
+      "initial_xy": [
+        0.8559471156797178,
+        -0.19317326464877677
+      ],
+      "initial_yaw_rad": 0.470769337058325,
+      "t_c": 218,
+      "t_g": 228,
+      "t_release": 392,
+      "hold_pct": 57.58794021606445,
+      "initial_yaw_deg": 26.973096137613727,
+      "grasp_fk_mid_xyz": [
+        0.8559471156797178,
+        -0.19317326464877677,
+        0.4243332639649501
+      ],
+      "release_xyz": [
+        0.9853106974971619,
+        0.03854952200451863,
+        0.4080618286487279
+      ],
+      "final_err_actual_center_xy": 0.26258521202156443,
+      "final_box_xyz": [
+        0.8559470553336288,
+        -0.19317313566605962,
+        0.4023922445797846
+      ],
+      "final_tilt_deg": 2.2588727439225506e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021534967,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.3956173430196941,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 68,
+      "frames": 510,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.2180894249680828,
+      "release_xy": [
+        0.9686518371846818,
+        0.03785818279219927
+      ],
+      "joint_rms_deg": [
+        0.23920663947580634,
+        3.0614612645854833,
+        5.5117698514313505,
+        3.29321694203976,
+        1.341016240357556,
+        0.8812188792176826
+      ],
+      "gripper_rms_mm": 30.483623417868134,
+      "initial_xy": [
+        0.8570709417092153,
+        -0.14053859493600634
+      ],
+      "initial_yaw_rad": 0.3203769098413609,
+      "t_c": 215,
+      "t_g": 225,
+      "t_release": 358,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 18.35624478735327,
+      "grasp_fk_mid_xyz": [
+        0.8570709417092153,
+        -0.14053859493600634,
+        0.4184743935880062
+      ],
+      "release_xyz": [
+        0.9686518371846818,
+        0.03785818279219927,
+        0.40738673307566603
+      ],
+      "final_err_actual_center_xy": 0.2180894249680828,
+      "final_box_xyz": [
+        0.857070890090912,
+        -0.1405384622760551,
+        0.4023922445797846
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021534967,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.3842796479584649,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 69,
+      "frames": 471,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.16912207015603462,
+      "release_xy": [
+        0.9841692386767986,
+        0.03310013794051672
+      ],
+      "joint_rms_deg": [
+        0.14621590067197776,
+        3.102780460216392,
+        4.8159755959142165,
+        1.908992823497083,
+        1.2304561152636058,
+        1.0105359254094088
+      ],
+      "gripper_rms_mm": 36.59445814160355,
+      "initial_xy": [
+        0.819621112724061,
+        0.04256622644158681
+      ],
+      "initial_yaw_rad": -0.06351003694418056,
+      "t_c": 181,
+      "t_g": 191,
+      "t_release": 369,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": -3.638857073621482,
+      "grasp_fk_mid_xyz": [
+        0.819621112724061,
+        0.04256622644158681,
+        0.42298637158890323
+      ],
+      "release_xyz": [
+        0.9841692386767986,
+        0.03310013794051672,
+        0.4130768133000584
+      ],
+      "final_err_actual_center_xy": 0.16912207015603462,
+      "final_box_xyz": [
+        0.8196211206198043,
+        0.04256635059723336,
+        0.40239224457978473
+      ],
+      "final_tilt_deg": 2.4148365394514667e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021523865,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.3524373209802434,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 70,
+      "frames": 726,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.1793688654369154,
+      "release_xy": [
+        1.023185681306006,
+        0.033736222041199304
+      ],
+      "joint_rms_deg": [
+        0.35025697916925186,
+        2.4730532135835523,
+        4.093924091535211,
+        3.3098883780033446,
+        1.3971782356355238,
+        2.0538872879460226
+      ],
+      "gripper_rms_mm": 35.33022937696959,
+      "initial_xy": [
+        1.008883906624733,
+        -0.1447068022903358
+      ],
+      "initial_yaw_rad": 1.4594440154150332,
+      "t_c": 267,
+      "t_g": 277,
+      "t_release": 562,
+      "hold_pct": 57.68844223022461,
+      "initial_yaw_deg": 83.61998251890726,
+      "grasp_fk_mid_xyz": [
+        1.008883906624733,
+        -0.1447068022903358,
+        0.42896698024945623
+      ],
+      "release_xyz": [
+        1.023185681306006,
+        0.033736222041199304,
+        0.4052125682970069
+      ],
+      "final_err_actual_center_xy": 0.1793688654369154,
+      "final_box_xyz": [
+        1.0088840170932558,
+        -0.14470685097736324,
+        0.4023922445797846
+      ],
+      "final_tilt_deg": 2.699869328381916e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021534967,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.542980178957805,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 71,
+      "frames": 496,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.18888490636220986,
+      "release_xy": [
+        0.9943908201220151,
+        0.03043105499353619
+      ],
+      "joint_rms_deg": [
+        0.18346883833945607,
+        3.1530697641559278,
+        3.1537088323607603,
+        1.568471136879939,
+        1.4943782917473283,
+        1.3702564173256115
+      ],
+      "gripper_rms_mm": 30.087358061098847,
+      "initial_xy": [
+        0.8690970048598905,
+        -0.11285731597426277
+      ],
+      "initial_yaw_rad": 0.2164322417436766,
+      "t_c": 161,
+      "t_g": 171,
+      "t_release": 330,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 12.400654002467826,
+      "grasp_fk_mid_xyz": [
+        0.8690970048598905,
+        -0.11285731597426277,
+        0.42497030851426626
+      ],
+      "release_xyz": [
+        0.9943908201220151,
+        0.03043105499353619,
+        0.41545224617776905
+      ],
+      "final_err_actual_center_xy": 0.18888490636220986,
+      "final_box_xyz": [
+        0.8690971117844877,
+        -0.11285729615312876,
+        0.40239224457978434
+      ],
+      "final_tilt_deg": 1.7075472925031877e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021562723,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.36902276205364615,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 72,
+      "frames": 458,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.25132343337296054,
+      "release_xy": [
+        0.9869576376575531,
+        0.030020390470255964
+      ],
+      "joint_rms_deg": [
+        0.32170444634063744,
+        2.9320962110371314,
+        2.6909297551934976,
+        4.256580371376053,
+        1.4213062678840525,
+        1.5546354209414803
+      ],
+      "gripper_rms_mm": 31.48051973072014,
+      "initial_xy": [
+        0.94663737197533,
+        -0.21431251695425685
+      ],
+      "initial_yaw_rad": 0.5143019159572209,
+      "t_c": 210,
+      "t_g": 220,
+      "t_release": 346,
+      "hold_pct": 57.18592834472656,
+      "initial_yaw_deg": 29.46732917984072,
+      "grasp_fk_mid_xyz": [
+        0.94663737197533,
+        -0.21431251695425685,
+        0.4250532187114189
+      ],
+      "release_xyz": [
+        0.9869576376575531,
+        0.030020390470255964,
+        0.4205566151595033
+      ],
+      "final_err_actual_center_xy": 0.25132343337296054,
+      "final_box_xyz": [
+        0.946637256862551,
+        -0.2143123864930502,
+        0.40239224457978395
+      ],
+      "final_tilt_deg": 2.9575586669421963e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202160158,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.3439981369301677,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 73,
+      "frames": 608,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.1470430148379939,
+      "release_xy": [
+        0.9622364767205582,
+        0.034749748531968584
+      ],
+      "joint_rms_deg": [
+        0.1925068679665966,
+        2.113442478702946,
+        1.585954427609208,
+        1.3313493654239963,
+        1.9209349159746942,
+        1.3500473370167068
+      ],
+      "gripper_rms_mm": 29.291514028564897,
+      "initial_xy": [
+        1.0007742029100402,
+        0.1800299460685973
+      ],
+      "initial_yaw_rad": -0.44204070635230064,
+      "t_c": 267,
+      "t_g": 277,
+      "t_release": 429,
+      "hold_pct": 57.18592834472656,
+      "initial_yaw_deg": -25.327066846968584,
+      "grasp_fk_mid_xyz": [
+        1.0007742029100402,
+        0.1800299460685973,
+        0.4292003578618389
+      ],
+      "release_xyz": [
+        0.9622364767205582,
+        0.034749748531968584,
+        0.4274387105110097
+      ],
+      "final_err_actual_center_xy": 0.1470430148379939,
+      "final_box_xyz": [
+        1.0007741601431064,
+        0.1800298372531269,
+        0.4023922445797845
+      ],
+      "final_tilt_deg": 2.4148365394514667e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202154607,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.44507410703226924,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 74,
+      "frames": 498,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.29152670797813757,
+      "release_xy": [
+        0.9762559022559164,
+        0.039056440982938555
+      ],
+      "joint_rms_deg": [
+        0.2783121061786009,
+        2.5266216120767884,
+        2.25845548226952,
+        2.0936551897131763,
+        2.1653993321730156,
+        2.2548748231811415
+      ],
+      "gripper_rms_mm": 33.156521702242046,
+      "initial_xy": [
+        0.8773393209130991,
+        -0.23600164861211123
+      ],
+      "initial_yaw_rad": 0.8676500034099157,
+      "t_c": 193,
+      "t_g": 203,
+      "t_release": 356,
+      "hold_pct": 57.18592834472656,
+      "initial_yaw_deg": 49.71268328989966,
+      "grasp_fk_mid_xyz": [
+        0.8773393209130991,
+        -0.23600164861211123,
+        0.4326250973602414
+      ],
+      "release_xyz": [
+        0.9762559022559164,
+        0.039056440982938555,
+        0.41510492075792504
+      ],
+      "final_err_actual_center_xy": 0.29152670797813757,
+      "final_box_xyz": [
+        0.8773392275053947,
+        -0.23600158463907575,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.37441217189189047,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 75,
+      "frames": 623,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.18721431699645733,
+      "release_xy": [
+        0.9967321961092482,
+        0.02566368511455593
+      ],
+      "joint_rms_deg": [
+        0.2190121938287762,
+        2.272365810648512,
+        2.373033376841524,
+        1.8913747671676953,
+        1.391201268450185,
+        1.2059478328473727
+      ],
+      "gripper_rms_mm": 25.555191963879796,
+      "initial_xy": [
+        0.9054493971335937,
+        -0.13428492065491693
+      ],
+      "initial_yaw_rad": 0.44131192698860655,
+      "t_c": 250,
+      "t_g": 260,
+      "t_release": 368,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 25.285310865232685,
+      "grasp_fk_mid_xyz": [
+        0.9054493971335937,
+        -0.13428492065491693,
+        0.4223812623381828
+      ],
+      "release_xyz": [
+        0.9967321961092482,
+        0.02566368511455593,
+        0.41719907424426206
+      ],
+      "final_err_actual_center_xy": 0.18721431699645733,
+      "final_box_xyz": [
+        0.9054494306696472,
+        -0.1342849916481038,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 2.9575586669421963e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.465031847008504,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 76,
+      "frames": 484,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.18702537902758046,
+      "release_xy": [
+        0.9942970012316844,
+        0.03179371519769157
+      ],
+      "joint_rms_deg": [
+        0.23594040011073628,
+        3.00904936211754,
+        3.637364659189234,
+        3.7719579860257726,
+        1.2625313537781093,
+        1.152584785052015
+      ],
+      "gripper_rms_mm": 30.445635081696583,
+      "initial_xy": [
+        0.8983866633195527,
+        -0.13038427339248243
+      ],
+      "initial_yaw_rad": 0.4537597232579422,
+      "t_c": 217,
+      "t_g": 227,
+      "t_release": 353,
+      "hold_pct": 56.98492431640625,
+      "initial_yaw_deg": 25.998517055704312,
+      "grasp_fk_mid_xyz": [
+        0.8983866633195527,
+        -0.13038427339248243,
+        0.43382434273058834
+      ],
+      "release_xyz": [
+        0.9942970012316844,
+        0.03179371519769157,
+        0.4326225280412467
+      ],
+      "final_err_actual_center_xy": 0.18702537902758046,
+      "final_box_xyz": [
+        0.8983867126641178,
+        -0.13038437340372286,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.3635478449286893,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 77,
+      "frames": 435,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.2649611905680715,
+      "release_xy": [
+        1.0081588180579453,
+        0.028315790833978203
+      ],
+      "joint_rms_deg": [
+        0.407380172885941,
+        3.7316142581337775,
+        4.150878743152647,
+        2.605419030745348,
+        1.7052340446114826,
+        2.166233851005173
+      ],
+      "gripper_rms_mm": 32.33658379636932,
+      "initial_xy": [
+        0.9820978224587569,
+        -0.23138389215632077
+      ],
+      "initial_yaw_rad": 0.9756251233664068,
+      "t_c": 169,
+      "t_g": 179,
+      "t_release": 316,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 55.89920195582538,
+      "grasp_fk_mid_xyz": [
+        0.9820978224587569,
+        -0.23138389215632077,
+        0.4273842960621176
+      ],
+      "release_xyz": [
+        1.0081588180579453,
+        0.028315790833978203,
+        0.4146112886455249
+      ],
+      "final_err_actual_center_xy": 0.2649611905680715,
+      "final_box_xyz": [
+        0.9820977353008644,
+        -0.23138383022368908,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 2.2588727439225506e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.3273616050137207,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 78,
+      "frames": 622,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.19928940588540434,
+      "release_xy": [
+        0.9879220893923434,
+        0.02570424693944859
+      ],
+      "joint_rms_deg": [
+        0.17145716937359848,
+        3.031226812199415,
+        1.7246066842506178,
+        2.375878866523545,
+        1.213608037252102,
+        0.9664061030877171
+      ],
+      "gripper_rms_mm": 34.25661895984852,
+      "initial_xy": [
+        0.8931884089731607,
+        -0.14151977478493474
+      ],
+      "initial_yaw_rad": 0.31417337305902526,
+      "t_c": 248,
+      "t_g": 258,
+      "t_release": 484,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 18.00080831167127,
+      "grasp_fk_mid_xyz": [
+        0.8931884089731607,
+        -0.14151977478493474,
+        0.4295754918724757
+      ],
+      "release_xyz": [
+        0.9879220893923434,
+        0.02570424693944859,
+        0.4315698701671976
+      ],
+      "final_err_actual_center_xy": 0.19928940588540434,
+      "final_box_xyz": [
+        0.8931884612474819,
+        -0.14151993566101165,
+        0.40239224457978395
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202160158,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.46667490899562836,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 79,
+      "frames": 690,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.29917710462620517,
+      "release_xy": [
+        0.9980674406657569,
+        0.03140961921073474
+      ],
+      "joint_rms_deg": [
+        0.26153439833726544,
+        2.5375462739877923,
+        1.5420995987522403,
+        1.2662544483846072,
+        1.3615074991677374,
+        1.0279282773408878
+      ],
+      "gripper_rms_mm": 34.66034519134193,
+      "initial_xy": [
+        0.9950327392751814,
+        -0.2656056808793967
+      ],
+      "initial_yaw_rad": 0.5582169750518231,
+      "t_c": 246,
+      "t_g": 256,
+      "t_release": 501,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 31.98347672302903,
+      "grasp_fk_mid_xyz": [
+        0.9950327392751814,
+        -0.2656056808793967,
+        0.4270675342792817
+      ],
+      "release_xyz": [
+        0.9980674406657569,
+        0.03140961921073474,
+        0.4189731195401315
+      ],
+      "final_err_actual_center_xy": 0.29917710462620517,
+      "final_box_xyz": [
+        0.9950328202252212,
+        -0.26560577091126863,
+        0.4023922445797846
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021534967,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5155526869930327,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 80,
+      "frames": 797,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.22036201443445977,
+      "release_xy": [
+        0.9772525457158937,
+        0.029258141355520493
+      ],
+      "joint_rms_deg": [
+        0.18218145061749827,
+        2.627657868732057,
+        1.6960700192040425,
+        2.2390768088660584,
+        1.1212170769820469,
+        1.1136782509748515
+      ],
+      "gripper_rms_mm": 32.41399752682423,
+      "initial_xy": [
+        0.9315123158863213,
+        -0.17936578717794005
+      ],
+      "initial_yaw_rad": 0.41628276226528893,
+      "t_c": 331,
+      "t_g": 341,
+      "t_release": 584,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 23.85124536184886,
+      "grasp_fk_mid_xyz": [
+        0.9315123158863213,
+        -0.17936578717794005,
+        0.4351877878074559
+      ],
+      "release_xyz": [
+        0.9772525457158937,
+        0.029258141355520493,
+        0.430702708960067
+      ],
+      "final_err_actual_center_xy": 0.22036201443445977,
+      "final_box_xyz": [
+        0.9315122698308791,
+        -0.17936572297057252,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 2.699869328381916e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5954120239475742,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 81,
+      "frames": 659,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.2261703594068844,
+      "release_xy": [
+        0.9877804774780883,
+        0.03335645369770908
+      ],
+      "joint_rms_deg": [
+        0.21699189085742376,
+        2.3860928512207704,
+        1.592340554367624,
+        1.2759734387921198,
+        0.7086279461169755,
+        1.0303513407755331
+      ],
+      "gripper_rms_mm": 31.545049383422818,
+      "initial_xy": [
+        0.9477260229732102,
+        -0.1889645090838927
+      ],
+      "initial_yaw_rad": 0.32750162133538474,
+      "t_c": 259,
+      "t_g": 269,
+      "t_release": 458,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 18.76446068620918,
+      "grasp_fk_mid_xyz": [
+        0.9477260229732102,
+        -0.1889645090838927,
+        0.42492991982596756
+      ],
+      "release_xyz": [
+        0.9877804774780883,
+        0.03335645369770908,
+        0.42193290911572756
+      ],
+      "final_err_actual_center_xy": 0.2261703594068844,
+      "final_box_xyz": [
+        0.9477260659830491,
+        -0.18896464388531634,
+        0.4023922445797846
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021534967,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.46688541502226144,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 82,
+      "frames": 544,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.20934692466578333,
+      "release_xy": [
+        0.9893391045590374,
+        0.03148922507395591
+      ],
+      "joint_rms_deg": [
+        0.2621543521105152,
+        2.6940553681172217,
+        2.6552909246341536,
+        1.9007870623060354,
+        1.1177800148791206,
+        1.1589587908123113
+      ],
+      "gripper_rms_mm": 33.26134311732094,
+      "initial_xy": [
+        0.9040928996936819,
+        -0.15807666919216462
+      ],
+      "initial_yaw_rad": 0.38812779438261114,
+      "t_c": 178,
+      "t_g": 188,
+      "t_release": 357,
+      "hold_pct": 57.18592834472656,
+      "initial_yaw_deg": 22.23808452984504,
+      "grasp_fk_mid_xyz": [
+        0.9040928996936819,
+        -0.15807666919216462,
+        0.4274304628893548
+      ],
+      "release_xyz": [
+        0.9893391045590374,
+        0.03148922507395591,
+        0.41192320924743814
+      ],
+      "final_err_actual_center_xy": 0.20934692466578333,
+      "final_box_xyz": [
+        0.9040928524558646,
+        -0.15807653381999506,
+        0.40239224457978456
+      ],
+      "final_tilt_deg": 2.091309789151873e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021540518,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.38630842708516866,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 83,
+      "frames": 524,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.25846728791231777,
+      "release_xy": [
+        1.0029213485851833,
+        0.03665406996708903
+      ],
+      "joint_rms_deg": [
+        0.2670569679951308,
+        2.7990515791755346,
+        3.6394187739295205,
+        2.3169523694826744,
+        1.7453631829120757,
+        0.8525512370912478
+      ],
+      "gripper_rms_mm": 33.77811029140442,
+      "initial_xy": [
+        0.887317485048603,
+        -0.20433913749680793
+      ],
+      "initial_yaw_rad": 0.7508859269856223,
+      "t_c": 195,
+      "t_g": 205,
+      "t_release": 385,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 43.02259451204465,
+      "grasp_fk_mid_xyz": [
+        0.887317485048603,
+        -0.20433913749680793,
+        0.4255607671903453
+      ],
+      "release_xyz": [
+        1.0029213485851833,
+        0.03665406996708903,
+        0.40777364880346995
+      ],
+      "final_err_actual_center_xy": 0.25846728791231777,
+      "final_box_xyz": [
+        0.8873174369308923,
+        -0.2043390797398842,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 3.078324659199975e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.37423961190506816,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 84,
+      "frames": 724,
+      "status": "ok",
+      "picked": false,
+      "placed": true,
+      "dropped": false,
+      "final_err_xy": 0.046863996505096844,
+      "release_xy": null,
+      "joint_rms_deg": [
+        0.4480408488355195,
+        3.1063613222217143,
+        1.8503009266025672,
+        1.762980849576373,
+        1.7201896952702784,
+        1.430664873415409
+      ],
+      "gripper_rms_mm": 18.224324044227707,
+      "initial_xy": [
+        0.9500545208375175,
+        0.05351398786788096
+      ],
+      "initial_yaw_rad": -0.02409531518921959,
+      "t_c": 585,
+      "t_g": 595,
+      "t_release": null,
+      "hold_pct": 31.65829086303711,
+      "initial_yaw_deg": -1.3805598663797491,
+      "grasp_fk_mid_xyz": [
+        0.9500545208375175,
+        0.05351398786788096,
+        0.5514460593787909
+      ],
+      "final_err_actual_center_xy": 0.046863996505096844,
+      "final_box_xyz": [
+        0.9461492164261199,
+        0.053566023500137845,
+        0.410301189689076
+      ],
+      "final_tilt_deg": 3.0918343117220726,
+      "final_in_inner": true,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {
+        "placed": 14,
+        "on_tray_tilted": 458
+      },
+      "max_bottom_lift_cm": 0.6260247373340244,
+      "both_contact_frames": 54,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5535133749945089,
+      "on_tray_tilted": false,
+      "tray_contact": true,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 188,
+      "reason": "成功：盒子松开，在托盘放盒区内平放满 15 帧。"
+    },
+    {
+      "episode": 85,
+      "frames": 509,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.30532872267071304,
+      "release_xy": [
+        0.9763413583535165,
+        0.029250339409927197
+      ],
+      "joint_rms_deg": [
+        0.3812950274604827,
+        3.2225400565810465,
+        2.623789551710107,
+        2.7930253911278524,
+        1.736889167271467,
+        1.4937628775491345
+      ],
+      "gripper_rms_mm": 27.333983316627673,
+      "initial_xy": [
+        0.9234397731585002,
+        -0.2648167118714061
+      ],
+      "initial_yaw_rad": 0.3370281336597629,
+      "t_c": 232,
+      "t_g": 242,
+      "t_release": 347,
+      "hold_pct": 56.98492431640625,
+      "initial_yaw_deg": 19.310289635875414,
+      "grasp_fk_mid_xyz": [
+        0.9234397731585002,
+        -0.2648167118714061,
+        0.4340664577372102
+      ],
+      "release_xyz": [
+        0.9763413583535165,
+        0.029250339409927197,
+        0.42277297298129163
+      ],
+      "final_err_actual_center_xy": 0.30532872267071304,
+      "final_box_xyz": [
+        0.9234397319417205,
+        -0.2648165942550197,
+        0.40239224457978456
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021540518,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.3639706800458953,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 86,
+      "frames": 739,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.20315860342476033,
+      "release_xy": [
+        0.9873961120529663,
+        0.03301031774352228
+      ],
+      "joint_rms_deg": [
+        0.17270576631423054,
+        2.8805369820883753,
+        1.84118259991877,
+        1.3587355792992886,
+        1.0789271973742574,
+        1.0446109466897466
+      ],
+      "gripper_rms_mm": 25.33323164583476,
+      "initial_xy": [
+        0.8268540849913756,
+        -0.08956104592869449
+      ],
+      "initial_yaw_rad": 0.439808550267597,
+      "t_c": 386,
+      "t_g": 396,
+      "t_release": 532,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 25.19917372410062,
+      "grasp_fk_mid_xyz": [
+        0.8268540849913756,
+        -0.08956104592869449,
+        0.4234695729898035
+      ],
+      "release_xyz": [
+        0.9873961120529663,
+        0.03301031774352228,
+        0.4178093844530191
+      ],
+      "final_err_actual_center_xy": 0.20315860342476033,
+      "final_box_xyz": [
+        0.8268540234201192,
+        -0.08956094588063111,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 2.561320938754782e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5319419120205566,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 87,
+      "frames": 650,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.20399177065537935,
+      "release_xy": [
+        0.992568624406628,
+        0.02842160392149202
+      ],
+      "joint_rms_deg": [
+        0.19176081048681973,
+        2.4006366991008723,
+        2.967509302087875,
+        1.862435007761447,
+        1.2616628043399576,
+        1.041827525686893
+      ],
+      "gripper_rms_mm": 29.237489973479146,
+      "initial_xy": [
+        0.9012852018131801,
+        -0.15090771345425386
+      ],
+      "initial_yaw_rad": 0.3663450266448667,
+      "t_c": 251,
+      "t_g": 261,
+      "t_release": 424,
+      "hold_pct": 58.492462158203125,
+      "initial_yaw_deg": 20.99002387235855,
+      "grasp_fk_mid_xyz": [
+        0.9012852018131801,
+        -0.15090771345425386,
+        0.4381427851307757
+      ],
+      "release_xyz": [
+        0.992568624406628,
+        0.02842160392149202,
+        0.43210743404254115
+      ],
+      "final_err_actual_center_xy": 0.20399177065537935,
+      "final_box_xyz": [
+        0.9012852695041407,
+        -0.15090779072385066,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.46640802395995706,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 88,
+      "frames": 911,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.2448088731441212,
+      "release_xy": [
+        0.9949696760432757,
+        0.02937466375433833
+      ],
+      "joint_rms_deg": [
+        0.17839130474429313,
+        2.728177465261014,
+        4.299106783443858,
+        1.4284144067351714,
+        1.069633257189102,
+        1.061004224003974
+      ],
+      "gripper_rms_mm": 30.488396231589793,
+      "initial_xy": [
+        0.9058203237420054,
+        -0.1969244133788185
+      ],
+      "initial_yaw_rad": -0.03781462640273636,
+      "t_c": 373,
+      "t_g": 383,
+      "t_release": 695,
+      "hold_pct": 57.58794021606445,
+      "initial_yaw_deg": -2.166618496740764,
+      "grasp_fk_mid_xyz": [
+        0.9058203237420054,
+        -0.1969244133788185,
+        0.41412134680129453
+      ],
+      "release_xyz": [
+        0.9949696760432757,
+        0.02937466375433833,
+        0.41709313967247585
+      ],
+      "final_err_actual_center_xy": 0.2448088731441212,
+      "final_box_xyz": [
+        0.9058203017533379,
+        -0.19692450361872396,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.6473987819626927,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 89,
+      "frames": 929,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.22742758416473463,
+      "release_xy": [
+        1.0082874572358855,
+        0.03301545563751495
+      ],
+      "joint_rms_deg": [
+        0.2576964194532084,
+        2.2674525593174537,
+        1.5825847327673521,
+        0.9975810510941788,
+        1.084908770316805,
+        0.7011584431660811
+      ],
+      "gripper_rms_mm": 30.39906536655984,
+      "initial_xy": [
+        1.0855777872648864,
+        -0.17226587149883438
+      ],
+      "initial_yaw_rad": 1.0376884193941707,
+      "t_c": 460,
+      "t_g": 470,
+      "t_release": 755,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 59.455166880887305,
+      "grasp_fk_mid_xyz": [
+        1.0855777872648864,
+        -0.17226587149883438,
+        0.42938722487712755
+      ],
+      "release_xyz": [
+        1.0082874572358855,
+        0.03301545563751495,
+        0.41628335187668125
+      ],
+      "final_err_actual_center_xy": 0.22742758416473463,
+      "final_box_xyz": [
+        1.0854890717232044,
+        -0.17220956712141178,
+        0.4023922445797834
+      ],
+      "final_tilt_deg": 2.9575586669421963e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.6580662450287491,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 90,
+      "frames": 709,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.18516306180046568,
+      "release_xy": [
+        1.0040545662026585,
+        0.033265888241930636
+      ],
+      "joint_rms_deg": [
+        0.20288898864509902,
+        2.48014162246741,
+        2.5528164180535895,
+        4.713716697584965,
+        1.1112961327990025,
+        1.13916922847368
+      ],
+      "gripper_rms_mm": 38.03445041020732,
+      "initial_xy": [
+        0.9648975588350392,
+        -0.15015254333596972
+      ],
+      "initial_yaw_rad": 0.342791353294309,
+      "t_c": 220,
+      "t_g": 230,
+      "t_release": 536,
+      "hold_pct": 57.18592834472656,
+      "initial_yaw_deg": 19.640497797341833,
+      "grasp_fk_mid_xyz": [
+        0.9648975588350392,
+        -0.15015254333596972,
+        0.4330415980068887
+      ],
+      "release_xyz": [
+        1.0040545662026585,
+        0.033265888241930636,
+        0.41400575865151795
+      ],
+      "final_err_actual_center_xy": 0.18516306180046568,
+      "final_box_xyz": [
+        0.9648976095582614,
+        -0.15015262486759837,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 1.9090959104164224e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5017838280182332,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 91,
+      "frames": 841,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.24946729014721608,
+      "release_xy": [
+        0.9987507720927534,
+        0.027355484896297497
+      ],
+      "joint_rms_deg": [
+        0.21976574849210218,
+        2.5600115851783025,
+        2.5569770189407417,
+        1.1707231133311224,
+        1.2459364001867503,
+        1.1838555941032824
+      ],
+      "gripper_rms_mm": 32.46461296505123,
+      "initial_xy": [
+        0.9559597198601238,
+        -0.21383590463675684
+      ],
+      "initial_yaw_rad": 0.2991438709465388,
+      "t_c": 300,
+      "t_g": 310,
+      "t_release": 670,
+      "hold_pct": 57.18592834472656,
+      "initial_yaw_deg": 17.139681272442843,
+      "grasp_fk_mid_xyz": [
+        0.9559597198601238,
+        -0.21383590463675684,
+        0.4240589850138006
+      ],
+      "release_xyz": [
+        0.9987507720927534,
+        0.027355484896297497,
+        0.41055063847482853
+      ],
+      "final_err_actual_center_xy": 0.24946729014721608,
+      "final_box_xyz": [
+        0.9559595991949814,
+        -0.21383590756063717,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5965720480307937,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 92,
+      "frames": 640,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.21435580400013093,
+      "release_xy": [
+        0.9872716623264772,
+        0.030668429730982404
+      ],
+      "joint_rms_deg": [
+        0.18426919286582405,
+        2.6055275702511205,
+        2.126872439736178,
+        2.6193058786429253,
+        1.3370311960492614,
+        0.9010775733479763
+      ],
+      "gripper_rms_mm": 35.17102328128377,
+      "initial_xy": [
+        0.8334100727576805,
+        -0.1144712785373863
+      ],
+      "initial_yaw_rad": 0.4038822429759712,
+      "t_c": 222,
+      "t_g": 232,
+      "t_release": 473,
+      "hold_pct": 56.98492431640625,
+      "initial_yaw_deg": 23.140747942800388,
+      "grasp_fk_mid_xyz": [
+        0.8334100727576805,
+        -0.1144712785373863,
+        0.43425177038384977
+      ],
+      "release_xyz": [
+        0.9872716623264772,
+        0.030668429730982404,
+        0.41553301542680754
+      ],
+      "final_err_actual_center_xy": 0.21435580400013093,
+      "final_box_xyz": [
+        0.8334101290140841,
+        -0.11447142503238411,
+        0.40239224457978423
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021573825,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.457396736019291,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 93,
+      "frames": 641,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.23062433412812403,
+      "release_xy": [
+        0.9826600587108478,
+        0.03405552875318278
+      ],
+      "joint_rms_deg": [
+        0.138967941387947,
+        2.9638328946324153,
+        1.7241067786793711,
+        2.477281602221153,
+        1.0409501717743097,
+        1.1232218206612747
+      ],
+      "gripper_rms_mm": 31.709150718704382,
+      "initial_xy": [
+        0.8332233720476679,
+        -0.13701906727340968
+      ],
+      "initial_yaw_rad": 0.3355140318150065,
+      "t_c": 255,
+      "t_g": 265,
+      "t_release": 451,
+      "hold_pct": 57.18592834472656,
+      "initial_yaw_deg": 19.2235379904179,
+      "grasp_fk_mid_xyz": [
+        0.8332233720476679,
+        -0.13701906727340968,
+        0.4279462024708489
+      ],
+      "release_xyz": [
+        0.9826600587108478,
+        0.03405552875318278,
+        0.40902252327788546
+      ],
+      "final_err_actual_center_xy": 0.23062433412812403,
+      "final_box_xyz": [
+        0.8332233720476679,
+        -0.13701906727340968,
+        0.4023922445828031
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775541716223636,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.46722384507302195,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 94,
+      "frames": 558,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.26637931811437526,
+      "release_xy": [
+        0.9841366468231183,
+        0.027906072546717942
+      ],
+      "joint_rms_deg": [
+        0.2805150478267821,
+        2.7786717306639206,
+        7.090800546092605,
+        1.9914205406022603,
+        1.114660886072443,
+        1.0196523330661706
+      ],
+      "gripper_rms_mm": 28.79118211048738,
+      "initial_xy": [
+        0.8694552067796502,
+        -0.20479866152696302
+      ],
+      "initial_yaw_rad": 0.5473307938677663,
+      "t_c": 199,
+      "t_g": 209,
+      "t_release": 358,
+      "hold_pct": 57.18592834472656,
+      "initial_yaw_deg": 31.35974448616785,
+      "grasp_fk_mid_xyz": [
+        0.8694552067796502,
+        -0.20479866152696302,
+        0.4335791368224188
+      ],
+      "release_xyz": [
+        0.9841366468231183,
+        0.027906072546717942,
+        0.42124494901009607
+      ],
+      "final_err_actual_center_xy": 0.26637931811437526,
+      "final_box_xyz": [
+        0.8694552550218004,
+        -0.20479874068520576,
+        0.4023922445797844
+      ],
+      "final_tilt_deg": 2.2588727439225506e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021557172,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4773490350926295,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 95,
+      "frames": 728,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.3376476599325612,
+      "release_xy": [
+        1.007975095074353,
+        0.03025477564422314
+      ],
+      "joint_rms_deg": [
+        0.2184586374715217,
+        3.1793270579837793,
+        5.781544946068881,
+        4.503000840349299,
+        1.3348721295318764,
+        0.9694973050235941
+      ],
+      "gripper_rms_mm": 36.06268458294344,
+      "initial_xy": [
+        0.7940809098214197,
+        -0.2425563831738924
+      ],
+      "initial_yaw_rad": 0.22885669267477127,
+      "t_c": 276,
+      "t_g": 286,
+      "t_release": 569,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 13.112522603586937,
+      "grasp_fk_mid_xyz": [
+        0.7940809098214197,
+        -0.2425563831738924,
+        0.42367633996489584
+      ],
+      "release_xyz": [
+        1.007975095074353,
+        0.03025477564422314,
+        0.4092115391060381
+      ],
+      "final_err_actual_center_xy": 0.3376476599325612,
+      "final_box_xyz": [
+        0.7940809264460976,
+        -0.24255645454576272,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 3.1945284701301985e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.617081581032835,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 96,
+      "frames": 704,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.2780749944541052,
+      "release_xy": [
+        0.9927525005300207,
+        0.030664640229093064
+      ],
+      "joint_rms_deg": [
+        0.2086371024300978,
+        2.8139180198269242,
+        2.7037863781641933,
+        3.151776767011184,
+        1.3824571150402205,
+        0.9314972966293705
+      ],
+      "gripper_rms_mm": 29.204956336122745,
+      "initial_xy": [
+        0.8407973293556615,
+        -0.2021046881267355
+      ],
+      "initial_yaw_rad": 0.4489726672082881,
+      "t_c": 277,
+      "t_g": 287,
+      "t_release": 466,
+      "hold_pct": 57.18592834472656,
+      "initial_yaw_deg": 25.724238947766562,
+      "grasp_fk_mid_xyz": [
+        0.8407973293556615,
+        -0.2021046881267355,
+        0.42871657198747465
+      ],
+      "release_xyz": [
+        0.9927525005300207,
+        0.030664640229093064,
+        0.4135139026624153
+      ],
+      "final_err_actual_center_xy": 0.2780749944541052,
+      "final_box_xyz": [
+        0.8407973894555286,
+        -0.20210484158649805,
+        0.40239224457978423
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021573825,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5952582949539647,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 97,
+      "frames": 667,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.17622652836625416,
+      "release_xy": [
+        1.0025495802265874,
+        0.028222094438965353
+      ],
+      "joint_rms_deg": [
+        0.22601180991894532,
+        3.0530710572874784,
+        5.813926298872265,
+        3.7972813478955594,
+        1.410833159510555,
+        1.107462913212272
+      ],
+      "gripper_rms_mm": 30.53352905710882,
+      "initial_xy": [
+        0.8803787991022729,
+        -0.10566019998646707
+      ],
+      "initial_yaw_rad": 0.26313874530192827,
+      "t_c": 265,
+      "t_g": 275,
+      "t_release": 469,
+      "hold_pct": 57.58794021606445,
+      "initial_yaw_deg": 15.076739532168409,
+      "grasp_fk_mid_xyz": [
+        0.8803787991022729,
+        -0.10566019998646707,
+        0.4236681019769988
+      ],
+      "release_xyz": [
+        1.0025495802265874,
+        0.028222094438965353,
+        0.409769271132521
+      ],
+      "final_err_actual_center_xy": 0.17622652836625416,
+      "final_box_xyz": [
+        0.8803787755815551,
+        -0.10566030371581703,
+        0.40239224457978445
+      ],
+      "final_tilt_deg": 1.2074182697257333e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.01077554202155162,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5315599660389125,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 98,
+      "frames": 618,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.2728912489037736,
+      "release_xy": [
+        0.9953445551205139,
+        0.02552143081076907
+      ],
+      "joint_rms_deg": [
+        0.2345411928495755,
+        2.7207998676399376,
+        3.369975153565924,
+        5.178140211289378,
+        1.6351221721312557,
+        1.2405898482098852
+      ],
+      "gripper_rms_mm": 31.359666369928053,
+      "initial_xy": [
+        0.8544734518893058,
+        -0.20421088159747097
+      ],
+      "initial_yaw_rad": 0.4815365183492881,
+      "t_c": 229,
+      "t_g": 239,
+      "t_release": 418,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 27.59001018283813,
+      "grasp_fk_mid_xyz": [
+        0.8544734518893058,
+        -0.20421088159747097,
+        0.4200382541356684
+      ],
+      "release_xyz": [
+        0.9953445551205139,
+        0.02552143081076907,
+        0.41210541534637346
+      ],
+      "final_err_actual_center_xy": 0.2728912489037736,
+      "final_box_xyz": [
+        0.8544735094232521,
+        -0.2042110295126042,
+        0.40239224457978423
+      ],
+      "final_tilt_deg": 0.0,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021573825,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.4376382810296491,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 99,
+      "frames": 795,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.29647274888531466,
+      "release_xy": [
+        0.983939554648944,
+        0.02597412709826618
+      ],
+      "joint_rms_deg": [
+        0.19786830117129056,
+        2.5457707190394094,
+        5.278139141898475,
+        2.084825099036321,
+        1.2699580360549305,
+        0.9888507476040861
+      ],
+      "gripper_rms_mm": 36.667202352671964,
+      "initial_xy": [
+        0.8312195012076826,
+        -0.2178144905340243
+      ],
+      "initial_yaw_rad": 0.5602756259858013,
+      "t_c": 256,
+      "t_g": 266,
+      "t_release": 580,
+      "hold_pct": 57.28643035888672,
+      "initial_yaw_deg": 32.10142873303665,
+      "grasp_fk_mid_xyz": [
+        0.8312195012076826,
+        -0.2178144905340243,
+        0.4418004409606205
+      ],
+      "release_xyz": [
+        0.983939554648944,
+        0.02597412709826618,
+        0.418467061027186
+      ],
+      "final_err_actual_center_xy": 0.29647274888531466,
+      "final_box_xyz": [
+        0.8312194479634921,
+        -0.2178143823634178,
+        0.4023922445797846
+      ],
+      "final_tilt_deg": 2.831646840510158e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021534967,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5571536899078637,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    },
+    {
+      "episode": 100,
+      "frames": 847,
+      "status": "ok",
+      "picked": false,
+      "placed": false,
+      "dropped": false,
+      "final_err_xy": 0.31986709196358065,
+      "release_xy": [
+        1.0076138887346109,
+        0.029745659879450582
+      ],
+      "joint_rms_deg": [
+        0.19809731516653412,
+        2.5958760577514766,
+        1.6339206972793119,
+        1.1564360797419737,
+        1.4756662556321274,
+        1.3816384803910664
+      ],
+      "gripper_rms_mm": 36.95459951793787,
+      "initial_xy": [
+        0.8353459637890355,
+        -0.24731799342159988
+      ],
+      "initial_yaw_rad": 0.39916823120407563,
+      "t_c": 324,
+      "t_g": 334,
+      "t_release": 679,
+      "hold_pct": 56.98492431640625,
+      "initial_yaw_deg": 22.870654963695785,
+      "grasp_fk_mid_xyz": [
+        0.8353459637890355,
+        -0.24731799342159988,
+        0.4366641583502106
+      ],
+      "release_xyz": [
+        1.0076138887346109,
+        0.029745659879450582,
+        0.4110630276128133
+      ],
+      "final_err_actual_center_xy": 0.31986709196358065,
+      "final_box_xyz": [
+        0.8353460206031171,
+        -0.24731811749980973,
+        0.4023922445797847
+      ],
+      "final_tilt_deg": 3.1945284701301985e-06,
+      "final_in_inner": false,
+      "final_flat": true,
+      "final_any_finger_contact": false,
+      "first": {},
+      "max_bottom_lift_cm": -0.010775542021512763,
+      "both_contact_frames": 0,
+      "physics_dt": 0.001,
+      "substeps": 33,
+      "elapsed_s": 0.5982151590287685,
+      "on_tray_tilted": false,
+      "tray_contact": false,
+      "tray_floor_height_ok": true,
+      "tray_placement_frames": 0,
+      "reason": "没满足双指接触且底面抬高 3 厘米：未成功夹起。"
+    }
+  ],
+  "summary": {
+    "total": 101,
+    "simulated": 100,
+    "counts": {
+      "picked": 0,
+      "placed": 5,
+      "dropped": 0,
+      "on_tray_tilted": 3
+    },
+    "no_grasp": 1,
+    "errors": 0,
+    "rms_episode_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "goal": {
+      "inner_xy": [
+        0.924,
+        1.0530000000000002,
+        -0.010000000000000113,
+        0.07699999999999999
+      ],
+      "actual_center_xy": [
+        0.9885000000000002,
+        0.03349999999999994
+      ],
+      "reference_center_xy": [
+        0.9885000000000002,
+        0.03349999999999994
+      ],
+      "floor_z": 0.384
+    },
+    "joint_rms_median_deg": [
+      0.24209803974575217,
+      2.7888616549197276,
+      3.1498079818432796,
+      1.8960809147368654,
+      1.4153271230461837,
+      1.188448389569857
+    ],
+    "joint_rms_max_deg": [
+      0.9148752484276735,
+      4.786827354336001,
+      11.056249325918667,
+      6.96479766629279,
+      2.341628043909414,
+      2.7347020865336362
+    ],
+    "gripper_rms_median_mm": 32.289806757230295,
+    "gripper_rms_max_mm": 41.612913681138096,
+    "release": {
+      "n": 97,
+      "mean_xy": [
+        0.9930218861232002,
+        0.031653234794744835
+      ],
+      "std_xy": [
+        0.01253010019552903,
+        0.0031733073478002172
+      ],
+      "min_xy": [
+        0.9430583063486049,
+        0.023220768601657723
+      ],
+      "max_xy": [
+        1.023185681306006,
+        0.039056440982938555
+      ],
+      "offset_reference_cm": [
+        0.4521886123200036,
+        -0.18467652052551048
+      ],
+      "offset_actual_cm": [
+        0.4521886123200036,
+        -0.18467652052551048
+      ],
+      "distance_reference_cm": 0.48844647439130917,
+      "distance_actual_cm": 0.48844647439130917
+    }
+  },
+  "goal": "tray"
+}
