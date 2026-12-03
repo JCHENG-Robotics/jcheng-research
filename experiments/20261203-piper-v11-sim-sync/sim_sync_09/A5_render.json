@@ -1,0 +1,39 @@
+{
+  "renderer": "NVIDIA GeForce RTX 5090/PCIe/SSE2",
+  "identical_default_qpos": true,
+  "wrist_camera_optical_axis_change_deg": 14.99997608818975,
+  "wrist_camera_displacement_mm": [
+    -25.922144075124052,
+    0.5590809524191955,
+    -7.531923727517875
+  ],
+  "wrist_camera_displacement_norm_mm": 26.999999999999886,
+  "pixel_absolute_rgb_mean_0to255": 80.49649739583333,
+  "images": {
+    "01_top_new.png": {
+      "width": 960,
+      "height": 720,
+      "sha256": "7976f651b27a95469cb727c2918d88e9a5d8920634a3f26d3a5f0227cab88c76"
+    },
+    "02_right_wrist_default.png": {
+      "width": 960,
+      "height": 720,
+      "sha256": "3aa46c903332d6f549a7aa20d53fe46ba63e79878b2e4cc858e6ba6389569d3f"
+    },
+    "03_gripper_v11_closeup.png": {
+      "width": 960,
+      "height": 720,
+      "sha256": "9893ccac925d46c44f0227800686fbd0e8e8b7575daeda2e2849cee9671fbfb7"
+    },
+    "04_tray_box_closeup.png": {
+      "width": 960,
+      "height": 720,
+      "sha256": "c5209eea242badce6203e60a66291e32f139ecc8bf531cd478debeab85a3798f"
+    },
+    "05_wrist_old_vs_new.png": {
+      "width": 1920,
+      "height": 758,
+      "sha256": "6d0e111338e8662437317a3a2fb9ec388732409c2ed14b6fcc35ed44e5868271"
+    }
+  }
+}

@@ -30,6 +30,10 @@ gripper control strategies, adapting learned policies to the 5-DoF platform.
 | [smolvla-tensorrt.md](smolvla-tensorrt.md) | SmolVLA `lerobot/smolvla_base` + TensorRT 11.4.1 / lerobot 0.7.1 / transformers 5.22.2 (source record) | 2026-11-29 | — |
 | [manifold-ai-worldscape.md](manifold-ai-worldscape.md) | Manifold AI / WorldScape Policy 2.0, ManipEvent-5M, WorldArena/WorldScore/RoboDojo | 2026-11-30 | — |
 | [xiaomi-robotics-u1.md](xiaomi-robotics-u1.md) | Xiaomi-Robotics-U1 / U1-ScanAR (arXiv:2612.01730v1, repo @ `47cac37f`) | 2026-12-02 | — |
+| [piper-x-sim-sync-v11.md](piper-x-sim-sync-v11.md) | 5090 owner working tree: Piper X v1.1 finger / wrist-camera / tray sync (`wyt/piper_kit/runs/sim_sync_09`) | 2026-12-03 | — |
+| [piper-x-rlt.md](piper-x-rlt.md) | 5090 owner working tree: π₀.₅ + RL-token stage 1 (`~/rjx/rlt_piper_x`, no git history) | 2026-12-03 | — |
+| [piper-v11-replay.md](piper-v11-replay.md) | 5090 owner working tree: 1124-100 replay root cause (action–state gap) and the 64/101 baseline | 2026-12-03 | — |
+| [piper-v11-sim-sync.md](piper-v11-sim-sync.md) | 5090 owner working tree: v1.1 sim-sync evidence (finger/camera/tray + B12 placement) | 2026-12-03 | — |
 
 Cross-theme records used by this theme:
 [SAM 3](../perception/sam3.md) (perception),

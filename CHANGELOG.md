@@ -9,6 +9,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Source record `references/manipulation/piper-x-sim-sync-v11.md`: the 5090
+  working tree's Piper X geometric sync (v1.1 printed fingers, rubber pad, two flat
+  contact boxes per finger, wrist cameras moved 27.0 mm / rotated ~15°, black tray),
+  read from the `sim_sync_09` audit. It fixes the attribution that file mtimes alone
+  left open and records the unresolved part: the real 1124-100 corpus shows a
+  57.0 mm median grasp opening while the new simulation puts the pads 81.26 mm
+  apart, and no 1124-100 episode is picked up in replay (0/101 versus 42/50 on the
+  old data and scene). Also states the two geometry groups that must not be mixed
+  in training or A/B comparison.
+
+### Changed
+
+- Provenance wording in the 5090/3090 records: the working trees are the owner's
+  own work, not a colleague's, so the records no longer frame them as third-party
+  material (no licence question, and the open questions are answerable directly).
+
+- Draft report `reports/20261203-ercs-k27-event-stream.md` and source record
+  `references/system/ercs-k27-event-stream.md` (3090 colleague tree: K27 control
+  service owns lease/safety/admission/execution/Episode truth; Dataset-ON/OFF
+  share one canonical event semantics; event read+ACK bound to episode identity
+  and consumer token; an unacked episode blocks the next; buffer-full fails
+  closed; native contract 7 / wire 31 / ROS2 contract 9; self-reported state is
+  PREQUAL/TARGET_REQUIRED with hardware, cameras and cross-machine unverified,
+  and the producer has no persistent spool). Recommends absorbing four recording
+  semantics into jcheng-learning and no code; the MVE in §11 is designed, not run.
+
+- Two absorbed source records from the 5090 colleague tree (read-only audit,
+  nothing executed): `references/manipulation/piper-x-rlt.md` (π₀.₅ + RL-token
+  stage 1; the vision-tower key mismatch that silently left the policy blind,
+  the teacher-forcing shortcut that let the decoder bypass the bottleneck, the
+  per-sample `prev_dropout` deviation, v1–v6 author-reported metrics, the
+  left/right label inversion, and the frozen 5-item stage-1 → stage-2 contract)
+  and `references/system/piper-x-thor-deploy.md` (Jetson Thor FP16 π₀.₅/FlashRT
+  notes: the `_enc_x` prefix probe at 0.042 ms, the fixed-mode 828-valid-rows vs
+  padded-968-rows mask trap, and the line-verified dual-PiPER 14-key driver
+  interface). Extends `references/manipulation/piper-x-assets.md` §4.4 with the
+  locally modified gripper finger meshes (104 KB → 328 KB, `.stock` originals
+  byte-identical to upstream, an unreferenced `gripper_pad_v11.stl`) and the
+  resulting data-provenance risk. All author metrics are graded B (recorded,
+  not reproduced); no weights, caches or vendor assets were copied.
+
 - Draft investigation report
   `reports/20261202-time-quality-and-clock-domains.md` (R5): the ecosystem has
   capture and receipt stamps but no propagated timestamp quality/uncertainty,
