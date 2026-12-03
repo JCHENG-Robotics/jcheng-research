@@ -68,15 +68,15 @@ canonical `~/wyt/piper_kit/tools/replay_kit.py`（已备份 `.bak-arm-source-202
   `action_state_pad_mm_at_tg`；
 - 并回 `--bench-dz` 与 `pad_z_at_tg_mm`/`pads_above_box_top_mm`/`min_pad_box_dist_mm`
   等诊断；报告标题按数据集名生成。
-- 仓库没有 remote，改动只做本地提交；可复现的 diff 见本目录
-  `piper-v11-replay-20261203/replay_arm_source_gap.patch`。
+- 仓库没有 remote，改动只做本地提交；可复现的 diff 见
+  [`experiments/20261203-piper-v11-replay/replay_arm_source_gap.patch`](../../experiments/20261203-piper-v11-replay/replay_arm_source_gap.patch)。
 
 ## 5. 复现与边界
 
 - 数据：`1124-100` 101 局 / 63,241 帧 / 30 Hz；`1123-50` 50 局 / 45,363 帧。
 - 环境：MuJoCo 3.17.0，`~/wyt/envs/lr_mj317/bin/python`；回放用
   `tools/replay_kit.py --goal tray --arm-source state`。
-- 101 局逐局结果：`piper-v11-replay-20261203/full1124_state_summary.md`（节选）；
+- 101 局逐局结果：[`full1124_state_summary.md`](../../experiments/20261203-piper-v11-replay/full1124_state_summary.md)（节选）；
   完整 `results.json` 在 5090 `runs/full1124_state/` 与项目工作区
   `phase1-piperx-absorb/verify-a1/joint_zero_check/full1124_state/`。
 - 未决：`ums-piper` 上 1124 的精确录制参数（`speed_pct`/`mode_ctrl_every_n`/`slew_limit`/
