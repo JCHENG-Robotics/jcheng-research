@@ -1,0 +1,164 @@
+--- /home/ums-5090/wyt/piper_kit/tools/replay_kit.py.bak-arm-source-20261203	2026-11-25 09:48:32.113643170 +0800
++++ /home/ums-5090/wyt/piper_kit/tools/replay_kit.py	2026-12-03 18:52:53.869897515 +0800
+@@ -24,7 +24,7 @@
+ import numpy as np
+ import pandas as pd
+ from kit_goal import TrayPlacement, scene_for_goal, tray_geometry
+-from envs.grasp_env import GraspEnv, state_to_ctrl
++from envs.grasp_env import GraspEnv, state_to_ctrl, LIMITS_DEG
+ 
+ TABLE_Z = 0.380
+ 
+@@ -188,11 +188,24 @@
+     return "最终放置条件未全部满足。"
+ 
+ 
+-def replay_episode(env, eid, actions, states, frames, out=None, goal_mode="frame"):
++def apply_bench_dz(env, dz):
++    """Shift the bench as one group: table, tray and the box spawn height."""
++    if not dz:
++        return
++    global TABLE_Z
++    TABLE_Z = TABLE_Z + dz
++    for name in ("table", "tray"):
++        body = env.m.body(name)
++        env.m.body_pos[body.id][2] += dz
++    mj.mj_forward(env.m, env.d)
++
++
++def replay_episode(env, eid, actions, states, frames, out=None, goal_mode="frame",
++                   arm_source="state", gap_warn_deg=2.0, gap_strict=False):
+     started = time.monotonic()
+     r = dict(episode=eid, frames=len(actions), status="ok", picked=False, placed=False, dropped=False,
+              final_err_xy=None, release_xy=None, joint_rms_deg=None, gripper_rms_mm=None,
+-             initial_xy=None, initial_yaw_rad=None)
++             initial_xy=None, initial_yaw_rad=None, arm_source=arm_source)
+     if actions.shape != states.shape or actions.ndim != 2 or actions.shape[1] != 14:
+         raise ValueError(f"Invalid action/state shapes {actions.shape}, {states.shape}")
+     if not np.isfinite(actions).all() or not np.isfinite(states).all():
+@@ -210,6 +223,22 @@
+     # Local y is the 8.2 cm short side; local x is perpendicular to closing.
+     r.update(initial_xy=mid[:2].tolist(), initial_yaw_rad=yaw,
+              initial_yaw_deg=float(np.degrees(yaw)), grasp_fk_mid_xyz=mid.tolist())
++    tg = r["t_g"]
++    span = np.asarray([hi - lo for lo, hi in LIMITS_DEG], dtype=float)
++    gap_deg = (actions[tg, :6] - states[tg, :6]) / 200.0 * span
++    max_gap = float(np.abs(gap_deg).max()) if gap_deg.size else 0.0
++    pad_action = fk(m, kd, actions[tg], groups)[0]
++    r.update(action_state_gap_deg_at_tg=gap_deg.tolist(),
++             action_state_gap_max_deg_at_tg=max_gap,
++             action_state_pad_mm_at_tg=float((pad_action[2] - mid[2]) * 1000))
++    if max_gap > gap_warn_deg:
++        warning = (f"action-state gap {max_gap:.2f} deg > {gap_warn_deg:.2f} deg at t_g; "
++                   f"use --arm-source state")
++        r["action_state_gap_warning"] = warning
++        print(f"WARNING ep{eid}: {warning}", flush=True)
++        if gap_strict:
++            r["status"] = "gap_rejected"; r["reason"] = warning
++            return r
+     if r["t_release"] is not None:
+         release, _ = fk(m, kd, states[r["t_release"]], groups)
+         r["release_xy"] = release[:2].tolist()
+@@ -220,18 +249,32 @@
+     qadr = [joint_adr(m, f"joint{j}_R") for j in range(1,7)]
+     gadr = joint_adr(m, "gripper_R"); objadr = joint_adr(m, "target_free")
+     bid = m.body("target").id; gid = m.geom("target_geom").id
+-    first = {}; goal = goal_geometry(m, goal_mode); xmin,xmax,ymin,ymax = goal["inner_xy"]
++    first = {}; goal = goal_geometry(m, goal_mode); pad_dists = []; xmin,xmax,ymin,ymax = goal["inner_xy"]
+     tray = TrayPlacement(m, goal) if goal_mode == "tray" else None
+     tray_row = {}
+     reference_goal = np.asarray(goal["actual_center_xy"], dtype=float)
+-    for t, action in enumerate(actions):
+-        env.step(action)  # inherited frozen control, clipping and all 33 physics steps
++    for t, (action, state) in enumerate(zip(actions, states)):
++        cmd = action if arm_source == "action" else np.r_[state[:6], action[6], state[7:13], action[13]]
++        env.step(cmd)  # inherited frozen control, clipping and all 33 physics steps
+         # Refresh derived poses/contacts so stored qpos and measured state coincide.
+         mj.mj_forward(m, d)
+         if not np.isfinite(d.qpos).all(): raise RuntimeError(f"Nonfinite qpos at frame {t}")
+         p = d.xpos[bid].copy(); R = d.xmat[bid].reshape(3,3)
+         bottom = float(p[2]-np.abs(R[2]) @ m.geom_size[gid])
+         touch = contact_flags(m,d,groups)
++        if t == r['t_g']:
++            _act = [g for g in range(m.ngeom) if m.geom_group[g] == 3
++                    and m.body(m.geom_bodyid[g]).name.endswith('_R')]
++            _mid_z = float(np.mean([d.geom_xpos[g][2] for g in _act])) * 1000
++            _gz = m.geom('target_geom').id
++            r['pad_z_at_tg_mm'] = _mid_z
++            r['box_centre_z_mm'] = float(d.xpos[bid][2]) * 1000
++            r['box_half_h_mm'] = float(m.geom_size[_gz][2]) * 1000
++            r['pads_above_box_top_mm'] = _mid_z - (float(d.xpos[bid][2]) + float(m.geom_size[_gz][2])) * 1000
++        _pads = [g for g in range(m.ngeom) if m.geom_group[g] == 3]
++        _dist = min(float(mj.mj_geomDistance(m, d, g, gid, 1.0, None)) for g in _pads)
++        if t >= (r["t_c"] or 0):
++            pad_dists.append((t, _dist))
+         if tray is not None:
+             tray_row = tray.update(
+                 m, d, inside=bool(xmin <= p[0] <= xmax and ymin <= p[1] <= ymax),
+@@ -261,6 +304,12 @@
+              final_any_finger_contact=bool(any(touch)), first=first,
+              max_bottom_lift_cm=float((np.max(bottoms)-TABLE_Z)*100),
+              both_contact_frames=int(np.all(contacts,axis=1).sum()),
++             min_pad_box_dist_mm=(min(pad_dists, key=lambda kv: kv[1])[1]*1000 if pad_dists else None),
++             min_pad_box_frame=(min(pad_dists, key=lambda kv: kv[1])[0] if pad_dists else None),
++             pad_dist_first_mm=(pad_dists[0][1]*1000 if pad_dists else None),
++             pad_dist_last_mm=(pad_dists[-1][1]*1000 if pad_dists else None),
++             grasp_window_frames=len(pad_dists),
++             box_init_z_mm=float(d.xpos[bid][2]*1000),
+              physics_dt=float(m.opt.timestep), substeps=env.n_sub,
+              elapsed_s=time.monotonic()-started)
+     r.update(tray_row)
+@@ -303,7 +352,7 @@
+     out=allowed_output(out); records=payload["results"]; a=payload["summary"]
+     (out/"results.json").write_text(json.dumps(payload,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
+     counts=a["counts"]; n=a["total"]
+-    lines=["# 1123-50 真机示范仿真回放核对", "",f"共登记 {n} 条；实际回放 {a['simulated']} 条；找不到夹持段 {a['no_grasp']} 条；报错 {a['errors']} 条。",
++    lines=[f"# {Path(payload['data']).name} 真机示范仿真回放核对", "",f"共登记 {n} 条；实际回放 {a['simulated']} 条；找不到夹持段 {a['no_grasp']} 条；报错 {a['errors']} 条。",
+         f"夹起 picked：{counts['picked']}/{n}（{counts['picked']/n:.1%}）；最终放好 placed：{counts['placed']}/{n}（{counts['placed']/n:.1%}）；掉出桌面 dropped：{counts['dropped']} 条。",
+         "这些是独立判定，不是四个互斥类别；no_grasp 没有猜位置，也没有伪造轨迹。", "",
+         "## 机械臂跟随得怎样", "", "RMS 可以理解为整段动作的典型偏差；先逐条算，再报告这些数的中位数和最大值。", "", "| 关节 | 中位数（度） | 最大值（度） |", "|---|---:|---:|"]
+@@ -326,7 +375,7 @@
+     lines += [f"ep{r['episode']:02d}：hold_pct={r['hold_pct']:.2f}%，t_c={r['t_c']}，t_g={r['t_g']}，松手帧={r['t_release']}；{r['reason']}" for r in unusual] or ["无。"]
+     lines += ["", "## 每条失败原因", ""]
+     lines += [f"- ep{r['episode']:02d}：{r['reason']}" for r in records if not r.get("placed")]
+-    lines += ["", "## 口径与边界", "", "- 原样调用 GraspEnv.step(action14)，只省掉不参与物理的相机观察；未改场景、控制器、摩擦或碰撞参数。",
++    lines += ["", "## 口径与边界", "", f"- 手臂指令源={payload.get('arm_source','state')}（state=实测位姿，action=下发目标）；夹爪始终用 action。只省掉不参与物理的相机观察；未改场景、控制器、摩擦或碰撞参数。",
+         "- 夹持起点：action[6]<20 且 state[6]>30；稳定帧=t_c+10；松手帧是后续 action[6] 首次回到 >=20 的帧。hold_pct 取这段内满足夹持条件的实际开度中位数。",
+         "- picked：某帧双指均接触盒子且盒子最低点比桌面高 >3 cm。placed：末帧两指均不接触、中心在实际内沿且 z 轴倾角 <15 度。此标准只要求中心在框内，不要求整盒完全在框内。",
+         "- dropped：任一帧盒子中心 z<0.30 m；失败原因是按轨迹条件给出的现象，不等于已证实根因。",
+@@ -364,6 +413,14 @@
+     ap.add_argument("--out",required=True)
+     ap.add_argument("--videos",type=int,default=0)
+     ap.add_argument("--goal",choices=("frame","tray"),default="frame")
++    ap.add_argument("--arm-source",choices=("state","action"),default="state",
++                    help="arm joint command source; gripper always uses action")
++    ap.add_argument("--gap-warn-deg",type=float,default=2.0,
++                    help="warn/reject when |action-state| at t_g exceeds this many degrees")
++    ap.add_argument("--gap-strict",action="store_true",
++                    help="reject episodes whose action-state gap exceeds --gap-warn-deg")
++    ap.add_argument("--bench-dz",type=float,default=0.0,
++                    help="raise table, tray and spawn height together (m)")
+     args=ap.parse_args(); runtime_check()
+     if args.videos < 0 or args.videos > 2: ap.error("--videos must be 0, 1, or 2")
+     out=allowed_output(args.out); os.chdir(out)
+@@ -377,14 +434,18 @@
+     source_hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in source_paths}
+     payload=dict(data=str(Path(args.data).expanduser().resolve()),fps=30,python=sys.executable,
+         mujoco=mj.__version__,expected_episodes=expected,source_hashes=source_hashes,
+-        results=records,summary={})
++        arm_source=args.arm_source,gap_warn_deg=args.gap_warn_deg,gap_strict=args.gap_strict,
++        bench_dz=args.bench_dz,results=records,summary={})
+     if args.goal == "tray":
+         payload["goal"] = "tray"
+     try:
++        apply_bench_dz(env, args.bench_dz)
+         for eid in expected:
+             try:
+                 if eid not in episodes: raise ValueError("Episode missing from parquet")
+-                r=replay_episode(env,eid,*episodes[eid],out=out,goal_mode=args.goal)
++                r=replay_episode(env,eid,*episodes[eid],out=out,goal_mode=args.goal,
++                                 arm_source=args.arm_source,gap_warn_deg=args.gap_warn_deg,
++                                 gap_strict=args.gap_strict)
+             except Exception as exc:
+                 r=dict(episode=eid,status="error",picked=False,placed=False,dropped=False,
+                        error=f"{type(exc).__name__}: {exc}",traceback=traceback.format_exc())

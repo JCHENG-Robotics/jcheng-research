@@ -1,0 +1,533 @@
+{
+  "method": "Visible bounding rectangle centers, 640x480. Real top box uses color contour center; real tray/wrist approximate by hand. Truncated boxes remain explicitly clipped in these observations.",
+  "summary": {
+    "top_tray": {
+      "n": 6,
+      "median_px": 34.76439220877471,
+      "min_px": 33.63406011768428,
+      "max_px": 40.00312487793922
+    },
+    "top_box": {
+      "n": 6,
+      "median_px": 35.29835615558821,
+      "min_px": 34.75069499726508,
+      "max_px": 37.758469516998346
+    },
+    "right_wrist_tray": {
+      "n": 2,
+      "median_px": 51.03548274942031,
+      "min_px": 44.070965498840614,
+      "max_px": 58.0
+    },
+    "right_wrist_box": {
+      "n": 5,
+      "median_px": 19.90602923739438,
+      "min_px": 5.70087712549569,
+      "max_px": 93.13565375300696
+    }
+  },
+  "rows": [
+    {
+      "episode": 0,
+      "camera": "top",
+      "object": "tray",
+      "real_box": [
+        471,
+        271,
+        532,
+        312
+      ],
+      "real_center": [
+        501.5,
+        291.5
+      ],
+      "sim_box": [
+        431,
+        286,
+        496,
+        322
+      ],
+      "sim_center": [
+        463.5,
+        304.0
+      ],
+      "dx": -38.0,
+      "dy": 12.5,
+      "distance_px": 40.00312487793922
+    },
+    {
+      "episode": 0,
+      "camera": "top",
+      "object": "box",
+      "real_box": null,
+      "real_center": [
+        448.4755859375,
+        353.7195129394531
+      ],
+      "sim_box": [
+        394,
+        355,
+        461,
+        408
+      ],
+      "sim_center": [
+        427.5,
+        381.5
+      ],
+      "dx": -20.9755859375,
+      "dy": 27.780487060546875,
+      "distance_px": 34.80992195829603
+    },
+    {
+      "episode": 0,
+      "camera": "right_wrist",
+      "object": "box",
+      "real_box": [
+        0,
+        299,
+        189,
+        479
+      ],
+      "real_center": [
+        94.5,
+        389.0
+      ],
+      "sim_box": [
+        0,
+        307,
+        150,
+        479
+      ],
+      "sim_center": [
+        75.0,
+        393.0
+      ],
+      "dx": -19.5,
+      "dy": 4.0,
+      "distance_px": 19.90602923739438
+    },
+    {
+      "episode": 18,
+      "camera": "top",
+      "object": "tray",
+      "real_box": [
+        468,
+        270,
+        530,
+        312
+      ],
+      "real_center": [
+        499.0,
+        291.0
+      ],
+      "sim_box": [
+        431,
+        286,
+        496,
+        322
+      ],
+      "sim_center": [
+        463.5,
+        304.0
+      ],
+      "dx": -35.5,
+      "dy": 13.0,
+      "distance_px": 37.80542289143186
+    },
+    {
+      "episode": 18,
+      "camera": "top",
+      "object": "box",
+      "real_box": null,
+      "real_center": [
+        488.1011962890625,
+        229.6186981201172
+      ],
+      "sim_box": [
+        437,
+        240,
+        497,
+        277
+      ],
+      "sim_center": [
+        467.0,
+        258.5
+      ],
+      "dx": -21.1011962890625,
+      "dy": 28.881301879882812,
+      "distance_px": 35.76856277664043
+    },
+    {
+      "episode": 18,
+      "camera": "right_wrist",
+      "object": "tray",
+      "real_box": [
+        163,
+        181,
+        383,
+        431
+      ],
+      "real_center": [
+        273.0,
+        306.0
+      ],
+      "sim_box": [
+        117,
+        167,
+        341,
+        440
+      ],
+      "sim_center": [
+        229.0,
+        303.5
+      ],
+      "dx": -44.0,
+      "dy": -2.5,
+      "distance_px": 44.070965498840614
+    },
+    {
+      "episode": 18,
+      "camera": "right_wrist",
+      "object": "box",
+      "real_box": [
+        455,
+        116,
+        639,
+        373
+      ],
+      "real_center": [
+        547.0,
+        244.5
+      ],
+      "sim_box": [
+        394,
+        186,
+        639,
+        479
+      ],
+      "sim_center": [
+        516.5,
+        332.5
+      ],
+      "dx": -30.5,
+      "dy": 88.0,
+      "distance_px": 93.13565375300696
+    },
+    {
+      "episode": 36,
+      "camera": "top",
+      "object": "tray",
+      "real_box": [
+        461,
+        265,
+        524,
+        302
+      ],
+      "real_center": [
+        492.5,
+        283.5
+      ],
+      "sim_box": [
+        431,
+        286,
+        496,
+        322
+      ],
+      "sim_center": [
+        463.5,
+        304.0
+      ],
+      "dx": -29.0,
+      "dy": 20.5,
+      "distance_px": 35.51408171415952
+    },
+    {
+      "episode": 36,
+      "camera": "top",
+      "object": "box",
+      "real_box": null,
+      "real_center": [
+        499.1585998535156,
+        393.5732116699219
+      ],
+      "sim_box": [
+        435,
+        381,
+        518,
+        462
+      ],
+      "sim_center": [
+        476.5,
+        421.5
+      ],
+      "dx": -22.658599853515625,
+      "dy": 27.926788330078125,
+      "distance_px": 35.96272589438579
+    },
+    {
+      "episode": 36,
+      "camera": "right_wrist",
+      "object": "box",
+      "real_box": [
+        0,
+        320,
+        46,
+        479
+      ],
+      "real_center": [
+        23.0,
+        399.5
+      ],
+      "sim_box": [
+        0,
+        315,
+        25,
+        479
+      ],
+      "sim_center": [
+        12.5,
+        397.0
+      ],
+      "dx": -10.5,
+      "dy": -2.5,
+      "distance_px": 10.793516572461451
+    },
+    {
+      "episode": 60,
+      "camera": "top",
+      "object": "tray",
+      "real_box": [
+        455,
+        260,
+        517,
+        298
+      ],
+      "real_center": [
+        486.0,
+        279.0
+      ],
+      "sim_box": [
+        431,
+        286,
+        496,
+        322
+      ],
+      "sim_center": [
+        463.5,
+        304.0
+      ],
+      "dx": -22.5,
+      "dy": 25.0,
+      "distance_px": 33.63406011768428
+    },
+    {
+      "episode": 60,
+      "camera": "top",
+      "object": "box",
+      "real_box": null,
+      "real_center": [
+        475.8047790527344,
+        353.2984619140625
+      ],
+      "sim_box": [
+        416,
+        351,
+        495,
+        412
+      ],
+      "sim_center": [
+        455.5,
+        381.5
+      ],
+      "dx": -20.304779052734375,
+      "dy": 28.2015380859375,
+      "distance_px": 34.75069499726508
+    },
+    {
+      "episode": 60,
+      "camera": "right_wrist",
+      "object": "tray",
+      "real_box": [
+        214,
+        254,
+        382,
+        479
+      ],
+      "real_center": [
+        298.0,
+        366.5
+      ],
+      "sim_box": [
+        141,
+        254,
+        339,
+        479
+      ],
+      "sim_center": [
+        240.0,
+        366.5
+      ],
+      "dx": -58.0,
+      "dy": 0.0,
+      "distance_px": 58.0
+    },
+    {
+      "episode": 60,
+      "camera": "right_wrist",
+      "object": "box",
+      "real_box": [
+        0,
+        126,
+        66,
+        359
+      ],
+      "real_center": [
+        33.0,
+        242.5
+      ],
+      "sim_box": [
+        0,
+        119,
+        42,
+        333
+      ],
+      "sim_center": [
+        21.0,
+        226.0
+      ],
+      "dx": -12.0,
+      "dy": -16.5,
+      "distance_px": 20.402205763103165
+    },
+    {
+      "episode": 89,
+      "camera": "top",
+      "object": "tray",
+      "real_box": [
+        448,
+        253,
+        507,
+        293
+      ],
+      "real_center": [
+        477.5,
+        273.0
+      ],
+      "sim_box": [
+        431,
+        286,
+        496,
+        322
+      ],
+      "sim_center": [
+        463.5,
+        304.0
+      ],
+      "dx": -14.0,
+      "dy": 31.0,
+      "distance_px": 34.0147027033899
+    },
+    {
+      "episode": 89,
+      "camera": "top",
+      "object": "box",
+      "real_box": null,
+      "real_center": [
+        543.300048828125,
+        354.1000061035156
+      ],
+      "sim_box": [
+        486,
+        343,
+        552,
+        423
+      ],
+      "sim_center": [
+        519.0,
+        383.0
+      ],
+      "dx": -24.300048828125,
+      "dy": 28.899993896484375,
+      "distance_px": 37.758469516998346
+    },
+    {
+      "episode": 95,
+      "camera": "top",
+      "object": "tray",
+      "real_box": [
+        448,
+        253,
+        507,
+        293
+      ],
+      "real_center": [
+        477.5,
+        273.0
+      ],
+      "sim_box": [
+        431,
+        286,
+        496,
+        322
+      ],
+      "sim_center": [
+        463.5,
+        304.0
+      ],
+      "dx": -14.0,
+      "dy": 31.0,
+      "distance_px": 34.0147027033899
+    },
+    {
+      "episode": 95,
+      "camera": "top",
+      "object": "box",
+      "real_box": null,
+      "real_center": [
+        415.5,
+        386.5
+      ],
+      "sim_box": [
+        355,
+        383,
+        432,
+        444
+      ],
+      "sim_center": [
+        393.5,
+        413.5
+      ],
+      "dx": -22.0,
+      "dy": 27.0,
+      "distance_px": 34.828149534535996
+    },
+    {
+      "episode": 95,
+      "camera": "right_wrist",
+      "object": "box",
+      "real_box": [
+        0,
+        232,
+        56,
+        358
+      ],
+      "real_center": [
+        28.0,
+        295.0
+      ],
+      "sim_box": [
+        0,
+        241,
+        49,
+        358
+      ],
+      "sim_center": [
+        24.5,
+        299.5
+      ],
+      "dx": -3.5,
+      "dy": 4.5,
+      "distance_px": 5.70087712549569
+    }
+  ]
+}

@@ -29,6 +29,8 @@ gripper control strategies, adapting learned policies to the 5-DoF platform.
 | [contact-harness.md](contact-harness.md) | Contact Harness (arXiv:2611.29377) + `NTUMARS/Contact-Harness` | 2026-11-28 | — |
 | [piper-x-sim-sync-v11.md](piper-x-sim-sync-v11.md) | 5090 owner working tree: Piper X v1.1 finger / wrist-camera / tray sync (`wyt/piper_kit/runs/sim_sync_09`) | 2026-12-03 | — |
 | [piper-x-rlt.md](piper-x-rlt.md) | 5090 owner working tree: π₀.₅ + RL-token stage 1 (`~/rjx/rlt_piper_x`, no git history) | 2026-12-03 | — |
+| [piper-v11-replay.md](piper-v11-replay.md) | 5090 owner working tree: 1124-100 replay root cause (action–state gap) and the 64/101 baseline | 2026-12-03 | — |
+| [piper-v11-sim-sync.md](piper-v11-sim-sync.md) | 5090 owner working tree: v1.1 sim-sync evidence (finger/camera/tray + B12 placement) | 2026-12-03 | — |
 
 Cross-theme records used by this theme:
 [SAM 3](../perception/sam3.md) (perception),
