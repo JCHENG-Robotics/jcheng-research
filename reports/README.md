@@ -8,7 +8,7 @@ draft is never upgraded by appearing here. Themes follow
 
 ## Investigation reports
 
-| Report | Theme | Decision it informs | Status (2026-11-30) | Related experiment |
+| Report | Theme | Decision it informs | Status (2026-12-02) | Related experiment |
 |---|---|---|---|---|
 | [LingBot-VLA 2.0 / SST foreground-prompting evaluation](20261125-lingbot-vla-sst-foreground-prompting.md) | manipulation | whether to adopt the RoboTwin post-training recipe: foreground prompting, module learning rates, data repair | draft; review pending | [MVE-0 desk re-analysis](../experiments/20261125-lingbot-sst-reanalysis/result.md) |
 | [GloVLA factorization assessment](20261125-glovla-hybrid-factorization-eval.md) | manipulation | whether to adopt the geometry-move + local-VLA factorization; GPU and demo prerequisites | reviewed (self-review only); independent review pending | [MVE-0 handoff budget](../experiments/20261125-glovla-handoff-budget/result.md) |
@@ -25,6 +25,9 @@ draft is never upgraded by appearing here. Themes follow
 | [SmolVLA TensorRT fp16 attention/RoPE and 5-step denoising](20261129-smolvla-trt-fp16-attention.md) | manipulation | which Orin engine to use as the default (10-step fp16-attention 99.4 ms vs old 105.5 ms), whether to accept 5-step denoising (82.9 ms; action delta 0.12–0.14 max), and whether to split prefix/step engines with per-step CUDA graphs (0 gain) | draft; review pending; 10-step 5.9% faster with ≤0.011 bf16 max_abs; 5-step built, not default; split rejected | [SmolVLA TRT experiment](../experiments/20261129-smolvla-trt/result.md) |
 | [nanoAstra — VLM semantic-action release assessment](20261130-nanoastra-vlm-manipulation.md) | manipulation | whether to adopt, borrow or reject nanoAstra for the Piper X fixed-cell program, and which part (if any) to prototype first | draft; review pending; headline 17.8% is the paused protocol and simulation-only; closed-loop 11.2%/12.9% use a simulated H20 latency model; no real-robot experiment or ablation | [MVE-0 primitive expressiveness audit](../experiments/20261130-nanoastra-primitive-audit/design.md) designed, not run; MVE-1 (prompt-only 9B probe) blocked |
 | [Manifold AI (流形空间) WorldScape / WorldScape Policy assessment](20261130-manifold-ai-worldscape-policy.md) | manipulation (cross: datasets-benchmarks) | whether Manifold AI's open-weight WAM and event-grounded data pipeline are a reference for the PiPER X cell or a deployable component; which part (if any) to pilot offline | draft; review pending; MVE-0 (event labels), MVE-1 (checkpoint load + 7-D adapter) and MVE-2 (small fine-tune vs BC) designed in §11, not run | none — MVEs are in-report |
+| [Time quality and clock domains for perception inputs](20261202-time-quality-and-clock-domains.md) | perception (cross: system) | whether to carry timestamp quality/uncertainty in perception now, and which C3 observation-mask / C4 media-reference shape to propose without changing `jcheng-interfaces` | draft; review pending; MVE-0 unit behavior run (17 tests); MVE-1…3 designed in §11, not run | MVE-0 in-report (run); no experiment directory yet |
+
+| [Xiaomi-Robotics-U1 — multi-view editing data engine](20261202-xiaomi-robotics-u1.md) | manipulation (cross: datasets-benchmarks, perception) | whether to use U1-generated multi-view edits for PiPER-cell data augmentation, defer until a smaller/validated variant, or reject it | draft; review pending; MVE-0 (2-view coherence) and MVE-1 (SmolVLA augmentation) designed in §11, not run | none — MVEs are in-report |
 
 Chinese edition: [GloVLA report DOCX](20261125-glovla-hybrid-factorization-eval.zh-CN.docx);
 the Markdown report remains the traceable version.
