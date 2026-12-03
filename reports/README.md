@@ -27,6 +27,7 @@ draft is never upgraded by appearing here. Themes follow
 | [Time quality and clock domains for perception inputs](20261202-time-quality-and-clock-domains.md) | perception (cross: system) | whether to carry timestamp quality/uncertainty in perception now, and which C3 observation-mask / C4 media-reference shape to propose without changing `jcheng-interfaces` | draft; review pending; MVE-0 unit behavior run (17 tests); MVE-1…3 designed in §11, not run | MVE-0 in-report (run); no experiment directory yet |
 
 | [Xiaomi-Robotics-U1 — multi-view editing data engine](20261202-xiaomi-robotics-u1.md) | manipulation (cross: datasets-benchmarks, perception) | whether to use U1-generated multi-view edits for PiPER-cell data augmentation, defer until a smaller/validated variant, or reject it | draft; review pending; MVE-0 (2-view coherence) and MVE-1 (SmolVLA augmentation) designed in §11, not run | none — MVEs are in-report |
+| [K27-AGX instruction-grasp absorption](20261203-k27-instruction-grasp-absorption.md) | system (cross: manipulation, learning) | whether to absorb the K27-AGX instruction-grasp delivery and what remains restricted | draft; reference absorption; docs sanitized; real robot not verified | [20261031-k27-instruction-grasp-agx](../experiments/20261031-k27-instruction-grasp-agx/README.md) |
 
 Chinese edition: [GloVLA report DOCX](20261125-glovla-hybrid-factorization-eval.zh-CN.docx);
 the Markdown report remains the traceable version.
@@ -44,11 +45,12 @@ the Markdown report remains the traceable version.
 | [SAM3 6 GB feasibility MVE-0…3](../experiments/20261126-sam3-6gb-feasibility/design.md) | perception | pre-registered design; not run (MVE-0 blocked on HF gated weights) | SAM3 / SST report above |
 | [AGX Orin stack probe MVE-0…4](../experiments/20261126-agx-orin-stack-probe/design.md) | perception | MVE-0/1/2 run; MVE-3 partial; judge template sensitivity found | AGX Orin report above |
 | [SmolVLA TRT fp16 attention / 5-step](../experiments/20261129-smolvla-trt/result.md) | manipulation | MVE-1…4 run 2026-11-29; 10-step 99.41 ms, 5-step 82.93 ms (not default), CUDA graph 0 gain | SmolVLA report above |
+| [K27-AGX instruction-grasp delivery docs](../experiments/20261031-k27-instruction-grasp-agx/README.md) | system (cross: manipulation) | docs absorbed 2026-12-03; no re-run | K27-AGX absorption report above |
 
 ## Themes with no report yet
 
-- [system/](../references/system/README.md) — safety, arbitration, motion
-  execution; no investigation report yet.
+- [system/](../references/system/README.md) — the K27-AGX absorption report
+  exists (see above); no other investigation report yet.
 - [mobile/](../references/mobile/README.md) — LiDAR, ICP odometry, SLAM, Nav2; no
   investigation report yet.
 - [ops/](../references/ops/README.md) — probes, watchdog, self-healing; no
