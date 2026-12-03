@@ -27,6 +27,7 @@ gripper control strategies, adapting learned policies to the 5-DoF platform.
 | [piper-x-assets.md](piper-x-assets.md) | AgileX Piper X official/community repositories and simulation assets | 2026-11-26 | — |
 | [rlinf-piper-pico.md](rlinf-piper-pico.md) | RLinf real-world teleop/data collection + PICO VR + AgileX Piper/Piper X | 2026-11-26 | — |
 | [contact-harness.md](contact-harness.md) | Contact Harness (arXiv:2611.29377) + `NTUMARS/Contact-Harness` | 2026-11-28 | — |
+| [piper-x-rlt.md](piper-x-rlt.md) | 5090 colleague tree: π₀.₅ + RL-token stage 1 (`~/rjx/rlt_piper_x`, no git history) | 2026-12-03 | — |
 
 Cross-theme records used by this theme:
 [SAM 3](../perception/sam3.md) (perception),

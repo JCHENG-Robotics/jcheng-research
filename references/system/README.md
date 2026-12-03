@@ -7,4 +7,8 @@ MoveIt plan-only, hardware bridge, gateways, read-only telemetry, DDS domain
 separation. Sources on safety standards, real-time arbitration or privileged
 runtime design belong here.
 
-No records yet. Filing and naming rules: [references/README.md](../README.md).
+| Record | Source | Access | Local copy |
+|---|---|---|---|
+| [piper-x-thor-deploy.md](piper-x-thor-deploy.md) | 5090 colleague tree: Jetson Thor π₀.₅/FlashRT notes and dual-PiPER driver interface | 2026-12-03 | — |
+
+Filing and naming rules: [references/README.md](../README.md).

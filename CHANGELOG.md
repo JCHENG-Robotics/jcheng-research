@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Two absorbed source records from the 5090 colleague tree (read-only audit,
+  nothing executed): `references/manipulation/piper-x-rlt.md` (π₀.₅ + RL-token
+  stage 1; the vision-tower key mismatch that silently left the policy blind,
+  the teacher-forcing shortcut that let the decoder bypass the bottleneck, the
+  per-sample `prev_dropout` deviation, v1–v6 author-reported metrics, the
+  left/right label inversion, and the frozen 5-item stage-1 → stage-2 contract)
+  and `references/system/piper-x-thor-deploy.md` (Jetson Thor FP16 π₀.₅/FlashRT
+  notes: the `_enc_x` prefix probe at 0.042 ms, the fixed-mode 828-valid-rows vs
+  padded-968-rows mask trap, and the line-verified dual-PiPER 14-key driver
+  interface). Extends `references/manipulation/piper-x-assets.md` §4.4 with the
+  locally modified gripper finger meshes (104 KB → 328 KB, `.stock` originals
+  byte-identical to upstream, an unreferenced `gripper_pad_v11.stl`) and the
+  resulting data-provenance risk. All author metrics are graded B (recorded,
+  not reproduced); no weights, caches or vendor assets were copied.
+
 - Draft investigation report
   `reports/20261128-contact-harness.md` (Contact Harness, arXiv:2611.29377 v1,
   and `NTUMARS/Contact-Harness` at `5827438`: frozen-VLM agent + textual skills +
