@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Source record `references/manipulation/piper-x-sim-sync-v11.md`: the 5090
+  working tree's Piper X geometric sync (v1.1 printed fingers, rubber pad, two flat
+  contact boxes per finger, wrist cameras moved 27.0 mm / rotated ~15°, black tray),
+  read from the `sim_sync_09` audit. It fixes the attribution that file mtimes alone
+  left open and records the unresolved part: the real 1124-100 corpus shows a
+  57.0 mm median grasp opening while the new simulation puts the pads 81.26 mm
+  apart, and no 1124-100 episode is picked up in replay (0/101 versus 42/50 on the
+  old data and scene). Also states the two geometry groups that must not be mixed
+  in training or A/B comparison.
+
+### Changed
+
+- Provenance wording in the 5090/3090 records: the working trees are the owner's
+  own work, not a colleague's, so the records no longer frame them as third-party
+  material (no licence question, and the open questions are answerable directly).
+
 - Draft report `reports/20261203-ercs-k27-event-stream.md` and source record
   `references/system/ercs-k27-event-stream.md` (3090 colleague tree: K27 control
   service owns lease/safety/admission/execution/Episode truth; Dataset-ON/OFF

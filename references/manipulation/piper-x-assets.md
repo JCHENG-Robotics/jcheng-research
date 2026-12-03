@@ -138,7 +138,7 @@ J4 a=0.27364、J5 a=0.07466、J6 d=0.03526）。因此 **MIT URDF 与官方 SDK 
 
 ### 4.4 夹爪指网格存在本地改版（2026-12-03 补记，A 级）
 
-5090 工作树 `ums-5090:~/rjx/piper_x/agx_arm_urdf/`（`680fa925` 的克隆）有未提交修改：
+5090 本人工作树 `~/rjx/piper_x/agx_arm_urdf/`（`680fa925` 的克隆）有未提交修改：
 `gripper_link1.stl`、`gripper_link2.stl` 由 104,384 B 换成 328,434 B 的高精度版，原件
 另存 `.stock`；另新增 `gripper_pad_v11.stl`（74,684 B）。
 

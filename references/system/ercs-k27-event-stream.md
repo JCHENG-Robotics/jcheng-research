@@ -1,6 +1,6 @@
-# ERCS / K27 event stream — colleague working tree (3090)
+# ERCS / K27 event stream — owner working tree (3090)
 
-- **类型**：内部工程工作树审计（只读；未构建、未运行、未接触 K27 硬件）
+- **类型**：本人工程工作树审计（只读；未构建、未运行、未接触 K27 硬件）
 - **访问日期**：2026-12-03
 - **来源**：`ums-xu@192.168.5.3:~/ERCS/`（25 G 工作区；其中 `checkpoint/` 18 G 未读）
 - **快照**：`3P1_renew/phase1-piperx-absorb/3090/ERCS/`（`README.md`、`docs/current/` 23 篇、

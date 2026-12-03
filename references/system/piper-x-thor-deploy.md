@@ -1,6 +1,6 @@
-# Jetson Thor 上的 π₀.₅ / FlashRT 部署笔记（同事工作树）
+# Jetson Thor 上的 π₀.₅ / FlashRT 部署笔记（本人工作树）
 
-- **类型**：同事工作树审计（只读；**未在 Thor 上启动任何 Python、未导入包、未运行
+- **类型**：本人工作树审计（只读；**未在 Thor 上启动任何 Python、未导入包、未运行
   机器人程序**）。所有事实来自文件与目录内容，不来自运行观察。
 - **访问日期**：2026-12-03
 - **来源**：`ums-5090@192.168.5.37` 的 `~/wyt/refs/thor/`、`~/wyt/refs/thor_drivers/`
@@ -46,7 +46,7 @@
 ## 3. FlashRT prefix 探针（A 级，代码读取；S 级为作者本机实测，未复现）
 
 RL token 的 `z_rl` encoder 需要 π₀.₅ prefix（968×2048）。FlashRT 原本只返回动作，
-同事退回 LeRobot PyTorch（约 450 ms，慢 4 倍）。笔记指出前提错误：
+当时退回 LeRobot PyTorch（约 450 ms，慢 4 倍）。笔记指出前提错误：
 
 - prefix **已经存在**：Thor encoder 把最终 hidden state 留在常驻 buffer `_enc_x`，
   只是没人读出来。replay 后一次 `_prefix_probe[:Se].copy_(_enc_x[:Se])` 即可，
