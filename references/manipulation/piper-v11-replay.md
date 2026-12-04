@@ -70,15 +70,21 @@ canonical `~/wyt/piper_kit/tools/replay_kit.py`（已备份 `.bak-arm-source-202
   等诊断；报告标题按数据集名生成。
 - 仓库没有 remote，改动只做本地提交；可复现的 diff 见
   [`experiments/20261203-piper-v11-replay/replay_arm_source_gap.patch`](../../experiments/20261203-piper-v11-replay/replay_arm_source_gap.patch)。
+- 仓库侧（`jcheng-simulation` PR #13）：`--scene-variant analysis` 把 64/101 所用的
+  128×86×44 mm 盒 + 28.5 mm 垫片场景复制到 `runs/<out>/scene_analysis/` 后编译；
+  全 101 复跑逐局与 2026-12-03 结果一致，见
+  [`repro_analysis_variant.md`](../../experiments/20261203-piper-v11-replay/repro_analysis_variant.md)。
 
 ## 5. 复现与边界
 
 - 数据：`1124-100` 101 局 / 63,241 帧 / 30 Hz；`1123-50` 50 局 / 45,363 帧。
 - 环境：MuJoCo 3.17.0，`~/wyt/envs/lr_mj317/bin/python`；回放用
-  `tools/replay_kit.py --goal tray --arm-source state`。
+  `tools/replay_kit.py --goal tray --arm-source state --scene-variant analysis`。
+  checked-in 基线场景是 124×82×45 mm 盒 / 25 mm 垫片（ep0 smoke 通过），
+  64/101 必须加 `--scene-variant analysis`。
 - 101 局逐局结果：[`full1124_state_summary.md`](../../experiments/20261203-piper-v11-replay/full1124_state_summary.md)（节选）；
-  完整 `results.json` 在 5090 `runs/full1124_state/` 与项目工作区
-  `phase1-piperx-absorb/verify-a1/joint_zero_check/full1124_state/`。
+  完整 `results.json` 在 5090 `runs/full1124_state/` 与 `runs/full1124_analysis/`，
+  项目工作区 `phase1-piperx-absorb/verify-a1/joint_zero_check/{full1124_state,full1124_analysis_variant}/`。
 - 未决：`ums-piper` 上 1124 的精确录制参数（`speed_pct`/`mode_ctrl_every_n`/`slew_limit`/
   从臂身份）决定 droop 的最终原因；5090 无该主机的日志/历史。
 - 未改数据集、未上真机、未提交盒模型/kp/mass。
