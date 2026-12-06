@@ -24,9 +24,10 @@ five-point rigid fit matches the reference to floating-point tolerance, the
 four side-contour frames classify as seated 68 px / rim 44 and 24 px / empty
 0 px, and the three close-travel records classify as 58.1 mm good and 54.1 /
 47.1 mm bad. The replay report is 8 match, 0 regression and 4 replay-only
-records. This improves regression coverage for four skill IDs; it does not
-cover the remaining six. **(B for the executed replay result; C for the general
-coverage claim.)**
+records. This improves regression coverage for three skill IDs
+(`precision.align`, `verification.verify_insertion`,
+`verification.verify_grasp`); it does not cover the other seven. **(B for the
+executed replay result; C for the general coverage claim.)**
 
 The strongest false-success signal is observational, not experimental: on
 2026-12-01 the tray place commands returned `COMPLETED` while the operator
@@ -221,9 +222,10 @@ third algorithm; it is a fixture and must not enter the comparison.
    schema is not hard-coded to a vendor or joint count; it does not prove a
    real 5-DoF arm can execute the path. **(B / C.)**
 2. **Replay coverage is narrow.** 12 records, 8 comparable, 4 replay-only.
-   The comparable set covers four verification skills; pick, transport,
-   move_to_pose, place and retention have no traditional comparison. **(B for
-   the executed report; C for the coverage claim.)**
+   The comparable set covers three skills (`align`, `verify_insertion`,
+   `verify_grasp`); pick, transport, move_to_pose, place, insert, retention and
+   retreat have no traditional comparison. **(B for the executed report; C for
+   the coverage claim.)**
 3. **The five-point translation and residual are different metrics.** The
    historic translation is 0.9/1.9 mm but the per-point residual is 5.24 mm. A
    skill that reports only translation could pass a 2 mm check while the shape
