@@ -33,6 +33,10 @@ draft is never upgraded by appearing here. Themes follow
 | [K27-AGX instruction-grasp absorption](20261203-k27-instruction-grasp-absorption.md) | system (cross: manipulation, learning) | whether to absorb the K27-AGX instruction-grasp delivery and what remains restricted | draft; reference absorption; docs sanitized; real robot not verified | [20261031-k27-instruction-grasp-agx](../experiments/20261031-k27-instruction-grasp-agx/README.md) |
 | [Skill contract, replay and cross-embodiment — Generation-1](20261206-skill-contract-generation1.md) | datasets-benchmarks (cross: manipulation, system, perception) | whether the Generation-1 contract, traditional providers and replay corpus are a sound basis for offline provider development and a hardware-validation plan | draft; review pending; 207 tests, 8 replay matches / 0 regressions / 4 replay-only; no hardware | [MVE-0 false success](../experiments/20261206-skill-false-success/design.md) designed, not run |
 
+| [OCU Generation-1 — offline capability, retrieval and evidence](20261206-ocu-offline-capability-and-retrieval.md) | datasets-benchmarks (cross: system, manipulation) | whether the OCU offline capability is ready for a separately authorized real-robot session; records the negative retrieval result and NOT_READY hypotheses | draft; review pending; all work offline | [OCU-B01 design/result](../experiments/20261206-ocu-b01-retrieval/result.md) |
+| [OCU real-robot validation plan](20261206-ocu-real-robot-validation-plan.md) | system (cross: manipulation) | the checklist a future supervised session must satisfy; not executed and not an authorization | draft; not executed | none |
+| [OCU reproducibility guide](20261206-ocu-reproducibility.md) | datasets-benchmarks | exact offline commands, SHAs, seeds and known non-reproducible items | draft; commands exercised locally | [OCU-B01](../experiments/20261206-ocu-b01-retrieval/result.md) |
+
 Chinese edition: [GloVLA report DOCX](20261125-glovla-hybrid-factorization-eval.zh-CN.docx);
 the Markdown report remains the traceable version.
 
@@ -66,6 +70,9 @@ the Markdown report remains the traceable version.
   [RoboUniverse-10K agent-benchmark assessment](20261128-robouniverse-10k-agent-benchmark.md)
   and [Mibot-RUA on the RoboDojo agent track](20261127-mibot-rua-robodojo-agent-track.md);
   also cited by the manipulation reports.
+
+| [OCU-B01 cross-episode retrieval](../experiments/20261206-ocu-b01-retrieval/result.md) | datasets-benchmarks (cross: manipulation) | run 2026-12-06; H1 not supported (ZOH beats retrieval); failure/phase NOT_READY | OCU report above |
+| [OCU Generation-1 audit](../experiments/20261206-ocu-g1-audit/capability-matrix.json) | datasets-benchmarks | capability matrix and baseline SHAs/tests, 2026-12-06 | OCU report above |
 
 ## Adding a report
 
