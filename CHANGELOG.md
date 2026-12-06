@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- OCU Generation-1 evidence (2026-12-06): the offline capability report, the
+  pre-registered OCU-B01 retrieval experiment design and result (H1 not
+  supported; ZOH beats cross-episode retrieval), the claim-evidence matrix, the
+  offline capability matrix and baseline SHAs, the real-robot validation plan
+  (not executed) and the reproducibility guide. All work is offline; no robot,
+  DDS domain, device or Skills repository was touched.
 - Draft report `reports/20261130-nanoastra-vlm-manipulation.md`, source record
   `references/manipulation/nanoastra.md` and primitive-audit design
   `experiments/20261130-nanoastra-primitive-audit/design.md`: a semantic-action
@@ -29,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   full run is 64/101 picked, 68/101 placed, 0 errors, per-episode identical to
   the 2026-12-03 run. The checked-in default scene differs (124x82x45 mm box,
   25 mm pads), and the 44 mm analysis box is not the measured 42.93 mm.
+
 - Source record `references/manipulation/piper-x-sim-sync-v11.md`: the 5090
   working tree's Piper X geometric sync (v1.1 printed fingers, rubber pad, two flat
   contact boxes per finger, wrist cameras moved 27.0 mm / rotated ~15°, black tray),
