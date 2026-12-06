@@ -15,6 +15,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   offline capability matrix and baseline SHAs, the real-robot validation plan
   (not executed) and the reproducibility guide. All work is offline; no robot,
   DDS domain, device or Skills repository was touched.
+- Draft report `reports/20261130-nanoastra-vlm-manipulation.md`, source record
+  `references/manipulation/nanoastra.md` and primitive-audit design
+  `experiments/20261130-nanoastra-primitive-audit/design.md`: a semantic-action
+  VLM release assessment. The 17.8% headline is the paused protocol and
+  simulation-only; closed-loop 11.2%/12.9% use a simulated H20 latency model.
+  Recommendation is borrow/reject for the PiPER cell, with no real-robot run;
+  MVE-1 (prompt-only 9B probe) is blocked on a serving host.
+- Draft report `reports/20261203-hxm-historical-experience.md`: mining and
+  integration of the historical K27 dual-arm corpus — data truth, primitive
+  grammar, action/visual learning, runtime compatibility and cross-embodiment
+  limits. Recorded result: classical CV beats the neural baseline at h8, ACT
+  underfits, and SE(3) orientation fails; HXM-20261202/HXI-20261203 live in
+  `jcheng-learning`. Draft; self-review only.
+- Reproducible analysis-scene replay reference
+  (`experiments/20261203-piper-v11-replay/repro_analysis_variant.md`;
+  `references/manipulation/piper-v11-replay.md`): `jcheng-simulation` PR #13
+  rebuilds the analysis scene with `--scene-variant analysis`. The 2026-12-04
+  full run is 64/101 picked, 68/101 placed, 0 errors, per-episode identical to
+  the 2026-12-03 run. The checked-in default scene differs (124x82x45 mm box,
+  25 mm pads), and the 44 mm analysis box is not the measured 42.93 mm.
+
 - Source record `references/manipulation/piper-x-sim-sync-v11.md`: the 5090
   working tree's Piper X geometric sync (v1.1 printed fingers, rubber pad, two flat
   contact boxes per finger, wrist cameras moved 27.0 mm / rotated ~15°, black tray),
