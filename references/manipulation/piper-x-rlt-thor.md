@@ -36,8 +36,16 @@
 `z_rl` 仍为 1024 维，但观测与动作口径整体收窄：动作由 14 维降为 7 维
 （`joint1..6.pos` + `gripper.pos`），相机由 3 路降为 2 路。README 声明：
 **切换 VLA、相机路数或 `state_prompt_dim`/`prompt_len` 后必须重建 cache 并重训 token，
-旧 actor 与旧 cache 一律失效**。`runs_actor/` 在源端 README 中记为待训练（7D actor
-未训），14D 时期旧 actor 不可用于 `single7`。
+旧 actor 与旧 cache 一律失效**。
+
+`runs_actor/` 的 README 与任务看板都记为"待训练/为空"，但**实际内容已非空**：
+2026-12-04/05 产生了 6 个 7D actor checkpoint（`online_session08/09/15/16.pt`、
+`online_session09_manual_20261204_114918.pt`、`online_latest.pt`，各约 4.2 MB），
+伴随 `session08_100step.json`。14D 时期旧 actor 不可用于 `single7`。
+
+`data/`（64 MB）保存真机 RL 会话原始件：`warmup_01_session01..16.npz`
+（16 个 session，最大 8.2 MB）与 `ctl_cmd.json`/`reset_cmd.json`/`reset_status.json`。
+本地快照已按源端路径收在 `ums-piper/piper_RLtoken/data/`。
 
 ## 3. 数据集（源端 `~/piper_datasets/`，LeRobot v3，30 Hz）
 
