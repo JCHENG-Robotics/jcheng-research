@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- OCU Closure L2/L3 (2026-12-06): exploratory engineering-verification protocol,
+  results, claim-evidence matrix and threats to validity for one Gazebo physics
+  sub-task and one real-data replay episode. The OCU-B01 negative result is
+  preserved unchanged.
+
 ### Added
 
 - OCU Generation-1 evidence (2026-12-06): the offline capability report, the

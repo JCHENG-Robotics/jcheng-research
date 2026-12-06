@@ -1,0 +1,82 @@
+# Claim-Evidence Matrix — OCU Closure (exploratory).
+#
+# Every claim points at a real artifact and states what it does NOT prove.
+# Evidence may not be upgraded across levels.
+experiment_id: 20261206-ocu-closure-l2-l3
+classification: exploratory-engineering-verification
+claims:
+  - claim_id: C-L2-1
+    statement: >
+      The existing Gazebo plant executes physics and one bounded joint
+      trajectory reaches its measured end state on domain 43.
+    experiment_id: 20261206-ocu-closure-l2-l3
+    repository_sha: jcheng-simulation@2e5c523
+    evidence:
+      - evidence/20261206_ocu_closure/l2_nominal.json
+      - jcheng-benchmark evidence/20261206_ocu_closure/l2_report.json
+    evidence_level: L2
+    result: supported-for-one-sub-task
+    reproduction: python3 scripts/l2_gazebo_evidence.py
+    limitations:
+      - Single run; not a success rate.
+      - No calibration-based error threshold.
+    does_not_prove:
+      - contact, grasp or insertion behaviour
+      - task-level success
+      - sim-to-real accuracy
+
+  - claim_id: C-L2-2
+    statement: An invalid world path fails closed and starts no sub-task.
+    experiment_id: 20261206-ocu-closure-l2-l3
+    repository_sha: jcheng-simulation@2e5c523
+    evidence:
+      - evidence/20261206_ocu_closure/l2_missing_world.json
+      - jcheng-benchmark evidence/20261206_ocu_closure/l2_negative_report.json
+    evidence_level: L2
+    result: supported-for-one-negative-control
+    reproduction: python3 scripts/l2_gazebo_evidence.py --scenario missing-world
+    limitations:
+      - One fault class only.
+    does_not_prove:
+      - every startup fault is handled
+      - hardware backend isolation in general
+
+  - claim_id: C-L3-1
+    statement: >
+      One real recorded episode is read, integrity-checked and replayed
+      deterministically; recorded state matches bus measurements exactly.
+    experiment_id: 20261206-ocu-closure-l2-l3
+    repository_sha: jcheng-learning@0361f86
+    dataset_fingerprint: sha256:262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859
+    evidence:
+      - evidence/20261206_ocu_closure/l3_ep0000.json
+      - jcheng-benchmark evidence/20261206_ocu_closure/l3_report.json
+    evidence_level: L3
+    result: supported-for-one-episode
+    reproduction: >
+      JCHENG_OCU_REAL_DATASET=<data> python3 scripts/ocu_l3_replay_evidence.py
+      --episode ep_0000
+    limitations:
+      - One dataset/session/device/scene, one episode, outcome 'unknown'.
+    does_not_prove:
+      - task success or policy quality
+      - live-robot behaviour
+      - dataset-wide quality
+
+  - claim_id: C-SD-1
+    statement: >
+      Known residual safety risks are registered with closure criteria, and no
+      hardware-dependent debt is marked closed.
+    experiment_id: 20261206-ocu-closure-l2-l3
+    repository_sha: jcheng-ops@8a2aac4
+    evidence:
+      - engineering/safety_debt/register.yaml
+      - engineering/safety_debt/check output
+    evidence_level: governance
+    result: supported
+    reproduction: python3 scripts/check_safety_debt.py
+    limitations:
+      - Registration is not remediation.
+    does_not_prove:
+      - any physical safety property
+      - closure of any hardware debt
