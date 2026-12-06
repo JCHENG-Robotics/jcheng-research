@@ -79,4 +79,5 @@ RLT 项目本身另见 [piper-x-rlt-thor.md](../manipulation/piper-x-rlt-thor.md
 |---|---|---|
 | 速度/限幅/队列常量 | 本记录 + 吸收台账 A16 | 可改写入 `0.6/0.7` 接口文档的 PiPER 章节 |
 | 数采台与 DAgger 接管（`piper_web.py`/`piper_dagger.py`） | 吸收台账 A16 | 仅记录，未入仓 |
+| **`lerobot` fork 的操作员暂停/复位补丁**（`rollout/pause.py` 386 行 + `strategies/base.py` 11 行；`PIPER_PAUSE_CMD`/`PIPER_RESET_CMD` 环境变量文件通道） | 吸收台账 A25 + `jcheng-interfaces` `docs/proposals/operator-pause-channel.md` | 已记录；暂停是会话概念（拒下发 + 保持，不录数据），复位是 ≈3 s 插值运动且仅暂停时生效 |
 | 主机身份 | `jcheng-devices` `registry/identity.yaml` | **已登记** `JCR-EDGE-002`（`kind: asset`，别名 `ums-piper`/`ums-piper-19`），2026-12-06 |
