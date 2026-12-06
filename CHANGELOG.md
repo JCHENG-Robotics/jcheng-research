@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Draft report `reports/20261206-skill-contract-generation1.md`, source record
+  `references/datasets-benchmarks/jcheng-skills-generation1.md` and the
+  pre-registered MVE-0 `experiments/20261206-skill-false-success/design.md`:
+  whether the Generation-1 skill contract, traditional offline providers and
+  replay corpus are a sound basis for offline provider development and a
+  hardware-validation plan. The record is graded, and no hardware was used.
 - Source record `references/manipulation/piper-x-sim-sync-v11.md`: the 5090
   working tree's Piper X geometric sync (v1.1 printed fingers, rubber pad, two flat
   contact boxes per finger, wrist cameras moved 27.0 mm / rotated ~15°, black tray),
