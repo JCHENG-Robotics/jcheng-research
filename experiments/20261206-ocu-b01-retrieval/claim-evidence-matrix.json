@@ -1,0 +1,135 @@
+{
+  "schema": "jcheng.research.claim_evidence_matrix.v1",
+  "program": "OCU-20261206-G1",
+  "generated_at": "2026-12-06T00:00:00+00:00",
+  "grade_legend": {
+    "S": "reproduced on this system",
+    "A": "direct primary source or code",
+    "B": "credible indirect",
+    "C": "inference",
+    "D": "unverified hypothesis"
+  },
+  "claims": [
+    {
+      "claim_id": "C-01",
+      "claim": "A ROS-free L0 mock, L1 URDF-kinematic and L3 replay backend share one task and record schema, and the L4 hardware backend is refused offline.",
+      "hypothesis": "not a research hypothesis; engineering capability",
+      "experiment_id": "OCU-A",
+      "grade": "S",
+      "result": "supported",
+      "uncertainty": "none for the mock/kinematic/replay code paths; L3 uses a synthetic fixture",
+      "artifact": ["jcheng-simulation@b113e909e02d35b34c7a02174d38d65284791e96", "jcheng-simulation/evidence/20261206_ocu_offline"],
+      "limitations": ["no contact, servo, calibration or hardware validation", "no historical ArmPi recording available locally"]
+    },
+    {
+      "claim_id": "C-02",
+      "claim": "The ten-seed L1 cell pick/insert task succeeds with placement p95 below 9 mm in the declared scene.",
+      "hypothesis": "engineering acceptance",
+      "experiment_id": "OCU-A",
+      "grade": "S",
+      "result": "supported (L1 only)",
+      "uncertainty": "ten seeds; deterministic scene; no physics",
+      "artifact": ["jcheng-benchmark/evidence/20261206_ocu_unified/kinematic-report.json"],
+      "limitations": ["scene dimensions and camera pose are engineering assumptions", "grasp and insertion are geometric checks"]
+    },
+    {
+      "claim_id": "C-03",
+      "claim": "Cross-episode nearest-state retrieval predicts future commanded actions worse than zero-order hold on the measured PiPER X dataset.",
+      "hypothesis": "H1 (narrow)",
+      "experiment_id": "OCU-B01",
+      "grade": "S",
+      "result": "falsified the retrieval formulation; H1 not supported",
+      "uncertainty": "h1 delta +0.1160 rad [0.0650, 0.1744]; h8 +0.1004 [0.0432, 0.1672]; 7 test episodes",
+      "artifact": ["jcheng-learning@997320d34aded8f6bb9fb00d0f253a6f7c411f47", "jcheng-learning/evidence/20261206_ocu_b01"],
+      "limitations": ["one operator session", "absolute-action target", "k at grid boundary", "episode bootstrap is coarse"]
+    },
+    {
+      "claim_id": "C-04",
+      "claim": "The native PiPER dataset supports leakage-safe episode and time-block splits but not session-, device- or scene-held-out splits locally.",
+      "hypothesis": "data-readiness check",
+      "experiment_id": "OCU-B01",
+      "grade": "A",
+      "result": "supported",
+      "uncertainty": "none for the local corpus; metadata has one operator session and no dataset-level scene id",
+      "artifact": ["jcheng-learning/evidence/20261206_ocu_b01/split-episode.json", "jcheng-learning/evidence/20261206_ocu_b01/split-time-block.json"],
+      "limitations": ["single-session corpus; K27/Fubin data are not on this disk"]
+    },
+    {
+      "claim_id": "C-05",
+      "claim": "Failure prediction (H3) cannot be evaluated on the shipped dataset because no failure/outcome labels exist.",
+      "hypothesis": "H3",
+      "experiment_id": "OCU-B01",
+      "grade": "A",
+      "result": "NOT_READY",
+      "uncertainty": "not applicable",
+      "artifact": ["jcheng-learning/evidence/20261206_ocu_b01/dataset-quality-summary.json"],
+      "limitations": ["every episode outcome is unknown"]
+    },
+    {
+      "claim_id": "C-06",
+      "claim": "Phase recognition (H2) cannot be evaluated because no phase labels exist on disk.",
+      "hypothesis": "H2",
+      "experiment_id": "OCU-B01",
+      "grade": "A",
+      "result": "NOT_READY",
+      "uncertainty": "not applicable",
+      "artifact": ["jcheng-learning/docs/ocu/B01-HISTORICAL-RETRIEVAL.md"],
+      "limitations": ["labels.jsonl is absent; phase labels are not part of the M1 export"]
+    },
+    {
+      "claim_id": "C-07",
+      "claim": "A unified v2 benchmark manifest can consume simulation and application records, enforce safety-tier gates, and report failure cases.",
+      "hypothesis": "engineering capability",
+      "experiment_id": "OCU-C",
+      "grade": "S",
+      "result": "supported",
+      "uncertainty": "no hardware run; one sample producer per family",
+      "artifact": ["jcheng-benchmark@7d14a74483c8622bda899de62d2ecb6fa715576a", "jcheng-benchmark/evidence/20261206_ocu_unified"],
+      "limitations": ["v2 dataset is one flat JSONL per suite", "failure classification depends on producer fields"]
+    },
+    {
+      "claim_id": "C-08",
+      "claim": "A ten-step offline application task executes, and all ten injected failure cases terminate without continuing; only an allowlisted pre-motion rejection receives one separate recovery run.",
+      "hypothesis": "engineering capability",
+      "experiment_id": "OCU-D",
+      "grade": "S",
+      "result": "supported (mock)",
+      "uncertainty": "scripted gateway; one run per case",
+      "artifact": ["jcheng-applications@2dc62c6fe8b9d57d558164f9aad3f5d772b16509", "jcheng-applications/evidence/20261206_ocu_task"],
+      "limitations": ["no motion or perception", "recovery is a separate run, not a retried command"]
+    },
+    {
+      "claim_id": "C-09",
+      "claim": "The tested mock-stack safety invariants hold across 14 fault cases, and a 500-cycle soak shows no fd or thread growth.",
+      "hypothesis": "engineering acceptance",
+      "experiment_id": "OCU-E",
+      "grade": "S",
+      "result": "supported (mock)",
+      "uncertainty": "14 cases; 500 cycles; memory delta ~2.7 MB",
+      "artifact": ["jcheng-system@8a59171eb9494261d8fb8792b41b09801e009baf", "jcheng-system/evidence/20261206_ocu_faults"],
+      "limitations": ["no DDS, CAN, servo or hardware e-stop", "six pre-existing gaps remain unfixed"]
+    },
+    {
+      "claim_id": "C-10",
+      "claim": "Skills Generation-1 integration is not ready: no approved cross-repository contract exists and the Skills task is separate and active.",
+      "hypothesis": "integration readiness",
+      "experiment_id": "OCU-D3",
+      "grade": "A",
+      "result": "BLOCKED",
+      "uncertainty": "contract could change in the Skills task",
+      "artifact": ["jcheng-applications/docs/ocu/SKILLS-INTEGRATION-READINESS.md"],
+      "limitations": ["no Skills code was read or modified"]
+    },
+    {
+      "claim_id": "C-11",
+      "claim": "Any real-robot task success, grasp reliability, insertion seating, cycle time or safety claim remains unverified.",
+      "hypothesis": "deployment readiness",
+      "experiment_id": "none",
+      "grade": "D",
+      "result": "not attempted",
+      "uncertainty": "not applicable",
+      "artifact": ["jcheng-research/reports/20261206-ocu-real-robot-validation-plan.md"],
+      "limitations": ["no hardware session was authorized"]
+    }
+  ]
+}

@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- OCU Generation-1 evidence (2026-12-06): the offline capability report, the
+  pre-registered OCU-B01 retrieval experiment design and result (H1 not
+  supported; ZOH beats cross-episode retrieval), the claim-evidence matrix, the
+  offline capability matrix and baseline SHAs, the real-robot validation plan
+  (not executed) and the reproducibility guide. All work is offline; no robot,
+  DDS domain, device or Skills repository was touched.
 - Source record `references/manipulation/piper-x-sim-sync-v11.md`: the 5090
   working tree's Piper X geometric sync (v1.1 printed fingers, rubber pad, two flat
   contact boxes per finger, wrist cameras moved 27.0 mm / rotated ~15°, black tray),
