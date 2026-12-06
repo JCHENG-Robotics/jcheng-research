@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Draft report `reports/20261206-skill-contract-generation1.md`, source record
+  `references/datasets-benchmarks/jcheng-skills-generation1.md` and the
+  pre-registered MVE-0 `experiments/20261206-skill-false-success/design.md`:
+  whether the Generation-1 skill contract, traditional offline providers and
+  replay corpus are a sound basis for offline provider development and a
+  hardware-validation plan. The record is graded, and no hardware was used.
 - OCU Generation-1 evidence (2026-12-06): the offline capability report, the
   pre-registered OCU-B01 retrieval experiment design and result (H1 not
   supported; ZOH beats cross-episode retrieval), the claim-evidence matrix, the

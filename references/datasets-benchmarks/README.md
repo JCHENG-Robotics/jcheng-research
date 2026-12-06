@@ -12,6 +12,7 @@ protocol that inform training and evaluation across the other themes.
 | [robodojo-mibot-rua.md](robodojo-mibot-rua.md) | RoboDojo leaderboard + Mibot_RSI PR #204 (agent track) | 2026-11-27 |
 | [eden-framework.md](eden-framework.md) | Eden (embodied-ai-nexus/Eden v0.1.1, a Genesis application-layer framework) | 2026-11-28 |
 | [robouniverse-10k.md](robouniverse-10k.md) | RoboUniverse-10K (arXiv:2611.31002v1), HF dataset, one task pack | 2026-11-28 |
+| [jcheng-skills-generation1.md](jcheng-skills-generation1.md) | jcheng-skills Generation-1 PR #2 and the cross-repo evidence at pinned SHAs | 2026-12-06 |
 
 Used mainly by the VLA work in [manipulation/](../manipulation/).
 
