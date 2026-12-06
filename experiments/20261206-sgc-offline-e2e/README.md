@@ -17,7 +17,7 @@ truth?
 |---|---|
 | Scenario | `jcheng-scenarios` `reagent_transfer` 0.1.0 (tray/frame proxy) |
 | Applications | PR #35 adapter candidate, commit `c739f92` |
-| Skills | PR #5 replay corpus, commit `e9a86e3`, manifest `gen1.replay.20261206` |
+| Skills | PR #5 replay corpus, commit `07c4080`, manifest `gen1.replay.20261206` |
 | Benchmark | suite `sgc-offline-e2e-v1`, PR #16 |
 | Records | four hash-pinned records: align failed, grasp 58.1 succeeded, insertion seated, place tray-failed |
 
@@ -27,21 +27,18 @@ truth?
 
 1. Reads the scenario, task, evaluation and capability-requirements YAML and
    hashes them.
-2. Runs `jcheng_skills test-provider --provider replay.recorded --record ...`
-   for each case; the skills CLI builds the invocation from the record.
-3. Maps the `skill-result.v1` result to the candidate
-   `jcheng.skill-consumer.v1` shape. The mapping is explicit:
-   - the replay status stays `replayed` / `historical` / `not_attempted`;
-   - top-level `physical` becomes `not_assessed` (the recorded physical moves
-     into the replay block), because the candidate contract forbids a replay
-     from claiming a verified physical state;
-   - the record SHA-256 comes from the replay manifest, not from the skills
-     result (the result exposes the dataset hash, not the per-record hash).
-4. Resolves and validates the mapped result with the applications
-   `CatalogSkillConsumer`: identity, observation, required postconditions,
-   evidence class, status and replay hash.
-5. Writes `evidence/samples.jsonl`, `evidence/scenario.json` and
-   `evidence/summary.json`.
+2. Runs `jcheng_skills export-catalog` and consumes the read-only 38-entry
+   resolution view with the applications `CatalogSkillConsumer`.
+3. Runs `jcheng_skills test-provider --provider replay.recorded --record ...`
+   for each case; the skills CLI builds the invocation from the record and the
+   producer now emits `physical: not_assessed`, the canonical `record_sha256`
+   and the manifest `dataset_sha256`.
+4. Builds a candidate invocation with `build_invocation`, translates the
+   producer result with `consumer_result`, and validates it: identity,
+   observation, required postconditions, evidence class, status and replay
+   hash.
+5. Writes `evidence/samples.jsonl`, `evidence/scenario.json`,
+   `evidence/catalog-export.json` and `evidence/summary.json`.
 
 ## Result
 
@@ -76,18 +73,22 @@ gate.
 - Statistical independence: four different records are a plumbing check, not
   four trials of one task.
 
-## Gaps found
+## Closure status
 
-1. The skills replay result exposes `dataset_sha256` but not the per-record
-   SHA-256; the experiment reads it from the manifest. The consumer contract
-   requires `record_sha256`, so the producer should expose it when it adopts the
-   contract.
-2. The skills replay result sets top-level `physical` to the recorded value
-   (e.g. `verified`); the candidate contract requires a replay to be
-   `not_assessed`. The experiment maps it explicitly. This is a contract-level
-   difference for the producer, not silently accepted.
-3. The scenario's vial/rack conditions cannot be evaluated from a tray/frame
-   replay. The E2E is a plumbing demonstration only.
+The two producer gaps found in the first run are fixed in skills commit
+`07c4080`:
+
+1. The replay result now carries the canonical `record_sha256` and the manifest
+   `dataset_sha256`; the runner no longer reads the record hash from the
+   manifest.
+2. The replay result now reports `physical: not_assessed`; the recorded
+   physical stays in `recorded_physical` inside the replay block. The
+   applications `consumer_result` is a version adapter, not a semantic repair,
+   and rejects a producer that regresses either field.
+
+The remaining limitation is not a producer defect: the tray/frame replay cannot
+evaluate the scenario's vial/rack success conditions. The E2E remains plumbing
+evidence only.
 
 ## Reproduce
 
