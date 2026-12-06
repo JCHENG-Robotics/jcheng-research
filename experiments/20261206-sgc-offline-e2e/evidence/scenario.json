@@ -1,0 +1,40 @@
+{
+  "evaluation_id": "reagent_transfer.evaluation",
+  "files": [
+    {
+      "path": "jcheng-scenarios/scenarios/reagent_transfer/scenario.yaml",
+      "sha256": "sha256:eeb80742b67112cc44190a5027587fcaeefcc4da417c3effea827018094daad5"
+    },
+    {
+      "path": "jcheng-scenarios/scenarios/reagent_transfer/task.yaml",
+      "sha256": "sha256:a7536062a021fee139e91a378272a7e707eaca7620c7351afda8f72755511ab6"
+    },
+    {
+      "path": "jcheng-scenarios/scenarios/reagent_transfer/evaluation.yaml",
+      "sha256": "sha256:6088d8dfcf73579acfe45784767990824bd6ebfd7860fa1d3891c6060605e541"
+    },
+    {
+      "path": "jcheng-scenarios/scenarios/reagent_transfer/capability-requirements.yaml",
+      "sha256": "sha256:995b4ea707d0e0a04ad6a90131e29d502ee0e4ba7e32d569b38c24c2e7d54d6e"
+    }
+  ],
+  "instance": "tray/frame plumbing instance, not the vial/rack task",
+  "metrics_not_computed": [
+    "transfer_success_rate",
+    "upright_placement_rate",
+    "dropped_vial_count",
+    "visible_spill_events",
+    "cycle_time_s",
+    "placement_error_m",
+    "scene_freshness_violations"
+  ],
+  "scenario_id": "reagent_transfer",
+  "scenario_version": "0.1.0",
+  "success_conditions_not_assessed": [
+    "no_visible_vial_in_source",
+    "vials_in_destination",
+    "vials_upright",
+    "no_vial_on_bench"
+  ],
+  "task_id": "reagent_transfer.task"
+}
