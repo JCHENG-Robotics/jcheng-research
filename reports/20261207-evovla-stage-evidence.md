@@ -8,6 +8,13 @@
 > Research boundary: existing records, offline replay and one simulation
 > worktree only. No robot session, no camera, no DDS, no motion. One working
 > session; no independent human reviewer.
+>
+> Follow-up (2026-12-07): the three-group split and invalid-input guards are in
+> [`result_followup.md`](../experiments/20261207-evovla-stage-evidence/result_followup.md).
+> On the six historical episodes, spatial evidence alone reproduces every
+> original C verdict (4/6 changed by spatial, 0/6 by temporal); the three
+> invalid inputs (missing `dy`, NaN `dy`, negative window) now return
+> `unknown`. The original result snapshot is at commit `1cfd999`.
 
 ## 01. Executive Summary
 
@@ -43,6 +50,14 @@ existing `side_depth.compare` bound `|dy| ≤ 3.0 mm` rejects both. The same
 mechanism appears in the DTC simulation: a 101 mm lateral offset with a 1.83 mm
 height error is accepted by B and rejected by C. **(B for the replay result;
 C for the causal mechanism; not a hardware validation.)**
+
+A same-day follow-up separates the spatial and temporal additions:
+**B+spatial** reproduces all six original C verdicts (4/6 changed by spatial,
+0/6 by temporal). The temporal group's value on this corpus is the
+invalid-window/timestamp/occlusion gate, not an additional historical
+detection. The normal seated path and the valid lateral over-threshold path
+are unchanged. See
+[`result_followup.md`](../experiments/20261207-evovla-stage-evidence/result_followup.md).
 
 The main risk is the evidence gap, not the rule: the corpus has no independent
 positive, the 2026-12-06 ground truth uses B's own side measurement, and the

@@ -39,6 +39,24 @@ The 2026-12-05 four side-view frames are one camera session with a hand-seated
 reference, not four physical episodes. They are in `constructed.jsonl`, not in
 `episodes.jsonl`.
 
+## Follow-up harness (v2)
+
+The frozen JSONL files are unchanged. The original result is reproduced from
+`tools/replay_v1_snapshot.py`; the follow-up three-group harness is `replay.py`.
+
+| Path | Role |
+|---|---|
+| `replay_results.json`, `replay_summary.md` | original v1 result (A/B/C), unchanged |
+| `replay_results_v2.json`, `replay_summary_v2.md` | follow-up B / B+spatial / B+spatial+temporal |
+| `anomaly_before_after.json`, `.md` | missing `dy`, NaN `dy`, negative window before/after |
+| `reproduce.sh` | reproduces the original v1 result from the frozen data |
+| `reproduce_followup.sh` | reproduces v1, v2 and the invalid-input before/after |
+| `tools/replay_v1_snapshot.py` | the v1 harness snapshot (commit `1cfd999`) |
+
+The spatial expectation map is in `replay.py` (`EXPECTED_SPATIAL`) so the frozen
+`constructed.jsonl` is not rewritten. `result_followup.md` records the exact
+counts and hashes.
+
 ## Rebuild and verify
 
 ```bash

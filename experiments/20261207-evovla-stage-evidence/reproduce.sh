@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Reproduce the MVE-1 replay from the committed frozen manifests.
+# Reproduce the ORIGINAL MVE-1 replay snapshot (commit 1cfd999) from the
+# committed frozen manifests. The follow-up three-group harness is `replay.py`;
+# use `reproduce_followup.sh` for that one.
 #
-#   bash reproduce.sh              # run the replay on the committed data
+#   bash reproduce.sh              # run the original replay on the frozen data
 #   JCHENG_ROOT=/path bash reproduce.sh --rebuild
 #
 # --rebuild re-derives episodes.jsonl, constructed.jsonl and sources.json from
@@ -17,8 +19,8 @@ if [[ "${1:-}" == "--rebuild" ]]; then
   "$PYTHON" "$HERE/tools/build_manifest.py" --root "$JCHENG_ROOT" --out "$HERE/data"
 fi
 
-"$PYTHON" "$HERE/replay.py" --self-test
-"$PYTHON" "$HERE/replay.py" \
+"$PYTHON" "$HERE/tools/replay_v1_snapshot.py" --self-test
+"$PYTHON" "$HERE/tools/replay_v1_snapshot.py" \
   --episodes "$HERE/data/episodes.jsonl" \
   --constructed "$HERE/data/constructed.jsonl" \
   --json "$HERE/data/replay_results.json" \
