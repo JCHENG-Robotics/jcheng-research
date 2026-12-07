@@ -28,6 +28,10 @@ runtime code**: nothing here is imported by, shipped to, or executed on the robo
 
 ---
 
+## Offline experiment results (2026-12-07)
+
+The [HexaShell mock baseline](experiments/20261207-hexashell-transfer/result.md) accepted 40/40 nominal cases over four device/layout groups. The [EvoVLA-inspired gate](reports/20261207-evovla-stage-evidence.md) is formally inconclusive; the [tray acceptance workflow](experiments/20261207-piper-tray-acceptance/result.md) has zero formally scoreable blind trials.
+
 ## 1. Why this repository exists
 
 Investigation work in this ecosystem has the same failure modes as code: a
