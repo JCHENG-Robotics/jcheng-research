@@ -38,6 +38,7 @@ gripper control strategies, adapting learned policies to the 5-DoF platform.
 | [piper-v11-sim-sync.md](piper-v11-sim-sync.md) | 5090 owner working tree: v1.1 sim-sync evidence (finger/camera/tray + B12 placement) | 2026-12-03 | — |
 | [hexashell.md](hexashell.md) | HexaShell (arXiv:2610.23479, versioned repo and official evaluations) | 2026-12-07 | — |
 | [pixel-code-policy.md](pixel-code-policy.md) | Pixel Code Policy (arXiv:2611.40331v1, repo @ `40cc4d5e`) + JCHENG retention/replay/skill sources | 2026-12-07 | — |
+| [20261207-evovla-stage-hallucination.md](20261207-evovla-stage-hallucination.md) | EvoVLA (arXiv:2511.16166) + `AIGeeksGroup/EvoVLA` (MIT); stage hallucination and self-evolving VLA | 2026-12-07 | — |
 
 Cross-theme records used by this theme:
 [SAM 3](../perception/sam3.md) (perception),
