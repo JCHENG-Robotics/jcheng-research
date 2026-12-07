@@ -1,9 +1,9 @@
-# ERCS / K27 事件流：哪些设计值得吸收进 JCHENG
+# ERCS / JCR-MMR-002 事件流：哪些设计值得吸收进 JCHENG
 
 > Report status: **draft**. Date: 2026-12-03.
 > Author: ZCode, for J. Cheng. Reviewer: pending.
 > Decision this informs: 是否为 JCHENG 引入「Episode 身份 + 消费端 ACK + fail-closed 缓冲」的录制语义，以及是否要一份 producer 侧持久 spool。
-> Research boundary: 只读审计 3090 上的 ERCS 工作树（`ums-xu:~/ERCS`，含 25 G 工作区与 18 G checkpoint），未构建、未运行、未接触 K27 硬件；JCHENG 侧只读 `jcheng-system@a49972c` 与 `jcheng-learning@cf03b7f`。无 K27 实机访问。
+> Research boundary: 只读审计 3090 上的 ERCS 工作树（`ums-xu:~/ERCS`，含 25 G 工作区与 18 G checkpoint），未构建、未运行、未接触 JCR-MMR-002 硬件；JCHENG 侧只读 `jcheng-system@a49972c` 与 `jcheng-learning@cf03b7f`。无 JCR-MMR-002 实机访问。
 
 ## 01. Executive Summary
 
@@ -27,7 +27,7 @@
 - ERCS 把"控制真值 → 数据录制"这条链拆成了哪几层，边界落在哪？
 - 其中哪些决策与 JCHENG 的 lease / `ExecuteMotion` / telemetry 分层冲突，哪些互补？
 - 若吸收，最小可行实验是什么，失败判据是什么？
-- 明确不做：不评估 K27 控制算法，不评价 R3.6.6 交付包质量，不引入厂商代码。
+- 明确不做：不评估 JCR-MMR-002 控制算法，不评价 R3.6.6 交付包质量，不引入厂商代码。
 
 ## 03. Current System Analysis（JCHENG 现状，A 级）
 
@@ -47,12 +47,12 @@
 - 读取 3090 `~/ERCS/README.md` 全文 + `docs/current/` 全部 23 篇文件名与其中
   `S1_EVENT_STREAM.md`、`S2_EVENT_INGEST.md`、`EPISODE_HANDOFF.md`、
   `MEDIA_CONTRACT.md` 的正文；读取 `contracts/{crosslayer,nrp}` 目录结构。
-- 对两个工作仓库只取 git 头：`k27-control-r366-sdk` = `c27889d`
-  (`n1-bridge-hardening`)、`lerobot-k27` = `b18a2cf` (`n4-pi05-checkpoint`)，
+- 对两个工作仓库只取 git 头：`jcr-mmr-002-control-r366-sdk` = `c27889d`
+  (`n1-bridge-hardening`)、`lerobot-jcr-mmr-002` = `b18a2cf` (`n4-pi05-checkpoint`)，
   打成 bundle 归档（63 M / 139 M），**未导入任何仓库**。
-- 排除：`checkpoint/`（18 G，权重）、`k27-control/`、`tjyx-k27-control/`（只读
+- 排除：`checkpoint/`（18 G，权重）、`jcr-mmr-002-control/`、`tjyx-jcr-mmr-002-control/`（只读
   交付基线，2.3 G×2，私有源 `git.intretech.com`）。
-- 不做动态验证：无 K27 实机、无可运行环境。
+- 不做动态验证：无 JCR-MMR-002 实机、无可运行环境。
 
 ## 05. Literature Review
 
@@ -67,22 +67,22 @@
 LeRobot / Teleop / VLA
         |
         v
-K27 control service —— Lease / Safety / action admission / execution / Episode truth
+JCR-MMR-002 control service —— Lease / Safety / action admission / execution / Episode truth
   ├─ Dataset-ON : DatasetSessionRecorder -> events.jsonl + manifest + event journal
   └─ Dataset-OFF: journal_only_recording_port -> canonical event journal only
         |
-        v  Native IPC / k27_lerobot_bridge
-LeRobot K27EventStreamRecorder
+        v  Native IPC / jcr-mmr-002_lerobot_bridge
+LeRobot JCR-MMR-002EventStreamRecorder
   ├─ 录制期间持续 read/pump
   ├─ append events.jsonl -> fsync
   ├─ atomic stream_state.json -> remote ACK -> atomic confirmed state
-  └─ finish -> v1 manifest -> convert_k27_episode -> LeRobot Dataset
+  └─ finish -> v1 manifest -> convert_jcr-mmr-002_episode -> LeRobot Dataset
 ```
 
 ### 6.2 边界声明（原文要点）
 
-- K27 是控制、安全、Lease、动作准入、执行反馈与 canonical Episode 的**唯一真值**；
-  LeRobot **不**重新实现 K27 运动安全。
+- JCR-MMR-002 是控制、安全、Lease、动作准入、执行反馈与 canonical Episode 的**唯一真值**；
+  LeRobot **不**重新实现 JCR-MMR-002 运动安全。
 - Dataset-ON/OFF **共用同一 canonical 事件语义**；OFF 不写 Episode 目录/manifest。
 - 事件读取/ACK 绑定 **Episode 身份 + 消费者 token**；**未 ACK 的上一 Episode 阻止
   新 Episode**；**缓冲满 fail-closed**。
@@ -98,15 +98,15 @@ LeRobot K27EventStreamRecorder
 | S2 事件摄取 | 软件/仿真 | 见 `S2_EVENT_INGEST.md` | 实机 / 相机 / 跨机 |
 
 契约编号：Native API `3.5.0`、native contract `7`、wire `31`、ROS2 contract `9`。
-入口文件自述状态：**K27 R3.6.6 仍为 `PREQUAL / TARGET_REQUIRED`**——软件与仿真通过
+入口文件自述状态：**JCR-MMR-002 R3.6.6 仍为 `PREQUAL / TARGET_REQUIRED`**——软件与仿真通过
 不等于实机资格。
 
 ## 07. Comparative Analysis
 
 | 问题 | JCHENG | ERCS | 关系 |
 |---|---|---|---|
-| 运动/安全真值唯一持有者 | `jcheng-system`（lease、deadman、限位、stop latch） | K27 control service | **同构** |
-| 数据侧是否重实现安全 | 不（learning 只提案 intent） | 不（LeRobot 不重实现 K27 安全） | **同构** |
+| 运动/安全真值唯一持有者 | `jcheng-system`（lease、deadman、限位、stop latch） | JCR-MMR-002 control service | **同构** |
+| 数据侧是否重实现安全 | 不（learning 只提案 intent） | 不（LeRobot 不重实现 JCR-MMR-002 安全） | **同构** |
 | Episode 身份 | 无 | `(episode_id, consumer_token)` | **ERCS 领先** |
 | 消费端确认 | 无 | ACK + 原子 `stream_state.json` | **ERCS 领先** |
 | 并发录制互斥 | 无 | 未 ACK 阻新 Episode | **ERCS 领先** |
@@ -120,8 +120,8 @@ LeRobot K27EventStreamRecorder
 ## 08. Critical Findings
 
 1. **ERCS 的强项是编号与边界，不是结果。** 它所有"已验证"都止步于软件/仿真；实机、
-   相机、跨机三类全部未验（A）。拿它当"K27 实机可用"的证据会越界。
-2. **producer 无持久 spool 是它自己写下的缺口（A）**，而"K27 是唯一真值"恰恰意味着
+   相机、跨机三类全部未验（A）。拿它当"JCR-MMR-002 实机可用"的证据会越界。
+2. **producer 无持久 spool 是它自己写下的缺口（A）**，而"JCR-MMR-002 是唯一真值"恰恰意味着
    producer 崩溃时只有它知道丢了什么。我们的同步 writer 不依赖这个，但一旦改成流式，
    同一个坑会原样出现。
 3. **部分事件是 no-op（VLA/timing/teleop/chassis，A）**：事件流"跑通"不等于"信息完整"，
@@ -147,7 +147,7 @@ LeRobot K27EventStreamRecorder
 
 - 第一批：Episode 身份 + token、未 ACK 阻新集、OFF 语义、缓冲满 fail-closed——全部落在
   `jcheng-learning` 的 native 存储与会话语义，不碰 `jcheng-system` 权限面。
-- **不推荐**：引入 K27 控制代码/限位/ROS2 contract 9；把 ERCS 的实机结论当证据；
+- **不推荐**：引入 JCR-MMR-002 控制代码/限位/ROS2 contract 9；把 ERCS 的实机结论当证据；
   引入其 18 G checkpoint 工作方式。
 - 明确拒绝的方案：把 ERCS 整体 vendor 进 `jcheng-system` —— 两套 lease 语义并存必然分叉。
 
@@ -164,11 +164,11 @@ LeRobot K27EventStreamRecorder
 
 ## 12. Limitations & Uncertainties
 
-- 未在 K27 实机验证任何 ERCS 结论；未读 S3–S6 正文（只读文件名与 S0–S2 状态）。
+- 未在 JCR-MMR-002 实机验证任何 ERCS 结论；未读 S3–S6 正文（只读文件名与 S0–S2 状态）。
 - 未读 `contracts/crosslayer`、`contracts/nrp` 的具体条目，无法判断其与 interfaces 的
   字段级冲突。
 - 18 G checkpoint 与两个 bundle 只归档未展开，故 S2 之后的行为细节未核。
-- 要关闭这些缺口需要：K27 实机访问、`docs/current/` 剩余 19 篇正文、两个 bundle 的
+- 要关闭这些缺口需要：JCR-MMR-002 实机访问、`docs/current/` 剩余 19 篇正文、两个 bundle 的
   实际导入与 diff。
 
 ## 13. References
@@ -176,8 +176,8 @@ LeRobot K27EventStreamRecorder
 - ERCS 工作树：`ums-xu@192.168.5.3:~/ERCS`（`README.md`、`docs/current/*`、
   `contracts/*`、`decoupling/*`、`baseline/*`），快照
   `3P1_renew/phase1-piperx-absorb/3090/ERCS/`，SHA-256 见同目录
-  `manifest/3090.sha256`。来源记录：[ercs-k27-event-stream.md](../references/system/ercs-k27-event-stream.md)。
-- 代码 bundle（未导入）：`k27-control-r366-sdk@c27889d`（`n1-bridge-hardening`）、
-  `lerobot-k27@b18a2cf`（`n4-pi05-checkpoint`）。
+  `manifest/3090.sha256`。来源记录：[ercs-jcr-mmr-002-event-stream.md](../references/system/ercs-jcr-mmr-002-event-stream.md)。
+- 代码 bundle（未导入）：`jcr-mmr-002-control-r366-sdk@c27889d`（`n1-bridge-hardening`）、
+  `lerobot-jcr-mmr-002@b18a2cf`（`n4-pi05-checkpoint`）。
 - JCHENG：`jcheng-system@a49972c`（`docs/STATE-RELAY.md`、`docs/SAFETY.md`）、
   `jcheng-learning@cf03b7f`（`src/jcheng_learning/native/writer.py`、`reader.py`）。

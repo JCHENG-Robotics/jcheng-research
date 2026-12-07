@@ -3,9 +3,9 @@
 创建：2026-10-31 00:20（Asia/Shanghai）
 关联任务：user 目标「按语言指令抓对目标，正确品牌 ≥90% + 抓取成功 ≥80%」
 对应文件：
-- 训练增强模块 `k27mark.py`（落位 `lerobot-main/src/lerobot/k27mark.py`，训练脚本钩子）
+- 训练增强模块 `jcr-mmr-002mark.py`（落位 `lerobot-main/src/lerobot/jcr-mmr-002mark.py`，训练脚本钩子）
 - 评测 harness `eval_mark.py`
-- 数据资产 `~/k27/aug/{target_sidecar.jsonl,target_sidecar_train47.jsonl,crops.npz}`
+- 数据资产 `~/jcr-mmr-002/aug/{target_sidecar.jsonl,target_sidecar_train47.jsonl,crops.npz}`
 - 队列 `queue_mark.sh`（训练 + 评测链，机器 5090）
 
 ## 0. 问题定义
@@ -54,7 +54,7 @@ overall **99.83%**（coke 99.68%、fanta 100%、glass 99.81%、sprite 99.86%）�
 选中正确品牌、IoU>0.5。踩到一个关键坑：ultralytics/cv2 吃 BGR，而数据集/机器人
 返回 RGB；不转置时颜色兜底规则会错（首批 19 帧错 3 帧）。部署代码必须 RGB→BGR。
 
-**部署管线**（k27_target_pipeline.py）：draw_marker 画 3px 绿框；select_target 按
+**部署管线**（jcr-mmr-002_target_pipeline.py）：draw_marker 画 3px 绿框；select_target 按
 品牌子串 + conf≥0.25 + 面积≥3000 取最大 conf；MarkedACTPolicy 封装 ACTPolicy + 前后
 处理器，输入 front/wrist×2/state16/instruction/detections，输出 50×16 动作块。
 已上传 5090 并用 --self-test 跑通（基线上标记 vs 不标记的预测差 mean 0.0205）。
@@ -92,20 +92,20 @@ overall **99.83%**（coke 99.68%、fanta 100%、glass 99.81%、sprite 99.86%）�
 `queue4_m4.sh`（已在 5090 后台运行，PID 687180）等 `QUEUE_DONE` 后训练 M4（同一增强钩子）+ 做
 `eval_mark` 与 `eval_act`，结束标记 `runs/M4_DONE`。
 
-### 3.1 增强钩子 v2（`lerobot-main/src/lerobot/k27mark.py`）
+### 3.1 增强钩子 v2（`lerobot-main/src/lerobot/jcr-mmr-002mark.py`）
 
-token 化，训练时通过 `K27_AUG` 环境变量逗号组合：
+token 化，训练时通过 `JCR-MMR-002_AUG` 环境变量逗号组合：
 
 | token | 作用 |
 |---|---|
 | mark | 在 front 图 GT 目标框上画 3px 绿框 (0,255,0) |
-| jitter | 框坐标 ±`K27_JIT`（默认 3）像素抖动 |
+| jitter | 框坐标 ±`JCR-MMR-002_JIT`（默认 3）像素抖动 |
 | distract | 贴 1–3 个异品牌瓶 crop（底部对齐 y=352，4px 羽化，避开目标框 ±16px） |
 | dscale | 贴瓶随机缩放 0.75–1.35、y 底 ±6px（模拟尺度/位置变化） |
 | markneg | 50% 概率把绿框画在**干扰瓶**上（动作标签仍指向真目标）。**已决定不进部署候选**：这种情况下模型必须靠“品牌外观”认出真目标才可能正确，而 47 条数据里品牌与货位强耦合、学不到，会变成标签噪声。留作“策略是否理解品牌”的诊断实验。 |
 | photo | 亮度 ±12%、对比度 ±12%、50% 加 σ=3 噪声（模拟现网相机/光照差） |
 
-已用 CPU 脚本 `test_aug2.py` 渲染 5 组预览图（`~/k27/aug/preview_v2/`）目检：mark 框落在真目标上，
+已用 CPU 脚本 `test_aug2.py` 渲染 5 组预览图（`~/jcr-mmr-002/aug/preview_v2/`）目检：mark 框落在真目标上，
 markneg 框落在贴入的异品牌瓶上，dscale 后瓶大小与位置多样，photo 后色调/对比度改变但瓶子仍清晰。
 `SIDE` 键是 (episode_index, frame_index)，sidecar 由 `build_sidecar_remote.py` 生成、train47 版本由
 `remap_sidecar.py` 重映射（1012-train47 的 episode_index 被重新编号为 0..46，必须重映射）。
@@ -300,7 +300,7 @@ test8 / stride 40 / 92 帧，`runs/eval_relocate_test8.json`：
 且是合成贴图。真实货架同品牌并排时两瓶距离更近（可能 <70 px），lane 区分度会下降，届时需要
 「跟踪锁定首帧目标」而不是逐帧重选。
 
-落地动作：①`k27_target_pipeline.select_target` 增加按臂的 lane 过滤 + 阈值兜底；②部署清单加入
+落地动作：①`jcr-mmr-002_target_pipeline.select_target` 增加按臂的 lane 过滤 + 阈值兜底；②部署清单加入
 「同品牌双瓶」抽查项；③补数据阶段要有**同品牌两瓶**的 episode（异品牌干扰不足以训练消歧）。
 
 #### 端到端验证（`eval_ambig_act.py`，92 帧 test8 stride 40，act_train47/030000）
@@ -321,7 +321,7 @@ test8 / stride 40 / 92 帧，`runs/eval_relocate_test8.json`：
 
 剩余风险：若同品牌两瓶正好分别落在该臂的两个货位上（428 与 545 同屏），lane 规则无法区分，
 管线会置 `ambiguous_lane=True` → Agent 层应走 ask_user / 先移动换个视角，而不是硬选。
-另一个待验证的修法是训练侧：`k27mark.py` 已新增 `distractsame` 增强（贴同品牌第二瓶 + 绿框标真目标），
+另一个待验证的修法是训练侧：`jcr-mmr-002mark.py` 已新增 `distractsame` 增强（贴同品牌第二瓶 + 绿框标真目标），
 M5 会训练这个组合，看模型能否学会「只信绿框、不信品牌外观」。
 ### 4.6 目标坐标通道仿真（S2，摘要）
 
@@ -521,7 +521,7 @@ M2–M5 还要约 3 小时才跑完，先用 M1 的 `030000` 在两集上判读�
    「附加保险」而非「唯一判据」，主判据仍是前视检测+按指令选择（离线 99.83% / 97.8%）。
 
 复现：`python eval_wrist_verify.py --out runs/wrist_verify.json`（5090，GPU 与训练共用，全量约 2–3 min，
-结果 C:/Users/<windows-user>/Desktop/K27-Agent/act_eval_artifacts/wrist_verify.json）。
+结果 C:/Users/<windows-user>/Desktop/JCR-MMR-002-Agent/act_eval_artifacts/wrist_verify.json）。
 
 ### 4.11 相机消融：腕部相机才是 ACT 的主输入（2026-10-31 03:4x）
 
@@ -572,7 +572,7 @@ A = A0 + slope·(cx − cx0)。斜率来自 63 条 episode 的闭合帧回归（
 
 启示：①只改 front 的合成/规范化的上限很低；②若要做规范化，必须同时控制腕部视角（真机可移动腕部相机？
 不可行）或干脆把『把目标送到训练货位』交给**机器人自身运动**（视觉伺服到训练货位后再切 ACT）——
-但这要求机械臂能在货架前平移，K27 双臂是否具备未确认；③最稳的仍是采集随机货位数据。
+但这要求机械臂能在货架前平移，JCR-MMR-002 双臂是否具备未确认；③最稳的仍是采集随机货位数据。
 
 ### 4.13 腕部相机域偏移探针：尺度是致命项，平移/旋转/亮度宽容（2026-10-31 03:48）
 
@@ -634,8 +634,8 @@ A = A0 + slope·(cx − cx0)。斜率来自 63 条 episode 的闭合帧回归（
 结论：**周一部署候选仍只有 ACT + 擦除管线**；融合要成立必须改形态——MLP 只出 action 级 residual、
 或 DAgger on-policy 纠偏、或低频子目标，不支持在现有加权形态上继续调 w。
 
-产物：`~/k27/runs_mlp/sim_ens_w{0.3,0.5,0.7}.json`、`sim_ens_fusion.json`（本地 `act_eval_artifacts/mlp_repro/`）、
-`~/k27/sim_deploy_ens.py`；报告 `20261031_mlp_repro.md` §10。
+产物：`~/jcr-mmr-002/runs_mlp/sim_ens_w{0.3,0.5,0.7}.json`、`sim_ens_fusion.json`（本地 `act_eval_artifacts/mlp_repro/`）、
+`~/jcr-mmr-002/sim_deploy_ens.py`；报告 `20261031_mlp_repro.md` §10。
 ### 4.15 相邻瓶遮挡：可用性风险而非错抓风险；目标必须锚定而不是逐帧重选（2026-10-31 05:1x）
 
 场景：货架上目标瓶与另一瓶挨着摆时，遮挡瓶会挡住目标的一部分，检测框退化为「可见条带」。
@@ -674,7 +674,7 @@ A = A0 + slope·(cx − cx0)。斜率来自 63 条 episode 的闭合帧回归（
 
 **C. 部署规则：锚定首帧目标，不逐帧重选**
 
-`k27_target_pipeline.py` 新增 `TargetTracker`（纯 numpy，`_test_tracker.py` 6 例全过）：
+`jcr-mmr-002_target_pipeline.py` 新增 `TargetTracker`（纯 numpy，`_test_tracker.py` 6 例全过）：
 
 - 首帧用 `select_target`（品牌+lane）定锚，之后每帧取「中心离上一帧锚框最近且 ≤ gate_px(80)」的检测续跟踪；
   品牌翻转时优先同品牌、允许异品牌（遮挡导致颜色判错），这样手臂入画、品牌误判、短暂漏检都不会换目标；
@@ -713,7 +713,7 @@ tracker 版擦得更全（2.00 vs 1.52）但 RMSE 略高 2%，与 distract=0 的
 
 产物：`runs/eval_overlap_test8.json`、`runs/overlap_debug.json`、`_dbg_overlap2.py`（本地 `act_eval_artifacts/`）。
 
-### 4.16 部署引擎与影子回放（`k27_pick_engine.py`，2026-10-31 05:4x）
+### 4.16 部署引擎与影子回放（`jcr-mmr-002_pick_engine.py`，2026-10-31 05:4x）
 
 把「指令→检测→决策→追踪→擦除→ACT→腕部复核」收成一个可被 Agent 层调用的入口：
 
@@ -726,7 +726,7 @@ out = eng.step(front_rgb, wl_rgb, wr_rgb, state16)   # 或传入现成 detection
 
 状态机：`select`（每帧 decide + StableChooser 连续 3 帧同框才放行；不合格 → hold/ask_user/abort）→
 `execute`（TargetTracker 续跟；`occluded` 用旧框继续擦+出动作但打 `occluded=True`；连续 >5 帧丢 → abort）。
-`target` 按 Agent 契约包装成 `k27.spec.target_spec/1`（spec_id/candidate_id/brand/bbox/camera/
+`target` 按 Agent 契约包装成 `jcr-mmr-002.spec.target_spec/1`（spec_id/candidate_id/brand/bbox/camera/
 t_detect_mono_ms/valid_until_ms=+10 s/perception_profile），`wrist_verify()` 在夹爪闭合后复检品牌。
 
 **A. 状态机单测（注入检测，7 个场景全过）**：3 帧稳定性（hold→grasp 于第 3 帧）、遮挡续跟（grasp +
@@ -789,9 +789,9 @@ test8 各集（最高 57 但品牌为 sprite，公式恰好正确）不受影响
 val8：`runs/shadow_engine_val8*.json`、`runs/instruction_swap_val8*.json`。
 ### 4.18 臂选择（`eval_arm_choice.py`，2026-10-31 06:1x）
 
-K27 是双臂：同一个品牌可能落在左货架或右货架，Agent 必须先在「用哪只臂」上不出错，否则会拿着右臂去够左货架。
-`k27_decide.choose_arm(dets, instruction)` 用同一套 lane 先验判断可达性，返回
-`{arm: right|left|None, reason}`（None → Agent ask_user）。单测 7 例已并入 `k27_decide.py` 的 20/20。
+JCR-MMR-002 是双臂：同一个品牌可能落在左货架或右货架，Agent 必须先在「用哪只臂」上不出错，否则会拿着右臂去够左货架。
+`jcr-mmr-002_decide.choose_arm(dets, instruction)` 用同一套 lane 先验判断可达性，返回
+`{arm: right|left|None, reason}`（None → Agent ask_user）。单测 7 例已并入 `jcr-mmr-002_decide.py` 的 20/20。
 
 协议：test8 八集，目标可见帧 stride 60，共 62 个场景，三种摆法各测一次（真实检测器）：
 A 普通场景（贴 2 个异品牌瓶，问 GT 品牌）→ 期望选中 GT 臂；
@@ -880,7 +880,7 @@ mismatch → ask_user/放下重试；UNVERIFIED → 不否决但记风险。
 ### 4.21 M6（relocate 增强）：位置泛化第一次被买到（2026-10-31 06:43 训完）
 
 训练：04:37:33–06:43:48（2h6m、3.96–4.6 step/s，期间被其它 eval 抢过 GPU），30k steps、batch16、train47；
-`K27_AUG=relocate,mark,jitter,photo`、`K27_RELOC_MAX=70`、`K27_ARM_SPLIT=24`；产物 `runs/act_m6_reloc/checkpoints/030000`。
+`JCR-MMR-002_AUG=relocate,mark,jitter,photo`、`JCR-MMR-002_RELOC_MAX=70`、`JCR-MMR-002_ARM_SPLIT=24`；产物 `runs/act_m6_reloc/checkpoints/030000`。
 
 relocate 的含义：每帧把真目标 crop 擦掉、贴到 cx±70 px 的新位置（动作标签同步加 `slope·dx`），再在新位置按 mark
 规则画 3px 绿框——即「同一帧、同一状态、目标在不同像素位置 → 不同动作」，这是位置泛化唯一免采集的数据手段。
@@ -942,7 +942,7 @@ relocate 的含义：每帧把真目标 crop 擦掉、贴到 cx±70 px 的新位
 
 ### 4.22 off-lane 闭环探针（只动 front，探索性，2026-10-31 07:1x）
 
-目的：检验「M6 单步跟随 0.73 在闭环重规划下是否收敛」。脚本 `~/k27/sim_offlane_loop.py`：
+目的：检验「M6 单步跟随 0.73 在闭环重规划下是否收敛」。脚本 `~/jcr-mmr-002/sim_offlane_loop.py`：
 每 episode 从 frame 0 起，每个 replan 把 sidecar 目标框擦掉、把同品牌 crop 贴到 `cx0+shift`，
 再走真实检测器 → `select_target` → 画框/擦除 → ACT（K=10、α=0.35、最多 12 replans），
 用 cx ridge 把动作块映射成「预测目标 cx」，记录 `est_cx − (cx0+shift)`。
@@ -957,7 +957,7 @@ relocate 的含义：每帧把真目标 crop 擦掉、贴到 cx±70 px 的新位
 读法：
 1. **方向性成立**：M6 在 episode 起始（手臂还在 home）对目标横移已有 0.27–0.54 响应，base 只有 −0.03–0.15；
    但**比 episode 中段弱**（§4.4 中段 0.69–0.79）→ off-lane 从 home 起手收敛会更慢，
-   建议先用 `k27_lane_servo.py` 粗定位，或从接近姿态起步（真机验证项）；
+   建议先用 `jcr-mmr-002_lane_servo.py` 粗定位，或从接近姿态起步（真机验证项）；
 2. **cx ridge 在左臂 early frame 有系统偏差**（base shift 0 首 replan 偏 +124 px）→ 本节的绝对值不可跨臂比，只看 Δ；
 3. **代理硬限制**：脚本只改 front，wrist_left/right 仍是数据集原图（瓶子在原货位），而腕部是 ACT 主输入（§4.11）→
    探针系统性低估 M6；真实部署三路相机同时看到新位置，比这里一致。**因此本节不能当成功率证据**，只说明前视通道响应在闭环里没有发散；
@@ -987,12 +987,12 @@ relocate 的含义：每帧把真目标 crop 擦掉、贴到 cx±70 px 的新位
 2. 它的图像通道响应（0.17–0.34）反而比 base 略高 —— 数据里加了 env 特征后模型更依赖图像，但没有学会用坐标。
 3. 离线动作精度 0.09747 只比 base 好 2%、比 M6 差 9%；干扰条件也比 base 差（mark 从 +7.3% 变 +11.4%）。
 4. **结论：坐标 token（state 拼接或 env token）这条路在真实数据上被否掉**；位置泛化只能靠图像通道（relocate 增强 / 绿框）
-   或视觉伺服（`k27_lane_servo.py`）。M11（env+relocate）不再启动，省一轮训练。
+   或视觉伺服（`jcr-mmr-002_lane_servo.py`）。M11（env+relocate）不再启动，省一轮训练。
 
 复现：
 ```bash
 CUDA_VISIBLE_DEVICES=0 python eval_mark.py --ckpt runs/act_env47/checkpoints/030000/pretrained_model \
-  --episodes test8 --repo k27/1012-env --root $HOME/k27/data/1012-env \
+  --episodes test8 --repo jcr-mmr-002/1012-env --root $HOME/jcr-mmr-002/data/1012-env \
   --out runs/eval_mark_act_env47.json
 CUDA_VISIBLE_DEVICES=0 python eval_relocate.py --ckpt runs/act_env47/checkpoints/030000/pretrained_model \
   --episodes test8 --stride 40 --shifts=-80,-40,-20,0,20,40,80 --env \
@@ -1003,7 +1003,7 @@ CUDA_VISIBLE_DEVICES=0 python eval_relocate.py --ckpt runs/act_env47/checkpoints
 ### 4.24 夹爪闭合时机校准：阈值 0.5 偏早 ~6–8 帧，0.6 + 2 帧延迟可把 ±5 帧命中率翻倍（2026-10-31 08:1x）
 
 动机：真机上「夹爪何时闭合」直接决定抓没抓到瓶身。离线协议统一用 0.5 阈值判闭合，
-但预测的夹爪信号相对 GT state 有系统性偏早。脚本 `~/k27/gripper_timing.py`：对整个 split 逐帧预测 50 步块，
+但预测的夹爪信号相对 GT state 有系统性偏早。脚本 `~/jcr-mmr-002/gripper_timing.py`：对整个 split 逐帧预测 50 步块，
 取活动臂夹爪维（右 15 / 左 14），找预测信号第一次越过阈值的位置，与 GT 闭合帧（state 首帧 > 0.5）比较；
 再叠加一个统一的帧延迟，等价于部署时「闭合前多等几帧」。
 
@@ -1091,7 +1091,7 @@ marked_follow：distract_wrong 282.0 / same_wrong 128.3 px —— 仍不盲从�
    目标尺寸做数据增强，模型学会以「当前看到的瓶子大小」为准，而不是记住演示时的像素尺度。
 2. 1.5× 仍有 +50% → 极端尺度差仍要补数据/物理对齐，但 §4.13 的 P8a 判据可以从 1.1 放宽到 ~1.25。
 3. 它同时压住了 front 编辑的影响（distract −0.3%），说明 wzoom 也起到正则化作用；compose 变差但该方案已否决。
-4. **部署含义**：若周一 `k27_calib_check.py` 判 WARN/FAIL（腕部宽度比 0.8–1.25），优先换 M9 而不是只靠推理端 TTA；
+4. **部署含义**：若周一 `jcr-mmr-002_calib_check.py` 判 WARN/FAIL（腕部宽度比 0.8–1.25），优先换 M9 而不是只靠推理端 TTA；
    TTA 的 clean 代价 +2.6%、1.3× 仍 +45%，而 M9 是 +7.9%。M10（再加 relocate）会同时验证「腕部鲁棒 + 位置泛化」。
 
 产物：`runs/eval_mark_act_m9_wzoom.json`、`runs/eval_act_m9_wzoom.json`、`runs/eval_ood_wrist_m9.json`、`runs/sim_m9_*.json`（本地 `act_eval_artifacts/`）。
@@ -1134,7 +1134,7 @@ marked_follow：distract_wrong 282.0 / same_wrong 128.3 px —— 仍不盲从�
 读法：**横向很紧、纵向松**。横向 std 只有瓶宽的 9–19%，说明演示是「把目标摆到腕视图的固定横向位置再闭爪」；
 纵向 std 32 px 主要来自瓶子高度不同与框触底裁切。→ 横向偏移可以直接当就绪判据，纵向要放宽。
 
-判据设计（`k27_pick_engine.wrist_verify(..., arm=arm)` 已实现）：|dx−set_x| ≤ 60 且 |dy−set_y| ≤ 80 px。
+判据设计（`jcr-mmr-002_pick_engine.wrist_verify(..., arm=arm)` 已实现）：|dx−set_x| ≤ 60 且 |dy−set_y| ≤ 80 px。
 离线评估（真值抓取 56 例 + 2 例品牌误判）：
 
 | 容差 | 真值抓取误报重试 | 品牌误判被标记 |
@@ -1143,7 +1143,7 @@ marked_follow：distract_wrong 282.0 / same_wrong 128.3 px —— 仍不盲从�
 | **(60, 80)** | **0/56 = 0%** | **2/2** |
 
 部署规则：夹爪闭合后 +5 帧跑一次，`setpoint_ok=false` → 判「空抓/抓偏」，不搬运、回 home 重试；
-shadow 日志汇总 `wrist_setpoint.setpoint_ok_rate`（`k27_shadow_log.py --summary`）。
+shadow 日志汇总 `wrist_setpoint.setpoint_ok_rate`（`jcr-mmr-002_shadow_log.py --summary`）。
 
 副产品（下一阶段线索）：既然闭合位姿在腕视图里是紧的，腕部图像本身就能提供 IBVS 设定点；
 off-lane 瓶子的兜底除了 M6（front 通道）之外，还可以是「把目标驱到腕视图设定点」的腕部伺服。
@@ -1154,8 +1154,8 @@ off-lane 瓶子的兜底除了 M6（front 通道）之外，还可以是「把�
 
 ### 4.28 M6 的 2080Ti 复现：relocate 增益一致，但「擦除」条件反常（2026-10-31 16:47）
 
-5090 被关机后，M6 在 2080Ti 上按同配方重训（`runs/act_m6_2080`，`relocate,mark,jitter,photo`、`K27_RELOC_MAX=70`、
-`K27_ARM_SPLIT=32`（原始 episode 索引，右臂 ep<32）、batch 8、30k、`--dataset.episodes=<train47 原始 47 索引>`），
+5090 被关机后，M6 在 2080Ti 上按同配方重训（`runs/act_m6_2080`，`relocate,mark,jitter,photo`、`JCR-MMR-002_RELOC_MAX=70`、
+`JCR-MMR-002_ARM_SPLIT=32`（原始 episode 索引，右臂 ep<32）、batch 8、30k、`--dataset.episodes=<train47 原始 47 索引>`），
 训练 13:17:53→16:31:41（3 h 13 m，2.58 step/s），队列自动跑 4 个评测（16:33→16:47，`M6_2080_EVAL_DONE`）。
 
 **A. 动作精度（`eval_act.py`，test8，full_horizon，活动臂口径）**
@@ -1221,7 +1221,7 @@ sign_follow 0.97–1.00（±20 以内），d_pred 0.018–0.066；0 px 对照的
 ### 4.29 M12（只做 wzoom）：腕部缩放单独训练救不了闭环，还让绿框/组合编辑变 OOD（2026-10-31 19:54）
 
 配方只开 `wzoom`（两路腕部图随机 0.88–1.12 缩放），没有 front 增强、没有 relocate、没有 mark：
-`runs/act_m12_wzoom`、`K27_AUG=wzoom`、batch 8、30k 步，16:47:55→19:36:39（2 h 49 m，2.97 step/s）；
+`runs/act_m12_wzoom`、`JCR-MMR-002_AUG=wzoom`、batch 8、30k 步，16:47:55→19:36:39（2 h 49 m，2.97 step/s）；
 随后队列自动跑 4 个评测 19:38→19:54（`eval_act_m12.json` / `eval_mark_m12.json` / `eval_ood_wrist_m12.json` / `sim_m12_erase.json`）。
 
 **A. 动作精度（test8，full_horizon，活动臂口径）**
@@ -1281,7 +1281,7 @@ marked_follow：distract_mark 36.08 px、distract_wrong 282.06 px、same_mark 33
 
 ### 4.30 M13（full combo）：第一个「绿框部分生效」的模型——干扰成本≈0，但 clean 仍比 M6 差 13%（2026-10-31 23:07）
 
-配方一次开满：`relocate,mark,jitter,distract,dscale,wzoom`（`K27_RELOC_MAX=70`、`K27_ARM_SPLIT=32`），30k、batch 8，
+配方一次开满：`relocate,mark,jitter,distract,dscale,wzoom`（`JCR-MMR-002_RELOC_MAX=70`、`JCR-MMR-002_ARM_SPLIT=32`），30k、batch 8，
 19:55:04→22:46:15（2 h 51 m，2.92 step/s）；随后 6 个评测 22:47→23:07 全 rc=0（act / mark / reloc-mark / wrist / sim erase / sim mark_erase）。
 
 **A. 动作精度（test8，full_horizon）**
@@ -1348,7 +1348,7 @@ marked_follow（mae_px）：d_mark 23.57 / d_wrong 249.53 / s_mark 23.65 / s_wro
 
 ### 4.31 M14（relocate+jitter+photo，**不画 mark**）：精度与闭环全面最好，但干扰成本回升——mark 消融的分水岭（2026-11-01 02:37）
 
-配方：`relocate,jitter,photo`（`K27_RELOC_MAX=70`、`K27_ARM_SPLIT=32`），**去掉 mark**，30k、batch 8；
+配方：`relocate,jitter,photo`（`JCR-MMR-002_RELOC_MAX=70`、`JCR-MMR-002_ARM_SPLIT=32`），**去掉 mark**，30k、batch 8；
 23:08:09→02:19:24（3 h 11 m，2.58 step/s）；随后 eval_act / eval_mark / eval_reloc（带框与不带框各一次）/ sim erase → M14_DONE 02:37:47，全 rc=0。
 目的是回答：**off-lane 的位置跟随到底需不需要绿框**（M6 的框与 relocate 是一起训的）。
 
@@ -1457,9 +1457,9 @@ marked_follow（mae_px）：distract_mark 29.96 / distract_wrong 282.01 / same_m
 
 **D. 工程落地（本地代码 + 2080Ti 验证，2026-11-01 04:1x）**
 
-新增统一开关 `K27_WRIST_RESCALE`（`--wrist_rescale`），贯通：`MarkedACTPolicy`/`PickEngine`（对 wrist_left/right 做 `fix_scale`）→ `k27_calib_check.py --rescale`（输出校正后 verdict 与 `mitigation_effective`）→ `k27_monday_gate.sh`（G2 用 rescale 复检；校正后 PASS 记 `G2 PASS (calib FAIL→WARN mitigation)`，校正后 WARN 走普通 WARN）→ `k27_policy_service.py`（health 带 `wrist_rescale`，`/begin` 可覆盖）→ `k27_policy_client.py`/`k27_robot_adapter_template.py`/`k27_engine_image_check.py`/`k27_planb_smoke.sh`。
+新增统一开关 `JCR-MMR-002_WRIST_RESCALE`（`--wrist_rescale`），贯通：`MarkedACTPolicy`/`PickEngine`（对 wrist_left/right 做 `fix_scale`）→ `jcr-mmr-002_calib_check.py --rescale`（输出校正后 verdict 与 `mitigation_effective`）→ `jcr-mmr-002_monday_gate.sh`（G2 用 rescale 复检；校正后 PASS 记 `G2 PASS (calib FAIL→WARN mitigation)`，校正后 WARN 走普通 WARN）→ `jcr-mmr-002_policy_service.py`（health 带 `wrist_rescale`，`/begin` 可覆盖）→ `jcr-mmr-002_policy_client.py`/`jcr-mmr-002_robot_adapter_template.py`/`jcr-mmr-002_engine_image_check.py`/`jcr-mmr-002_planb_smoke.sh`。
 
-在 2080Ti 解包 0345 + 覆盖新脚本后实测（`wtest.sh`）：A) calib raw 正确打印 `engine fix option: --wrist_rescale 0.627 (wrist_right)`；B) `--rescale 0.627` 后 wrist_right corrected ratio=1.111 → WARN（**rescale 只能把 FAIL 抬到 WARN，不能伪造 PASS**；wrist_left 因照片不是预抓取位姿直接无瓶）；C) strict gate → G2 FAIL exit 4；D) `K27_WRIST_RESCALE=0.627` gate → G1–G5 PASS、FAIL=0 WARN=1、rc=0；E) `engine_image_check --wrist_rescale 1.3` → IMAGE_CHECK OK；F) `K27_WRIST_RESCALE=1.2` Plan B smoke → health/replay/off-lane 全 PASS。
+在 2080Ti 解包 0345 + 覆盖新脚本后实测（`wtest.sh`）：A) calib raw 正确打印 `engine fix option: --wrist_rescale 0.627 (wrist_right)`；B) `--rescale 0.627` 后 wrist_right corrected ratio=1.111 → WARN（**rescale 只能把 FAIL 抬到 WARN，不能伪造 PASS**；wrist_left 因照片不是预抓取位姿直接无瓶）；C) strict gate → G2 FAIL exit 4；D) `JCR-MMR-002_WRIST_RESCALE=0.627` gate → G1–G5 PASS、FAIL=0 WARN=1、rc=0；E) `engine_image_check --wrist_rescale 1.3` → IMAGE_CHECK OK；F) `JCR-MMR-002_WRIST_RESCALE=1.2` Plan B smoke → health/replay/off-lane 全 PASS。
 
 **E. 结论**
 
@@ -1491,7 +1491,7 @@ marked_follow（mae_px）：distract_mark 29.96 / distract_wrong 282.01 / same_m
 
 - adapter：每轮夹爪仍张开时缓存 last_open_wrist；闭爪帧 UNVERIFIED 时用闭爪**前一帧**复算（verify_source=preclose）。
 - wrist_verify：丢弃「bbox 贴底边（y2≥h-4）且高度≤0.35h」的 **glass** 框（两根黑手指）。
-- client：默认 JPEG q88→q95（K27_JPEG_QUALITY 可覆盖，K27_IMG_CODEC=png 强制无损）。
+- client：默认 JPEG q88→q95（JCR-MMR-002_JPEG_QUALITY 可覆盖，JCR-MMR-002_IMG_CODEC=png 强制无损）。
 
 | 帧 | 无过滤 | 过滤后 | 变化 |
 |---|---|---|---|
@@ -1504,7 +1504,7 @@ marked_follow（mae_px）：distract_mark 29.96 / distract_wrong 282.01 / same_m
 - **Plan B 全 8 集 HTTP 回放**（同一策略服务、q95 + preclose，AGX 侧只需 HTTP）：**brand 8/8、setpoint_ok 8/8、failures=[]**（logs/rehearsal8_http.log）→ Plan B 与本地引擎的复核结果一致。
 - Plan B HTTP 回放 ep20（服务在 2080Ti，AGX 侧只发 JPEG）：q95 + preclose 回退 → grasped 21 iters、verify_source=preclose、setpoint_ok True。
 - 试次执行器走 HTTP ep20：自动填 detected_brand=fanta / picked_brand_ok=1 / notes 含 verify=preclose。
-- k27_policy_client 默认质量在包内可查（DEFAULT_JPEG_QUALITY=95），服务端 decode_jpeg 兼容 PNG/JPEG。
+- jcr-mmr-002_policy_client 默认质量在包内可查（DEFAULT_JPEG_QUALITY=95），服务端 decode_jpeg 兼容 PNG/JPEG。
 
 **D. 结论**
 
@@ -1522,7 +1522,7 @@ marked_follow（mae_px）：distract_mark 29.96 / distract_wrong 282.01 / same_m
 **方法**：开发期脚本 `_rehearsal63.py`（不入包）。每集品牌由 `_sidecar_local.jsonl` 逐帧多数票（src∈{track,conf}）推出，活动臂按 ep<32 右 / ≥32 左；对每集调用 adapter：
 
 ```bash
-python k27_robot_adapter_template.py --replay-ep EP --instruction <CN品牌> --arm <臂> \
+python jcr-mmr-002_robot_adapter_template.py --replay-ep EP --instruction <CN品牌> --arm <臂> \
     --arm-check --shadow-log logs/accept/rehearsal63_epEP_shadow.jsonl --K 10
 ```
 
@@ -1565,7 +1565,7 @@ python k27_robot_adapter_template.py --replay-ep EP --instruction <CN品牌> --a
 
 **背景**：§4.34 的品牌 61/63 中，2 例失败都来自**腕部复核**而不是策略/检测链路：ep0（玻璃瓶，复核选成芬达 WRONG_BRAND 0.764）、ep36（玻璃瓶，闭爪帧 0 框 UNVERIFIED）；另有 fanta setpoint 超差 3 例。本节把复核环节单独加固，不改策略权重。
 
-**A. 单帧复核的框选择规则**（189 帧 = 63 集 × {闭爪前 10 帧, 闭爪帧, 闭爪后 10 帧}；生产 K27Detector + wrist_verify）
+**A. 单帧复核的框选择规则**（189 帧 = 63 集 × {闭爪前 10 帧, 闭爪帧, 闭爪后 10 帧}；生产 JCR-MMR-002Detector + wrist_verify）
 
 | 规则 | 189 帧 | 闭爪帧（63） |
 |---|---|---|
@@ -1599,7 +1599,7 @@ python k27_robot_adapter_template.py --replay-ep EP --instruction <CN品牌> --a
 
 **D. 部署默认与开销**
 
-- adapter 默认 --wrist-vote 5（K27_WRIST_VOTE 可覆盖）；闭爪帧本来就 OK 时不触发投票（无额外开销），触发时最多多 5 次腕部检测（~30 ms/帧）。
+- adapter 默认 --wrist-vote 5（JCR-MMR-002_WRIST_VOTE 可覆盖）；闭爪帧本来就 OK 时不触发投票（无额外开销），触发时最多多 5 次腕部检测（~30 ms/帧）。
 - 引擎 wrist_verify(..., prefer_center=None, allow_lowconf=True)：prefer_center=None → 已知臂时自动开；Plan B 服务端调用同一函数（/wrist_verify），重启服务即生效。
 - 残余风险：瓶身完全遮挡 → UNVERIFIED 仍不否决，trial_runner 不默认判抓取，需人工确认；这不会产生「错抓说成对」。
 
@@ -1637,7 +1637,7 @@ python k27_robot_adapter_template.py --replay-ep EP --instruction <CN品牌> --a
 - 控制预算：chunk=10 @ 25 Hz = **400 ms/块**；最坏 HTTP+PNG 142.5 ms → **约 2.8× 余量**（本地直连 5.2×）。真机 25 Hz 循环不需要降检测频率或改节拍。
 - 历史 replay shadow 里 560–900 ms/iter 是数据集解码 + pacing 的假象（不是推理慢）；真机 RobotIO 只读三帧，不涉解码。
 
-#### C. 数据集体检工具 `k27_data_check.py`（第 22 个包内脚本）
+#### C. 数据集体检工具 `jcr-mmr-002_data_check.py`（第 22 个包内脚本）
 
 为「补 200 条数据后不出静默错误」新增（纯标准库、只读 meta、不训练）：检查 fps、三路相机 shape 一致性（不一致 ACT 会直接报错）、state/action 16 维、夹爪 2 维、stats mean/std（缺 → WARN 直通）、episodes 数、task 文本；`--decode` 真解码首/中/末帧；`--ref` 与参考集逐字段比对。输出 `DATA_CHECK: PASS|WARN|FAIL`，FAIL 时 exit 1。
 
@@ -1648,13 +1648,13 @@ python k27_robot_adapter_template.py --replay-ep EP --instruction <CN品牌> --a
 1. **on-lane 默认权重由 base2080 改为 M14（`ckpt/candidate_m14`）**：clean 0.0903 vs 0.1100、eval_act 0.08985 vs 0.10688、三档闭环全胜 14–19%、选目标准确率 1.00；旧 base 降为**后备**（现场前 20 次抓取 <70% 就回退 `--ckpt ckpt/base` 并重开 pilot 表）。
 2. off-lane 仍 **M6+mark**（relocate 0.717 vs M14 0.696，M6 干扰/同品牌更稳）；腕部救援仍 **M13**（与 rescale 不叠加）。
 3. 延迟预算支持 25 Hz 闭环（最坏 142.5 ms），**不需要**降频、分频或换帧率。
-4. 补数据后先跑 `k27_data_check.py --ref 1012-color --decode`，FAIL 不开训。
-5. 部署包 08:4x 重打为 **76 files / 22 脚本**（新增 k27_data_check.py），sha 76/76、scripts 22 / docs 10、gate --skip-gpu FAIL=0；10:0x 再加 `k27_front_lane_check.py`（前视几何自检）重打为 77 files / 23 脚本，sha 77/77；10:2x 再加 `k27_wrist_scale_check.py`（腕部安装尺度自检）+ `wrist_scale_ref.npz` 重打为 79 files / 24 脚本，sha 79/79；四套权重（candidate_m14 默认 / base 后备 / M6 off-lane / M13 救援）均在包内。
-6. **产物**：`logs/sim_matrix.log`、`logs/simx_{base,m14}_{d0,d1,d2}.json`、`logs/simx_m14_d2_k15.json`；`_sim_matrix.sh`、`_simsum.py`（开发期，不入包）；`k27_data_check.py`（入包）。
+4. 补数据后先跑 `jcr-mmr-002_data_check.py --ref 1012-color --decode`，FAIL 不开训。
+5. 部署包 08:4x 重打为 **76 files / 22 脚本**（新增 jcr-mmr-002_data_check.py），sha 76/76、scripts 22 / docs 10、gate --skip-gpu FAIL=0；10:0x 再加 `jcr-mmr-002_front_lane_check.py`（前视几何自检）重打为 77 files / 23 脚本，sha 77/77；10:2x 再加 `jcr-mmr-002_wrist_scale_check.py`（腕部安装尺度自检）+ `wrist_scale_ref.npz` 重打为 79 files / 24 脚本，sha 79/79；四套权重（candidate_m14 默认 / base 后备 / M6 off-lane / M13 救援）均在包内。
+6. **产物**：`logs/sim_matrix.log`、`logs/simx_{base,m14}_{d0,d1,d2}.json`、`logs/simx_m14_d2_k15.json`；`_sim_matrix.sh`、`_simsum.py`（开发期，不入包）；`jcr-mmr-002_data_check.py`（入包）。
 
 ### 4.37 默认权重 M14 的 63 集全链回放复核（2026-11-01 09:0x）
 
-**A. 目的与做法**：on-lane 默认已改判 M14（§4.36），周一实际部署的权重是 `ckpt/candidate_m14`。用与 §4.35 完全相同的整链回放流程复核一遍，确认「换默认权重」没有引入整链回归：开发期脚本 `_rehearsal63.py`（复制为 `_rehearsal63_m14.py`，仅改输出名），设 `K27_CKPT=/tmp/k27m14/k27agx/ckpt/candidate_m14`、`K27_OFFLANE_CKPT=.../ckpt/offlane`，其余参数与 §4.35 一致（`--wrist-vote 5`、center 先验、低置信回退；品牌由 target_sidecar 逐帧多数票；活动臂 ep<32 右、≥32 左；全 63 集）。产物 `rehearsal63_trials_m14.csv`、`logs/accept_m14/rehearsal63_ep*_shadow.jsonl`、`logs/rehearsal63_m14.log`。
+**A. 目的与做法**：on-lane 默认已改判 M14（§4.36），周一实际部署的权重是 `ckpt/candidate_m14`。用与 §4.35 完全相同的整链回放流程复核一遍，确认「换默认权重」没有引入整链回归：开发期脚本 `_rehearsal63.py`（复制为 `_rehearsal63_m14.py`，仅改输出名），设 `JCR-MMR-002_CKPT=/tmp/jcr-mmr-002m14/jcr-mmr-002agx/ckpt/candidate_m14`、`JCR-MMR-002_OFFLANE_CKPT=.../ckpt/offlane`，其余参数与 §4.35 一致（`--wrist-vote 5`、center 先验、低置信回退；品牌由 target_sidecar 逐帧多数票；活动臂 ep<32 右、≥32 左；全 63 集）。产物 `rehearsal63_trials_m14.csv`、`logs/accept_m14/rehearsal63_ep*_shadow.jsonl`、`logs/rehearsal63_m14.log`。
 
 **B. 结果（2080Ti，GPU，19.8 min）**
 
@@ -1736,15 +1736,15 @@ failures 0；两个非品牌失败仍是 **ep50/ep52 的 fanta setpoint 超差**
 
 **G. 遮挡会让它失效（已设成 UNKNOWN）**：接近抓取段（close−10/−20/−30/−40）帧上瓶子挡住夹爪，尺度偏小（right 0.82–0.86、left 0.91–0.95）且参考间 mad 0.057 → 工具在 mad>0.03 或 inliers<8 时返回 UNKNOWN，提示重拍，而不是误报 FAIL。
 
-**H. 产品化**：`k27_wrist_scale_check.py`（2080Ti 上第 24 个脚本；纯 cv2+numpy，不 import torch/lerobot）：`--wl --wr [--ref] [--json-out]`；参考基准 `wrist_scale_ref.npz`（2,894,397 B：每侧 12 参考帧 × 1200 关键点，描述子 uint8 量化）。判据 PASS |s−1|≤0.05、WARN ≤0.10、FAIL 其余、UNKNOWN（no_match / mad>0.03 / inliers<8）；exit 0/1/2；FAIL/WARN 打印 `export K27_WRIST_RESCALE=<scale>` 建议值。6 个用例实测：开爪帧 PASS 1.0003、check_imgs PASS 1.0212/1.0010、合成 zoom1.2 FAIL 1.2015（建议 1.202）、zoom1.3 FAIL 1.3010、近抓取帧 UNKNOWN（0.8282, mad 0.0570）、空白图 UNKNOWN(no_match)。
+**H. 产品化**：`jcr-mmr-002_wrist_scale_check.py`（2080Ti 上第 24 个脚本；纯 cv2+numpy，不 import torch/lerobot）：`--wl --wr [--ref] [--json-out]`；参考基准 `wrist_scale_ref.npz`（2,894,397 B：每侧 12 参考帧 × 1200 关键点，描述子 uint8 量化）。判据 PASS |s−1|≤0.05、WARN ≤0.10、FAIL 其余、UNKNOWN（no_match / mad>0.03 / inliers<8）；exit 0/1/2；FAIL/WARN 打印 `export JCR-MMR-002_WRIST_RESCALE=<scale>` 建议值。6 个用例实测：开爪帧 PASS 1.0003、check_imgs PASS 1.0212/1.0010、合成 zoom1.2 FAIL 1.2015（建议 1.202）、zoom1.3 FAIL 1.3010、近抓取帧 UNKNOWN（0.8282, mad 0.0570）、空白图 UNKNOWN(no_match)。
 
-**I. 与 G2 的分工与边界**：G2 = 瓶子宽度 = 位姿 + 尺度（必须预抓取位姿）；新工具 = 只量安装尺度（任意位姿，但要求夹爪张开、爪前无瓶、下半幅能看到爪）。镜头变焦与安装距离变化在图像上不可区分 → 结论是「等效尺度」，与 ACT 的 fix_scale 语义一致（FAIL 时可用打印的 K27_WRIST_RESCALE）。左腕参考帧来自 32–56 集；AGX 若无 cv2 不能跑（仅策略机需要）。
+**I. 与 G2 的分工与边界**：G2 = 瓶子宽度 = 位姿 + 尺度（必须预抓取位姿）；新工具 = 只量安装尺度（任意位姿，但要求夹爪张开、爪前无瓶、下半幅能看到爪）。镜头变焦与安装距离变化在图像上不可区分 → 结论是「等效尺度」，与 ACT 的 fix_scale 语义一致（FAIL 时可用打印的 JCR-MMR-002_WRIST_RESCALE）。左腕参考帧来自 32–56 集；AGX 若无 cv2 不能跑（仅策略机需要）。
 
-产物：`k27_wrist_scale_check.py`、`wrist_scale_ref.npz`（入包）；`_r22_jaw.py`、`_r22_sift*.py`、`_r22_make_refs.py`（开发期，不入包）。
+产物：`jcr-mmr-002_wrist_scale_check.py`、`wrist_scale_ref.npz`（入包）；`_r22_jaw.py`、`_r22_sift*.py`、`_r22_make_refs.py`（开发期，不入包）。
 
 ### 4.40 腕部尺度自检工具的环境鲁棒性矩阵（2026-11-01 10:4x）
 
-**A. 目的与做法**：§4.39 的工具只在「干净 HOME 帧 + 合成缩放」上验过。周一现场会遇到相机倾斜、亮度变化、轻微移位、失焦/JPEG 压缩，需要知道**哪些扰动会让它误报**。做法：直接 import 出厂工具（`k27_wrist_scale_check.py` 的 `measure_side` / `verdict_of`，判据与部署一致），取 8 个开爪帧（右臂 ep6/14/21/28、左臂 ep36/44/52/60，帧 +15，夹爪读数 <0.5），每帧施加 22 种变换，左右各 88 次测量。
+**A. 目的与做法**：§4.39 的工具只在「干净 HOME 帧 + 合成缩放」上验过。周一现场会遇到相机倾斜、亮度变化、轻微移位、失焦/JPEG 压缩，需要知道**哪些扰动会让它误报**。做法：直接 import 出厂工具（`jcr-mmr-002_wrist_scale_check.py` 的 `measure_side` / `verdict_of`，判据与部署一致），取 8 个开爪帧（右臂 ep6/14/21/28、左臂 ep36/44/52/60，帧 +15，夹爪读数 <0.5），每帧施加 22 种变换，左右各 88 次测量。
 
 **B. 结果（每格 4 帧）**
 
@@ -1778,10 +1778,10 @@ failures 0；两个非品牌失败仍是 **ep50/ep52 的 fanta setpoint 超差**
 
 **A. 目的与做法**
 - 背景：AGX 一直不可达，周一若 AGX 装不上 torch/lerobot 就走 Plan B（策略留 2080Ti，机器人侧只发 HTTP）。此前 Plan B 只在 2080Ti 环回（127.0.0.1）验证；本轮借 5090 恢复上线，用真实局域网把「客户端在另一台机器」这条路径走通。
-- 策略机：2080Ti <site-ip>，解包最终包 1045 到 `/home/<site-user>/k27pb45`，起服务
-  `k27_policy_service.py --host 0.0.0.0 --port 8770 --ckpt ckpt/candidate_m14 --mode erase --offlane_ckpt ckpt/offlane --offlane_mode mark --device cuda`。
-- 客户端：5090 <site-ip>（登录 <site-host>），python `/home/<site-user>/miniforge3/envs/k27act312/bin/python`（3.12.16、numpy 2.2.6、cv2 5.0.0），目录 `/home/<site-user>/k27net` 只放 `k27_policy_client.py`、`k27_robot_adapter_template.py`、`k27_shadow_log.py` + 4 张 check_imgs；`K27_ROOT=/home/<site-user>/k27/data/1012-color`、`K27_LEROBOT_SRC=/home/<site-user>/k27/lerobot-main/src`。
-- 命令：`python k27_policy_client.py --check --url http://<site-ip>:8770`、往返脚本、adapter `--policy-url http://<site-ip>:8770 --replay-ep EP --instruction … --arm … --arm-check --K 10`。
+- 策略机：2080Ti <site-ip>，解包最终包 1045 到 `/home/<site-user>/jcr-mmr-002pb45`，起服务
+  `jcr-mmr-002_policy_service.py --host 0.0.0.0 --port 8770 --ckpt ckpt/candidate_m14 --mode erase --offlane_ckpt ckpt/offlane --offlane_mode mark --device cuda`。
+- 客户端：5090 <site-ip>（登录 <site-host>），python `/home/<site-user>/miniforge3/envs/jcr-mmr-002act312/bin/python`（3.12.16、numpy 2.2.6、cv2 5.0.0），目录 `/home/<site-user>/jcr-mmr-002net` 只放 `jcr-mmr-002_policy_client.py`、`jcr-mmr-002_robot_adapter_template.py`、`jcr-mmr-002_shadow_log.py` + 4 张 check_imgs；`JCR-MMR-002_ROOT=/home/<site-user>/jcr-mmr-002/data/1012-color`、`JCR-MMR-002_LEROBOT_SRC=/home/<site-user>/jcr-mmr-002/lerobot-main/src`。
+- 命令：`python jcr-mmr-002_policy_client.py --check --url http://<site-ip>:8770`、往返脚本、adapter `--policy-url http://<site-ip>:8770 --replay-ep EP --instruction … --arm … --arm-check --K 10`。
 
 **B. 结果**
 1. 客户端自检：`CHECK PASS`（python 3.12.16 x86_64、numpy 2.2.6、cv2 yes、纯 Python PNG 211 B、/health OK：ckpt=ckpt/candidate_m14、mode=erase、wrist_rescale=null）。
@@ -1806,7 +1806,7 @@ failures 0；两个非品牌失败仍是 **ep50/ep52 的 fanta setpoint 超差**
 - 5090 恢复上线（11-01 10:50，2×5090 空闲、旧环境/数据完好）→ 可作 Plan B 备用策略机或补算力；本轮未重跑训练。
 
 **D. 产物**
-- 5090：`/home/<site-user>/k27net`（临时，验证后已删）；2080Ti：`/tmp/net5090_svc.log`；本机开发脚本 `_net5090_roundtrip.py`、`_net5090_latency.py`、`_net5090_offlane.py`（不入包）。
+- 5090：`/home/<site-user>/jcr-mmr-002net`（临时，验证后已删）；2080Ti：`/tmp/net5090_svc.log`；本机开发脚本 `_net5090_roundtrip.py`、`_net5090_latency.py`、`_net5090_offlane.py`（不入包）。
 
 ## 5. 结果（待填）
 
@@ -1956,8 +1956,8 @@ sel_rate 1.000 / 0.9969，平均擦除 1.28 / 1.30，时延 ~102 ms → 相对 b
    - **on-lane 默认 = M14**（包内 `ckpt/candidate_m14`）：clean 0.0903 / eval_act 0.08985 / 三档闭环 0.1975/0.1971/0.1866 全胜 base 14–19%；distract 1.249× 的弱点在闭环里被 erase 通道吸收（§4.36 A）；
      回退规则：现场前 20 次抓取 <70% → 换回 `ckpt/base` 并重开 pilot 表；不中途换权重混统计。
    - **腕部尺度对不上（calib 0.9–1.1 之外）**：先物理对齐；物理调不动时二选一（不叠加）——
-     ① 运行时 `K27_WRIST_RESCALE=<calib engine fix>`（闭环只恢复约 7 成、开环仍 +27%、1.5× 无效）；
-     ② `K27_CKPT=$K27_RESCUE_CKPT K27_ALLOW_CALIB_FAIL=1` 工程验证模式（1.3× +7.7%，但 clean 场景略差、1.5× +39%）。
+     ① 运行时 `JCR-MMR-002_WRIST_RESCALE=<calib engine fix>`（闭环只恢复约 7 成、开环仍 +27%、1.5× 无效）；
+     ② `JCR-MMR-002_CKPT=$JCR-MMR-002_RESCUE_CKPT JCR-MMR-002_ALLOW_CALIB_FAIL=1` 工程验证模式（1.3× +7.7%，但 clean 场景略差、1.5× +39%）。
 10. **腕部 rescale 闭环矩阵（§4.32，zoom1.3、base+erase）**：base 0.2310 → 0.2617（+13.3%）→ 加 fix **0.2390（恢复约 73%）**；
     M13 0.2339 → 0.2229（自身稳）→ 加 fix 0.2420（**负收益，不要叠加**）；M6+mark 0.2856；M14 0.1866 → 0.2385（+27.8%，开环最敏感）。
     开环 fix 只把 base 1.3× 惩罚从 +53% 降到 +27%、M14 +85%→+51% → **rescale 是第二选择，不是默认**。

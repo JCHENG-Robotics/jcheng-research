@@ -105,7 +105,7 @@ The source ecosystem is unchanged:
 - `jcheng-scenarios` `aa2d211` owns the `reagent_transfer` goal and success
   conditions.
 - `jcheng-devices` `e9be887` records ArmPi Ultra as 5-DoF, PiPER X as 6-DoF and
-  AR5/K27 as 7-DoF vendor data with no local unit.
+  AR5/JCR-MMR-002 as 7-DoF vendor data with no local unit.
 - `jcheng-learning` `963aa47` holds HXM/HXE runs and a `SkillIntent` policy
   adapter; no learned provider is admitted.
 
@@ -142,7 +142,7 @@ A full external literature review was not performed for this engineering
 record. Two in-ecosystem studies are directly relevant:
 
 - **HXM/HXE historical experience mining** (`jcheng-research`
-  `reports/20261203-hxm-historical-experience.md` at `3bb92e5`): on the K27
+  `reports/20261203-hxm-historical-experience.md` at `3bb92e5`): on the JCR-MMR-002
   corpus, classical CV beat neural action models at the h8 horizon and ACT
   underfit. This is evidence that "learned" is not automatically better, and
   that a learned provider must be compared on a fixed, pre-registered corpus.

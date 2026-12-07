@@ -21,16 +21,16 @@
 | marker（绿框）方案 | **单独训 marker 不够**（M1/M2 都没能让动作指向被标记的新位置）；但 **M6 = marker + relocate 标签**让绿框第一次成为域内输入（mark 条件 −0.4%），且跟框增益再 +0.17 | §4.7、§4.21 |
 | 部署栈闭环（检测器在环） | **base+擦除最优**（test8 0.1997 vs 不擦 0.2108，−5.3%；val8 0.1917）；M1 更差（0.2395）、M2 回到 0.2068、**M3 最差（test8 0.2289 / val8 0.2111）**；**M6 erase 0.2079 / mark+erase 0.2043（只比 base 差 2.3%，但多了 off-lane 能力）**；选择段 99.7–100% 正确 | sim_deploy_loop test8+val8 |
 | 相邻瓶遮挡怎么办 | 20% 重叠选对 **91.5%**，35% 掉到 **68.1%**、50% 掉到 23.4%；失败是「无候选→安全停」而非抓错品牌；擦除仍把预测偏移从 0.030 降到 0.014 | experiments §4.15 |
-| 逐帧重选目标安全吗 | **不安全**：392 帧顺序实测里只有 67.6% 的帧能按品牌重新选中目标（手臂入画就丢）。`TargetTracker`（首帧锚定+最近邻续跟踪+漏检保留旧框）把可用框率提到 **91.3%**，lost 仅 8.7%，品牌翻转 1/392；6 例单测通过 | k27_target_pipeline.py、experiments §4.15 |
+| 逐帧重选目标安全吗 | **不安全**：392 帧顺序实测里只有 67.6% 的帧能按品牌重新选中目标（手臂入画就丢）。`TargetTracker`（首帧锚定+最近邻续跟踪+漏检保留旧框）把可用框率提到 **91.3%**，lost 仅 8.7%，品牌翻转 1/392；6 例单测通过 | jcr-mmr-002_target_pipeline.py、experiments §4.15 |
 | 腕部相机品牌复核（verify_grasp） | **episode 级 93.7% 正确 / 3.2% 误判 / 3.2% 未检出**；混淆只有 fanta↔glass | eval_wrist_verify 63 条 |
 | 错抓注入（危险方向） | 声明错误品牌时 **61/63 判 WRONG_BRAND、0/63 放行**、2/63 UNVERIFIED，检出即 100% 拦截；对照 OK 58/63 | eval_wrist_crossbrand 63 条 |
 | 腕部尺度不齐怎么办 | 1.1× +14.9%、1.2× +41.7%、1.3× +70.5%（腕部是主输入）；**TTA(1.0,1.1,1.2) 把 1.2× 压到 +24.2%、1.3× +45.1%**，clean 代价 +2.6%，只作标定 WARN/FAIL 兜底 | eval_ood_wrist + §4.20 |
 | ACT 的主输入是哪路相机 | **腕部相机**：front 置零只 +20.5%，双腕置零 +245.5%（崩）；front 的编辑只能影响 1/5 | eval_cam_ablation test8 |
 | 图像规范化+动作平移能否救位置泛化 | **不能**，平移后更差（0.232 vs 0.122）——腕部视角保留真实位置，A0 已近原位动作 | eval_shift test8 |
-| 中文指令 | 已接通（「我要买一瓶可乐」→ coke），未知指令返回 None 由 Agent 兜底 | k27_instruction.py |
-| 部署引擎影子回放（顺序帧） | 无干扰 **grasp 决策 89.7%** / 贴 2 瓶 **90.2%**（决策占比，非抓取成功率），abort 1.5–2.1%、ask_user 0；选中框 vs GT IoU 0.999/0.986，与贴入瓶 IoU **0.0**（从未跟错）；occluded 占 1/4。软件链路已具备周一条件；抓取成功率只能真机验证 | `k27_pick_engine.py`、§4.9 |
+| 中文指令 | 已接通（「我要买一瓶可乐」→ coke），未知指令返回 None 由 Agent 兜底 | jcr-mmr-002_instruction.py |
+| 部署引擎影子回放（顺序帧） | 无干扰 **grasp 决策 89.7%** / 贴 2 瓶 **90.2%**（决策占比，非抓取成功率），abort 1.5–2.1%、ask_user 0；选中框 vs GT IoU 0.999/0.986，与贴入瓶 IoU **0.0**（从未跟错）；occluded 占 1/4。软件链路已具备周一条件；抓取成功率只能真机验证 | `jcr-mmr-002_pick_engine.py`、§4.9 |
 | 指令→瓶子的语义选择性 | 请求品牌在场 **95.2%** 选中该品牌实例（**选错品牌 0**，5 例为同品牌双实例、1 例漏检）；品牌不在场 **63/63 正确拒绝**；单次 replan 时延 p50 37 ms / p95 101 ms | §4.10、eval_instruction_swap |
-| 用哪只臂 / 歧义怎么办 | 选对臂 **98.4%**；同品牌跨双臂 → ask_user 98.4%；同臂双货位 → ask_user 96.8%；**失败全部是漏检→ask_user，无一次猜错** | `k27_decide.choose_arm`、experiments §4.18 |
+| 用哪只臂 / 歧义怎么办 | 选对臂 **98.4%**；同品牌跨双臂 → ask_user 98.4%；同臂双货位 → ask_user 96.8%；**失败全部是漏检→ask_user，无一次猜错** | `jcr-mmr-002_decide.choose_arm`、experiments §4.18 |
 | 真机 | 未开始；B1 场景不兼容 + B2 关节接口未核对是前置阻塞 | deploy checklist |
 
 **一句话方案**：Agent 解析指令 → 检测器出候选 → 按「该臂训练货位」选目标 → **擦除其余瓶子** → ACT 出 50 步动作块、
@@ -46,11 +46,11 @@
 
 链路（每 40–100 ms 一次，重规划周期 0.4–1.0 s）：
 
-1. **指令解析**（k27_instruction.py，确定性规则，不依赖 LLM）：中英别名 → 闭集品牌 coke/fanta/sprite/glass；
+1. **指令解析**（jcr-mmr-002_instruction.py，确定性规则，不依赖 LLM）：中英别名 → 闭集品牌 coke/fanta/sprite/glass；
    否定词剔除、最长别名优先；无品牌/多义 → None（Agent ask_user）。
 2. **检测**（offline_annot/detector.py 两阶段）：YOLO-World 通用瓶 prompt + DINOv2 参考图/HSV 认品牌；
    输入必须 RGB→BGR；跨类重复框按 IoU>0.5 去重；中层带过滤 y∈[90,400]。
-3. **选目标**（k27_target_pipeline.select_target）：品牌过滤 + **按该臂训练货位 lane 排序**（右臂 428/545、左臂 180/292 px，
+3. **选目标**（jcr-mmr-002_target_pipeline.select_target）：品牌过滤 + **按该臂训练货位 lane 排序**（右臂 428/545、左臂 180/292 px，
    ±70 px）；同品牌两瓶各占一个货位 → ambiguous_lane，交 Agent 决策。
 4. **擦除干扰**（erase_others / strip_fill）：把未被选中的瓶子用同高度带的干净背景竖条填掉；
    等价于把「多瓶场景」还原成训练时见过的「单瓶场景」。
@@ -236,7 +236,7 @@ test8 8 集、stride 100（48 帧）、ckpt=act_train47/030000，活动臂 poole
 合成解决（§4.4 的 ±40 px 限制由此而来）。env_state 坐标 token 路线已试并否掉（M7：只改坐标预测差 1e-5、增益 0.000，见实验文档 §4.23），随机货位只能靠新数据、relocate 增强或视觉伺服。
 ### 4.9 部署引擎影子回放（2026-10-31 05:4x）
 
-把整条链路收成单入口 `k27_pick_engine.py`（检测→决策→锚定→擦除→ACT→腕部复核），在 test8 的
+把整条链路收成单入口 `jcr-mmr-002_pick_engine.py`（检测→决策→锚定→擦除→ACT→腕部复核），在 test8 的
 **顺序帧**上不执行动作、只跑推理（每 25 帧一次 replan，共 194 次）：
 
 | 指标 | 无干扰瓶 | 贴 2 个异品牌瓶（部署工况） |
@@ -279,7 +279,7 @@ ask_user、同品牌占满两货位 ask_user、目标不在货道 ask_user、追
 val8 复核（ep5/12/23/25/39/43/53/55，40 个场景）：品牌选中 **110/116 = 94.8%**、缺货拒绝 **52/52 = 100%**、
 引擎端到端 grasp 42/48、时延 p50 38 ms / p95 101 ms —— 与 test8 同量级。
 
-**臂选择与歧义处理**（`k27_decide.choose_arm` + `PickEngine.suggest_arm`，62 个场景）：选对臂 98.4%
+**臂选择与歧义处理**（`jcr-mmr-002_decide.choose_arm` + `PickEngine.suggest_arm`，62 个场景）：选对臂 98.4%
 （唯一失败是漏检→ask_user）；同品牌一瓶在另一只臂的货道 → `both_arms_reachable` 98.4%；同品牌两瓶占同一只臂
 两个货位 → `same_arm_ambiguity` 96.8%。**失败方向统一是漏检→ask_user（安全侧），没有一次「猜错臂/猜错瓶」。**
 ## 5. 部署方案（周一 dry-run 用）
@@ -290,7 +290,7 @@ val8 复核（ep5/12/23/25/39/43/53/55，40 个场景）：品牌选中 **110/11
 - **腕部相机必须与数据集一致**（§4.8：动作主要由 wrist_left/right 决定，front 只占约 20%）；先用数据集抽帧逐帧比对视角/比例/曝光，偏差大则先补该机位数据；
 - 关节接口核对（B2）通过前不许下发运动；先 shadow 模式看 20 帧的检测/选择/动作幅值；
 - 第一小时顺序、停止条件、记录表见 deploy checklist；
-- 机器人侧循环模板 `k27_robot_adapter_template.py` 已用数据集回放跑通（26 次迭代 → 夹爪闭合 → wrist_verify OK）；
+- 机器人侧循环模板 `jcr-mmr-002_robot_adapter_template.py` 已用数据集回放跑通（26 次迭代 → 夹爪闭合 → wrist_verify OK）；
   周一先跑 `--replay-ep 6` 自检，再把 4 个 RPC（三路相机 / 16 维 state / timed_chunk / 夹爪闭合判定）填上。
 
 **C 方案（off-lane 备选，新）**：**M6（relocate+mark+jitter+photo）+ `--mode mark`（在选中目标上画绿框，可叠加擦除）**。
@@ -331,4 +331,4 @@ M4/M5（dscale/photo、distractsame）已 kill，GPU 让给 M6–M10；M10 = rel
 - 部署引擎影子回放：python shadow_engine.py --distract 2 --out runs/shadow_engine_d2c.json；
 - 指令选择性：python eval_instruction_swap.py --stride 80 --out runs/instruction_swap.json；
 - 臂选择：python eval_arm_choice.py --episodes test8 --stride 60 --out runs/arm_choice.json；
-- 机器人循环自检（无需硬件）：python k27_robot_adapter_template.py --replay-ep 6 --instruction 拿一瓶玻璃瓶 --arm right。
+- 机器人循环自检（无需硬件）：python jcr-mmr-002_robot_adapter_template.py --replay-ep 6 --instruction 拿一瓶玻璃瓶 --arm right。

@@ -1,9 +1,9 @@
-# K27 Agent 层设计：工具契约、状态机、失败恢复与文献对照
+# JCR-MMR-002 Agent 层设计：工具契约、状态机、失败恢复与文献对照
 
-> **项目**：K27 双臂机器人（Jetson Thor）× 1012-color 示教数据集（LeRobot v3.0）
+> **项目**：JCR-MMR-002 双臂机器人（Jetson Thor）× 1012-color 示教数据集（LeRobot v3.0）
 > **文档版本**：v1.0（2026-10-27）· **作者**：Agent 架构设计（向 Team Lead 汇报）· **对应任务**：task-1
-> **交付路径**：`k27_agent/docs/agent_layer_design.md`（本文件）
-> **上游依赖**：`k27_agent/offline_annot/` 下的 `HANDOFF.md`、`README.md`、`config.yaml`、`detector.py`、`qa.py`；`YOLO-World/stream.py`、`YOLO-World/predict.py`
+> **交付路径**：`jcr-mmr-002_agent/docs/agent_layer_design.md`（本文件）
+> **上游依赖**：`jcr-mmr-002_agent/offline_annot/` 下的 `HANDOFF.md`、`README.md`、`config.yaml`、`detector.py`、`qa.py`；`YOLO-World/stream.py`、`YOLO-World/predict.py`
 > **状态**：设计稿。代码尚未实现。**文中凡未标注"本机实测"的延迟、成功率、吞吐数字，都是预算/假设/待实测项，不是实验结果。**
 
 ---
@@ -132,7 +132,7 @@
 
 - **传输**：本机优先进程内 Python 调用（同进程或 `multiprocessing`）；跨进程用 Unix domain socket / localhost HTTP。**禁止把工具调用放在策略进程的实时线程里。**
 - **信封**：所有请求/响应共用一个 JSON 信封；工具参数在 `args`，业务数据在 `data` 或 `error`。
-- **版本**：`v: "1.0"`；每个工具另有 `schema_id`（如 `k27.tool.detect_targets/1`），不兼容变更必须升版本。
+- **版本**：`v: "1.0"`；每个工具另有 `schema_id`（如 `jcr-mmr-002.tool.detect_targets/1`），不兼容变更必须升版本。
 - **幂等**：写类工具（`execute_pick`、`home_reset`）必须带 `idempotency_key`；同一 key 重放返回同一结果，不重复启动。
 - **时间**：所有时间戳用机器人单调时钟（`t_mono_ms`），可另带墙钟；跨设备时钟误差必须 < 50 ms（验证用闭合事件窗口 ±0.6 s，50 ms 误差可接受）。
 - **单位**：bbox 为**像素** `[x1,y1,x2,y2]`（front 640×480，原点左上）；关节为弧度（rad）；夹爪为归一化开度（与数据一致）；时间毫秒。
@@ -161,7 +161,7 @@
   "request_id": "req-20261027-000123",
   "ok": true,
   "data": { "...": "工具特定" },
-  "meta": { "server_ts_mono_ms": 812345, "latency_ms": 87.4, "perception_profile": "k27-annot-v1" }
+  "meta": { "server_ts_mono_ms": 812345, "latency_ms": 87.4, "perception_profile": "jcr-mmr-002-annot-v1" }
 }
 ~~~
 
@@ -210,7 +210,7 @@
 
 ~~~json
 {
-  "$id": "k27.tool.get_robot_state/1",
+  "$id": "jcr-mmr-002.tool.get_robot_state/1",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -263,7 +263,7 @@
 
 ~~~json
 {
-  "$id": "k27.tool.detect_targets/1",
+  "$id": "jcr-mmr-002.tool.detect_targets/1",
   "type": "object",
   "additionalProperties": false,
   "required": ["description"],
@@ -330,7 +330,7 @@
       "n_boxes_raw": 6, "n_kept": 1, "n_neg_hit": 4, "n_dup_merged": 1,
       "observation_window_s": 1.5, "detect_hz": 12.0,
       "shelf_bands": { "upper_can": [0, 90], "middle_bottle": [150, 380], "lower": [380, 480] },
-      "perception_profile": "k27-annot-v1",
+      "perception_profile": "jcr-mmr-002-annot-v1",
       "inference_ms_per_frame": 87.4
     }
   },
@@ -341,7 +341,7 @@
 **错误码**：`E_TARGET_NOT_FOUND`（0 候选）、`E_LOW_CONFIDENCE`（最优 < conf_floor 或 < `min_conf`）、`E_AMBIGUOUS_BRAND`（见下）、`E_TIMEOUT`、`E_INTERNAL`。
 
 **实现要点**
-1. 复用 `detector.TwoStageShelfDetector.detect_frame()`（`k27_agent/offline_annot/detector.py`），其返回字段为 `{xyxy, det_conf, cls_idx, brand, margin, via_color, neg_hit}`；`neg_hit=true` 一律不进 candidates，只计入 scene。
+1. 复用 `detector.TwoStageShelfDetector.detect_frame()`（`jcr-mmr-002_agent/offline_annot/detector.py`），其返回字段为 `{xyxy, det_conf, cls_idx, brand, margin, via_color, neg_hit}`；`neg_hit=true` 一律不进 candidates，只计入 scene。
 2. 在线用 `stream.py` 的 `track(persist=True)` 拿 `track_id`，或用"中心距 < 20 px 且 IoU > 0.9"的贪心关联；两者都要保证同一瓶跨帧 id 稳定。
 3. 品牌歧义判定与离线一致：`margin < 0.05` 或 `via_color=true` → 标 `ambiguous=true`（HANDOFF 的 fanta 风险）。**不要**在工具内偷偷改阈值；阈值在 `config` 的 `agent.min_margin`。
 4. 支持帧按 §3.5 定义统计；**不要**在感知层直接丢掉低支持候选——Agent 需要它们做 ask_user 的上下文，也需要统计"该场景是否只有瞬时误检"。
@@ -356,12 +356,12 @@
 
 ~~~json
 {
-  "$id": "k27.tool.execute_pick/1",
+  "$id": "jcr-mmr-002.tool.execute_pick/1",
   "type": "object",
   "additionalProperties": false,
   "required": ["target_spec", "idempotency_key"],
   "properties": {
-    "target_spec": { "$ref": "k27.spec.target_spec/1" },
+    "target_spec": { "$ref": "jcr-mmr-002.spec.target_spec/1" },
     "arm":         { "type": "string", "enum": ["auto", "left", "right"], "default": "auto" },
     "timeout_s":   { "type": "number", "minimum": 5, "maximum": 60, "default": 40 },
     "policy_hint": { "type": ["string", "null"], "enum": ["mlp_target_cond", null] },
@@ -386,7 +386,7 @@
       "shelf_band": "middle_bottle", "reachable": true, "support_frames": 37,
       "det_conf": 0.605, "margin": 0.142,
       "t_detect_mono_ms": 812340,
-      "perception_profile": "k27-annot-v1"
+      "perception_profile": "jcr-mmr-002-annot-v1"
     },
     "arm": "right",
     "timeout_s": 40,
@@ -406,8 +406,8 @@
     "policy": { "name": "mlp_target_cond", "control_hz": 25, "action_h": 25 },
     "t_start_mono_ms": 812600,
     "timeout_s": 40,
-    "state_topic": "k27/exec/exec-20261027-0001/state",
-    "heartbeat_topic": "k27/exec/exec-20261027-0001/heartbeat"
+    "state_topic": "jcr-mmr-002/exec/exec-20261027-0001/state",
+    "heartbeat_topic": "jcr-mmr-002/exec/exec-20261027-0001/heartbeat"
   },
   "meta": { "server_ts_mono_ms": 812600, "latency_ms": 121.5 }
 }
@@ -429,13 +429,13 @@
 
 ~~~json
 {
-  "$id": "k27.tool.verify_grasp/1",
+  "$id": "jcr-mmr-002.tool.verify_grasp/1",
   "type": "object",
   "additionalProperties": false,
   "required": ["brand", "target_spec", "episode_id"],
   "properties": {
     "brand":        { "type": "string", "enum": ["coke", "fanta", "glass", "sprite"] },
-    "target_spec":  { "$ref": "k27.spec.target_spec/1" },
+    "target_spec":  { "$ref": "jcr-mmr-002.spec.target_spec/1" },
     "episode_id":   { "type": "string", "minLength": 4 },
     "arm":          { "type": "string", "enum": ["left", "right"] },
     "timeout_s":    { "type": "number", "minimum": 2, "maximum": 15, "default": 8 },
@@ -457,7 +457,7 @@
                              "candidate_id": "cand-front-glass-0001",
                              "brand_idx": 2, "det_conf": 0.605, "margin": 0.142,
                              "t_detect_mono_ms": 812340,
-                             "perception_profile": "k27-annot-v1" },
+                             "perception_profile": "jcr-mmr-002-annot-v1" },
             "episode_id": "exec-20261027-0001", "arm": "right",
             "timeout_s": 8 } }
 ~~~
@@ -507,7 +507,7 @@
 
 ~~~json
 {
-  "$id": "k27.tool.ask_user/1",
+  "$id": "jcr-mmr-002.tool.ask_user/1",
   "type": "object",
   "additionalProperties": false,
   "required": ["question", "options"],
@@ -564,7 +564,7 @@
 
 ~~~json
 {
-  "$id": "k27.tool.home_reset/1",
+  "$id": "jcr-mmr-002.tool.home_reset/1",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -605,7 +605,7 @@
 
 ~~~json
 {
-  "$id": "k27.tool.cancel_execution/1",
+  "$id": "jcr-mmr-002.tool.cancel_execution/1",
   "type": "object",
   "additionalProperties": false,
   "required": ["episode_id", "reason"],
@@ -633,7 +633,7 @@
 
 ~~~json
 {
-  "$id": "k27.spec.target_spec/1",
+  "$id": "jcr-mmr-002.spec.target_spec/1",
   "type": "object",
   "additionalProperties": false,
   "required": ["spec_id", "candidate_id", "brand", "bbox", "camera", "t_detect_mono_ms", "perception_profile"],
@@ -892,7 +892,7 @@ worst_case_s ≈ 3*(40 + 8) + 2*ask_user_timeout + home_reset*2
 
 ### 3.7 日志与可观测性（审计字段）
 
-每次任务写一条 JSONL（`k27_agent/logs/agent_runs.jsonl`，新文件，不改现有产物）：
+每次任务写一条 JSONL（`jcr-mmr-002_agent/logs/agent_runs.jsonl`，新文件，不改现有产物）：
 
 ~~~json
 {
@@ -905,7 +905,7 @@ worst_case_s ≈ 3*(40 + 8) + 2*ask_user_timeout + home_reset*2
       "verdict": "EMPTY_GRASP", "evidence": { "...": "..." }, "t": 812600 }
   ],
   "final": { "status": "ABORT", "reason": "attempts_exhausted", "elapsed_s": 96.4 },
-  "perception_profile": "k27-annot-v1",
+  "perception_profile": "jcr-mmr-002-annot-v1",
   "agent_version": "agent-0.1.0"
 }
 ~~~
@@ -930,7 +930,7 @@ worst_case_s ≈ 3*(40 + 8) + 2*ask_user_timeout + home_reset*2
 ### 4.2 系统提示词骨架（启用 LLM 时）
 
 ~~~text
-你是 K27 双臂货架取物机器人的任务编排器。你只做四件事：
+你是 JCR-MMR-002 双臂货架取物机器人的任务编排器。你只做四件事：
 (1) 把用户指令解析成品牌与目标描述；
 (2) 在给定候选列表时选择最符合指令的候选；
 (3) 决定下一步调用哪个只读工具（detect_targets / ask_user）；
@@ -947,7 +947,7 @@ worst_case_s ≈ 3*(40 + 8) + 2*ask_user_timeout + home_reset*2
 - 输出必须满足给定 JSON Schema；多余字段一律视为错误。
 
 【当前上下文】
-- 机器人：K27 双臂，16 维 state/action（左臂 7、右臂 7、左夹爪 14、右夹爪 15）。
+- 机器人：JCR-MMR-002 双臂，16 维 state/action（左臂 7、右臂 7、左夹爪 14、右夹爪 15）。
 - 货架：固定 4 种瓶装饮料；目标品牌由任务文本决定。
 - 已知风险：透明玻璃瓶置信度偏低；fanta 与 coke 颜色相近，margin 可能 <0.05。
 - 货架分带：上层是易拉罐（常被 YOLO-World+DINOv2 误判成 fanta/sprite），瓶装饮料在中层 y≈160–350；选目标必须先按货架带与支持帧过滤（见设计文档 §3.5）。
@@ -961,7 +961,7 @@ worst_case_s ≈ 3*(40 + 8) + 2*ask_user_timeout + home_reset*2
 
 ~~~json
 {
-  "$id": "k27.agent.decision/1",
+  "$id": "jcr-mmr-002.agent.decision/1",
   "type": "object",
   "additionalProperties": false,
   "required": ["decision", "tool_call", "speak", "confidence", "reason"],
@@ -1188,19 +1188,19 @@ GPU：检测与策略共卡时，用 CUDA stream 隔离 + 检测限速；检测�
 | **YOLO-World**（Cheng et al., 2024） | 开放词汇实时检测（RepVL-PAN + 区域-文本对比），零样本 | 本方案检测基座；实时性适合机器人 | 零样本检测≠品牌分类；保留 DINOv2 参考图 + HSV 二阶段（现有实现） | https://arxiv.org/abs/2401.17270 |
 | **DINOv2**（Oquab et al., 2023） | 自监督通用视觉特征，无需微调即可迁移 | 参考图品牌匹配的特征来源 | 不做在线微调；refs 由人工维护 | https://arxiv.org/abs/2304.07193 |
 | **RT-2**（Brohan et al., 2023） | VLM 与机器人轨迹联合微调，动作表示为文本 token，端到端 | 作为"蒸馏 VLA"路线的参照系 | 本方案不端到端；Agent 只做高层编排 | https://arxiv.org/abs/2307.15818 |
-| **OpenVLA**（Kim et al., 2024） | 7B 开源 VLA，在 97 万真实机器人轨迹上预训练，可微调 | 同上；也是"是否值得上 VLA"的参照 | 算力/数据/部署成本高；K27 当前 63 episodes 更适合小策略 + Agent | https://arxiv.org/abs/2406.09246 |
+| **OpenVLA**（Kim et al., 2024） | 7B 开源 VLA，在 97 万真实机器人轨迹上预训练，可微调 | 同上；也是"是否值得上 VLA"的参照 | 算力/数据/部署成本高；JCR-MMR-002 当前 63 episodes 更适合小策略 + Agent | https://arxiv.org/abs/2406.09246 |
 
 ### 6.2 逐条说明本方案的位置
 
-**SayCan 式"技能选择"是本方案的骨架，但接地方式不同。** SayCan 用学习到的 value function 判断技能在当前场景是否可行；K27 没有可训练的价值函数，也不该为了 4 个 SKU 去训一个。我们把"可行性"拆成：检测器给出候选（能不能看见）+ 状态机守卫（能不能执行）+ 验证器（做没做成）。
+**SayCan 式"技能选择"是本方案的骨架，但接地方式不同。** SayCan 用学习到的 value function 判断技能在当前场景是否可行；JCR-MMR-002 没有可训练的价值函数，也不该为了 4 个 SKU 去训一个。我们把"可行性"拆成：检测器给出候选（能不能看见）+ 状态机守卫（能不能执行）+ 验证器（做没做成）。
 
-**Code as Policies 的接口思想被采用，代码生成被拒绝。** CaP 的表达力来自"LLM 写任意策略代码"，代价是难以静态校验、失败难复现。K27 是双臂、有物理风险、还要和离线特征对齐，因此把工具面收窄成 6 个固定 JSON 工具，LLM 只填参数。表达力换安全性与可审计性——这是本方案最重要的取舍之一。
+**Code as Policies 的接口思想被采用，代码生成被拒绝。** CaP 的表达力来自"LLM 写任意策略代码"，代价是难以静态校验、失败难复现。JCR-MMR-002 是双臂、有物理风险、还要和离线特征对齐，因此把工具面收窄成 6 个固定 JSON 工具，LLM 只填参数。表达力换安全性与可审计性——这是本方案最重要的取舍之一。
 
 **Inner Monologue 的"反馈闭环"被结构化。** Inner Monologue 让 LLM 读自然语言反馈再规划；我们把反馈固化成 `verify_grasp` 的 verdict + evidence（腕部品牌、货架 slot、时刻），由状态机按失败分类表处理。好处是离线 `qa.py` 与在线验证同源、可回归测试；代价是遇到表外的新失败模式时不会"创造性地"恢复，只能 ask_user。
 
-**VoxPoser 的"语言→空间约束"被简化成检测框。** VoxPoser 需要 VLM 在线构建 3D value map + 运动规划，链路长、算力重。K27 的货架是固定结构、瓶子位置由检测 bbox 给出、动作由示教策略生成，因此不需要在线 3D 规划；我们只借"目标要落到空间坐标"这一层，落到像素 bbox + slot。
+**VoxPoser 的"语言→空间约束"被简化成检测框。** VoxPoser 需要 VLM 在线构建 3D value map + 运动规划，链路长、算力重。JCR-MMR-002 的货架是固定结构、瓶子位置由检测 bbox 给出、动作由示教策略生成，因此不需要在线 3D 规划；我们只借"目标要落到空间坐标"这一层，落到像素 bbox + slot。
 
-**RoboAgent 的"动作块"与我们的策略层一致，但整体架构相反。** RoboAgent 把任务条件、感知、动作都放进一个策略；K27 把高层决策抽出来做显式 Agent，策略只负责"看到目标后怎么动"。前者更端到端、可能更平滑；后者更可调试、更容易做失败恢复。两者不是互斥：Agent 可以作为 RoboAgent 式策略的外层监督。
+**RoboAgent 的"动作块"与我们的策略层一致，但整体架构相反。** RoboAgent 把任务条件、感知、动作都放进一个策略；JCR-MMR-002 把高层决策抽出来做显式 Agent，策略只负责"看到目标后怎么动"。前者更端到端、可能更平滑；后者更可调试、更容易做失败恢复。两者不是互斥：Agent 可以作为 RoboAgent 式策略的外层监督。
 
 **ReAct 的工具循环被保留，自由推理被去掉。** 我们采用"调用→观察→再决策"的循环和错误码，但不让 LLM 的自由文本进入控制路径；每一步决策都要过 schema 与状态机守卫。
 
@@ -1230,7 +1230,7 @@ GPU：检测与策略共卡时，用 CUDA stream 隔离 + 检测限速；检测�
 
 ### 7.1 收益（相对端到端蒸馏 VLA）
 
-| # | 收益 | 具体到 K27 |
+| # | 收益 | 具体到 JCR-MMR-002 |
 |---|---|---|
 | B1 | **数据效率** | 63 episodes / 38,067 帧对从零训练 VLA 偏少；Agent 路线复用检测器 + 小型目标条件策略，不需要 VLA 级数据量。 |
 | B2 | **可解释、可审计** | 每次任务都有 parse → candidates → target_spec → episode_id → verdict 的结构化记录（§3.7），失败能定位到"检测漏了/抓空了/超时了"。端到端 VLA 失败通常无法归因。 |
@@ -1291,7 +1291,7 @@ GPU：检测与策略共卡时，用 CUDA stream 隔离 + 检测限速；检测�
 ### 9.1 建议目录（全部为新增文件，不改动现有文件与数据集）
 
 ~~~text
-k27_agent/
+jcr-mmr-002_agent/
 ├─ agent/                       # 新增
 │  ├─ __init__.py
 │  ├─ config.py                 # 读 config.yaml 的 agent.* 段 + 启动自检
@@ -1359,7 +1359,7 @@ agent:
   max_ask_user_per_task: 2
   ask_user_timeout_s: 30
   task_budget_s: 120
-  perception_profile: "k27-annot-v1"   # 必须与离线一致，启动时校验
+  perception_profile: "jcr-mmr-002-annot-v1"   # 必须与离线一致，启动时校验
 ~~~
 
 > `min_conf_by_brand` / `min_margin_by_brand` 的默认值是**占位建议**，必须由感知章节用全量标注给出（现有子集样本不足，尤其 sprite 只有 18 框）。
@@ -1403,7 +1403,7 @@ agent:
 
 ~~~json
 {
-  "$id": "k27.envelope/1",
+  "$id": "jcr-mmr-002.envelope/1",
   "type": "object",
   "additionalProperties": false,
   "required": ["v", "request_id", "ok"],
@@ -1472,7 +1472,7 @@ agent:
         "user_confirmed": { "type": "boolean" }
       }
     },
-    "target_spec": { "$ref": "k27.spec.target_spec/1" },
+    "target_spec": { "$ref": "jcr-mmr-002.spec.target_spec/1" },
     "error": {
       "type": "object", "additionalProperties": false,
       "required": ["code", "message", "retryable"],
@@ -1633,12 +1633,12 @@ def run_task(task_text: str) -> TaskResult:
 
 ~~~bash
 # 环境：Windows + bundled python + pyarrow 在 _scratch_libs
-set PYTHONPATH=C:\Users\<windows-user>\Desktop\K27-Agent\_scratch_libs
+set PYTHONPATH=C:\Users\<windows-user>\Desktop\JCR-MMR-002-Agent\_scratch_libs
 "C:\Users\<windows-user>\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe" - <<'PY'
 import json, os
 import numpy as np
 import pyarrow.parquet as pq
-root = r"C:\Users\<windows-user>\Desktop\K27-Agent\K27-Agent\1012-color"
+root = r"C:\Users\<windows-user>\Desktop\JCR-MMR-002-Agent\JCR-MMR-002-Agent\1012-color"
 info = json.load(open(os.path.join(root, "meta", "info.json")))
 eps = pq.read_table(os.path.join(root, "meta", "episodes", "chunk-000", "file-000.parquet")).to_pylist()
 print(info["codebase_version"], info["fps"], len(eps), sum(e["length"] for e in eps))
@@ -1669,17 +1669,17 @@ PY
 
 ### 项目内文件
 
-- `k27_agent/offline_annot/HANDOFF.md`（数据/检测事实、已知风险、构建与验收）
-- `k27_agent/offline_annot/README.md`（产物格式、两阶段检测设计）
-- `k27_agent/offline_annot/config.yaml`（检测参数、品牌规则、QA 阈值）
-- `k27_agent/offline_annot/detector.py`（`TwoStageShelfDetector` 接口）
-- `k27_agent/offline_annot/qa.py`（验证判据：聚类/存在性/腕部窗口/时刻容差）
-- `k27_agent/offline_annot/common.py`（16 维布局、夹爪事件、task→brand）
+- `jcr-mmr-002_agent/offline_annot/HANDOFF.md`（数据/检测事实、已知风险、构建与验收）
+- `jcr-mmr-002_agent/offline_annot/README.md`（产物格式、两阶段检测设计）
+- `jcr-mmr-002_agent/offline_annot/config.yaml`（检测参数、品牌规则、QA 阈值）
+- `jcr-mmr-002_agent/offline_annot/detector.py`（`TwoStageShelfDetector` 接口）
+- `jcr-mmr-002_agent/offline_annot/qa.py`（验证判据：聚类/存在性/腕部窗口/时刻容差）
+- `jcr-mmr-002_agent/offline_annot/common.py`（16 维布局、夹爪事件、task→brand）
 - `YOLO-World/stream.py`（实时检测：PROMPTS、负参考、颜色兜底、曝光锁定）
 - `YOLO-World/predict.py`（开放词汇 prompt 示例）
 
 ### 数据事实来源
 
 - `1012-color/meta/info.json`、`meta/episodes/chunk-000/file-000.parquet`、`data/chunk-000/file-000.parquet`（只读）
-- `k27_agent/offline_annot/out/annot_front.jsonl`、`detections.parquet`、`detections_meta.json`、`annot_*.brands.json`（只读）
+- `jcr-mmr-002_agent/offline_annot/out/annot_front.jsonl`、`detections.parquet`、`detections_meta.json`、`annot_*.brands.json`（只读）
 - 本机复核脚本输出（2026-10-27）：63 episodes / 38,067 帧 / 25 fps；408–815 帧；右臂 ep0–31、左臂 ep32–62；闭合事件 63/63；action-state 相关 0.9944；front 子集 5,167 帧 / 25,047 框 / 保留 4,345 框。

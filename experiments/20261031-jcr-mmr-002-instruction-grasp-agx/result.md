@@ -1,7 +1,7 @@
-# K27-AGX instruction-grasp — result summary
+# JCR-MMR-002-AGX instruction-grasp — result summary
 
 From the 10 sanitized docs in [docs/](docs/) and the
-[record](../../references/system/k27-agx-docs.md). **Not re-run**: these are the
+[record](../../references/system/jcr-mmr-002-agx-docs.md). **Not re-run**: these are the
 owner's delivery numbers (offline + closed-loop sim, 2026-10-31/11-01); the
 real-robot acceptance was still pending.
 
@@ -32,9 +32,9 @@ delivery therefore moved the "which bottle" decision out of the policy: an
 instruction parser + YOLO-World detector + lane prior + target tracker selects
 the bottle, an image edit (erase the others) restores the training distribution,
 and ACT only executes the grasp. The ACT policy is vision-only; the wrist camera
-dominates. The `1015` Fubin corpus (41 episodes) and the offline annotation
+dominates. The `1015` Owner-Teleop corpus (41 episodes) and the offline annotation
 pipeline are a separate, later stage (see
-[`docs/FUBIN-K27.md`](https://github.com/JCHENG-Robotics/jcheng-learning/blob/main/docs/FUBIN-K27.md)
+[`docs/OWNER-TELEOP-JCR-MMR-002.md`](https://github.com/JCHENG-Robotics/jcheng-learning/blob/main/docs/OWNER-TELEOP-JCR-MMR-002.md)
 in the learning repository).
 
 ## Caveats

@@ -1,4 +1,4 @@
-# Historical experience mining and integration — K27 dual-arm corpus
+# Historical experience mining and integration — JCR-MMR-002 dual-arm corpus
 
 > Status: **draft; self-review only**. Reproducibility: run `HXM-20261202`
 > (mining) and `HXI-20261203` (integration), local/offline only. No real robot,
@@ -7,12 +7,12 @@
 ## 1. Question
 
 Can a 2026-08/09 legacy dual-arm teleop corpus become a reusable experience asset
-for a heterogeneous robot ecosystem (K27/AR5, PiPER X, future devices), rather
+for a heterogeneous robot ecosystem (JCR-MMR-002/AR5, PiPER X, future devices), rather
 than a one-off dataset?
 
 ## 2. Prior state
 
-The corpus was imported as `jcr-mmr-002` (`k27_dual_arm` alias) into a ROS-free
+The corpus was imported as `jcr-mmr-002` (`jcr-mmr-002` alias) into a ROS-free
 native store. Its scale was reported as 978 episodes / 565,253 frames, but the
 visual assets, truth semantics, motion structure, runtime compatibility and
 device-transfer potential had not been independently evaluated.
@@ -24,7 +24,7 @@ device-transfer potential had not been independently evaluated.
 | raw LeRobot v3 exports (8 datasets, 3 cameras) | A (local files, hash-pinned) | all counts, video, actions |
 | native `jcheng.dataset.v1` store | A (manifest + SHA256SUMS) | canonical action/state cache |
 | teleop `state` channel | C (command cache, `commanded`) | motion statistics only |
-| K27 joint limits profile | C (site limits union observed envelope) | envelope checks |
+| JCR-MMR-002 joint limits profile | C (site limits union observed envelope) | envelope checks |
 | AR5L/AR5R URDFs | B (official vendor model, unverified unit) | model FK |
 | PiPER X URDF/profile | B (simulation model/vendor data) | model IK |
 | task labels | C (object descriptions, no outcome) | context only |
@@ -118,7 +118,7 @@ task-success claim is made anywhere in this report.
 
 - `state` is a command cache; no measured-joint or dynamics claim.
 - No task-success labels; closed-loop policy evaluation is not available.
-- The K27 unit, signs, zero offsets and cell frame are unverified.
+- The JCR-MMR-002 unit, signs, zero offsets and cell frame are unverified.
 - The 180°/90° base transform is fitted on one episode, not calibrated.
 - Runtime reproduction is on the ROS-free mock, not the C++ executor.
 

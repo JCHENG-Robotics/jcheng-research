@@ -52,7 +52,7 @@
       "result": "supported",
       "uncertainty": "none for the local corpus; metadata has one operator session and no dataset-level scene id",
       "artifact": ["jcheng-learning/evidence/20261206_ocu_b01/split-episode.json", "jcheng-learning/evidence/20261206_ocu_b01/split-time-block.json"],
-      "limitations": ["single-session corpus; K27/Fubin data are not on this disk"]
+      "limitations": ["single-session corpus; JCR-MMR-002/Owner-Teleop data are not on this disk"]
     },
     {
       "claim_id": "C-05",

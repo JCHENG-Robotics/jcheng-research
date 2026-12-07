@@ -34,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Recommendation is borrow/reject for the PiPER cell, with no real-robot run;
   MVE-1 (prompt-only 9B probe) is blocked on a serving host.
 - Draft report `reports/20261203-hxm-historical-experience.md`: mining and
-  integration of the historical K27 dual-arm corpus — data truth, primitive
+  integration of the historical JCR-MMR-002 dual-arm corpus — data truth, primitive
   grammar, action/visual learning, runtime compatibility and cross-embodiment
   limits. Recorded result: classical CV beats the neural baseline at h8, ACT
   underfits, and SE(3) orientation fails; HXM-20261202/HXI-20261203 live in
@@ -63,8 +63,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   own work, not a colleague's, so the records no longer frame them as third-party
   material (no licence question, and the open questions are answerable directly).
 
-- Draft report `reports/20261203-ercs-k27-event-stream.md` and source record
-  `references/system/ercs-k27-event-stream.md` (3090 colleague tree: K27 control
+- Draft report `reports/20261203-ercs-jcr-mmr-002-event-stream.md` and source record
+  `references/system/ercs-jcr-mmr-002-event-stream.md` (3090 colleague tree: JCR-MMR-002 control
   service owns lease/safety/admission/execution/Episode truth; Dataset-ON/OFF
   share one canonical event semantics; event read+ACK bound to episode identity
   and consumer token; an unacked episode blocks the next; buffer-full fails
