@@ -1,0 +1,27 @@
+{
+  "labels": {
+    "A-20261201-P03": {
+      "confidence": "high",
+      "evidence_paths": [
+        "jcheng-system/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/README.md"
+      ],
+      "independent": true,
+      "label": "not_seated",
+      "scored": true,
+      "source": "operator visual: tray slid out",
+      "stratum": "pilot_invalid"
+    },
+    "A-20261204-P01": {
+      "confidence": "high",
+      "evidence_paths": [
+        "servo_session/wrist_capture_20261203/evidence_20261204_insert_softseat/README.md"
+      ],
+      "independent": true,
+      "label": "not_seated",
+      "scored": true,
+      "source": "researcher confirmation: missed by 10 cm+",
+      "stratum": "pilot_invalid"
+    }
+  },
+  "schema": "jcheng.research.tray.blind_labels.v1"
+}

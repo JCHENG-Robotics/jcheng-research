@@ -1,0 +1,93 @@
+{
+  "references": {
+    "A-20261206-P03": {
+      "confidence": "medium",
+      "independent": true,
+      "label": "not_seated",
+      "scored": true,
+      "source": "side depth + operator visual",
+      "stratum": "regression"
+    },
+    "A-20261206-P04": {
+      "confidence": "medium",
+      "independent": true,
+      "label": "not_seated",
+      "scored": true,
+      "source": "side depth + operator visual",
+      "stratum": "regression"
+    },
+    "blind-synth-age-missing": {
+      "branch_only": true,
+      "expected": "unknown",
+      "label": "unknown",
+      "scored": false,
+      "source": "synthetic branch expectation",
+      "stratum": "age_missing",
+      "synthetic": true
+    },
+    "blind-synth-both-pass": {
+      "branch_only": true,
+      "expected": "seated",
+      "label": "seated",
+      "scored": false,
+      "source": "synthetic branch expectation",
+      "stratum": "both_pass",
+      "synthetic": true
+    },
+    "blind-synth-lateral-unassessed": {
+      "branch_only": true,
+      "expected": "unknown",
+      "label": "unknown",
+      "scored": false,
+      "source": "synthetic branch expectation",
+      "stratum": "lateral_unassessed",
+      "synthetic": true
+    },
+    "blind-synth-left-offset": {
+      "branch_only": true,
+      "expected": "not_seated",
+      "label": "not_seated",
+      "scored": false,
+      "source": "synthetic branch expectation",
+      "stratum": "left_offset",
+      "synthetic": true
+    },
+    "blind-synth-near-threshold-left": {
+      "branch_only": true,
+      "expected": "seated",
+      "label": "seated",
+      "scored": false,
+      "source": "synthetic branch expectation",
+      "stratum": "near_threshold",
+      "synthetic": true
+    },
+    "blind-synth-near-threshold-right": {
+      "branch_only": true,
+      "expected": "seated",
+      "label": "seated",
+      "scored": false,
+      "source": "synthetic branch expectation",
+      "stratum": "near_threshold",
+      "synthetic": true
+    },
+    "blind-synth-right-offset": {
+      "branch_only": true,
+      "expected": "not_seated",
+      "label": "not_seated",
+      "scored": false,
+      "source": "synthetic branch expectation",
+      "stratum": "right_offset",
+      "synthetic": true
+    },
+    "blind-synth-vertical-fail-lateral-aligned": {
+      "branch_only": true,
+      "expected": "not_seated",
+      "label": "not_seated",
+      "scored": false,
+      "source": "synthetic branch expectation",
+      "stratum": "vertical_fail_lateral_aligned",
+      "synthetic": true
+    }
+  },
+  "schema": "jcheng.research.tray.blind_references.v1"
+}

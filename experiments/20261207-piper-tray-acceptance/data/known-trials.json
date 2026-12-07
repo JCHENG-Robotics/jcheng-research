@@ -1,0 +1,165 @@
+{
+  "schema": "jcheng.research.tray.known_trials.v1",
+  "trials": [
+    {
+      "group": "linked_place",
+      "trial_id": "A-20261206-P03"
+    },
+    {
+      "group": "linked_place",
+      "trial_id": "A-20261206-P04"
+    },
+    {
+      "group": "missing_observation",
+      "trial_id": "A-20261201-P01"
+    },
+    {
+      "group": "missing_observation",
+      "trial_id": "A-20261201-P03"
+    },
+    {
+      "group": "missing_observation",
+      "trial_id": "A-20261201-P04"
+    },
+    {
+      "group": "missing_observation",
+      "trial_id": "A-20261204-P01"
+    },
+    {
+      "group": "missing_observation",
+      "trial_id": "late-slot-20261201"
+    },
+    {
+      "group": "missing_observation",
+      "trial_id": "live2-20261205"
+    },
+    {
+      "group": "not_applicable",
+      "trial_id": "A-20261201-P02"
+    },
+    {
+      "group": "not_applicable",
+      "trial_id": "A-20261201-P05"
+    },
+    {
+      "group": "not_applicable",
+      "trial_id": "A-20261206-P01"
+    },
+    {
+      "group": "not_applicable",
+      "trial_id": "A-20261206-P02"
+    },
+    {
+      "group": "not_applicable",
+      "trial_id": "A-20261206-P05"
+    },
+    {
+      "group": "not_applicable",
+      "trial_id": "A-20261206-P06"
+    },
+    {
+      "group": "not_applicable",
+      "trial_id": "A-20261206-P07"
+    },
+    {
+      "group": "not_applicable",
+      "trial_id": "A-20261206-P08"
+    },
+    {
+      "group": "dev_calibration",
+      "trial_id": "dev-20261205-empty"
+    },
+    {
+      "group": "dev_calibration",
+      "trial_id": "dev-20261205-rim24"
+    },
+    {
+      "group": "dev_calibration",
+      "trial_id": "dev-20261205-rim44"
+    },
+    {
+      "group": "dev_calibration",
+      "trial_id": "dev-20261205-seated"
+    },
+    {
+      "group": "invalid_observation",
+      "trial_id": "invalid-missing-image"
+    },
+    {
+      "group": "invalid_observation",
+      "trial_id": "invalid-stale"
+    },
+    {
+      "group": "invalid_observation",
+      "trial_id": "invalid-calibration-mismatch"
+    },
+    {
+      "group": "invalid_observation",
+      "trial_id": "invalid-conflict"
+    },
+    {
+      "group": "invalid_observation",
+      "trial_id": "invalid-hash-count-mismatch"
+    },
+    {
+      "group": "invalid_observation",
+      "trial_id": "invalid-hash-mismatch"
+    },
+    {
+      "group": "invalid_observation",
+      "trial_id": "invalid-clock-missing"
+    },
+    {
+      "group": "invalid_observation",
+      "trial_id": "invalid-clock-incomparable"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-both-pass"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-vertical-fail-lateral-pass"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-vertical-pass-lateral-fail"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-lateral-unassessed"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-both-unassessed"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-vertical-unassessed-lateral-fail"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-age-missing"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-near-threshold-left"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-near-threshold-right"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-left-offset"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-right-offset"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-vertical-fail-lateral-aligned"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "by_group": {
+    "blind_real": 1
+  },
+  "inputs": {
+    "known_trials_sha256": "sha256:3a0d5a74fba1d2a62e5b5bd1f78fe11509f54bb530ef9c95c460d97a87825675",
+    "observations_sha256": "sha256:f6b5f8bf6fb18354b163d72118deb3f5e0fcce124204fd706bb07864a27153c3",
+    "perception_head": "7a496cf84fc38b06231abc9cf4a55cf38980ffb0",
+    "side_depth_sha256": "sha256:21e804d2f95f1a4e55721e2fef7a7317d0c91a09470017ebe43ed05d7eb8857d",
+    "skills_head": "93bfea6ac0891f593d4cfc7cfe121fbb18cac681"
+  },
+  "observations": 1,
+  "prediction_counts": {
+    "unknown": 1
+  },
+  "schema": "jcheng.research.tray.validator_summary.v1",
+  "skill_only_counts": {}
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "jcheng.research.tray.known_trials.v1",
+  "trials": [
+    {
+      "group": "linked_place",
+      "trial_id": "A-20261206-P03"
+    },
+    {
+      "group": "linked_place",
+      "trial_id": "A-20261206-P04"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "blind-synth-age-missing"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "blind-synth-both-pass"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "blind-synth-lateral-unassessed"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "blind-synth-left-offset"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "blind-synth-near-threshold-left"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "blind-synth-near-threshold-right"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "blind-synth-right-offset"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "blind-synth-vertical-fail-lateral-aligned"
+    }
+  ]
+}

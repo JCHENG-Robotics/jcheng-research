@@ -137,8 +137,10 @@ HexaShell 检验 VLM 编程 Agent 能否通过共享的观察和动作工具完�
 
 | 实验 | 对照与判断 | 状态 |
 |---|---|---|
-| [MVE-0 托盘独立验收](../experiments/20261207-hexashell/design.md) | 同一批记录比较动作完成判据与带新鲜度、可见性和几何质量校验的释放后观测。输出假成功、确认入槽召回、拒判、P50/P95 和关联证据。 | 设计待审，未运行。 |
-| [MVE-1 跨设备与任务编排](../experiments/20261207-hexashell-transfer/design.md) | 2 设备 × 2 场景；先跑确定性 recipe 计量移植成本，再比较 Agent 对未知条件的正确处理，及冻结经验的增量。 | 设计待审，未运行。 |
+| [MVE-0 托盘独立验收](../experiments/20261207-hexashell/design.md) | 同一批记录比较动作完成判据与带新鲜度、可见性和几何质量校验的释放后观测。输出假成功、确认入槽召回、拒判、P50/P95 和关联证据。 | **已运行 2026-12-07**，病例级结果 [result.md](../experiments/20261207-hexashell/result.md)：14 次 curated 试次中 9 次 place，6 次执行完成，5 次假成功，0 次独立确认坐实，5 次确认未坐实；相对 20/20/10 预注册目标 **inconclusive**。第三轮分区评分 [result.md](../experiments/20261207-piper-tray-acceptance/result.md)：正式 `blind_real` **0** → 性能 **not_evaluable**；`regression` P03/P04 **2/2 TN**；`historical` 6 个真实无效观测；`synthetic` 分支 12/12、无效 9/9；先导批 2 个真实无效（1 导入、1 拒绝保留）；样本到位 **0/0/0 → not_met**；7 个分区评分回归测试通过；采样包与最小证据见 result.md。 |
+| [MVE-1 跨设备与任务编排](../experiments/20261207-hexashell-transfer/design.md) | 2 设备 × 2 场景；先跑确定性 recipe 计量移植成本，再比较 Agent 对未知条件的正确处理，及冻结经验的增量。 | **确定性基线已运行 2026-12-07**，结果 [result.md](../experiments/20261207-hexashell-transfer/result.md)：4/4 组、40/40 正常用例、12/12 技能解析；共同后端仅 mock，视觉/物理未验证。Agent 对照 **未运行**（缺独立验收）。 |
+
+2026-12-07 执行更新：MVE-1 的 2×2 确定性基线用 `jcheng-applications` 的 mock gateway、`CatalogSkillConsumer` 与 `jcheng-benchmark` 完成；同一任务图/技能版本/验收函数在四组中未做语义改动，但现有 recipe builder 不支持多对象/分类映射，场景几何也未进入运动路径，H1 仅部分成立。Agent 与冻结经验对照在独立验收可用前不启动，避免把 mock 状态或不可判的托盘结果当作成功标签。
 
 两项实验分别检验物理后置条件和任务层复用。先冻结数据、验收口径与留出索引，再记录失败和未覆盖项。 [生态既有假成功实验](../experiments/20261206-skill-false-success/design.md)
 

@@ -1,0 +1,18 @@
+{
+  "input": {
+    "register_path": "research_audit/G0-R1/01_ATTEMPT_REGISTER.jsonl",
+    "register_sha256": "sha256:dcbb7209db2db35d24f994b0488cd85214c19787de03d359a6892fc65598e547",
+    "rows": 14
+  },
+  "not_committed": [
+    "raw images",
+    "raw gateway JSONL",
+    "servo_session and ckw_labpick files"
+  ],
+  "outputs": [
+    "mve0-cases.jsonl",
+    "mve0-summary.json"
+  ],
+  "rules_sha256": "a01611eaae485cd2ef88877c341aab3398fa1f2a6855ae242ed1b5718365d0ad",
+  "schema": "jcheng.research.mve0.manifest.v1"
+}

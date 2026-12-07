@@ -1,0 +1,29 @@
+{
+  "by_group": {
+    "dev_calibration": 4,
+    "invalid_observation": 10,
+    "linked_place": 2,
+    "missing_observation": 6,
+    "not_applicable": 8,
+    "synthetic_branch": 12
+  },
+  "inputs": {
+    "known_trials_sha256": "sha256:2759d01dd2497db8928343749d8abd13da4a850c32be9d32e7c27540a5b2deb1",
+    "observations_sha256": "sha256:c478c93b3aaa42017b7d9fbd27572ffdb9d93f5eaffff139dea5bcdf094f8995",
+    "perception_head": "7a496cf84fc38b06231abc9cf4a55cf38980ffb0",
+    "side_depth_sha256": "sha256:21e804d2f95f1a4e55721e2fef7a7317d0c91a09470017ebe43ed05d7eb8857d",
+    "skills_head": "93bfea6ac0891f593d4cfc7cfe121fbb18cac681"
+  },
+  "observations": 42,
+  "prediction_counts": {
+    "not_applicable": 8,
+    "not_seated": 11,
+    "seated": 3,
+    "unknown": 20
+  },
+  "schema": "jcheng.research.tray.validator_summary.v1",
+  "skill_only_counts": {
+    "not_seated": 5,
+    "seated": 10
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "jcheng.research.tray.known_trials.v1",
+  "trials": [
+    {
+      "group": "blind_real",
+      "trial_id": "A-20261204-P01"
+    }
+  ]
+}
