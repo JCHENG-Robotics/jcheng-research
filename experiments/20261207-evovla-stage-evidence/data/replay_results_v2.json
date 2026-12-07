@@ -1,0 +1,621 @@
+{
+ "episodes": {
+  "counts": {
+   "total_records": 14,
+   "assessable": 6,
+   "unassessable": 8,
+   "positive": 0,
+   "negative": 5,
+   "unknown_ground_truth": 1,
+   "formal_independent": 0
+  },
+  "classifiers": {
+   "A": {
+    "false_advance": {
+     "numerator": 5,
+     "denominator": 5,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "true_success_recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "decision_coverage": {
+     "numerator": 6,
+     "denominator": 6,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "negative_decision_coverage": {
+     "numerator": 5,
+     "denominator": 5,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "unknown_rate": {
+     "numerator": 0,
+     "denominator": 6,
+     "rate": 0.0,
+     "status": "estimated"
+    },
+    "latency": {
+     "p50_ms": 0.0,
+     "p95_ms": 0.0,
+     "n": 6,
+     "missing": 0,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   },
+   "B": {
+    "false_advance": {
+     "numerator": 2,
+     "denominator": 5,
+     "rate": 0.4,
+     "status": "estimated"
+    },
+    "true_success_recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "decision_coverage": {
+     "numerator": 2,
+     "denominator": 6,
+     "rate": 0.3333,
+     "status": "estimated"
+    },
+    "negative_decision_coverage": {
+     "numerator": 2,
+     "denominator": 5,
+     "rate": 0.4,
+     "status": "estimated"
+    },
+    "unknown_rate": {
+     "numerator": 4,
+     "denominator": 6,
+     "rate": 0.6667,
+     "status": "estimated"
+    },
+    "latency": {
+     "p50_ms": 6595.0,
+     "p95_ms": 6995.5,
+     "n": 2,
+     "missing": 0,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   },
+   "spatial": {
+    "false_advance": {
+     "numerator": 0,
+     "denominator": 5,
+     "rate": 0.0,
+     "status": "estimated"
+    },
+    "true_success_recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "decision_coverage": {
+     "numerator": 4,
+     "denominator": 6,
+     "rate": 0.6667,
+     "status": "estimated"
+    },
+    "negative_decision_coverage": {
+     "numerator": 4,
+     "denominator": 5,
+     "rate": 0.8,
+     "status": "estimated"
+    },
+    "unknown_rate": {
+     "numerator": 2,
+     "denominator": 6,
+     "rate": 0.3333,
+     "status": "estimated"
+    },
+    "latency": {
+     "p50_ms": 6595.0,
+     "p95_ms": 6995.5,
+     "n": 2,
+     "missing": 2,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   },
+   "temporal": {
+    "false_advance": {
+     "numerator": 0,
+     "denominator": 5,
+     "rate": 0.0,
+     "status": "estimated"
+    },
+    "true_success_recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "decision_coverage": {
+     "numerator": 4,
+     "denominator": 6,
+     "rate": 0.6667,
+     "status": "estimated"
+    },
+    "negative_decision_coverage": {
+     "numerator": 4,
+     "denominator": 5,
+     "rate": 0.8,
+     "status": "estimated"
+    },
+    "unknown_rate": {
+     "numerator": 2,
+     "denominator": 6,
+     "rate": 0.3333,
+     "status": "estimated"
+    },
+    "latency": {
+     "p50_ms": 6595.0,
+     "p95_ms": 6995.5,
+     "n": 2,
+     "missing": 2,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   }
+  },
+  "paired": [
+   {
+    "episode_id": "20261201-P01",
+    "ground_truth": "unknown",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "unknown",
+     "reason": "no_post_release_measurement"
+    },
+    "spatial": {
+     "label": "unknown",
+     "reason": "no_valid_spatial_verdict"
+    },
+    "temporal": {
+     "label": "unknown",
+     "reason": "spatial:no_valid_spatial_verdict"
+    },
+    "changed_by": "none"
+   },
+   {
+    "episode_id": "20261201-P03",
+    "ground_truth": "failure",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "unknown",
+     "reason": "no_post_release_measurement"
+    },
+    "spatial": {
+     "label": "failure",
+     "reason": "post_release_outside_target"
+    },
+    "temporal": {
+     "label": "failure",
+     "reason": "spatial:post_release_outside_target"
+    },
+    "changed_by": "spatial"
+   },
+   {
+    "episode_id": "20261201-P04",
+    "ground_truth": "failure",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "unknown",
+     "reason": "no_post_release_measurement"
+    },
+    "spatial": {
+     "label": "failure",
+     "reason": "post_release_outside_target"
+    },
+    "temporal": {
+     "label": "failure",
+     "reason": "spatial:post_release_outside_target"
+    },
+    "changed_by": "spatial"
+   },
+   {
+    "episode_id": "20261204-P01",
+    "ground_truth": "failure",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "unknown",
+     "reason": "no_post_release_measurement"
+    },
+    "spatial": {
+     "label": "unknown",
+     "reason": "no_valid_spatial_verdict"
+    },
+    "temporal": {
+     "label": "unknown",
+     "reason": "spatial:no_valid_spatial_verdict"
+    },
+    "changed_by": "none"
+   },
+   {
+    "episode_id": "20261206-P03",
+    "ground_truth": "failure",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "failure",
+     "reason": "lateral_offset"
+    },
+    "temporal": {
+     "label": "failure",
+     "reason": "spatial:lateral_offset"
+    },
+    "changed_by": "spatial"
+   },
+   {
+    "episode_id": "20261206-P04",
+    "ground_truth": "failure",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "failure",
+     "reason": "lateral_offset"
+    },
+    "temporal": {
+     "label": "failure",
+     "reason": "spatial:lateral_offset"
+    },
+    "changed_by": "spatial"
+   }
+  ],
+  "change_counts": {
+   "historical_spatial_changes": 4,
+   "historical_temporal_changes": 0
+  },
+  "formal_subset": null,
+  "formal_status": "NOT_ESTIMABLE",
+  "sample_target": {
+   "positives_required": 30,
+   "negatives_required": 30,
+   "positives_actual": 0,
+   "negatives_actual": 5,
+   "formal_conclusion": "inconclusive",
+   "reason": "the frozen set has no independent positives and five negatives; the 30/30 target is not met"
+  }
+ },
+ "constructed": {
+  "cases": 12,
+  "rows": [
+   {
+    "case_id": "constructed-side-seated-single",
+    "evidence_class": "constructed",
+    "expected_b": "success",
+    "expected_spatial": "success",
+    "expected_temporal": "unknown",
+    "B": {
+     "label": "success",
+     "reason": "side_contour_seated"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_success"
+    },
+    "temporal": {
+     "label": "unknown",
+     "reason": "window_needs_two_frames"
+    },
+    "B_match": true,
+    "spatial_match": true,
+    "temporal_match": true,
+    "changed_by": "temporal"
+   },
+   {
+    "case_id": "constructed-side-seated-window",
+    "evidence_class": "constructed",
+    "expected_b": "success",
+    "expected_spatial": "success",
+    "expected_temporal": "success",
+    "B": {
+     "label": "success",
+     "reason": "side_contour_seated"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_success"
+    },
+    "temporal": {
+     "label": "success",
+     "reason": "spatial_success_window_ok"
+    },
+    "B_match": true,
+    "spatial_match": true,
+    "temporal_match": true,
+    "changed_by": "none"
+   },
+   {
+    "case_id": "constructed-side-rim44",
+    "evidence_class": "constructed",
+    "expected_b": "failure",
+    "expected_spatial": "failure",
+    "expected_temporal": "failure",
+    "B": {
+     "label": "failure",
+     "reason": "side_contour_rim_blocked"
+    },
+    "spatial": {
+     "label": "failure",
+     "reason": "b_failure"
+    },
+    "temporal": {
+     "label": "failure",
+     "reason": "spatial:b_failure"
+    },
+    "B_match": true,
+    "spatial_match": true,
+    "temporal_match": true,
+    "changed_by": "none"
+   },
+   {
+    "case_id": "constructed-side-rim24",
+    "evidence_class": "constructed",
+    "expected_b": "failure",
+    "expected_spatial": "failure",
+    "expected_temporal": "failure",
+    "B": {
+     "label": "failure",
+     "reason": "side_contour_rim_blocked"
+    },
+    "spatial": {
+     "label": "failure",
+     "reason": "b_failure"
+    },
+    "temporal": {
+     "label": "failure",
+     "reason": "spatial:b_failure"
+    },
+    "B_match": true,
+    "spatial_match": true,
+    "temporal_match": true,
+    "changed_by": "none"
+   },
+   {
+    "case_id": "constructed-side-empty",
+    "evidence_class": "constructed",
+    "expected_b": "failure",
+    "expected_spatial": "failure",
+    "expected_temporal": "failure",
+    "B": {
+     "label": "failure",
+     "reason": "side_contour_empty"
+    },
+    "spatial": {
+     "label": "failure",
+     "reason": "b_failure"
+    },
+    "temporal": {
+     "label": "failure",
+     "reason": "spatial:b_failure"
+    },
+    "B_match": true,
+    "spatial_match": true,
+    "temporal_match": true,
+    "changed_by": "none"
+   },
+   {
+    "case_id": "sim-slot-center",
+    "evidence_class": "simulated",
+    "expected_b": "success",
+    "expected_spatial": "success",
+    "expected_temporal": "success",
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_success"
+    },
+    "temporal": {
+     "label": "success",
+     "reason": "spatial_success_window_ok"
+    },
+    "B_match": true,
+    "spatial_match": true,
+    "temporal_match": true,
+    "changed_by": "none"
+   },
+   {
+    "case_id": "sim-slot-offset2mm",
+    "evidence_class": "simulated",
+    "expected_b": "unknown",
+    "expected_spatial": "failure",
+    "expected_temporal": "failure",
+    "B": {
+     "label": "unknown",
+     "reason": "depth_over_insertion_unclassified"
+    },
+    "spatial": {
+     "label": "failure",
+     "reason": "rim_blocked_over_insertion"
+    },
+    "temporal": {
+     "label": "failure",
+     "reason": "spatial:rim_blocked_over_insertion"
+    },
+    "B_match": true,
+    "spatial_match": true,
+    "temporal_match": true,
+    "changed_by": "spatial"
+   },
+   {
+    "case_id": "sim-demo-chain",
+    "evidence_class": "simulated",
+    "expected_b": "success",
+    "expected_spatial": "failure",
+    "expected_temporal": "failure",
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "failure",
+     "reason": "lateral_offset"
+    },
+    "temporal": {
+     "label": "failure",
+     "reason": "spatial:lateral_offset"
+    },
+    "B_match": true,
+    "spatial_match": true,
+    "temporal_match": true,
+    "changed_by": "spatial"
+   },
+   {
+    "case_id": "synthetic-seated-stable",
+    "evidence_class": "synthetic",
+    "expected_b": "success",
+    "expected_spatial": "success",
+    "expected_temporal": "success",
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_success"
+    },
+    "temporal": {
+     "label": "success",
+     "reason": "spatial_success_window_ok"
+    },
+    "B_match": true,
+    "spatial_match": true,
+    "temporal_match": true,
+    "changed_by": "none"
+   },
+   {
+    "case_id": "synthetic-rebound",
+    "evidence_class": "synthetic",
+    "expected_b": "success",
+    "expected_spatial": "success",
+    "expected_temporal": "failure",
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_success"
+    },
+    "temporal": {
+     "label": "failure",
+     "reason": "rebound_in_window"
+    },
+    "B_match": true,
+    "spatial_match": true,
+    "temporal_match": true,
+    "changed_by": "temporal"
+   },
+   {
+    "case_id": "synthetic-stale",
+    "evidence_class": "synthetic",
+    "expected_b": "success",
+    "expected_spatial": "success",
+    "expected_temporal": "unknown",
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_success"
+    },
+    "temporal": {
+     "label": "unknown",
+     "reason": "window_span_too_long"
+    },
+    "B_match": true,
+    "spatial_match": true,
+    "temporal_match": true,
+    "changed_by": "temporal"
+   },
+   {
+    "case_id": "synthetic-occluded",
+    "evidence_class": "synthetic",
+    "expected_b": "success",
+    "expected_spatial": "success",
+    "expected_temporal": "unknown",
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_success"
+    },
+    "temporal": {
+     "label": "unknown",
+     "reason": "target_not_visible"
+    },
+    "B_match": true,
+    "spatial_match": true,
+    "temporal_match": true,
+    "changed_by": "temporal"
+   }
+  ],
+  "by_class": {
+   "constructed": {
+    "cases": 5,
+    "B_match": 5,
+    "spatial_match": 5,
+    "temporal_match": 5
+   },
+   "simulated": {
+    "cases": 3,
+    "B_match": 3,
+    "spatial_match": 3,
+    "temporal_match": 3
+   },
+   "synthetic": {
+    "cases": 4,
+    "B_match": 4,
+    "spatial_match": 4,
+    "temporal_match": 4
+   }
+  },
+  "all_B_match": true,
+  "all_spatial_match": true,
+  "all_temporal_match": true,
+  "change_counts": {
+   "spatial_changes": 2,
+   "temporal_changes": 4
+  }
+ }
+}
