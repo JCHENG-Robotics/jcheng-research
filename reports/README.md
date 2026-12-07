@@ -8,7 +8,7 @@ draft is never upgraded by appearing here. Themes follow
 
 ## Investigation reports
 
-| Report | Theme | Decision it informs | Status (2026-12-04) | Related experiment |
+| Report | Theme | Decision it informs | Status | Related experiment |
 |---|---|---|---|---|
 | [LingBot-VLA 2.0 / SST foreground-prompting evaluation](20261125-lingbot-vla-sst-foreground-prompting.md) | manipulation | whether to adopt the RoboTwin post-training recipe: foreground prompting, module learning rates, data repair | draft; review pending | [MVE-0 desk re-analysis](../experiments/20261125-lingbot-sst-reanalysis/result.md) |
 | [GloVLA factorization assessment](20261125-glovla-hybrid-factorization-eval.md) | manipulation | whether to adopt the geometry-move + local-VLA factorization; GPU and demo prerequisites | reviewed (self-review only); independent review pending | [MVE-0 handoff budget](../experiments/20261125-glovla-handoff-budget/result.md) |
@@ -36,6 +36,7 @@ draft is never upgraded by appearing here. Themes follow
 | [OCU Generation-1 — offline capability, retrieval and evidence](20261206-ocu-offline-capability-and-retrieval.md) | datasets-benchmarks (cross: system, manipulation) | whether the OCU offline capability is ready for a separately authorized real-robot session; records the negative retrieval result and NOT_READY hypotheses | draft; review pending; all work offline | [OCU-B01 design/result](../experiments/20261206-ocu-b01-retrieval/result.md) |
 | [OCU real-robot validation plan](20261206-ocu-real-robot-validation-plan.md) | system (cross: manipulation) | the checklist a future supervised session must satisfy; not executed and not an authorization | draft; not executed | none |
 | [OCU reproducibility guide](20261206-ocu-reproducibility.md) | datasets-benchmarks | exact offline commands, SHAs, seeds and known non-reproducible items | draft; commands exercised locally | [OCU-B01](../experiments/20261206-ocu-b01-retrieval/result.md) |
+| [HexaShell — cross-device skill reuse and physical verification](20261207-hexashell.md) | manipulation (cross: datasets-benchmarks, system, perception) | which design patterns to adopt and how to test transfer, bounded orchestration and tray seating | draft (2026-12-07); review pending; selected upstream tests only | [MVE-0 tray seating](../experiments/20261207-hexashell/design.md) and [MVE-1 transfer](../experiments/20261207-hexashell-transfer/design.md); designed, not run |
 
 Chinese edition: [GloVLA report DOCX](20261125-glovla-hybrid-factorization-eval.zh-CN.docx);
 the Markdown report remains the traceable version.
@@ -56,6 +57,8 @@ the Markdown report remains the traceable version.
 | [nanoAstra primitive expressiveness audit MVE-0](../experiments/20261130-nanoastra-primitive-audit/design.md) | manipulation | pre-registered design; not run (dataset on Orin; MVE-1 blocked on a 9B serving host) | nanoAstra report above |
 | [JCR-MMR-002-AGX instruction-grasp delivery docs](../experiments/20261031-jcr-mmr-002-instruction-grasp-agx/README.md) | system (cross: manipulation) | docs absorbed 2026-12-03; no re-run | JCR-MMR-002-AGX absorption report above |
 | [Skill false-success MVE-0](../experiments/20261206-skill-false-success/design.md) | datasets-benchmarks (cross: manipulation) | pre-registered design; not run | Generation-1 report above |
+| [HexaShell MVE-0 tray seating](../experiments/20261207-hexashell/design.md) | manipulation | design pending review; not run | [HexaShell report](20261207-hexashell.md) |
+| [HexaShell MVE-1 transfer](../experiments/20261207-hexashell-transfer/design.md) | manipulation (cross: datasets-benchmarks) | design pending review; not run | [HexaShell report](20261207-hexashell.md) |
 
 ## Themes with no report yet
 

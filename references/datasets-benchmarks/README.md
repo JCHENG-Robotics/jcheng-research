@@ -22,6 +22,7 @@ Cross-theme records used by this theme:
 2026-11-30 report;
 [Xiaomi-Robotics-U1](../manipulation/xiaomi-robotics-u1.md) (manipulation) —
 three-view editing/scene generation; its RoboDojo numbers are XR-1 policy
-generalization, not the agent leaderboard.
+generalization, not the agent leaderboard;
+[HexaShell](../manipulation/hexashell.md) (manipulation) — RoboDojo and RoboCasa365 score and rule provenance.
 
 Filing and naming rules: [references/README.md](../README.md).
