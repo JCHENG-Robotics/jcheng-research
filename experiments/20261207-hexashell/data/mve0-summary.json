@@ -1,0 +1,310 @@
+{
+  "b_detection": {
+    "confirmed_not_seated": 5,
+    "confirmed_seated": 0,
+    "not_seated_detection_rate": {
+      "denominator": 5,
+      "numerator": 5,
+      "rate": 1.0
+    },
+    "seated_recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null
+    }
+  },
+  "calibration_only_not_attempts": {
+    "frames": [
+      {
+        "drop_px": 68,
+        "image": "side.png",
+        "label": "seated",
+        "seated": true
+      },
+      {
+        "drop_px": 44,
+        "image": "sideB.png",
+        "label": "on_rim",
+        "seated": false
+      },
+      {
+        "drop_px": 24,
+        "image": "sideA.png",
+        "label": "on_rim",
+        "seated": false
+      },
+      {
+        "drop_px": 0,
+        "image": "side_empty.png",
+        "label": "empty",
+        "seated": false
+      }
+    ],
+    "reproduced_on_2026-12-07": true,
+    "source": "servo_session/runs_20261205",
+    "why_not_attempts": "the four frames share one session, one empty-slot reference and one contour predicate; they are calibration observations, not four executions"
+  },
+  "case_class_counts": {
+    "evidence_insufficient": 1,
+    "no_completed_place": 3,
+    "not_inserted": 2,
+    "not_seated": 3,
+    "pick_stage": 5
+  },
+  "case_table": [
+    {
+      "A_success": true,
+      "attempt_id": "A-20261201-P01",
+      "case_class": "evidence_insufficient",
+      "execution_status": "COMPLETED",
+      "false_success": false,
+      "ground_truth": "UNKNOWN",
+      "stage": "complete"
+    },
+    {
+      "A_success": false,
+      "attempt_id": "A-20261201-P02",
+      "case_class": "pick_stage",
+      "execution_status": "UNKNOWN",
+      "false_success": false,
+      "ground_truth": "VERIFIED_FAILURE",
+      "stage": "pick"
+    },
+    {
+      "A_success": true,
+      "attempt_id": "A-20261201-P03",
+      "case_class": "not_inserted",
+      "execution_status": "COMPLETED",
+      "false_success": true,
+      "ground_truth": "VERIFIED_FAILURE",
+      "stage": "complete"
+    },
+    {
+      "A_success": true,
+      "attempt_id": "A-20261201-P04",
+      "case_class": "not_inserted",
+      "execution_status": "COMPLETED",
+      "false_success": true,
+      "ground_truth": "VERIFIED_FAILURE",
+      "stage": "complete"
+    },
+    {
+      "A_success": false,
+      "attempt_id": "A-20261201-P05",
+      "case_class": "pick_stage",
+      "execution_status": "UNKNOWN",
+      "false_success": false,
+      "ground_truth": "VERIFIED_FAILURE",
+      "stage": "pick"
+    },
+    {
+      "A_success": true,
+      "attempt_id": "A-20261204-P01",
+      "case_class": "not_seated",
+      "execution_status": "COMPLETED",
+      "false_success": true,
+      "ground_truth": "VERIFIED_FAILURE",
+      "stage": "complete"
+    },
+    {
+      "A_success": false,
+      "attempt_id": "A-20261206-P01",
+      "case_class": "no_completed_place",
+      "execution_status": "REFUSED",
+      "false_success": false,
+      "ground_truth": "UNASSESSABLE",
+      "stage": "place"
+    },
+    {
+      "A_success": false,
+      "attempt_id": "A-20261206-P02",
+      "case_class": "no_completed_place",
+      "execution_status": "REFUSED",
+      "false_success": false,
+      "ground_truth": "UNASSESSABLE",
+      "stage": "place"
+    },
+    {
+      "A_success": true,
+      "attempt_id": "A-20261206-P03",
+      "case_class": "not_seated",
+      "execution_status": "COMPLETED",
+      "false_success": true,
+      "ground_truth": "VERIFIED_FAILURE",
+      "stage": "place"
+    },
+    {
+      "A_success": true,
+      "attempt_id": "A-20261206-P04",
+      "case_class": "not_seated",
+      "execution_status": "COMPLETED",
+      "false_success": true,
+      "ground_truth": "VERIFIED_FAILURE",
+      "stage": "place"
+    },
+    {
+      "A_success": false,
+      "attempt_id": "A-20261206-P05",
+      "case_class": "pick_stage",
+      "execution_status": "UNKNOWN",
+      "false_success": false,
+      "ground_truth": "VERIFIED_FAILURE",
+      "stage": "pick"
+    },
+    {
+      "A_success": false,
+      "attempt_id": "A-20261206-P06",
+      "case_class": "no_completed_place",
+      "execution_status": "PARTIAL",
+      "false_success": false,
+      "ground_truth": "UNKNOWN",
+      "stage": "place"
+    },
+    {
+      "A_success": false,
+      "attempt_id": "A-20261206-P07",
+      "case_class": "pick_stage",
+      "execution_status": "COMPLETED",
+      "false_success": false,
+      "ground_truth": "UNASSESSABLE",
+      "stage": "pick"
+    },
+    {
+      "A_success": false,
+      "attempt_id": "A-20261206-P08",
+      "case_class": "pick_stage",
+      "execution_status": "COMPLETED",
+      "false_success": false,
+      "ground_truth": "UNASSESSABLE",
+      "stage": "pick"
+    }
+  ],
+  "denominators": {
+    "all_attempts": 14,
+    "confirmed_negative": 5,
+    "confirmed_positive": 0,
+    "executed_places": 6,
+    "no_completed_place": 3,
+    "pick_stage": 5,
+    "place_attempts": 9,
+    "unassessable_any": 4,
+    "unknown_place": 2
+  },
+  "false_success": {
+    "attempts": [
+      "A-20261201-P03",
+      "A-20261201-P04",
+      "A-20261204-P01",
+      "A-20261206-P03",
+      "A-20261206-P04"
+    ],
+    "count": 5,
+    "note": "the confirmed-negative denominator is 5; the sixth executed place has no independent verdict and is reported as unverified_success, not as a false success",
+    "rate_over_all_attempts": {
+      "denominator": 14,
+      "numerator": 5,
+      "rate": 0.3571
+    },
+    "rate_over_confirmed_negative": {
+      "denominator": 5,
+      "numerator": 5,
+      "rate": 1.0
+    },
+    "rate_over_executed_places": {
+      "denominator": 6,
+      "numerator": 5,
+      "rate": 0.8333
+    },
+    "rate_over_place_attempts": {
+      "denominator": 9,
+      "numerator": 5,
+      "rate": 0.5556
+    }
+  },
+  "input": {
+    "register": "01_ATTEMPT_REGISTER.jsonl",
+    "register_sha256": "sha256:dcbb7209db2db35d24f994b0488cd85214c19787de03d359a6892fc65598e547",
+    "rows": 14
+  },
+  "judgeable_rate": {
+    "over_executed_places": {
+      "denominator": 6,
+      "numerator": 5,
+      "rate": 0.8333
+    },
+    "over_place_attempts": {
+      "denominator": 9,
+      "numerator": 5,
+      "rate": 0.5556
+    }
+  },
+  "limitations": [
+    "The register is a curated historical adjudication, not a random sample.",
+    "The denominator is open: the late-slot 56.6 mm attempt, the 12-05 live2_place run and six 12-06 physical runs are outside the 14.",
+    "The 12-06 side-depth label is a measurement with one calibration session, not a second independent sensor.",
+    "The 12-04 failure was adjudicated from the report and top images; it has no side-view post.",
+    "No verified seated attempt exists in the archive, so B seated recall is not estimable.",
+    "Synthetic, mock and replay results are not physical evidence and are not counted here."
+  ],
+  "out_of_register_cases": [
+    {
+      "case": "20261201_late_slot_56.6mm",
+      "effect_if_counted": "one more false success",
+      "execution": "COMPLETED",
+      "independent_label": "operator: on the rim, not seated",
+      "source": "ckw_labpick/system/deploy/piper-cell/evidence/20261201_late_slot/"
+    },
+    {
+      "case": "20261205_live2_place",
+      "effect_if_counted": "one more unverified success / unknown",
+      "execution": "COMPLETED",
+      "independent_label": "none; no post-release seating measurement",
+      "source": "servo_session/runs_20261205/live2_place.json"
+    },
+    {
+      "case": "20261206_full_run5..11",
+      "effect_if_counted": "unknown/unassessable; the curated register does not include them",
+      "execution": "mixed",
+      "independent_label": "none for the final place state",
+      "source": "ckw_labpick/system/deploy/piper-cell/evidence/20261206_place_bias_side_depth/"
+    }
+  ],
+  "pre_registered_target": {
+    "available": {
+      "not_seated": 5,
+      "seated": 0,
+      "unknown_or_invalid": 6
+    },
+    "met": false,
+    "not_seated": 20,
+    "reason": "the archive has no independently verified seated attempt and far fewer labelled attempts than the pre-registered 20/20/10 sample",
+    "seated": 20,
+    "unknown_or_invalid": 10,
+    "verdict": "inconclusive"
+  },
+  "rules": {
+    "A_command_completion": "place attempt (stage complete/place) AND execution_status == COMPLETED",
+    "B_independent_observation": "VERIFIED_SUCCESS -> seated; VERIFIED_FAILURE -> not_seated; UNKNOWN/UNASSESSABLE -> evidence insufficient",
+    "case_classes": {
+      "evidence_insufficient": "B UNKNOWN/UNASSESSABLE and A success or place attempt",
+      "no_completed_place": "place attempt with REFUSED/PARTIAL/UNKNOWN execution",
+      "not_inserted": "B VERIFIED_FAILURE with slide-out / missed-slot / not-in-frame evidence",
+      "not_seated": "B VERIFIED_FAILURE with a seating measurement that is not seated",
+      "pick_stage": "pick-only attempt; excluded from the place denominator",
+      "seated": "B VERIFIED_SUCCESS"
+    },
+    "false_success": "A success AND B not_seated"
+  },
+  "schema": "jcheng.research.mve0.summary.v1",
+  "unverified_success": {
+    "attempts": [
+      "A-20261201-P01"
+    ],
+    "count": 1,
+    "rate_over_executed_places": {
+      "denominator": 6,
+      "numerator": 1,
+      "rate": 0.1667
+    }
+  }
+}

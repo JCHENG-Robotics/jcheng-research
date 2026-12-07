@@ -1,0 +1,78 @@
+# MVE-1 frozen task definition.
+#
+# Task: "move every visible tabletop object to the drop station of its class".
+# The task graph, skill IDs/versions and acceptance function are frozen for
+# all four device x layout groups. Only the device binding and the scene
+# geometry are allowed to differ.
+#
+# Important implementation gap: no shipped skill consumes a class, a zone or
+# a category. `manipulation.pick`, `manipulation.transport` and
+# `manipulation.place` take poses only. The class->station decision therefore
+# lives in this task layer, not in a skill. The recipe executor also does not
+# invoke skills (the applications skill-consumer adapter is replay-only and
+# unwired). The skill IDs below are resolved against the pinned catalog as a
+# contract check; execution is a recipe/gateway-command run against the mock
+# gateway.
+
+schema: jcheng.research.mve1.task.v1
+task_id: tabletop.category_sort
+task_version: 1.0.0
+description: >-
+  Sort every visible object into the drop station of its class and release it
+  there. Leave no object on the pick surface and no object in the wrong
+  station.
+
+skills:
+  manipulation.pick: 0.2.0
+  manipulation.transport: 0.2.0
+  manipulation.place: 0.1.0
+
+task_graph:
+  nodes:
+    - home
+    - per_object:
+        - pre_grasp      # manipulation.pick preparation
+        - grasp          # manipulation.pick
+        - transfer       # manipulation.transport
+        - place          # manipulation.place
+    - home
+  notes:
+    - The graph is identical for both devices and both layouts.
+    - The recipe is open-loop; object positions are not fed into the motion.
+    - Joint targets and gripper positions are device-binding placeholders.
+
+acceptance:
+  id: class_station_released.v1
+  definition: >-
+    For every input object: the run state is SUCCEEDED, the place step
+    completed, the object is released, and the final object position is inside
+    the footprint of the station mapped from its class. Every object must pass;
+    any missing object or wrong station fails the task.
+  physical_observation: none
+  evidence_scope: task_semantics_only
+
+cases:
+  normal_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  special:
+    - no-target
+    - unreachable
+    - capability-boundary
+    - grasp-failure
+    - timeout
+    - stop-request
+    - authorization-failure
+  capability_boundary_width_m: 0.080
+
+expected_status:
+  armpi_ultra:
+    capability-boundary: CAPABILITY_UNMET
+  piper_x:
+    capability-boundary: SUCCEEDED
+
+limitations:
+  - Mock gateway only; no camera, perception, IK, contact, friction or physics.
+  - Task success is a deterministic object-state model over command outcomes.
+  - The same recipe is used for every seed in a group; object positions only
+    affect the semantic acceptance state.
+  - PiPER X uses binding.mock.piper6; the measured candidate binding is not admitted.
+  - ArmPi Ultra uses binding.mock.armpi5; the published ore_sorting geometry is infeasible for it.
