@@ -37,6 +37,7 @@ draft is never upgraded by appearing here. Themes follow
 | [OCU real-robot validation plan](20261206-ocu-real-robot-validation-plan.md) | system (cross: manipulation) | the checklist a future supervised session must satisfy; not executed and not an authorization | draft; not executed | none |
 | [OCU reproducibility guide](20261206-ocu-reproducibility.md) | datasets-benchmarks | exact offline commands, SHAs, seeds and known non-reproducible items | draft; commands exercised locally | [OCU-B01](../experiments/20261206-ocu-b01-retrieval/result.md) |
 | [HexaShell — cross-device skill reuse and physical verification](20261207-hexashell.md) | manipulation (cross: datasets-benchmarks, system, perception) | which design patterns to adopt and how to test transfer, bounded orchestration and tray seating | draft (2026-12-07); review pending; MVE-0/MVE-1 run offline; tray two-axis validator run; no hardware | [MVE-0 result](../experiments/20261207-hexashell/result.md), [MVE-1 result](../experiments/20261207-hexashell-transfer/result.md), [tray validator result](../experiments/20261207-piper-tray-acceptance/result.md); blind import/dedup/scoring pipeline run on regression plus synthetic cases |
+| [EvoVLA stage evidence — temporal verification on the PiPER X tray replay](20261207-evovla-stage-evidence.md) | manipulation (cross: datasets-benchmarks, system, perception) | whether a deterministic stage-evidence gate is ready for the PiPER verification path, and whether any supermarket/ore/visual-scoring promotion can proceed | draft (2026-12-07); review pending; historical replay; formal inconclusive (0 positives / 5 negatives / 0 independent labels); exploratory A 5/5, B 2/5, C 0/5 false advance; C negative coverage 4/5; follow-up: spatial-only reproduces C 6/6, temporal-only 0/6, invalid-input guards | [MVE-1](../experiments/20261207-evovla-stage-evidence/result.md) / [follow-up](../experiments/20261207-evovla-stage-evidence/result_followup.md) |
 
 Chinese edition: [GloVLA report DOCX](20261125-glovla-hybrid-factorization-eval.zh-CN.docx);
 the Markdown report remains the traceable version.
@@ -59,6 +60,7 @@ the Markdown report remains the traceable version.
 | [Skill false-success MVE-0](../experiments/20261206-skill-false-success/design.md) | datasets-benchmarks (cross: manipulation) | pre-registered design; not run | Generation-1 report above |
 | [HexaShell MVE-0 tray seating](../experiments/20261207-hexashell/design.md) | manipulation | design pending review; not run | [HexaShell report](20261207-hexashell.md) |
 | [HexaShell MVE-1 transfer](../experiments/20261207-hexashell-transfer/design.md) | manipulation (cross: datasets-benchmarks) | design pending review; not run | [HexaShell report](20261207-hexashell.md) |
+| [EvoVLA stage-evidence MVE-1](../experiments/20261207-evovla-stage-evidence/design.md) | manipulation (cross: datasets-benchmarks) | exploratory replay run 2026-12-07; formal inconclusive; C 0/5 vs B 2/5 false advance | [EvoVLA stage-evidence report](20261207-evovla-stage-evidence.md) |
 
 ## Themes with no report yet
 

@@ -1,0 +1,84 @@
+{
+ "before_harness": "tools/replay_v1_snapshot.py (commit 1cfd999)",
+ "after_harness": "replay.py (follow-up)",
+ "cases": [
+  {
+   "case_id": "valid_seated",
+   "description": "valid seated control",
+   "before": {
+    "label": "success",
+    "reason": "b_success_plus_temporal:depth_within_tolerance"
+   },
+   "after": {
+    "label": "success",
+    "reason": "spatial_success_window_ok"
+   },
+   "changed": true
+  },
+  {
+   "case_id": "valid_lateral",
+   "description": "valid lateral over-threshold control",
+   "before": {
+    "label": "failure",
+    "reason": "lateral_offset"
+   },
+   "after": {
+    "label": "failure",
+    "reason": "spatial:lateral_offset"
+   },
+   "changed": true
+  },
+  {
+   "case_id": "missing_dy",
+   "description": "depth mode missing dy_mm",
+   "before": {
+    "label": "success",
+    "reason": "b_success_plus_temporal:depth_within_tolerance"
+   },
+   "after": {
+    "label": "unknown",
+    "reason": "spatial:lateral_missing"
+   },
+   "changed": true
+  },
+  {
+   "case_id": "nan_dy",
+   "description": "dy_mm = NaN",
+   "before": {
+    "label": "success",
+    "reason": "b_success_plus_temporal:depth_within_tolerance"
+   },
+   "after": {
+    "label": "unknown",
+    "reason": "spatial:lateral_non_finite"
+   },
+   "changed": true
+  },
+  {
+   "case_id": "negative_window",
+   "description": "window_span_ms = -1",
+   "before": {
+    "label": "success",
+    "reason": "b_success_plus_temporal:depth_within_tolerance"
+   },
+   "after": {
+    "label": "unknown",
+    "reason": "window_span_negative"
+   },
+   "changed": true
+  },
+  {
+   "case_id": "negative_window_with_lateral",
+   "description": "negative window plus a valid lateral failure",
+   "before": {
+    "label": "failure",
+    "reason": "lateral_offset"
+   },
+   "after": {
+    "label": "failure",
+    "reason": "spatial:lateral_offset"
+   },
+   "changed": true
+  }
+ ]
+}
