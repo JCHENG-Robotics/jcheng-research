@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Draft report `reports/20261207-evovla-stage-evidence.md`, source record
+  `references/manipulation/20261207-evovla-stage-hallucination.md` and
+  experiment `experiments/20261207-evovla-stage-evidence/`: a pre-registered
+  historical replay of the PiPER X tray place, testing whether a deterministic
+  short-window/object–target gate reduces the "command COMPLETED, tray not
+  seated" false advance. The frozen set has 0 positives, 5 negatives and 0
+  independent labels, so the formal result is `inconclusive`; the exploratory
+  A/B/C replay reports 5/5, 2/5 and 0/5 false advances. No robot, DDS, device or
+  motion was used.
 - Draft report `reports/20261206-skill-contract-generation1.md`, source record
   `references/datasets-benchmarks/jcheng-skills-generation1.md` and the
   pre-registered MVE-0 `experiments/20261206-skill-false-success/design.md`:

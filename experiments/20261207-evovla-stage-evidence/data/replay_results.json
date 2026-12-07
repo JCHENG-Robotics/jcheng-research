@@ -1,0 +1,456 @@
+{
+ "episodes": {
+  "counts": {
+   "total_records": 14,
+   "assessable": 6,
+   "unassessable": 8,
+   "positive": 0,
+   "negative": 5,
+   "unknown_ground_truth": 1,
+   "formal_independent": 0
+  },
+  "classifiers": {
+   "A": {
+    "false_advance": {
+     "numerator": 5,
+     "denominator": 5,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "true_success_recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "decision_coverage": {
+     "numerator": 6,
+     "denominator": 6,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "negative_decision_coverage": {
+     "numerator": 5,
+     "denominator": 5,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "unknown_rate": {
+     "numerator": 0,
+     "denominator": 6,
+     "rate": 0.0,
+     "status": "estimated"
+    },
+    "latency": {
+     "p50_ms": 0.0,
+     "p95_ms": 0.0,
+     "n": 6,
+     "missing": 0,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   },
+   "B": {
+    "false_advance": {
+     "numerator": 2,
+     "denominator": 5,
+     "rate": 0.4,
+     "status": "estimated"
+    },
+    "true_success_recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "decision_coverage": {
+     "numerator": 2,
+     "denominator": 6,
+     "rate": 0.3333,
+     "status": "estimated"
+    },
+    "negative_decision_coverage": {
+     "numerator": 2,
+     "denominator": 5,
+     "rate": 0.4,
+     "status": "estimated"
+    },
+    "unknown_rate": {
+     "numerator": 4,
+     "denominator": 6,
+     "rate": 0.6667,
+     "status": "estimated"
+    },
+    "latency": {
+     "p50_ms": 6595.0,
+     "p95_ms": 6995.5,
+     "n": 2,
+     "missing": 0,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   },
+   "C": {
+    "false_advance": {
+     "numerator": 0,
+     "denominator": 5,
+     "rate": 0.0,
+     "status": "estimated"
+    },
+    "true_success_recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "decision_coverage": {
+     "numerator": 4,
+     "denominator": 6,
+     "rate": 0.6667,
+     "status": "estimated"
+    },
+    "negative_decision_coverage": {
+     "numerator": 4,
+     "denominator": 5,
+     "rate": 0.8,
+     "status": "estimated"
+    },
+    "unknown_rate": {
+     "numerator": 2,
+     "denominator": 6,
+     "rate": 0.3333,
+     "status": "estimated"
+    },
+    "latency": {
+     "p50_ms": 6595.0,
+     "p95_ms": 6995.5,
+     "n": 2,
+     "missing": 2,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   }
+  },
+  "paired": [
+   {
+    "episode_id": "20261201-P01",
+    "ground_truth": "unknown",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "unknown",
+     "reason": "no_post_release_measurement"
+    },
+    "C": {
+     "label": "unknown",
+     "reason": "no_valid_post_release_verdict"
+    }
+   },
+   {
+    "episode_id": "20261201-P03",
+    "ground_truth": "failure",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "unknown",
+     "reason": "no_post_release_measurement"
+    },
+    "C": {
+     "label": "failure",
+     "reason": "post_release_outside_target"
+    }
+   },
+   {
+    "episode_id": "20261201-P04",
+    "ground_truth": "failure",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "unknown",
+     "reason": "no_post_release_measurement"
+    },
+    "C": {
+     "label": "failure",
+     "reason": "post_release_outside_target"
+    }
+   },
+   {
+    "episode_id": "20261204-P01",
+    "ground_truth": "failure",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "unknown",
+     "reason": "no_post_release_measurement"
+    },
+    "C": {
+     "label": "unknown",
+     "reason": "no_valid_post_release_verdict"
+    }
+   },
+   {
+    "episode_id": "20261206-P03",
+    "ground_truth": "failure",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "C": {
+     "label": "failure",
+     "reason": "lateral_offset"
+    }
+   },
+   {
+    "episode_id": "20261206-P04",
+    "ground_truth": "failure",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "C": {
+     "label": "failure",
+     "reason": "lateral_offset"
+    }
+   }
+  ],
+  "formal_subset": null,
+  "formal_status": "NOT_ESTIMABLE",
+  "sample_target": {
+   "positives_required": 30,
+   "negatives_required": 30,
+   "positives_actual": 0,
+   "negatives_actual": 5,
+   "formal_conclusion": "inconclusive",
+   "reason": "the frozen set has no independent positives and five negatives; the 30/30 target is not met"
+  }
+ },
+ "constructed": {
+  "cases": 12,
+  "rows": [
+   {
+    "case_id": "constructed-side-seated-single",
+    "evidence_class": "constructed",
+    "expected_b": "success",
+    "expected_c": "unknown",
+    "B": {
+     "label": "success",
+     "reason": "side_contour_seated"
+    },
+    "C": {
+     "label": "unknown",
+     "reason": "window_needs_two_frames"
+    },
+    "B_match": true,
+    "C_match": true
+   },
+   {
+    "case_id": "constructed-side-seated-window",
+    "evidence_class": "constructed",
+    "expected_b": "success",
+    "expected_c": "success",
+    "B": {
+     "label": "success",
+     "reason": "side_contour_seated"
+    },
+    "C": {
+     "label": "success",
+     "reason": "b_success_plus_temporal:side_contour_seated"
+    },
+    "B_match": true,
+    "C_match": true
+   },
+   {
+    "case_id": "constructed-side-rim44",
+    "evidence_class": "constructed",
+    "expected_b": "failure",
+    "expected_c": "failure",
+    "B": {
+     "label": "failure",
+     "reason": "side_contour_rim_blocked"
+    },
+    "C": {
+     "label": "failure",
+     "reason": "b_failure:side_contour_rim_blocked"
+    },
+    "B_match": true,
+    "C_match": true
+   },
+   {
+    "case_id": "constructed-side-rim24",
+    "evidence_class": "constructed",
+    "expected_b": "failure",
+    "expected_c": "failure",
+    "B": {
+     "label": "failure",
+     "reason": "side_contour_rim_blocked"
+    },
+    "C": {
+     "label": "failure",
+     "reason": "b_failure:side_contour_rim_blocked"
+    },
+    "B_match": true,
+    "C_match": true
+   },
+   {
+    "case_id": "constructed-side-empty",
+    "evidence_class": "constructed",
+    "expected_b": "failure",
+    "expected_c": "failure",
+    "B": {
+     "label": "failure",
+     "reason": "side_contour_empty"
+    },
+    "C": {
+     "label": "failure",
+     "reason": "b_failure:side_contour_empty"
+    },
+    "B_match": true,
+    "C_match": true
+   },
+   {
+    "case_id": "sim-slot-center",
+    "evidence_class": "simulated",
+    "expected_b": "success",
+    "expected_c": "success",
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "C": {
+     "label": "success",
+     "reason": "b_success_plus_temporal:depth_within_tolerance"
+    },
+    "B_match": true,
+    "C_match": true
+   },
+   {
+    "case_id": "sim-slot-offset2mm",
+    "evidence_class": "simulated",
+    "expected_b": "unknown",
+    "expected_c": "failure",
+    "B": {
+     "label": "unknown",
+     "reason": "depth_over_insertion_unclassified"
+    },
+    "C": {
+     "label": "failure",
+     "reason": "rim_blocked_over_insertion"
+    },
+    "B_match": true,
+    "C_match": true
+   },
+   {
+    "case_id": "sim-demo-chain",
+    "evidence_class": "simulated",
+    "expected_b": "success",
+    "expected_c": "failure",
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "C": {
+     "label": "failure",
+     "reason": "lateral_offset"
+    },
+    "B_match": true,
+    "C_match": true
+   },
+   {
+    "case_id": "synthetic-seated-stable",
+    "evidence_class": "synthetic",
+    "expected_b": "success",
+    "expected_c": "success",
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "C": {
+     "label": "success",
+     "reason": "b_success_plus_temporal:depth_within_tolerance"
+    },
+    "B_match": true,
+    "C_match": true
+   },
+   {
+    "case_id": "synthetic-rebound",
+    "evidence_class": "synthetic",
+    "expected_b": "success",
+    "expected_c": "failure",
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "C": {
+     "label": "failure",
+     "reason": "rebound_in_window"
+    },
+    "B_match": true,
+    "C_match": true
+   },
+   {
+    "case_id": "synthetic-stale",
+    "evidence_class": "synthetic",
+    "expected_b": "success",
+    "expected_c": "unknown",
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "C": {
+     "label": "unknown",
+     "reason": "window_span_too_long"
+    },
+    "B_match": true,
+    "C_match": true
+   },
+   {
+    "case_id": "synthetic-occluded",
+    "evidence_class": "synthetic",
+    "expected_b": "success",
+    "expected_c": "unknown",
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "C": {
+     "label": "unknown",
+     "reason": "target_not_visible"
+    },
+    "B_match": true,
+    "C_match": true
+   }
+  ],
+  "by_class": {
+   "constructed": {
+    "cases": 5,
+    "B_match": 5,
+    "C_match": 5
+   },
+   "simulated": {
+    "cases": 3,
+    "B_match": 3,
+    "C_match": 3
+   },
+   "synthetic": {
+    "cases": 4,
+    "B_match": 4,
+    "C_match": 4
+   }
+  },
+  "all_B_match": true,
+  "all_C_match": true
+ }
+}
