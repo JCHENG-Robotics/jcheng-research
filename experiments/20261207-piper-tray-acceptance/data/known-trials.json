@@ -96,6 +96,70 @@
     {
       "group": "invalid_observation",
       "trial_id": "invalid-conflict"
+    },
+    {
+      "group": "invalid_observation",
+      "trial_id": "invalid-hash-count-mismatch"
+    },
+    {
+      "group": "invalid_observation",
+      "trial_id": "invalid-hash-mismatch"
+    },
+    {
+      "group": "invalid_observation",
+      "trial_id": "invalid-clock-missing"
+    },
+    {
+      "group": "invalid_observation",
+      "trial_id": "invalid-clock-incomparable"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-both-pass"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-vertical-fail-lateral-pass"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-vertical-pass-lateral-fail"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-lateral-unassessed"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-both-unassessed"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-vertical-unassessed-lateral-fail"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-age-missing"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-near-threshold-left"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-near-threshold-right"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-left-offset"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-right-offset"
+    },
+    {
+      "group": "synthetic_branch",
+      "trial_id": "synth-vertical-fail-lateral-aligned"
     }
   ]
 }

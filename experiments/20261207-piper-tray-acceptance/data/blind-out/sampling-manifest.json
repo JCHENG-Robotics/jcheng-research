@@ -1,0 +1,291 @@
+{
+  "blind_holdout_gaps": {
+    "confirmed_seated_actual": {
+      "real": 0,
+      "synthetic": 0
+    },
+    "left_offset": {
+      "real": 0,
+      "synthetic": 1
+    },
+    "near_threshold": {
+      "real": 0,
+      "synthetic": 2
+    },
+    "note": "synthetic branch coverage is not a substitute for the pre-registered real sample",
+    "real_invalid": {
+      "real": 0,
+      "synthetic": 9
+    },
+    "right_offset": {
+      "real": 0,
+      "synthetic": 1
+    },
+    "vertical_fail_lateral_aligned": {
+      "real": 0,
+      "synthetic": 2
+    }
+  },
+  "cases": [
+    {
+      "capture_time_utc": "2026-12-06T16:48:51Z",
+      "clock_comparable": true,
+      "clock_domain": "orin_session_20261206",
+      "group": "linked_place",
+      "lateral_assessed": true,
+      "lateral_dy_mm": -7.0,
+      "lateral_pass": false,
+      "observation_age_ms": 100,
+      "observation_count": 1,
+      "outcome": "true_negative",
+      "prediction": "not_seated",
+      "reference_label": "not_seated",
+      "reference_scored": true,
+      "skill_only_prediction": "seated",
+      "trial_id": "A-20261206-P03",
+      "unknown_reasons": [],
+      "validator_verdict": "seated",
+      "vertical_assessed": true,
+      "vertical_pass": true
+    },
+    {
+      "capture_time_utc": "2026-12-06T16:59:41Z",
+      "clock_comparable": true,
+      "clock_domain": "orin_session_20261206",
+      "group": "linked_place",
+      "lateral_assessed": true,
+      "lateral_dy_mm": -6.5,
+      "lateral_pass": false,
+      "observation_age_ms": 100,
+      "observation_count": 1,
+      "outcome": "true_negative",
+      "prediction": "not_seated",
+      "reference_label": "not_seated",
+      "reference_scored": true,
+      "skill_only_prediction": "seated",
+      "trial_id": "A-20261206-P04",
+      "unknown_reasons": [],
+      "validator_verdict": "seated",
+      "vertical_assessed": true,
+      "vertical_pass": true
+    },
+    {
+      "capture_time_utc": "1970-01-01T00:00:00Z",
+      "clock_comparable": true,
+      "clock_domain": "synthetic",
+      "group": "synthetic_branch",
+      "lateral_assessed": null,
+      "lateral_dy_mm": null,
+      "lateral_pass": null,
+      "observation_age_ms": null,
+      "observation_count": 1,
+      "outcome": "branch_match",
+      "prediction": "unknown",
+      "reference_label": "unknown",
+      "reference_scored": false,
+      "skill_only_prediction": null,
+      "trial_id": "blind-synth-age-missing",
+      "unknown_reasons": [
+        "observation_age_missing"
+      ],
+      "validator_verdict": null,
+      "vertical_assessed": null,
+      "vertical_pass": null
+    },
+    {
+      "capture_time_utc": "1970-01-01T00:00:00Z",
+      "clock_comparable": true,
+      "clock_domain": "synthetic",
+      "group": "synthetic_branch",
+      "lateral_assessed": true,
+      "lateral_dy_mm": 0.2,
+      "lateral_pass": true,
+      "observation_age_ms": 0,
+      "observation_count": 1,
+      "outcome": "branch_match",
+      "prediction": "seated",
+      "reference_label": "seated",
+      "reference_scored": false,
+      "skill_only_prediction": "seated",
+      "trial_id": "blind-synth-both-pass",
+      "unknown_reasons": [],
+      "validator_verdict": "seated",
+      "vertical_assessed": true,
+      "vertical_pass": true
+    },
+    {
+      "capture_time_utc": "1970-01-01T00:00:00Z",
+      "clock_comparable": true,
+      "clock_domain": "synthetic",
+      "group": "synthetic_branch",
+      "lateral_assessed": false,
+      "lateral_dy_mm": null,
+      "lateral_pass": null,
+      "observation_age_ms": 0,
+      "observation_count": 1,
+      "outcome": "branch_match",
+      "prediction": "unknown",
+      "reference_label": "unknown",
+      "reference_scored": false,
+      "skill_only_prediction": "seated",
+      "trial_id": "blind-synth-lateral-unassessed",
+      "unknown_reasons": [
+        "unassessed:lateral"
+      ],
+      "validator_verdict": "seated",
+      "vertical_assessed": true,
+      "vertical_pass": true
+    },
+    {
+      "capture_time_utc": "1970-01-01T00:00:00Z",
+      "clock_comparable": true,
+      "clock_domain": "synthetic",
+      "group": "synthetic_branch",
+      "lateral_assessed": true,
+      "lateral_dy_mm": -4.0,
+      "lateral_pass": false,
+      "observation_age_ms": 0,
+      "observation_count": 1,
+      "outcome": "branch_match",
+      "prediction": "not_seated",
+      "reference_label": "not_seated",
+      "reference_scored": false,
+      "skill_only_prediction": "seated",
+      "trial_id": "blind-synth-left-offset",
+      "unknown_reasons": [],
+      "validator_verdict": "seated",
+      "vertical_assessed": true,
+      "vertical_pass": true
+    },
+    {
+      "capture_time_utc": "1970-01-01T00:00:00Z",
+      "clock_comparable": true,
+      "clock_domain": "synthetic",
+      "group": "synthetic_branch",
+      "lateral_assessed": true,
+      "lateral_dy_mm": -2.9,
+      "lateral_pass": true,
+      "observation_age_ms": 0,
+      "observation_count": 1,
+      "outcome": "branch_match",
+      "prediction": "seated",
+      "reference_label": "seated",
+      "reference_scored": false,
+      "skill_only_prediction": "seated",
+      "trial_id": "blind-synth-near-threshold-left",
+      "unknown_reasons": [],
+      "validator_verdict": "seated",
+      "vertical_assessed": true,
+      "vertical_pass": true
+    },
+    {
+      "capture_time_utc": "1970-01-01T00:00:00Z",
+      "clock_comparable": true,
+      "clock_domain": "synthetic",
+      "group": "synthetic_branch",
+      "lateral_assessed": true,
+      "lateral_dy_mm": 2.9,
+      "lateral_pass": true,
+      "observation_age_ms": 0,
+      "observation_count": 1,
+      "outcome": "branch_match",
+      "prediction": "seated",
+      "reference_label": "seated",
+      "reference_scored": false,
+      "skill_only_prediction": "seated",
+      "trial_id": "blind-synth-near-threshold-right",
+      "unknown_reasons": [],
+      "validator_verdict": "seated",
+      "vertical_assessed": true,
+      "vertical_pass": true
+    },
+    {
+      "capture_time_utc": "1970-01-01T00:00:00Z",
+      "clock_comparable": true,
+      "clock_domain": "synthetic",
+      "group": "synthetic_branch",
+      "lateral_assessed": true,
+      "lateral_dy_mm": 4.0,
+      "lateral_pass": false,
+      "observation_age_ms": 0,
+      "observation_count": 1,
+      "outcome": "branch_match",
+      "prediction": "not_seated",
+      "reference_label": "not_seated",
+      "reference_scored": false,
+      "skill_only_prediction": "seated",
+      "trial_id": "blind-synth-right-offset",
+      "unknown_reasons": [],
+      "validator_verdict": "seated",
+      "vertical_assessed": true,
+      "vertical_pass": true
+    },
+    {
+      "capture_time_utc": "1970-01-01T00:00:00Z",
+      "clock_comparable": true,
+      "clock_domain": "synthetic",
+      "group": "synthetic_branch",
+      "lateral_assessed": true,
+      "lateral_dy_mm": 0.2,
+      "lateral_pass": true,
+      "observation_age_ms": 0,
+      "observation_count": 1,
+      "outcome": "branch_match",
+      "prediction": "not_seated",
+      "reference_label": "not_seated",
+      "reference_scored": false,
+      "skill_only_prediction": "not_seated",
+      "trial_id": "blind-synth-vertical-fail-lateral-aligned",
+      "unknown_reasons": [],
+      "validator_verdict": "partial_insertion",
+      "vertical_assessed": true,
+      "vertical_pass": false
+    }
+  ],
+  "lists": {
+    "not_applicable": [],
+    "real_invalid_observations": [],
+    "reference_labelled_missing_side": [],
+    "scoreable_actual_placements": [
+      "A-20261206-P03",
+      "A-20261206-P04"
+    ],
+    "synthetic_branch_cases": [
+      "blind-synth-age-missing",
+      "blind-synth-both-pass",
+      "blind-synth-lateral-unassessed",
+      "blind-synth-left-offset",
+      "blind-synth-near-threshold-left",
+      "blind-synth-near-threshold-right",
+      "blind-synth-right-offset",
+      "blind-synth-vertical-fail-lateral-aligned"
+    ],
+    "synthetic_degradation_cases": []
+  },
+  "readiness": {
+    "count_basis": "unique trial_id satisfying the pre-registration condition; synthetic cases excluded",
+    "met": false,
+    "reference_ready_unique_trials": {
+      "invalid": 0,
+      "not_seated": 2,
+      "seated": 0
+    },
+    "required": {
+      "invalid": 10,
+      "not_seated": 20,
+      "seated": 20
+    },
+    "scoreable_unique_trials": {
+      "invalid": 0,
+      "not_seated": 2,
+      "seated": 0
+    },
+    "synthetic_only": {
+      "branch_cases": 8,
+      "invalid_degradation": 0,
+      "note": "synthetic cases exercise code branches; they do not meet the pre-registered sample"
+    },
+    "verdict": "not_met"
+  },
+  "schema": "jcheng.research.tray.sampling_manifest.v2"
+}

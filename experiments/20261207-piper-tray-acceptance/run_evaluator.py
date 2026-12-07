@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
 """MVE-0 evaluator for the PiPER X tray station.
 
-Reads the frozen validator predictions (data/predictions.jsonl) and the
-separately frozen reference labels (data/references.json). It never reads the
-observation manifest beyond the prediction fields; the validator never reads
-the references. This is the two-path split.
+Reads frozen predictions and separately frozen reference labels. It never
+reads the observation manifest. Scoring is per unique trial, not per row:
+duplicate observations of one trial are aggregated before a denominator is
+formed.
 
-Scoring:
-  linked_place:              prediction vs reference; true/false positive/negative
-  missing_observation:      unknown is an abstention, not a detection
-  dev_calibration:          development match only, not a physical denominator
-  invalid_observation:      expected unknown; a refusal pass/fail
-  not_applicable:           not scored
+Physical metrics:
+  confirmed negative denominator = unique trials with an independent
+    not_seated label (the false-positive denominator)
+  confirmed positive denominator = unique trials with an independent seated
+    label (the seated-recall denominator)
+  UNKNOWN and judgeable rate are reported separately.
+  A zero denominator yields "not estimable", never 0% or 100%.
+
+Non-physical groups:
+  dev_calibration, invalid_observation, synthetic_branch and not_applicable are
+  reported separately and never enter the physical denominators.
 
 Outputs: data/evaluation.jsonl, data/summary.json, data/sampling-manifest.json.
 """
@@ -55,15 +60,61 @@ def sha256_file(path: Path) -> str:
     return "sha256:" + digest.hexdigest()
 
 
-def outcome(group: str, prediction: str, reference: str | None, scored: bool) -> str:
-    if group == "not_applicable":
-        return "not_applicable"
-    if group == "dev_calibration":
-        return "dev_match" if prediction == reference else "dev_mismatch"
-    if group == "invalid_observation":
-        return "invalid_refused" if prediction == "unknown" else "invalid_leaked"
-    if not scored:
-        return "not_scored"
+def rate(numerator: int, denominator: int) -> dict[str, Any]:
+    return {
+        "numerator": numerator,
+        "denominator": denominator,
+        "rate": round(numerator / denominator, 4) if denominator else None,
+        "status": "estimated" if denominator else "not_estimable",
+    }
+
+
+def aggregate_trials(predictions: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    by_trial: dict[str, list[Mapping[str, Any]]] = {}
+    for item in predictions:
+        by_trial.setdefault(str(item["trial_id"]), []).append(item)
+    trials = []
+    for trial, items in sorted(by_trial.items()):
+        first = items[0]
+        validator = first.get("validator") or {}
+        predictions_seen = {str(item["prediction"]) for item in items}
+        prediction = (
+            next(iter(predictions_seen))
+            if len(predictions_seen) == 1
+            else "unknown"
+        )
+        reasons: set[str] = set()
+        for item in items:
+            reasons.update(item.get("unknown_reasons") or [])
+        trials.append(
+            {
+                "trial_id": trial,
+                "group": first.get("group"),
+                "execution_status": first.get("execution_status"),
+                "observation_count": len(items),
+                "prediction": prediction,
+                "validator_verdict": (validator.get("skill") or {}).get("verdict"),
+                "skill_only_prediction": validator.get("skill_only_prediction"),
+                "vertical_assessed": validator.get("vertical_assessed"),
+                "vertical_pass": validator.get("vertical_pass"),
+                "lateral_assessed": validator.get("lateral_assessed"),
+                "lateral_pass": validator.get("lateral_pass"),
+                "lateral_dy_mm": validator.get("lateral_dy_mm"),
+                "lateral_tolerance_mm": validator.get("lateral_tolerance_mm"),
+                "unknown_reasons": sorted(reasons),
+                "capture_time_utc": first.get("capture_time_utc"),
+                "capture_time_source": first.get("capture_time_source"),
+                "clock_domain": first.get("clock_domain"),
+                "clock_comparable": first.get("clock_comparable"),
+                "observation_age_ms": first.get("observation_age_ms"),
+                "link_status": first.get("link_status"),
+                "freshness": first.get("freshness"),
+            }
+        )
+    return trials
+
+
+def physical_outcome(prediction: str, reference: str | None) -> str:
     if reference == "seated":
         return {
             "seated": "true_positive",
@@ -88,258 +139,284 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    predictions = load_jsonl(args.predictions)
+    trials = aggregate_trials(load_jsonl(args.predictions))
     refs = json.loads(args.references.read_text(encoding="utf-8"))["references"]
 
     evaluation = []
-    for item in predictions:
-        trial = item["trial_id"]
-        ref = refs.get(trial, {})
+    for trial in trials:
+        ref = refs.get(trial["trial_id"], {})
         label = ref.get("label")
         scored = bool(ref.get("scored", False))
-        group = item["group"]
-        validator = item.get("validator") or {}
-        validator_verdict = (validator.get("skill") or {}).get("verdict")
+        group = trial["group"]
         if group == "dev_calibration":
-            primary = (
-                "dev_match" if validator_verdict == label else "dev_mismatch"
+            outcome = (
+                "dev_match"
+                if trial["validator_verdict"] == label
+                else "dev_mismatch"
             )
+        elif group == "invalid_observation":
+            outcome = (
+                "invalid_refused"
+                if trial["prediction"] == "unknown"
+                else "invalid_leaked"
+            )
+        elif group == "synthetic_branch":
+            outcome = (
+                "branch_match"
+                if trial["prediction"] == label
+                else "branch_mismatch"
+            )
+        elif group == "not_applicable":
+            outcome = "not_applicable"
         else:
-            primary = outcome(group, item["prediction"], label, scored)
-        skill_only = validator.get("skill_only_prediction")
-        skill_outcome = (
-            outcome("linked_place", skill_only, label, scored)
-            if group == "linked_place" and skill_only
-            else None
-        )
+            outcome = physical_outcome(trial["prediction"], label)
+        skill_outcome = None
+        if group in {"linked_place", "missing_observation"} and trial["skill_only_prediction"]:
+            skill_outcome = physical_outcome(trial["skill_only_prediction"], label)
         evaluation.append(
             {
-                "trial_id": trial,
-                "group": group,
-                "execution_status": item.get("execution_status"),
-                "prediction": item["prediction"],
-                "validator_verdict": validator_verdict,
-                "skill_only_prediction": skill_only,
+                **trial,
                 "reference_label": label,
                 "reference_scored": scored,
-                "outcome": primary,
+                "reference_source": ref.get("source"),
+                "reference_confidence": ref.get("confidence"),
+                "outcome": outcome,
                 "skill_only_outcome": skill_outcome,
-                "unknown_reasons": item.get("unknown_reasons") or [],
-                "evidence_quality": {
-                    "capture_time_utc": item.get("capture_time_utc"),
-                    "capture_time_source": item.get("capture_time_source"),
-                    "link_status": item.get("link_status"),
-                    "freshness": item.get("freshness"),
-                    "lateral_dy_mm": (item.get("validator") or {}).get("lateral_dy_mm"),
-                    "lateral_ok": (item.get("validator") or {}).get("lateral_ok"),
-                },
             }
         )
 
     write_jsonl(out / "evaluation.jsonl", evaluation)
 
-    def counts(group: str) -> dict[str, int]:
-        result: dict[str, int] = {}
-        for item in evaluation:
-            if item["group"] == group:
-                result[item["outcome"]] = result.get(item["outcome"], 0) + 1
-        return dict(sorted(result.items()))
+    def group_rows(group: str) -> list[dict[str, Any]]:
+        return [item for item in evaluation if item["group"] == group]
 
-    linked = counts("linked_place")
-    missing = counts("missing_observation")
-    dev = counts("dev_calibration")
-    invalid = counts("invalid_observation")
-    linked_rows = [item for item in evaluation if item["group"] == "linked_place"]
-    missing_rows = [item for item in evaluation if item["group"] == "missing_observation"]
-    invalid_rows = [item for item in evaluation if item["group"] == "invalid_observation"]
-    invalid_cases: dict[str, list[dict[str, Any]]] = {}
-    for item in invalid_rows:
-        invalid_cases.setdefault(item["trial_id"], []).append(item)
-    invalid_pass = sum(
-        1
-        for items in invalid_cases.values()
-        if all(item["prediction"] == "unknown" for item in items)
-    )
+    physical = [
+        item
+        for item in evaluation
+        if item["group"] in {"linked_place", "missing_observation"}
+        and item["reference_scored"]
+    ]
+    confirmed_negative = [
+        item for item in physical if item["reference_label"] == "not_seated"
+    ]
+    confirmed_positive = [
+        item for item in physical if item["reference_label"] == "seated"
+    ]
+    scoreable = [
+        item for item in confirmed_negative + confirmed_positive
+        if item["group"] == "linked_place"
+    ]
+    missing_side = [
+        item for item in confirmed_negative + confirmed_positive
+        if item["group"] == "missing_observation"
+    ]
+    false_positive = [
+        item for item in confirmed_negative if item["prediction"] == "seated"
+    ]
+    skill_false_positive = [
+        item
+        for item in confirmed_negative
+        if item["skill_only_prediction"] == "seated"
+    ]
+    true_negative = [
+        item for item in confirmed_negative if item["prediction"] == "not_seated"
+    ]
+    abstain = [
+        item for item in confirmed_negative if item["prediction"] == "unknown"
+    ]
+    true_positive = [
+        item for item in confirmed_positive if item["prediction"] == "seated"
+    ]
+    false_negative = [
+        item for item in confirmed_positive if item["prediction"] == "not_seated"
+    ]
 
-    confirmed_not_seated = sum(
-        1
-        for item in evaluation
-        if item["reference_label"] == "not_seated" and item["reference_scored"]
-    )
-    confirmed_seated = sum(
-        1
-        for item in evaluation
-        if item["reference_label"] == "seated" and item["reference_scored"]
-    )
-    linked_side_observed = sum(
-        1
-        for item in linked_rows
-        if item["reference_label"] == "not_seated" and item["reference_scored"]
-    )
-    missing_side_scored = sum(
-        1
-        for item in missing_rows
-        if item["reference_label"] == "not_seated" and item["reference_scored"]
-    )
+    dev_rows = group_rows("dev_calibration")
+    invalid_rows = group_rows("invalid_observation")
+    branch_rows = group_rows("synthetic_branch")
+    not_applicable = group_rows("not_applicable")
+    real_invalid = [
+        item for item in invalid_rows if not refs.get(item["trial_id"], {}).get("synthetic")
+    ]
 
     summary = {
-        "schema": "jcheng.research.tray.evaluation_summary.v1",
+        "schema": "jcheng.research.tray.evaluation_summary.v2",
         "inputs": {
             "predictions_sha256": sha256_file(args.predictions),
             "references_sha256": sha256_file(args.references),
         },
         "groups": {
-            "linked_place": len(linked_rows),
-            "missing_observation": len(missing_rows),
-            "dev_calibration": len([item for item in evaluation if item["group"] == "dev_calibration"]),
-            "invalid_observation_rows": len(invalid_rows),
-            "invalid_observation_cases": len(invalid_cases),
-            "not_applicable": len([item for item in evaluation if item["group"] == "not_applicable"]),
+            "unique_trials": len(evaluation),
+            "linked_place": len(group_rows("linked_place")),
+            "missing_observation": len(group_rows("missing_observation")),
+            "dev_calibration": len(dev_rows),
+            "invalid_observation": len(invalid_rows),
+            "synthetic_branch": len(branch_rows),
+            "not_applicable": len(not_applicable),
         },
-        "linked_place": {
-            "outcomes": linked,
-            "true_negative": linked.get("true_negative", 0),
-            "false_positive": linked.get("false_positive", 0),
-            "true_positive": linked.get("true_positive", 0),
-            "false_negative": linked.get("false_negative", 0),
-            "abstain": linked.get("abstain", 0),
-        },
-        "linked_place_skill_only": {
-            "false_positive": sum(
-                1 for item in linked_rows if item["skill_only_outcome"] == "false_positive"
-            ),
-            "true_negative": sum(
-                1 for item in linked_rows if item["skill_only_outcome"] == "true_negative"
-            ),
-            "note": "verify_insertion depth mode alone: both lateral 6-7 mm offsets are called seated",
-        },
-        "missing_observation": {
-            "outcomes": missing,
-            "abstain": missing.get("abstain", 0),
-            "false_positive": missing.get("false_positive", 0),
-            "note": "unknown is the intended refusal when no side observation exists; it is not a detection",
-        },
-        "dev_calibration": {
-            "outcomes": dev,
-            "match": dev.get("dev_match", 0),
-            "mismatch": dev.get("dev_mismatch", 0),
-            "note": "four static frames, development/calibration only; not attempts",
-        },
-        "invalid_observation": {
-            "cases": len(invalid_cases),
-            "refused": invalid_pass,
-            "leaked": len(invalid_cases) - invalid_pass,
-        },
-        "denominators": {
-            "confirmed_seated": confirmed_seated,
-            "confirmed_not_seated": confirmed_not_seated,
-            "linked_side_observed": linked_side_observed,
-            "missing_side_observation": missing_side_scored,
-            "no_post_observation": sum(
-                1
-                for item in missing_rows
-                if item["reference_label"] == "unknown" and not item["reference_scored"]
-            ),
-            "invalid_physical": 0,
-            "synthetic_invalid_cases": len(invalid_cases),
-        },
-        "false_positive_rate": {
-            "composed": {
-                "numerator": linked.get("false_positive", 0),
-                "denominator": len(linked_rows),
-                "rate": 0.0 if linked_rows else None,
-            },
-            "skill_only": {
-                "numerator": sum(
-                    1 for item in linked_rows if item["skill_only_outcome"] == "false_positive"
+        "performance": {
+            "confirmed_negative_trials": len(confirmed_negative),
+            "confirmed_positive_trials": len(confirmed_positive),
+            "scoreable_actual_trials": len(scoreable),
+            "reference_labelled_missing_side": len(missing_side),
+            "true_negative": len(true_negative),
+            "false_positive": len(false_positive),
+            "abstain": len(abstain),
+            "true_positive": len(true_positive),
+            "false_negative": len(false_negative),
+            "judgeable": {
+                "numerator": len(true_negative) + len(false_positive),
+                "denominator": len(confirmed_negative),
+                "rate": (
+                    round((len(true_negative) + len(false_positive)) / len(confirmed_negative), 4)
+                    if confirmed_negative
+                    else None
                 ),
-                "denominator": len(linked_rows),
-                "rate": 1.0 if linked_rows else None,
+                "status": "estimated" if confirmed_negative else "not_estimable",
             },
+            "unknown_rate": {
+                "numerator": len(abstain),
+                "denominator": len(confirmed_negative),
+                "rate": (
+                    round(len(abstain) / len(confirmed_negative), 4)
+                    if confirmed_negative
+                    else None
+                ),
+                "status": "estimated" if confirmed_negative else "not_estimable",
+            },
+            "false_positive_rate_composed": rate(
+                len(false_positive), len(confirmed_negative)
+            ),
+            "false_positive_rate_skill_only": rate(
+                len(skill_false_positive), len(confirmed_negative)
+            ),
+            "seated_recall": rate(len(true_positive), len(confirmed_positive)),
+            "false_negative_rate": rate(len(false_negative), len(confirmed_positive)),
+            "verdict": "inconclusive",
+            "verdict_reason": (
+                f"no independently confirmed seated trial; only {len(scoreable)} "
+                f"of {len(confirmed_negative)} confirmed negatives have a side "
+                f"observation; {len(real_invalid)} real invalid observation(s)"
+            ),
         },
-        "seated_recall": {
-            "numerator": linked.get("true_positive", 0),
-            "denominator": confirmed_seated,
-            "rate": None,
-            "status": "not_estimable",
-            "reason": "no independently confirmed seated placement trial exists in the archive",
-        },
-        "formal_target": {
+        "sample_readiness": {
             "required": {"seated": 20, "not_seated": 20, "invalid": 10},
-            "available": {
-                "seated": confirmed_seated,
-                "not_seated": confirmed_not_seated,
-                "invalid_physical": 0,
-                "synthetic_invalid": len(invalid_cases),
+            "reference_ready_unique_trials": {
+                "seated": len(confirmed_positive),
+                "not_seated": len(confirmed_negative),
+                "invalid": len(real_invalid),
+            },
+            "scoreable_unique_trials": {
+                "seated": len([item for item in confirmed_positive if item["group"] == "linked_place"]),
+                "not_seated": len([item for item in confirmed_negative if item["group"] == "linked_place"]),
+                "invalid": len(real_invalid),
+            },
+            "synthetic_only": {
+                "invalid_degradation": len(invalid_rows),
+                "branch_cases": len(branch_rows),
+                "note": "synthetic cases exercise code branches; they do not meet the pre-registered sample",
             },
             "met": False,
-            "verdict": "inconclusive",
+            "verdict": "not_met",
+            "count_basis": "unique trial_id satisfying the pre-registration condition; synthetic cases excluded",
+        },
+        "dev_calibration": {
+            "trials": len(dev_rows),
+            "match": sum(1 for item in dev_rows if item["outcome"] == "dev_match"),
+            "mismatch": sum(1 for item in dev_rows if item["outcome"] == "dev_mismatch"),
+            "note": "four static frames; match compares the skill verdict, not the acceptance prediction",
+        },
+        "invalid_observation": {
+            "unique_trials": len(invalid_rows),
+            "refused": sum(1 for item in invalid_rows if item["outcome"] == "invalid_refused"),
+            "leaked": sum(1 for item in invalid_rows if item["outcome"] == "invalid_leaked"),
+            "real_invalid": len(real_invalid),
+            "synthetic_degradation": len(invalid_rows) - len(real_invalid),
+        },
+        "synthetic_branch": {
+            "trials": len(branch_rows),
+            "match": sum(1 for item in branch_rows if item["outcome"] == "branch_match"),
+            "mismatch": sum(1 for item in branch_rows if item["outcome"] == "branch_mismatch"),
+            "note": "code-branch regression only; never a physical result",
+        },
+        "not_applicable": {
+            "trials": len(not_applicable),
+            "reason": "no completed place attempt",
         },
         "limitations": [
             "Only two linked placement trials have a post-release side observation; both are 12-06 lateral offsets.",
             "Four confirmed not-seated placements (12-01 P03/P04, 12-04, late-slot) have no side view; the validator refuses them.",
-            "The 12-06 side-depth label and the operator note come from the same calibration session and the same operator/author.",
-            "The lateral gate is an experiment rule, not a product skill output; verify_insertion reports lateral_assessed=false.",
-            "The 12-05 static frames are calibration references, not attempts; the seated frame is the reference itself.",
+            "The 12-06 side-depth label and the operator note come from the same session and the same operator/author.",
+            "The lateral gate is an experiment rule; verify_insertion reports lateral_assessed=false.",
+            "The 12-05 static frames are calibration references, not attempts.",
             "No independently confirmed seated placement exists, so seated recall is not estimable.",
-            "The invalid set is synthetic metadata degradation, not ten physical invalid observations.",
+            "The invalid and branch sets are synthetic; real invalid observations are zero.",
         ],
     }
     write_json(out / "summary.json", summary)
 
     sampling = {
-        "schema": "jcheng.research.tray.sampling_manifest.v1",
+        "schema": "jcheng.research.tray.sampling_manifest.v2",
         "cases": [
             {
                 "trial_id": item["trial_id"],
                 "group": item["group"],
                 "prediction": item["prediction"],
                 "validator_verdict": item["validator_verdict"],
+                "skill_only_prediction": item["skill_only_prediction"],
                 "reference_label": item["reference_label"],
+                "reference_scored": item["reference_scored"],
                 "outcome": item["outcome"],
+                "observation_count": item["observation_count"],
+                "vertical_assessed": item["vertical_assessed"],
+                "vertical_pass": item["vertical_pass"],
+                "lateral_assessed": item["lateral_assessed"],
+                "lateral_pass": item["lateral_pass"],
+                "lateral_dy_mm": item["lateral_dy_mm"],
                 "unknown_reasons": item["unknown_reasons"],
-                "capture_time_utc": item["evidence_quality"]["capture_time_utc"],
-                "capture_time_source": item["evidence_quality"]["capture_time_source"],
-                "lateral_dy_mm": item["evidence_quality"]["lateral_dy_mm"],
+                "capture_time_utc": item["capture_time_utc"],
+                "clock_domain": item["clock_domain"],
+                "clock_comparable": item["clock_comparable"],
+                "observation_age_ms": item["observation_age_ms"],
             }
             for item in evaluation
         ],
-        "available": {
-            "seated": confirmed_seated,
-            "not_seated": confirmed_not_seated,
-            "linked_side_observed_not_seated": linked_side_observed,
-            "missing_side_not_seated": missing_side_scored,
-            "invalid_physical": 0,
-            "synthetic_invalid": len(invalid_cases),
+        "lists": {
+            "scoreable_actual_placements": [item["trial_id"] for item in scoreable],
+            "reference_labelled_missing_side": [item["trial_id"] for item in missing_side],
+            "real_invalid_observations": [item["trial_id"] for item in real_invalid],
+            "synthetic_degradation_cases": [item["trial_id"] for item in invalid_rows],
+            "synthetic_branch_cases": [item["trial_id"] for item in branch_rows],
+            "not_applicable": [item["trial_id"] for item in not_applicable],
         },
-        "needed_for_formal_evaluation": {
-            "seated": 20,
-            "not_seated": 20,
-            "invalid": 10,
+        "readiness": summary["sample_readiness"],
+        "blind_holdout_gaps": {
+            "left_offset": {"synthetic": 1, "real": 0},
+            "right_offset": {"synthetic": 1, "real": 0},
+            "near_threshold": {"synthetic": 2, "real": 0},
+            "vertical_fail_lateral_aligned": {"synthetic": 2, "real": 0},
+            "confirmed_seated_actual": {"synthetic": 0, "real": 0},
+            "real_invalid": {"synthetic": 9, "real": 0},
+            "note": "synthetic branch coverage is not a substitute for the pre-registered real sample",
         },
-        "gaps": [
-            "20 independently confirmed seated placements: 0 available.",
-            "14 more confirmed not-seated placements with a side observation: 6 confirmed, only 2 with a side view.",
-            "10 pre-registered physical invalid observations: 0; the 5 invalid cases are synthetic metadata tests.",
-            "One second independent label per case (second view, second sensor, or blinded operator) is absent.",
-            "The 12-01/12-04/late-slot failures need a side-view post or a re-shot observation before they can train or test the validator.",
-        ],
     }
     write_json(out / "sampling-manifest.json", sampling)
 
+    perf = summary["performance"]
     print(
-        "evaluator: linked {l} (TN {tn}, FP {fp}); skill-only FP {sfp}; "
-        "missing abstain {ma}; dev {dm}/{dt}; invalid {ip}/{ic}; seated recall {sr}".format(
-            l=len(linked_rows),
-            tn=linked.get("true_negative", 0),
-            fp=linked.get("false_positive", 0),
-            sfp=sum(1 for item in linked_rows if item["skill_only_outcome"] == "false_positive"),
-            ma=missing.get("abstain", 0),
-            dm=dev.get("dev_match", 0),
-            dt=len([item for item in evaluation if item["group"] == "dev_calibration"]),
-            ip=invalid_pass,
-            ic=len(invalid_cases),
-            sr="not_estimable",
+        "evaluator: confirmed negatives {n}, positives {p}, scoreable {s}; "
+        "TN {tn}, FP {fp}, abstain {a}; skill-only FP {sfp}; "
+        "FPR compose {fpr}, recall {rec}; readiness {r}".format(
+            n=perf["confirmed_negative_trials"],
+            p=perf["confirmed_positive_trials"],
+            s=perf["scoreable_actual_trials"],
+            tn=perf["true_negative"],
+            fp=perf["false_positive"],
+            a=perf["abstain"],
+            sfp=len(skill_false_positive),
+            fpr=perf["false_positive_rate_composed"]["rate"],
+            rec=perf["seated_recall"]["status"],
+            r=summary["sample_readiness"]["verdict"],
         )
     )
     return 0

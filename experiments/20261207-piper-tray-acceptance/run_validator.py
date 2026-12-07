@@ -184,22 +184,87 @@ def map_skill_verdict(verdict: str | None) -> str:
     return "unknown"
 
 
+def vertical_from_skill(verdict: str | None) -> bool | None:
+    """True = vertical pass, False = clear vertical failure, None = unassessed."""
+    if verdict == "seated":
+        return True
+    if verdict in {"rim_blocked", "empty", "partial_insertion"}:
+        return False
+    return None
+
+
+def decide(vertical_pass: bool | None, lateral_pass: bool | None) -> tuple[str, str]:
+    """Acceptance decision.
+
+    seated only when both axes are assessed and pass. Any clear failure on an
+    assessed axis is not_seated. One axis passing while the other is
+    unassessed is UNKNOWN. Both unassessed is UNKNOWN.
+    """
+
+    if vertical_pass is False or lateral_pass is False:
+        failed = []
+        if vertical_pass is False:
+            failed.append("vertical")
+        if lateral_pass is False:
+            failed.append("lateral")
+        return "not_seated", "clear_failure:" + "+".join(failed)
+    if vertical_pass is True and lateral_pass is True:
+        return "seated", "both_axes_pass"
+    missing = []
+    if vertical_pass is None:
+        missing.append("vertical")
+    if lateral_pass is None:
+        missing.append("lateral")
+    return "unknown", "unassessed:" + "+".join(missing)
+
+
 def check_common(row: Mapping[str, Any], workspace: Path, known: set[str]) -> list[str]:
     reasons: list[str] = []
     trial = str(row.get("trial_id"))
+    group = row.get("group")
     # Static calibration frames are deliberately not trials; they are scored
     # separately as a development check and must not require a trial link.
-    if row.get("group") not in {"dev_calibration", "not_applicable", "invalid_observation"}:
+    if group not in {"dev_calibration", "not_applicable", "invalid_observation"}:
         if row.get("link_status") != "linked":
             reasons.append("unlinkable_trial")
         if trial not in known:
             reasons.append("unlinkable_trial")
+
+    # A missing age is kept missing; it is not replaced by a default. The
+    # static calibration frames have no real observation age and are exempt.
+    if group not in {"dev_calibration", "not_applicable", "invalid_observation", "missing_observation"}:
+        if row.get("age_ms") is None:
+            reasons.append("observation_age_missing")
+    if group not in {"dev_calibration", "not_applicable", "missing_observation"}:
+        if not row.get("clock_domain"):
+            reasons.append("clock_missing")
+        if row.get("clock_comparable") is False:
+            reasons.append("clock_incomparable")
+
     if row.get("freshness") == "stale":
         reasons.append("stale_observation")
     age = row.get("age_ms")
     max_age = row.get("max_age_ms")
     if age is not None and max_age is not None and int(age) > int(max_age):
         reasons.append("stale_observation")
+
+    paths = list(row.get("raw_paths") or [])
+    hashes = list(row.get("raw_sha256") or [])
+    if len(paths) != len(hashes):
+        reasons.append("raw_hash_count_mismatch")
+    else:
+        for relative, expected in zip(paths, hashes):
+            path = resolve(workspace, relative)
+            if path is None or not path.exists():
+                reasons.append("missing_image")
+                break
+            if not expected:
+                reasons.append("raw_hash_missing")
+                break
+            if sha256_file(path) != expected:
+                reasons.append("raw_hash_mismatch")
+                break
+
     calibration = resolve(workspace, row.get("calibration_path"))
     expected_cal = row.get("calibration_sha256")
     if calibration is not None:
@@ -207,14 +272,6 @@ def check_common(row: Mapping[str, Any], workspace: Path, known: set[str]) -> li
             reasons.append("calibration_missing")
         elif expected_cal and sha256_file(calibration) != expected_cal:
             reasons.append("calibration_mismatch")
-    for relative, expected in zip(row.get("raw_paths") or [], row.get("raw_sha256") or []):
-        path = resolve(workspace, relative)
-        if path is None or not path.exists():
-            reasons.append("missing_image")
-            break
-        if expected and sha256_file(path) != expected:
-            reasons.append("raw_hash_mismatch")
-            break
     return sorted(set(reasons))
 
 
@@ -252,10 +309,13 @@ def predict_side_depth(
     if any(abs(value) > 2.0 for value in sanity.values()):
         quality_reasons.append("recompute_mismatch")
 
+    age_ms = row.get("age_ms")
     observation = {
         "source": "jcheng-perception side-depth measurement",
         "stamp_s": epoch_seconds(row.get("capture_time_utc")),
-        "age_ms": int(row.get("age_ms") or 100),
+        # The acceptance gate refuses a missing age before this function is
+        # reached. This value is only the skill's freshness field.
+        "age_ms": int(age_ms if age_ms is not None else 0),
         "valid": True,
     }
     inputs = {
@@ -280,33 +340,36 @@ def predict_side_depth(
         inputs=inputs,
         observation=observation,
     )
-    skill_only = map_skill_verdict(skill.get("verdict"))
-    lateral_ok = abs(float(compare["dy_mm"])) <= lateral_tolerance_mm
+    vertical_pass = vertical_from_skill(skill.get("verdict"))
+    lateral_assessed = bool(row.get("lateral_assessed", True))
+    lateral_pass = (
+        abs(float(compare["dy_mm"])) <= lateral_tolerance_mm
+        if lateral_assessed
+        else None
+    )
+    prediction, decision_reason = decide(vertical_pass, lateral_pass)
     if quality_reasons:
         prediction = "unknown"
-        reason = ",".join(quality_reasons)
-    elif skill.get("verdict") == "unknown" or skill.get("status") == "error":
-        prediction = "unknown"
-        reason = "skill_unknown"
-    elif not lateral_ok:
-        prediction = "not_seated"
-        reason = "lateral_offset"
-    else:
-        prediction = "seated"
-        reason = "vertical_and_lateral_pass"
+        decision_reason = ",".join(quality_reasons)
     return {
         "prediction": prediction,
-        "reason": reason,
-        "skill_only_prediction": skill_only,
+        "decision_reason": decision_reason,
+        "skill_only_prediction": map_skill_verdict(skill.get("verdict")),
+        "vertical_assessed": vertical_pass is not None,
+        "vertical_pass": vertical_pass,
+        "vertical_skill_verdict": skill.get("verdict"),
+        "lateral_assessed": lateral_assessed,
+        "lateral_pass": lateral_pass,
         "skill": skill,
         "side_depth_measured": measured,
         "side_depth_compare": {key: value for key, value in compare.items() if key != "seated"},
         "archived_measurement_delta_mm": sanity,
         "lateral_dy_mm": float(compare["dy_mm"]),
         "lateral_tolerance_mm": lateral_tolerance_mm,
-        "lateral_ok": lateral_ok,
-        "lateral_assessed": True,
+        "lateral_ok": lateral_pass,
         "quality_reasons": quality_reasons,
+        "observation_age_ms": age_ms,
+        "observation_age_present": age_ms is not None,
         "calibration_sha256": sha256_file(calibration),
         "raw_sha256": [sha256_file(path) for path in raw],
     }
@@ -323,10 +386,13 @@ def predict_side_contour(
     image = resolve(workspace, row["raw_paths"][0])
     reference = resolve(workspace, row["calibration_path"])
     check = run_side_slot_check(workspace, perception_root, image, reference)
+    age_ms = row.get("age_ms")
     observation = {
         "source": "jcheng-perception side-view measurement",
         "stamp_s": epoch_seconds(row.get("capture_time_utc")),
-        "age_ms": int(row.get("age_ms") or 100),
+        # Calibration frames have no real observation age; the value is a
+        # development-only skill input and is recorded as missing.
+        "age_ms": int(age_ms if age_ms is not None else 0),
         "valid": True,
     }
     inputs = {
@@ -348,20 +414,103 @@ def predict_side_contour(
         inputs=inputs,
         observation=observation,
     )
-    prediction = map_skill_verdict(skill.get("verdict"))
+    vertical_pass = vertical_from_skill(skill.get("verdict"))
+    # The contour path has no lateral estimator; it must not call a vertical
+    # pass "seated" by itself.
+    prediction, decision_reason = decide(vertical_pass, None)
     return {
         "prediction": prediction,
-        "reason": skill.get("reason"),
-        "skill_only_prediction": prediction,
+        "decision_reason": decision_reason,
+        "skill_only_prediction": map_skill_verdict(skill.get("verdict")),
+        "vertical_assessed": vertical_pass is not None,
+        "vertical_pass": vertical_pass,
+        "vertical_skill_verdict": skill.get("verdict"),
+        "lateral_assessed": False,
+        "lateral_pass": None,
         "skill": skill,
         "side_slot_check": check,
         "lateral_dy_mm": None,
         "lateral_tolerance_mm": None,
         "lateral_ok": None,
-        "lateral_assessed": False,
         "quality_reasons": [],
+        "observation_age_ms": age_ms,
+        "observation_age_present": age_ms is not None,
         "calibration_sha256": sha256_file(reference),
         "raw_sha256": [sha256_file(image)],
+    }
+
+
+def predict_synthetic_depth(
+    row: Mapping[str, Any],
+    consumer: Any,
+    lateral_tolerance_mm: float,
+) -> dict[str, Any]:
+    """Synthetic branch-only case; never a physical observation."""
+
+    values = row.get("synthetic_values") or {}
+    vertical = str(values.get("vertical", "unassessed"))
+    lateral = str(values.get("lateral", "unassessed"))
+    measured = float(values.get("measured_depth_m", 0.00446))
+    expected = float(values.get("expected_depth_m", 0.00446))
+    tolerance = float(values.get("depth_tolerance_m", 0.001))
+    dy = values.get("dy_mm")
+    tolerance_mm = float(values.get("lateral_tolerance_mm", lateral_tolerance_mm))
+
+    skill = None
+    if vertical in {"pass", "fail"}:
+        observation = {
+            "source": "synthetic branch fixture",
+            "stamp_s": 0.0,
+            "age_ms": 0,
+            "valid": True,
+        }
+        inputs = {
+            "verification_mode": {"type": "enum", "unit": "enum", "value": "depth"},
+            "measurement_source": {"type": "enum", "unit": "enum", "value": "side_view"},
+            "measured_depth_m": {"type": "scalar", "unit": "m", "value": measured},
+            "expected_depth_m": {"type": "scalar", "unit": "m", "value": expected},
+            "tolerance_m": {"type": "scalar", "unit": "m", "value": tolerance},
+        }
+        skill = invoke_verify_insertion(
+            consumer,
+            trial_id=str(row["trial_id"]),
+            mode="synthetic",
+            inputs=inputs,
+            observation=observation,
+        )
+        vertical_pass = vertical_from_skill(skill.get("verdict"))
+    else:
+        vertical_pass = None
+
+    if lateral == "pass":
+        lateral_pass = True
+    elif lateral == "fail":
+        lateral_pass = False
+    else:
+        lateral_pass = None
+    prediction, decision_reason = decide(vertical_pass, lateral_pass)
+    return {
+        "prediction": prediction,
+        "decision_reason": decision_reason,
+        "skill_only_prediction": (
+            map_skill_verdict(skill.get("verdict")) if skill else None
+        ),
+        "vertical_assessed": vertical_pass is not None,
+        "vertical_pass": vertical_pass,
+        "vertical_skill_verdict": skill.get("verdict") if skill else None,
+        "lateral_assessed": lateral_pass is not None,
+        "lateral_pass": lateral_pass,
+        "skill": skill,
+        "synthetic": True,
+        "synthetic_values": values,
+        "lateral_dy_mm": dy,
+        "lateral_tolerance_mm": tolerance_mm,
+        "lateral_ok": lateral_pass,
+        "quality_reasons": [],
+        "observation_age_ms": 0,
+        "observation_age_present": True,
+        "calibration_sha256": None,
+        "raw_sha256": [],
     }
 
 
@@ -416,6 +565,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             "observation_type": row.get("observation_type"),
             "capture_time_utc": row.get("capture_time_utc"),
             "capture_time_source": row.get("capture_time_source"),
+            "clock_domain": row.get("clock_domain"),
+            "clock_comparable": row.get("clock_comparable"),
+            "observation_age_ms": row.get("age_ms"),
             "link_status": row.get("link_status"),
             "freshness": row.get("freshness"),
             "unknown_reasons": [],
@@ -427,8 +579,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         elif group == "invalid_observation":
             result["prediction"] = "unknown"
             reason = row.get("invalid_reason") or "invalid_observation"
-            result["unknown_reasons"] = [reason]
-            result["validator"] = {"prediction": "unknown", "reason": reason}
+            reasons = sorted(set(common_reasons + [reason]))
+            result["unknown_reasons"] = reasons
+            result["validator"] = {"prediction": "unknown", "reason": ",".join(reasons)}
         elif group in {"missing_observation"}:
             reason = (
                 "missing_post_observation"
@@ -436,7 +589,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 else "missing_side_observation"
             )
             result["prediction"] = "unknown"
-            result["unknown_reasons"] = common_reasons + [reason]
+            result["unknown_reasons"] = sorted(set(common_reasons + [reason]))
             result["validator"] = {"prediction": "unknown", "reason": reason}
         else:
             if common_reasons:
@@ -446,13 +599,24 @@ def main(argv: Sequence[str] | None = None) -> int:
             elif row["observation_type"] == "side_depth_series":
                 detail = predict_side_depth(row, workspace, side_depth, consumer, args.lateral_tolerance_mm)
                 result["prediction"] = detail["prediction"]
-                result["unknown_reasons"] = detail["quality_reasons"]
+                reasons = list(detail.get("quality_reasons") or [])
+                if result["prediction"] == "unknown":
+                    reasons.append(detail.get("decision_reason", "unknown"))
+                result["unknown_reasons"] = sorted(set(reasons))
                 result["validator"] = detail
             elif row["observation_type"] == "side_contour_image":
                 detail = predict_side_contour(
                     row, workspace, perception, consumer, args.seated_min_drop_px, args.empty_max_drop_px
                 )
                 result["prediction"] = detail["prediction"]
+                if result["prediction"] == "unknown":
+                    result["unknown_reasons"] = [detail.get("decision_reason", "unknown")]
+                result["validator"] = detail
+            elif row["observation_type"] == "synthetic_depth":
+                detail = predict_synthetic_depth(row, consumer, args.lateral_tolerance_mm)
+                result["prediction"] = detail["prediction"]
+                if result["prediction"] == "unknown":
+                    result["unknown_reasons"] = [detail.get("decision_reason", "unknown")]
                 result["validator"] = detail
             else:
                 result["prediction"] = "unknown"

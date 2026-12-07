@@ -1,104 +1,122 @@
 {
-  "denominators": {
-    "confirmed_not_seated": 6,
-    "confirmed_seated": 0,
-    "invalid_physical": 0,
-    "linked_side_observed": 2,
-    "missing_side_observation": 4,
-    "no_post_observation": 2,
-    "synthetic_invalid_cases": 5
-  },
   "dev_calibration": {
     "match": 4,
     "mismatch": 0,
-    "note": "four static frames, development/calibration only; not attempts",
-    "outcomes": {
-      "dev_match": 4
-    }
+    "note": "four static frames; match compares the skill verdict, not the acceptance prediction",
+    "trials": 4
   },
-  "false_positive_rate": {
-    "composed": {
-      "denominator": 2,
+  "groups": {
+    "dev_calibration": 4,
+    "invalid_observation": 9,
+    "linked_place": 2,
+    "missing_observation": 6,
+    "not_applicable": 8,
+    "synthetic_branch": 12,
+    "unique_trials": 41
+  },
+  "inputs": {
+    "predictions_sha256": "sha256:709deb0d91ae4b5efa57da36677770ed75e54fd8af896741ca3624d25574af98",
+    "references_sha256": "sha256:e5edf5ea5b1b9c5126e340d021db43e9780c0a6691834a64e2b12f3d7f352649"
+  },
+  "invalid_observation": {
+    "leaked": 0,
+    "real_invalid": 0,
+    "refused": 9,
+    "synthetic_degradation": 9,
+    "unique_trials": 9
+  },
+  "limitations": [
+    "Only two linked placement trials have a post-release side observation; both are 12-06 lateral offsets.",
+    "Four confirmed not-seated placements (12-01 P03/P04, 12-04, late-slot) have no side view; the validator refuses them.",
+    "The 12-06 side-depth label and the operator note come from the same session and the same operator/author.",
+    "The lateral gate is an experiment rule; verify_insertion reports lateral_assessed=false.",
+    "The 12-05 static frames are calibration references, not attempts.",
+    "No independently confirmed seated placement exists, so seated recall is not estimable.",
+    "The invalid and branch sets are synthetic; real invalid observations are zero."
+  ],
+  "not_applicable": {
+    "reason": "no completed place attempt",
+    "trials": 8
+  },
+  "performance": {
+    "abstain": 4,
+    "confirmed_negative_trials": 6,
+    "confirmed_positive_trials": 0,
+    "false_negative": 0,
+    "false_negative_rate": {
+      "denominator": 0,
       "numerator": 0,
-      "rate": 0.0
+      "rate": null,
+      "status": "not_estimable"
     },
-    "skill_only": {
-      "denominator": 2,
+    "false_positive": 0,
+    "false_positive_rate_composed": {
+      "denominator": 6,
+      "numerator": 0,
+      "rate": 0.0,
+      "status": "estimated"
+    },
+    "false_positive_rate_skill_only": {
+      "denominator": 6,
       "numerator": 2,
-      "rate": 1.0
-    }
-  },
-  "formal_target": {
-    "available": {
-      "invalid_physical": 0,
-      "not_seated": 6,
-      "seated": 0,
-      "synthetic_invalid": 5
+      "rate": 0.3333,
+      "status": "estimated"
     },
+    "judgeable": {
+      "denominator": 6,
+      "numerator": 2,
+      "rate": 0.3333,
+      "status": "estimated"
+    },
+    "reference_labelled_missing_side": 4,
+    "scoreable_actual_trials": 2,
+    "seated_recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "true_negative": 2,
+    "true_positive": 0,
+    "unknown_rate": {
+      "denominator": 6,
+      "numerator": 4,
+      "rate": 0.6667,
+      "status": "estimated"
+    },
+    "verdict": "inconclusive",
+    "verdict_reason": "no independently confirmed seated trial; only 2 of 6 confirmed negatives have a side observation; 0 real invalid observation(s)"
+  },
+  "sample_readiness": {
+    "count_basis": "unique trial_id satisfying the pre-registration condition; synthetic cases excluded",
     "met": false,
+    "reference_ready_unique_trials": {
+      "invalid": 0,
+      "not_seated": 6,
+      "seated": 0
+    },
     "required": {
       "invalid": 10,
       "not_seated": 20,
       "seated": 20
     },
-    "verdict": "inconclusive"
-  },
-  "groups": {
-    "dev_calibration": 4,
-    "invalid_observation_cases": 5,
-    "invalid_observation_rows": 6,
-    "linked_place": 2,
-    "missing_observation": 6,
-    "not_applicable": 8
-  },
-  "inputs": {
-    "predictions_sha256": "sha256:c79242a6db4c8de40d2f7ea8b350502f9039def4f986269c11cc384af701bfdc",
-    "references_sha256": "sha256:72cb9c15b0e33c6f5c1059d499fba49aad265c8a60620bf8bf986fba8acee192"
-  },
-  "invalid_observation": {
-    "cases": 5,
-    "leaked": 0,
-    "refused": 5
-  },
-  "limitations": [
-    "Only two linked placement trials have a post-release side observation; both are 12-06 lateral offsets.",
-    "Four confirmed not-seated placements (12-01 P03/P04, 12-04, late-slot) have no side view; the validator refuses them.",
-    "The 12-06 side-depth label and the operator note come from the same calibration session and the same operator/author.",
-    "The lateral gate is an experiment rule, not a product skill output; verify_insertion reports lateral_assessed=false.",
-    "The 12-05 static frames are calibration references, not attempts; the seated frame is the reference itself.",
-    "No independently confirmed seated placement exists, so seated recall is not estimable.",
-    "The invalid set is synthetic metadata degradation, not ten physical invalid observations."
-  ],
-  "linked_place": {
-    "abstain": 0,
-    "false_negative": 0,
-    "false_positive": 0,
-    "outcomes": {
-      "true_negative": 2
+    "scoreable_unique_trials": {
+      "invalid": 0,
+      "not_seated": 2,
+      "seated": 0
     },
-    "true_negative": 2,
-    "true_positive": 0
+    "synthetic_only": {
+      "branch_cases": 12,
+      "invalid_degradation": 9,
+      "note": "synthetic cases exercise code branches; they do not meet the pre-registered sample"
+    },
+    "verdict": "not_met"
   },
-  "linked_place_skill_only": {
-    "false_positive": 2,
-    "note": "verify_insertion depth mode alone: both lateral 6-7 mm offsets are called seated",
-    "true_negative": 0
-  },
-  "missing_observation": {
-    "abstain": 4,
-    "false_positive": 0,
-    "note": "unknown is the intended refusal when no side observation exists; it is not a detection",
-    "outcomes": {
-      "abstain": 4,
-      "not_scored": 2
-    }
-  },
-  "schema": "jcheng.research.tray.evaluation_summary.v1",
-  "seated_recall": {
-    "denominator": 0,
-    "numerator": 0,
-    "rate": null,
-    "reason": "no independently confirmed seated placement trial exists in the archive",
-    "status": "not_estimable"
+  "schema": "jcheng.research.tray.evaluation_summary.v2",
+  "synthetic_branch": {
+    "match": 12,
+    "mismatch": 0,
+    "note": "code-branch regression only; never a physical result",
+    "trials": 12
   }
 }

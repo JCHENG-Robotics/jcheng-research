@@ -1,0 +1,50 @@
+{
+  "batch_id": "blind-20261207-synthetic-v1",
+  "config_sha256": "sha256:1ac6428ec32deca7b7f3fdb5e7553f43a616155100b043bac38704a091e581a6",
+  "conflicts_rejected": 1,
+  "coordinate_direction": "cell +y (lateral dy positive = toward the side camera)",
+  "duplicates_collapsed": 1,
+  "gaps": [
+    "no blind real trial in this batch; regression P03/P04 only",
+    "no independently confirmed seated actual placement",
+    "no real invalid observation; invalid cases are synthetic"
+  ],
+  "imported_unique_trials": 10,
+  "raw_rows": 13,
+  "rejected_rows": [
+    {
+      "reason": "conflicting_duplicate",
+      "row": 12,
+      "trial_id": "blind-synth-conflict"
+    }
+  ],
+  "schema": "jcheng.research.tray.blind_import.v1",
+  "splits": {
+    "blind_real": 0,
+    "blind_synthetic": 8,
+    "regression": 2
+  },
+  "strata": {
+    "age_missing": 1,
+    "both_pass": 1,
+    "lateral_unassessed": 1,
+    "left_offset": 1,
+    "near_threshold": 2,
+    "regression": 2,
+    "right_offset": 1,
+    "vertical_fail_lateral_aligned": 1
+  },
+  "tolerances": {
+    "empty_max_drop_px": 15.0,
+    "lateral_mm": 3.0,
+    "seated_min_drop_px": 54.0,
+    "vertical_depth_m": 0.001
+  },
+  "units": {
+    "contour_drop": "px",
+    "depth_input": "m",
+    "lateral": "mm",
+    "vertical": "mm"
+  },
+  "validator_sha256": "sha256:ce47c4c5659da549ed3f100dc1bcb549af341a8ccab9668c9f6c1bf30764da30"
+}

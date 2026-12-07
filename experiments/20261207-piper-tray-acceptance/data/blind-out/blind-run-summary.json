@@ -1,0 +1,142 @@
+{
+  "batch_id": "blind-20261207-synthetic-v1",
+  "gaps": [
+    "no blind real trial in this batch; regression P03/P04 only",
+    "no independently confirmed seated actual placement",
+    "no real invalid observation; invalid cases are synthetic",
+    "Only two linked placement trials have a post-release side observation; both are 12-06 lateral offsets.",
+    "Four confirmed not-seated placements (12-01 P03/P04, 12-04, late-slot) have no side view; the validator refuses them.",
+    "The 12-06 side-depth label and the operator note come from the same session and the same operator/author.",
+    "The lateral gate is an experiment rule; verify_insertion reports lateral_assessed=false.",
+    "The 12-05 static frames are calibration references, not attempts.",
+    "No independently confirmed seated placement exists, so seated recall is not estimable.",
+    "The invalid and branch sets are synthetic; real invalid observations are zero."
+  ],
+  "holdout_coverage": {
+    "blind_real": "NOT COVERED",
+    "confirmed_seated_actual": "NOT COVERED",
+    "left_offset": "covered synthetic; no real",
+    "near_threshold": "covered synthetic (2); no real",
+    "real_invalid": "NOT COVERED",
+    "right_offset": "covered synthetic; no real",
+    "vertical_fail_lateral_aligned": "covered synthetic; no real"
+  },
+  "import": {
+    "conflicts_rejected": 1,
+    "duplicates_collapsed": 1,
+    "imported_unique_trials": 10,
+    "raw_rows": 13,
+    "splits": {
+      "blind_real": 0,
+      "blind_synthetic": 8,
+      "regression": 2
+    },
+    "strata": {
+      "age_missing": 1,
+      "both_pass": 1,
+      "lateral_unassessed": 1,
+      "left_offset": 1,
+      "near_threshold": 2,
+      "regression": 2,
+      "right_offset": 1,
+      "vertical_fail_lateral_aligned": 1
+    }
+  },
+  "schema": "jcheng.research.tray.blind_run.v1",
+  "score": {
+    "groups": {
+      "dev_calibration": 0,
+      "invalid_observation": 0,
+      "linked_place": 2,
+      "missing_observation": 0,
+      "not_applicable": 0,
+      "synthetic_branch": 8,
+      "unique_trials": 10
+    },
+    "performance": {
+      "abstain": 0,
+      "confirmed_negative_trials": 2,
+      "confirmed_positive_trials": 0,
+      "false_negative": 0,
+      "false_negative_rate": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null,
+        "status": "not_estimable"
+      },
+      "false_positive": 0,
+      "false_positive_rate_composed": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": 0.0,
+        "status": "estimated"
+      },
+      "false_positive_rate_skill_only": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": 1.0,
+        "status": "estimated"
+      },
+      "judgeable": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": 1.0,
+        "status": "estimated"
+      },
+      "reference_labelled_missing_side": 0,
+      "scoreable_actual_trials": 2,
+      "seated_recall": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null,
+        "status": "not_estimable"
+      },
+      "true_negative": 2,
+      "true_positive": 0,
+      "unknown_rate": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": 0.0,
+        "status": "estimated"
+      },
+      "verdict": "inconclusive",
+      "verdict_reason": "no independently confirmed seated trial; only 2 of 2 confirmed negatives have a side observation; 0 real invalid observation(s)"
+    },
+    "sample_readiness": {
+      "count_basis": "unique trial_id satisfying the pre-registration condition; synthetic cases excluded",
+      "met": false,
+      "reference_ready_unique_trials": {
+        "invalid": 0,
+        "not_seated": 2,
+        "seated": 0
+      },
+      "required": {
+        "invalid": 10,
+        "not_seated": 20,
+        "seated": 20
+      },
+      "scoreable_unique_trials": {
+        "invalid": 0,
+        "not_seated": 2,
+        "seated": 0
+      },
+      "synthetic_only": {
+        "branch_cases": 8,
+        "invalid_degradation": 0,
+        "note": "synthetic cases exercise code branches; they do not meet the pre-registered sample"
+      },
+      "verdict": "not_met"
+    },
+    "synthetic_branch": {
+      "match": 8,
+      "mismatch": 0,
+      "note": "code-branch regression only; never a physical result",
+      "trials": 8
+    }
+  },
+  "verdict": {
+    "physical_performance": "inconclusive: no seated positive; only the two P03/P04 regression negatives",
+    "pipeline": "passed: import, dedup, conflict rejection and scoring ran",
+    "sample_readiness": "not_met"
+  }
+}

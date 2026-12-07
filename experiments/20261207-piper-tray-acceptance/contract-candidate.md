@@ -106,3 +106,38 @@ breaking，必须走新版本。建议先全部 optional，由 `verify_insertion
 - `quality.bottom_sigma_mm` 的阈值是否应按相机/距离标定，而不是固定 1 mm？
 - 多观测冲突时，是 skills 返回 `unknown`，还是由评估器聚合？本实验在
   验证器侧聚合为 `conflicting_observations`。
+
+## 7. Round-2 additions（判定与盲测导入）
+
+双轴判定需要把“评估过”与“通过”分开，而不仅是给一个 verdict：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `vertical_assessed` | boolean | 垂直轴是否有有效测量 |
+| `vertical_pass` | boolean / null | 垂直是否在容差内 |
+| `lateral_assessed` | boolean | 横向轴是否有有效测量 |
+| `lateral_pass` | boolean / null | 横向是否在容差内 |
+| `decision` | enum | `seated` / `not_seated` / `unknown` |
+| `unknown_reasons` | list | 硬门与未评估原因 |
+
+判定规则：两轴都 `assessed=true` 且 `pass=true` → `seated`；任一轴
+`assessed=true` 且 `pass=false` → `not_seated`；其余 → `unknown`。硬门
+（`missing_image`、`raw_hash_count_mismatch`、`raw_hash_missing`、
+`raw_hash_mismatch`、`calibration_mismatch`、`clock_missing`、
+`clock_incomparable`、`observation_age_missing`、`stale_observation`、
+`unlinkable_trial`、`conflicting_observations`）命中即 `unknown`。
+
+`observation` 块还需要：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `clock_domain` | string | 观测时钟域 |
+| `clock_comparable` | boolean / null | 是否与执行时钟可比 |
+| `raw_paths` / `raw_sha256` | list | 必须等长；逐项核对 |
+| `age_ms` | integer / null | 缺失时保持 null，不回填 |
+| `quality.frames` | integer | 帧数 |
+| `quality.bottom_sigma_mm` | number | 底边噪声 |
+
+盲测导入的额外约束：观测与标签分文件；`trial_id` 去重；相同内容折叠，不同
+内容拒绝，不做合并；评分时才按 `trial_id` 合并。候选容差仍为横向 3 mm、
+垂深 1 mm、drop 54/15 px，单工位实验值。

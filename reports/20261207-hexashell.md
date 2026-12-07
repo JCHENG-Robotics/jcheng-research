@@ -137,7 +137,7 @@ HexaShell 检验 VLM 编程 Agent 能否通过共享的观察和动作工具完�
 
 | 实验 | 对照与判断 | 状态 |
 |---|---|---|
-| [MVE-0 托盘独立验收](../experiments/20261207-hexashell/design.md) | 同一批记录比较动作完成判据与带新鲜度、可见性和几何质量校验的释放后观测。输出假成功、确认入槽召回、拒判、P50/P95 和关联证据。 | **已运行 2026-12-07**，病例级结果 [result.md](../experiments/20261207-hexashell/result.md)：14 次 curated 试次中 9 次 place，6 次执行完成，5 次假成功，0 次独立确认坐实，5 次确认未坐实；相对 20/20/10 预注册目标 **inconclusive**。第二轮单工位离线验证器 [result.md](../experiments/20261207-piper-tray-acceptance/result.md)：2 个可关联侧视病例中，`verify_insertion` depth 单独 **2/2 假阳性**，加横向门 **2/2 真阴性**；静态帧 4/4、无效观测 5/5；仍无坐实正例，召回不可估计。 |
+| [MVE-0 托盘独立验收](../experiments/20261207-hexashell/design.md) | 同一批记录比较动作完成判据与带新鲜度、可见性和几何质量校验的释放后观测。输出假成功、确认入槽召回、拒判、P50/P95 和关联证据。 | **已运行 2026-12-07**，病例级结果 [result.md](../experiments/20261207-hexashell/result.md)：14 次 curated 试次中 9 次 place，6 次执行完成，5 次假成功，0 次独立确认坐实，5 次确认未坐实；相对 20/20/10 预注册目标 **inconclusive**。第二轮单工位离线验证器 [result.md](../experiments/20261207-piper-tray-acceptance/result.md)：双轴判定后 42 观测 / 41 唯一试次；确认负例 6、正例 0；组合 FPR **0/6**、仅技能 FPR **2/6**、可判率 **2/6**、UNKNOWN **4/6**；坐实召回 **不可估计**；P03/P04 回归不变；盲测导入 13 行→10 唯一试次（1 重复折叠、1 冲突拒绝），合成分支 8/8。样本到位 0/6/0，未达 20/20/10。 |
 | [MVE-1 跨设备与任务编排](../experiments/20261207-hexashell-transfer/design.md) | 2 设备 × 2 场景；先跑确定性 recipe 计量移植成本，再比较 Agent 对未知条件的正确处理，及冻结经验的增量。 | **确定性基线已运行 2026-12-07**，结果 [result.md](../experiments/20261207-hexashell-transfer/result.md)：4/4 组、40/40 正常用例、12/12 技能解析；共同后端仅 mock，视觉/物理未验证。Agent 对照 **未运行**（缺独立验收）。 |
 
 2026-12-07 执行更新：MVE-1 的 2×2 确定性基线用 `jcheng-applications` 的 mock gateway、`CatalogSkillConsumer` 与 `jcheng-benchmark` 完成；同一任务图/技能版本/验收函数在四组中未做语义改动，但现有 recipe builder 不支持多对象/分类映射，场景几何也未进入运动路径，H1 仅部分成立。Agent 与冻结经验对照在独立验收可用前不启动，避免把 mock 状态或不可判的托盘结果当作成功标签。
