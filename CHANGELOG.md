@@ -14,6 +14,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Pre-registered MVE `experiments/20261207-pixel-code-policy/`: whether a
+  PiPER X object is still held after lift, compared as A (gripper close travel,
+  diagnostic), B (the `jcheng-perception` retention observer) and C (one
+  demo-generated offline visual observer). The read-only audit counts 57
+  recorded PiPER grasps, 52 replay-eligible (continuous frames) and **0
+  independently labelled**; all 56 PiPER trials are `unresolvable`, the 51/51
+  DTC observation replay is not a retention replay, and the data gate
+  (10 positive + 10 negative) fails. The real paired replay, C generation and
+  `result.md` were not run; the decision is to collect and independently label
+  data. Offline only: no robot, DDS, camera, device or runtime repository was
+  touched. The referenced report and upstream smoke log were supplied outside
+  this repository and are not committed.
 - Draft report `reports/20261206-skill-contract-generation1.md`, source record
   `references/datasets-benchmarks/jcheng-skills-generation1.md` and the
   pre-registered MVE-0 `experiments/20261206-skill-false-success/design.md`:

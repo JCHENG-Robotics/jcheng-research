@@ -1,0 +1,17 @@
+# learning offline replay, real own-real episode ep_0000
+# commit b1fe0b5
+{
+ "dataset_id": "own-real-piper_x-20261129-000004",
+ "digest": "sha256:52d33095770269193d6741193ddc0698b0d1b15178b8d140522a000144a3d4b7",
+ "episode_id": "ep_0000",
+ "frame_count": 511,
+ "hardware_access": false,
+ "mode": "OBSERVATION",
+ "monotonic": true,
+ "motion_authority": "none",
+ "replay_is_live_robot_experiment": false,
+ "source_class": "own-real",
+ "truth_labels": [
+  "measured"
+ ]
+}

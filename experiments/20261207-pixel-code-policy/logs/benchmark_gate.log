@@ -1,0 +1,35 @@
+# benchmark repo gate at origin/main
+# commit 8c7e638 (refactor(benchmark): rename the K27 action-error suite to JCR-MMR-002 (#20))
+== required files
+== no LICENSE before the review closes
+== shell syntax
+== python syntax
+== no hardware or DDS access
+..                                                                       [100%]
+== live probe confinement
+...                                                                      [100%]
+== secret scan
+== suite declarations
+OK benchmarks/suites/jcr-mmr-002-action-error-v1.yaml: jcr-mmr-002-action-error-v1	L4	recorded	0 threshold(s)	JCR-MMR-002 cross-session action prediction
+OK benchmarks/suites/m2-action-error-v2.yaml: m2-action-error-v2	L4	recorded	1 threshold(s)	PiPER X first-step action error (recorded, task-geometry threshold)
+OK benchmarks/suites/ocu-application-failure-matrix-v1.yaml: ocu-application-failure-matrix-v1	L3	mock	0 threshold(s)	OCU offline application failure matrix (diagnostic)
+OK benchmarks/suites/ocu-application-task-v1.yaml: ocu-application-task-v1	L3	mock	3 threshold(s)	OCU offline application task and recovery
+OK benchmarks/suites/ocu-l2-failclosed-v1.yaml: ocu-l2-failclosed-v1	L2	simulation	3 threshold(s)	OCU Closure L2 missing-world fail-closed control (offline)
+OK benchmarks/suites/ocu-l2-gazebo-cell-v1.yaml: ocu-l2-gazebo-cell-v1	L2	simulation	3 threshold(s)	OCU Closure L2 Gazebo physics sub-task (offline)
+OK benchmarks/suites/ocu-l3-real-replay-v1.yaml: ocu-l3-real-replay-v1	L3	recorded	3 threshold(s)	OCU Closure L3 real-data replay integrity (offline)
+OK benchmarks/suites/ocu-simulation-cell-mock-v1.yaml: ocu-simulation-cell-mock-v1	L0	simulation	4 threshold(s)	OCU offline cell pick/insert task (mock plant)
+OK benchmarks/suites/ocu-simulation-cell-v1.yaml: ocu-simulation-cell-v1	L1	simulation	4 threshold(s)	OCU offline cell pick/insert task
+OK benchmarks/suites/sgc-offline-e2e-v1.yaml: sgc-offline-e2e-v1	L4	recorded	1 threshold(s)	SGC offline scenario-skill replay chain
+OK benchmarks/suites/skill-replay-agreement-by-trial-v1.yaml: skill-replay-agreement-by-trial-v1	L4	recorded	0 threshold(s)	Skill replay classification agreement by trial
+OK benchmarks/suites/skill-replay-agreement-v1.yaml: skill-replay-agreement-v1	L4	recorded	0 threshold(s)	Skill replay classification agreement
+OK benchmarks/suites/template-position-accuracy.yaml: template-position-accuracy	L4	recorded	0 threshold(s)	Position accuracy template
+OK benchmarks/suites/template-scalar-latency.yaml: template-scalar-latency	L4	recorded	0 threshold(s)	Scalar latency template
+OK benchmarks/suites/template-success-rate.yaml: template-success-rate	L3	mock	0 threshold(s)	Success rate template
+== tests
+........................................................................ [ 83%]
+..............                                                           [100%]
+== synthetic self-test
+synthetic self-test report is labelled synthetic
+== docs links
+all relative links resolve
+== gate OK
