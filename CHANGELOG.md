@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Pixel Code Policy v2 label acceptance (2026-12-07): feasibility counts only
+  dev/val and confirmation only holdout; duplicate physical trials (same video
+  hash and overlapping `[close-0.5, decision]`) count once; camera-bus sync
+  requires >=30 paired samples with p95 <=33.3 ms and max <=50 ms
+  (missing/out-of-tolerance excluded before the denominator); the primary
+  metric is fixed at `lift+1.0 s`, with post-decision slip and place outcome
+  recorded separately; a closed-but-not-lifted trial is an observability
+  sample, not a retention negative. The v1 design, audit and plan snapshots
+  are preserved.
 - Restored the Pixel Code Policy source set from the owner attachment: the
   original design (canonical; 5 Hz p95 ≤100 ms / p99 ≤200 ms and the
   zero-false-confirmation rules), the upstream three-bundle synthetic smoke log

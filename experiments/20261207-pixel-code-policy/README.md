@@ -10,8 +10,9 @@
 - **对齐记录**：[design_alignment.md](design_alignment.md)
 - **接口证据**：[interface_evidence.md](interface_evidence.md) · [logs/upstream-synthetic-smoke.jsonl](logs/upstream-synthetic-smoke.jsonl)
 - **数据审计**：[data_audit.md](data_audit.md) · [data/audit.json](data/audit.json)（保持 `d8b8b53`，未改写）
-- **标签验收**：[data/label_manifest.schema.json](data/label_manifest.schema.json) · [scripts/validate_labels.py](scripts/validate_labels.py)
-- **首批计划**：[batch1_checklist.md](batch1_checklist.md) · [data/batch1_plan.json](data/batch1_plan.json)
+- **标签验收**：[data/label_manifest.v2.schema.json](data/label_manifest.v2.schema.json) · [scripts/validate_labels.py](scripts/validate_labels.py) · [data/acceptance_policy.v1.json](data/acceptance_policy.v1.json)
+- **首批计划**：[batch1_checklist.md](batch1_checklist.md) · [data/batch1_plan.v2.json](data/batch1_plan.v2.json)
+- **v1 快照**：[data/label_manifest.schema.json](data/label_manifest.schema.json) · [data/batch1_plan.json](data/batch1_plan.json) · [scripts/validate_labels_v1.py](scripts/validate_labels_v1.py)
 - **标注要求**：[labeling.md](labeling.md)
 
 > `result.md` **未创建**：真实配对回放没有执行，不用合成或未标注结果填充。
@@ -29,6 +30,23 @@
 （54.0–59.5），抬起 `COMPLETED`，但侧视校正 dx 从 −15.88 → −12.51 → −14.80 mm，
 d040 时 −21.29 mm，始终未落座；`place_result.json` 仍写 `insert_ok: true`。这同时
 说明：闭合行程不是留持，软件 `COMPLETED`/`insert_ok` 也不是物理结果。
+
+## 1.1 本轮验收修复（v2）
+
+原版设计、原始审计和 v1 计划快照均保留；v2 只改验收入口：
+
+1. **门槛范围**：可行性只计 `dev/val`；确认只计 `holdout`。全 holdout 的 10+10
+   在可行性下计 0 正 0 负，不能通过；dev/val 的 30+60 不能通过确认。
+2. **物理试次去重**：同一 `video_sha256` 且观察窗口 `[close−0.5, decision]` 重叠的
+   行只计一次；长录像的非重叠切片允许各自计数。重复 `trial_id` 全部拒绝。
+3. **相机—总线同步**：每会话 ≥30 对样本，统计 `median/p95/max`；**p95 ≤33.3 ms**
+   （30 fps 一帧）、**max ≤50.0 ms**（约 20 Hz 总线一个采样）。未测、样本不足或
+   超差在进入分母前剔除；**10 s 同步差判不合格**。导入文件的逐行差值单独记录。
+4. **主指标固定在 `lift + 1.0 s`**：此刻是否仍夹持同一物体。之后的滑移写入
+   `post_decision_slip_s`，落座写 `place_outcome`，两者都不改变主标签。闭合后未离台
+   的试次按可观察物理状态标注：仍夹住 → `held` 观测样本（对主指标 `unresolvable`，
+   不是负例）；空夹 → `lost-or-empty/empty_close`。`full_run12` 无独立标签，继续
+   只作落座误报案例。
 
 ## 2. 来源恢复（本轮）
 
@@ -97,59 +115,78 @@ Owner 附件 `20261207-pixel-code-policy-research.zip` 补齐了上一轮缺失�
 
 门槛要求至少 10 正 + 10 负（确认试验 30 正 + 60 负）。**未通过。**
 
-## 6. 标签验收入口（本轮新增）
+## 6. 标签验收入口（v2）
 
 按 [labeling.md](labeling.md) 读取独立标签清单，校验试次 ID、物体 ID、会话、视频
-哈希、标定版本和观察窗口；标签清单留在授权位置，仓库只收聚合报告。
+哈希、标定版本、主判定窗口和时间同步统计；标签清单留在授权位置，仓库只收聚合报告。
+清单 schema 为 [v2](data/label_manifest.v2.schema.json)；v1 schema/自检保留为快照。
 
 ```bash
 python3 -I scripts/validate_labels.py \
   --manifest "$LABEL_MANIFEST" --root "$DATA_ROOT" --check-files \
-  --gate feasibility --out data/label_acceptance.json
+  --gate feasibility --out data/label_acceptance.v2.json
 ```
 
 **分桶**：
 
 | 桶 | 含义 |
 |---|---|
-| `qualified` | 结构、物体/会话、视频哈希、标定、窗口、时间同步全部通过，标签为 `held / slipped / lost-or-empty` |
-| `unresolvable` | `unresolvable` 标签、`camera_bus_sync=missing`、窗口不足、未处理拒绝 |
+| `qualified` | 结构、物体/会话、视频哈希、标定、`decision_s`、同步统计全部通过，标签为 `held / slipped / lost-or-empty` |
+| `unresolvable` | `unresolvable` 标签、同步缺失/超差/样本 <30、窗口不足、无 lift 的 held 观测、未处理拒绝 |
 | `missing_label` | `label=null`、非独立来源、缺标注者/置信度/证据 |
-| `rejected` | 重复 `trial_id`、缺 ID/物体/会话、坏哈希、标定不匹配、窗口自相矛盾；重复记录**全部**拒绝 |
+| `rejected` | 重复 `trial_id`、重复物理试次（同视频哈希 + 重叠窗口）、缺 ID/物体/会话、坏哈希、标定不匹配、窗口自相矛盾 |
 
 **时间对齐分两笔记**：
 
-- `imported_frame_state_skew_ms`：导入文件内部的逐行差值（51 集为 0.0 ms）；
-- `camera_bus_sync`：相机—总线的**实测**同步（方法 + 数值）。缺失记
-  `time_alignment_missing` → `unresolvable`，不得用 `0.0 ms` 代替。
+- `imported_frame_state_skew_ms`：导入文件内部的逐行差值（51 集为 0.0 ms），只是
+  文件属性；
+- `camera_bus_sync`：每会话 ≥30 对相机帧/总线状态时间戳，报 `samples`、
+  `median_abs_ms`、`p95_abs_ms`、`max_abs_ms`。验收 **p95 ≤33.3 ms、max ≤50.0 ms**
+  （当前 30 fps / 约 20 Hz 链）；未测、样本不足或超差记 `unresolvable`，在进入
+  分母前剔除。10 s 同步差明确不合格。见
+  [data/acceptance_policy.v1.json](data/acceptance_policy.v1.json)。
 
-**离线自检**（合成用例，[logs/label_validation_selftest.log](logs/label_validation_selftest.log)）：
+**主指标**：`decision_s = lift_s + 1.0`；此刻是否仍夹持同一物体。decision 之后的
+滑移记 `post_decision_slip_s`，落座记 `place_outcome`，都不改变主标签。无 lift 的
+空夹用 `decision_s = close_s + 1.0`，可计 `lost-or-empty/empty_close`；无 lift 但仍
+夹住的 `held` 是观测样本，对主指标 `unresolvable`，不是负例。
+
+**离线自检**（合成用例，[logs/label_validation_selftest.v2.log](logs/label_validation_selftest.v2.log)）：
 
 ```text
-counts={'trials': 10, 'qualified': 3, 'unresolvable': 1, 'missing_label': 1, 'rejected': 5}
+counts={'trials': 21, 'qualified': 8, 'unresolvable': 4, 'missing_label': 1, 'rejected': 8}
 ```
 
-覆盖：有效 `held`/`slipped`/`held+place 失败` 计入；缺标签记 `missing_label`；
-重复 ID 两条都拒绝；缺 `camera_bus_sync` 记 `unresolvable`；标定不匹配、窗口矛盾、
-视频哈希不符记 `rejected`；10+10 可行性通过、9+10 失败；30+60 确认通过，
-零误确认单侧上界 4.87%。机器可读：
-[data/label_acceptance.selftest.json](data/label_acceptance.selftest.json)。
+覆盖：全 holdout 10+10 可行性失败；dev/val 10+10 通过；dev/val 30+60 确认失败；
+holdout 30+60 通过；同视频同窗口不同 ID 只保留一行；同视频非重叠窗口两行都保留；
+同步 10 s 超差被剔除；样本 <30 被剔除；有效同步计入；decision 前滑移的 held 被拒；
+decision 后滑移单独记录；无 lift 的 held 为不可判定；无 lift 空夹计负例；重复
+`trial_id` 全部拒绝；标定/窗口/哈希错误拒绝。机器可读：
+[data/label_acceptance.selftest.v2.json](data/label_acceptance.selftest.v2.json)。
+v1 自检 [data/label_acceptance.selftest.json](data/label_acceptance.selftest.json)
+保留为快照。
 
-## 7. 首批 10 正 + 10 负（已冻结）
+## 7. 首批 10 正 + 10 负（v2 已冻结）
 
-[data/batch1_plan.json](data/batch1_plan.json) 与 [batch1_checklist.md](batch1_checklist.md)
-固定了 20 个槽位；checker 通过（[logs/batch1_plan_check.log](logs/batch1_plan_check.log)）：
+[data/batch1_plan.v2.json](data/batch1_plan.v2.json) 与
+[batch1_checklist.md](batch1_checklist.md) 固定了 20 个槽位；checker 通过
+（[logs/batch1_plan_check.v2.log](logs/batch1_plan_check.v2.log)）：
 
 | 项 | 值 |
 |---|---|
 | 正例 / 负例 | 10 / 10 |
-| 负例分层 | 滑移 4、空夹 4、闭合后未离台 2 |
+| 负例分层 | 滑移 4、空夹/空抓 6；**没有 `not_lifted` 负例** |
+| 观测样本 | 2 个“闭合后未离台”，不计入 10+10，也不默认算负例 |
 | 会话 | 2（`S-dev-01` dev、`S-val-01` val）；**不用最终留出集** |
 | 物体 | 托盘 `tray-128x86`、盒子 `box-86x128` 各 10 槽位 |
 | 复核 | 4/20（20%）由 `L2` 第二复核 |
 | 拒绝分支 | 5 个样本（遮挡/陈旧/乱序/错目标/丢帧各 1），不计入 10+10 |
-| 判定窗口 | `[close − 0.5 s, max(lift + 1.0 s, release)]`，主判定点 `lift + 1.0 s` |
+| 主判定 | `decision_s = lift_s + 1.0`；之后的滑移/落座分别记录 |
+| 同步门禁 | ≥30 对样本，p95 ≤33.3 ms，max ≤50.0 ms |
 | 落座 | `place_outcome` 另记；`held + not_seated` 仍是正例，不是负例 |
+
+v1 计划 [data/batch1_plan.json](data/batch1_plan.json) 保留为快照；v2 仅把 N09/N10
+从 `not_lifted` 负例改为 `empty_close`，并加入观测样本与时间/重复规则。
 
 **当前授权仅限离线准备**；计划不授权采集、DDS、设备或运动。
 
@@ -185,13 +222,21 @@ empty_close=0 counts_agree=True monotonic=True skew_ms_max=0.0 camera_cal=False
 grasp_plateau_mm min/median/max [35.0, 37.8, 42.6]; close_travel_mm [21.0, 35.8, 53.9]
 ```
 
-### 8.2 标签验收入口与首批计划
+### 8.2 标签验收入口与首批计划（v2）
 
 ```bash
 python3 -I scripts/validate_labels.py --self-test \
-  --out data/label_acceptance.selftest.json
-python3 -I scripts/check_batch_plan.py --plan data/batch1_plan.json \
-  --out data/batch1_plan_check.json
+  --out data/label_acceptance.selftest.v2.json
+python3 -I scripts/check_batch_plan.py --plan data/batch1_plan.v2.json \
+  --out data/batch1_plan_check.v2.json
+```
+
+验收：
+
+```bash
+python3 -I scripts/validate_labels.py \
+  --manifest "$LABEL_MANIFEST" --root "$DATA_ROOT" --check-files \
+  --gate feasibility --out data/label_acceptance.v2.json
 ```
 
 ### 8.3 合成回归（现有实现，不改代码）
@@ -227,8 +272,9 @@ cd "$JCHENG_ROOT/.worktrees/pcp-benchmark-20261207" && bash scripts/check_repo_g
 | learning replay（真实 ep_0000） | 511 帧，digest `sha256:52d33095…` | [logs/learning_replay_ep0000.log](logs/learning_replay_ep0000.log) |
 | skills 全套（`origin/main`） | **266 passed** | [logs/skills_tests.log](logs/skills_tests.log) |
 | benchmark gate（`origin/main`） | **gate OK** | [logs/benchmark_gate.log](logs/benchmark_gate.log) |
-| 标签校验自检 | **self-test OK**（见 §6） | [logs/label_validation_selftest.log](logs/label_validation_selftest.log) |
-| 首批计划检查 | **passed=True**，10+10 / 2 会话 / 4 复核 | [logs/batch1_plan_check.log](logs/batch1_plan_check.log) |
+| 标签校验自检 v2 | **self-test OK**，21 行 / 8 qualified / 4 unresolvable / 1 missing / 8 rejected | [logs/label_validation_selftest.v2.log](logs/label_validation_selftest.v2.log) |
+| 首批计划检查 v2 | **passed=True**，10+10 / 4 滑移 + 6 空夹 / 2 观测样本 / 2 会话 / 4 复核 | [logs/batch1_plan_check.v2.log](logs/batch1_plan_check.v2.log) |
+| v2 回归（validator + plan self-test） | 7 个计划用例 + 15 个标签用例全部通过 | [logs/acceptance_regression.v2.log](logs/acceptance_regression.v2.log) |
 | research gate | **gate OK** | [logs/research_gate.log](logs/research_gate.log) |
 
 ## 9. 本轮未执行
@@ -245,13 +291,15 @@ cd "$JCHENG_ROOT/.worktrees/pcp-benchmark-20261207" && bash scripts/check_repo_g
 
 以下全部满足后，才在冻结的可行性集上跑 B（仍为离线，不接运行时）：
 
-1. 10 正 + 10 负全部 `qualified`，覆盖 ≥2 个录制会话；
-2. 每个试次的视频哈希、标定版本、观察窗口通过
+1. 10 正 + 10 负全部 `qualified`，覆盖 dev/val ≥2 个录制会话；
+2. 每个试次的视频哈希、标定版本、`decision_s` 窗口通过
    `validate_labels.py --check-files`；
-3. `camera_bus_sync` 已测；导入文件逐行差值单独记录；
-4. 遮挡/陈旧/乱序/错目标/丢帧的拒绝分支已单独验证；
-5. 标签清单与哈希已冻结，标签未泄漏给 B/C；
-6. 单独的评分授权与运行记录已就绪。
+3. `camera_bus_sync` 按 ≥30 对样本统计，p95 ≤33.3 ms、max ≤50.0 ms；导入文件
+   逐行差值单独记录；
+4. 同一物理试次无重复计数；长录像切片窗口互不重叠；
+5. 遮挡/陈旧/乱序/错目标/丢帧的拒绝分支已单独验证；
+6. 标签清单与哈希已冻结，标签未泄漏给 B/C；
+7. 单独的评分授权与运行记录已就绪。
 
 B 的可行性回放之后，才允许在开发示教上生成一版 C；C 仍只能使用与 B 相同的输入。
 C 的门槛是原版的零误确认、≥90% 正例确认，以及 +10 个百分点或 −100 ms（≤5 个
