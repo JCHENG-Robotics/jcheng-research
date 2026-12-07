@@ -9,7 +9,7 @@
 | Repository skeleton, protocol, report template, gate | Complete | `scripts/check_repo_gate.sh`; CI `research-gate` |
 | Investigation reports | 18 drafts, reviewer pending (2026-11-25 to 2026-12-03) | [reports index](reports/README.md) |
 | Experiment records | 12 records: 6 with `result.md`, 6 design-only (2026-12-03) | `experiments/`; [reports index](reports/README.md) |
-| Recent investigation batch | Drafts: Xiaomi-Robotics-U1, K27-AGX instruction-grasp absorption, ERCS K27 event stream, 5090 π₀.₅/RL-token + AGX Thor records (2026-12-02/03); earlier Manifold AI WorldScape, time quality / clock domains, Contact Harness, Mibot-RUA / RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT | [reports](reports/README.md) |
+| Recent investigation batch | Drafts: Xiaomi-Robotics-U1, JCR-MMR-002-AGX instruction-grasp absorption, ERCS JCR-MMR-002 event stream, 5090 π₀.₅/RL-token + AGX Thor records (2026-12-02/03); earlier Manifold AI WorldScape, time quality / clock domains, Contact Harness, Mibot-RUA / RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT | [reports](reports/README.md) |
 | Any accepted research conclusion | None; no independent review has signed off | `ACCEPTANCE.md` |
 
 ## Milestones

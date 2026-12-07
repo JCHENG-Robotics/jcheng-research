@@ -11,8 +11,8 @@ runtime code**: nothing here is imported by, shipped to, or executed on the robo
 > investigation protocol, the report template and the output-directory contract,
 > plus **18 dated investigation reports and 12 experiment records** (6 with
 > `result.md`, 6 design-only). Recent drafts cover Xiaomi-Robotics-U1, the
-> sanitized K27-AGX instruction-grasp delivery (detection 99.83%, real robot
-> unverified), the ERCS K27 event stream, and the 5090 π₀.₅/RL-token + Jetson
+> sanitized JCR-MMR-002-AGX instruction-grasp delivery (detection 99.83%, real robot
+> unverified), the ERCS JCR-MMR-002 event stream, and the 5090 π₀.₅/RL-token + Jetson
 > AGX Thor deployment records (a read-only working-tree audit: no training, no
 > weights loaded, no metric reproduced). Earlier drafts cover Contact Harness,
 > Mibot-RUA / RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT, Manifold AI

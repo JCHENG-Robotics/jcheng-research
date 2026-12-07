@@ -5,9 +5,9 @@
 > This report covers repository structure and document gates only. It accepts no
 > research or hardware claim: 18 investigation reports are drafts and 12
 > experiment records exist, but none has been independently reviewed. The newest
-> drafts — Xiaomi-Robotics-U1, the sanitized K27-AGX instruction-grasp absorption,
-> the ERCS K27 event stream and the 5090 π₀.₅/RL-token + AGX Thor records — add
-> no accepted conclusion; the K27-AGX reference numbers are the delivery docs'
+> drafts — Xiaomi-Robotics-U1, the sanitized JCR-MMR-002-AGX instruction-grasp absorption,
+> the ERCS JCR-MMR-002 event stream and the 5090 π₀.₅/RL-token + AGX Thor records — add
+> no accepted conclusion; the JCR-MMR-002-AGX reference numbers are the delivery docs'
 > own, not re-run, and the 5090 audit is static reading only (no training, no
 > weights loaded, no metric reproduced).
 
@@ -48,7 +48,7 @@ hardware behaviour.
 | Any hardware claim | The repository has no robot hardware path | Cannot arise here; must be accepted by the owning repository |
 | Compute-host measurements (AGX Orin, laptop) | Recorded in experiments, not robot validation and not task-success results | Must not be cited as hardware or product validation |
 | Report accuracy | Draft reports only; reviewer pending | A draft must be reviewed before its conclusions are cited elsewhere |
-| K27-AGX instruction-grasp numbers on hardware | The delivery docs report detection 99.83% and wrist verification 93.7%, but the repository only absorbed sanitized docs; nothing was re-run and no weights/datasets are present | The numbers are the delivery team's, not independently reproduced here |
+| JCR-MMR-002-AGX instruction-grasp numbers on hardware | The delivery docs report detection 99.83% and wrist verification 93.7%, but the repository only absorbed sanitized docs; nothing was re-run and no weights/datasets are present | The numbers are the delivery team's, not independently reproduced here |
 | 5090 π₀.₅/RL-token + AGX Thor behavior | Static read-only audit of an untracked working tree; no training, weight load or metric reproduction | The record is a code-reading note, not a measured result |
 
 ## 5. Limitations

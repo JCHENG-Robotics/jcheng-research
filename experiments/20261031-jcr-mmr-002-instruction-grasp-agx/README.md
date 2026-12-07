@@ -1,12 +1,12 @@
-# K27-AGX instruction-grasp delivery (2026-10-31 / 11-01)
+# JCR-MMR-002-AGX instruction-grasp delivery (2026-10-31 / 11-01)
 
 - **Type**: absorbed delivery docs (10 records, sanitized); reference only
-- **Source**: 5090 `~/k27agx/k27agx/docs/` (owner's work; 2026-10-31/11-01)
+- **Source**: 5090 `~/jcr-mmr-002agx/jcr-mmr-002agx/docs/` (owner's work; 2026-10-31/11-01)
 - **Related**: [result.md](result.md),
-  [`references/system/k27-agx-docs.md`](../../references/system/k27-agx-docs.md),
-  the [K27-AGX absorption report](../../reports/20261203-k27-instruction-grasp-absorption.md)
+  [`references/system/jcr-mmr-002-agx-docs.md`](../../references/system/jcr-mmr-002-agx-docs.md),
+  the [JCR-MMR-002-AGX absorption report](../../reports/20261203-jcr-mmr-002-instruction-grasp-absorption.md)
 
-The docs are the K27-AGX delivery record for the instruction-conditioned bottle
+The docs are the JCR-MMR-002-AGX delivery record for the instruction-conditioned bottle
 grasp: the detector + instruction selection + front-end + ACT pipeline, the
 2080Ti migration, the Monday pilot, the deploy checklist and the agent layer.
 They are **not** a re-run and the real-robot acceptance was still pending on
@@ -37,6 +37,6 @@ the extracted docs tree; their links are replaced with a note.
 
 ## Boundaries
 
-The `1012-color` corpus is Fubin-collected and internal-only; the ACT checkpoints
+The `1012-color` corpus is Owner-Teleop-collected and internal-only; the ACT checkpoints
 (789 MB) and detector weights are **not** absorbed; YOLO-World is AGPL-3.0. See
 [result.md](result.md) for the key numbers and caveats.
