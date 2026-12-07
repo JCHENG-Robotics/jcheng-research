@@ -30,6 +30,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (missing `dy`, NaN `dy`, negative window) now return `unknown`. The original
   result and frozen manifests are unchanged; v1 is reproduced from
   `tools/replay_v1_snapshot.py`.
+- MVE-2 offline import/validation entry
+  `experiments/20261207-evovla-stage-evidence/tools/mve2_run.py`: converts the
+  collection record contract to the replay format, preserves IDs, physical
+  labels, independence and invalid reasons, and computes the frame span and
+  release-to-frame times separately. Three constructed cases pass: stable
+  seated (B/S/T success), missing release (temporal `unknown`), rebound
+  (spatial success, temporal failure). No hardware.
 - Draft report `reports/20261206-skill-contract-generation1.md`, source record
   `references/datasets-benchmarks/jcheng-skills-generation1.md` and the
   pre-registered MVE-0 `experiments/20261206-skill-false-success/design.md`:

@@ -57,6 +57,21 @@ The spatial expectation map is in `replay.py` (`EXPECTED_SPATIAL`) so the frozen
 `constructed.jsonl` is not rewritten. `result_followup.md` records the exact
 counts and hashes.
 
+## MVE-2 import + constructed acceptance
+
+| Path | Role |
+|---|---|
+| `mve2_constructed.jsonl` | three constructed collection records for the import/replay acceptance |
+| `mve2_run/episodes.jsonl` | the converted replay records (3 inputs → 3 records) |
+| `mve2_run/import_report.json`, `.md` | per-input status/reason and A/B/S/T verdicts |
+| `mve2_run/replay_results.json`, `replay_summary.md` | constructed metrics |
+| `mve2_run/acceptance.json`, `.md` | the three end-to-end PASS/FAIL cases |
+
+The importer and entry are `tools/mve2_import.py` and `tools/mve2_run.py`; the
+record contract is `../collection_import.md`; the run narrative is
+`../result_mve2.md`; `reproduce_mve2.sh` reproduces it. The MVE-1 frozen JSONL
+and the v1/v2 result files are unchanged.
+
 ## Rebuild and verify
 
 ```bash
