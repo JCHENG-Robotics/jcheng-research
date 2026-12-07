@@ -1,15 +1,20 @@
 # 20261207 — PixelCodePolicy 留持观察 MVE
 
-- **状态**：**Inconclusive（数据门禁未通过；真实回放未执行）**
-- **决定**：**补数据**。B（现有传统观察器）继续作为唯一离线基线；C 不生成、不评审。
-- **范围**：只读数据审计、离线回放检查、实验代码。无整仓集成、无运行时接入、无实机采集/运动。
-- **设计**：[design.md](design.md)（重建版，溯源见文首）
-- **数据审计**：[data_audit.md](data_audit.md)
-- **机器可读审计**：[data/audit.json](data/audit.json)
-- **采集/标注要求**：[labeling.md](labeling.md)
+- **状态**：**Inconclusive（数据门禁未通过）**；原版设计已恢复；标签验收入口与首批
+  10+10 计划已冻结；**B 的真实回放未启动**。
+- **决定**：**补数据**（采集 + 独立标注首批 10 正 + 10 负）。B 继续作为唯一离线
+  基线；C 不生成、不评审。
+- **范围**：只读数据审计、离线回放检查、来源恢复、标签验收入口、采集/复核计划。
+  无整仓集成、无运行时接入、无实机采集/运动。
+- **原版设计**：[design.md](design.md)（Owner 附件恢复，canonical）
+- **对齐记录**：[design_alignment.md](design_alignment.md)
+- **接口证据**：[interface_evidence.md](interface_evidence.md) · [logs/upstream-synthetic-smoke.jsonl](logs/upstream-synthetic-smoke.jsonl)
+- **数据审计**：[data_audit.md](data_audit.md) · [data/audit.json](data/audit.json)（保持 `d8b8b53`，未改写）
+- **标签验收**：[data/label_manifest.schema.json](data/label_manifest.schema.json) · [scripts/validate_labels.py](scripts/validate_labels.py)
+- **首批计划**：[batch1_checklist.md](batch1_checklist.md) · [data/batch1_plan.json](data/batch1_plan.json)
+- **标注要求**：[labeling.md](labeling.md)
 
-> `result.md` **未创建**：设计规定“真实配对回放执行后再填写”；本轮因数据门禁
-> 未通过而没有执行，故不以任何合成或未标注结果填充结果文件。
+> `result.md` **未创建**：真实配对回放没有执行，不用合成或未标注结果填充。
 
 ---
 
@@ -25,22 +30,57 @@
 d040 时 −21.29 mm，始终未落座；`place_result.json` 仍写 `insert_ok: true`。这同时
 说明：闭合行程不是留持，软件 `COMPLETED`/`insert_ok` 也不是物理结果。
 
-## 2. 代码核对（按当前 `origin/main`）
+## 2. 来源恢复（本轮）
+
+Owner 附件 `20261207-pixel-code-policy-research.zip` 补齐了上一轮缺失的材料。已恢复
+并入库，原审计记录保持 `d8b8b53` 不变：
+
+| 文件 | sha256 | 状态 |
+|---|---|---|
+| [design.md](design.md)（原版） | `164c45f5…` | **canonical**；逐项对齐见 [design_alignment.md](design_alignment.md) |
+| [logs/upstream-synthetic-smoke.jsonl](logs/upstream-synthetic-smoke.jsonl) | `d3891efd…` | 上游三包冒烟日志；接口证据，见 [interface_evidence.md](interface_evidence.md) |
+| [reports/20261207-pixel-code-policy.md](../../reports/20261207-pixel-code-policy.md) | `c65af592…` | 调研报告草稿（评审待定） |
+| [references/manipulation/pixel-code-policy.md](../../references/manipulation/pixel-code-policy.md) | `8e8e0fc1…` | 来源登记（访问日 2026-12-07） |
+| [design_reconstructed-20261207.md](design_reconstructed-20261207.md) | — | 重建版，标 **superseded**，仅保留用于审计 |
+
+上一轮 README 的“附件缺口”已关闭：报告、来源登记、原版设计与冒烟日志均可从仓库
+内链接。重建版不再是门禁依据。
+
+## 3. 原版门禁（以原版为准）
+
+重建版遗漏或弱化了以下条款，均已按原版恢复：
+
+1. **5 Hz 延迟**：当候选处理目标为 5 Hz 时，端到端软件 **p95 ≤100 ms、p99 ≤200 ms**；
+   采集时效用观测链本地预算，不并入软件处理门槛。重建版只写了“记录 p95/p99”，
+   没有数值门槛。
+2. **负例误确认**：C 对负试次**零误确认**、正例确认率 ≥**90%**，并且确认率较 B
+   高 ≥**10 个百分点**，或首次可靠判断中位时间快 ≥**100 ms** 且正例确认率下降
+   ≤**5 个百分点**。
+3. **注入拒绝**：所有注入的陈旧、失配、不可见窗口不得确认 `HELD`；拒绝分支不得
+   放行。
+4. **零误确认区间**：60 个独立负例、零误确认 → 单侧 95% 二项上界约 **4.9%**；
+   试次相关性会减弱结论，按 session 分层报告。
+5. **停止/回退**：任一负例误确认、拒绝分支放行、越权或超时淘汰 → 停止、保留失败
+   片段、回退 B；C 与 B 无区别则优先维护 B。
+
+逐项差异（含标签来源、C 禁止额外相机/标签、p50/覆盖率/配对区间等）见
+[design_alignment.md](design_alignment.md)。
+
+## 4. 代码核对（按当前 `origin/main`）
 
 | 仓库 | 版本 | 与实验相关的实现 | 核对结果 |
 |---|---|---|---|
 | `jcheng-perception` | `7a496cf`（retention 合并于 `36c2917`） | `jcheng_perception_core/retention.py::observe`；`scripts/inhand_retention.py`（ArUco 采集辅助） | 六态分类器存在；`gripper_closed` 永不作为 `HELD`；缺失检测是 `None`/occluded，不是 `False`；28 项专项测试复跑通过 |
 | `jcheng-learning` | `b1fe0b5` | `src/jcheng_learning/replay/offline_replay.py`（`replay_observation` / `replay_all`） | 只读观察回放；`motion_authority=none`、`hardware_access=false`；51/51 集已有 DTC 回放证据；本会话复跑 ep_0000 成功 |
-| `jcheng-skills` | `93bfea6`（`origin/main`） | `verification.verify_retention` v0.2.0（`skills/verification/verify_retention.yaml`、`providers.py::_verify_retention`） | 消费 `retention.observe` 的六态：`HELD→retained`、`NOT_HELD/SLIPPING→not_retained`、`OCCLUDED/UNKNOWN→unknown`、`INVALID→precondition 拒绝`；`retained` 的 `physical` 仍是 `simulated`；12 条 replay 记录中 **0 条**是 retention |
-| `jcheng-benchmark` | `8c7e638`（`origin/main`） | 无 retention suite；最近的是 `skill-replay-agreement-v1`（12 条记录，8 条可比）与 `-by-trial-v1`（8 行 / 3 个 trial group），均为 L4 recorded、未注册阈值 | 没有可复用的留持基准入口；技能回放一致率不等于物理留持 |
-| `jcheng-research` | `7835e17`（本分支基点） | 本实验目录 | — |
+| `jcheng-skills` | `93bfea6`（`origin/main`） | `verification.verify_retention` v0.2.0 | 消费 `retention.observe` 六态；`retained` 的 `physical` 仍是 `simulated`；12 条 replay 记录中 **0 条**是 retention |
+| `jcheng-benchmark` | `8c7e638`（`origin/main`） | 无 retention suite；最近的是 `skill-replay-agreement-v1` 与 `-by-trial-v1` | 没有可复用的留持基准入口；技能回放一致率不等于物理留持 |
+| `jcheng-research` | `7835e17`（分支基点） | 本实验目录 | — |
 
-关键限制（来自 perception 自己的文档，不是本轮推断）：
-`docs/RETENTION_OBSERVABILITY.md` 明确写“**没有带标签的 PiPER 在手序列，也没有真实
-滑移样本**”；顶部相机只有对**带 tag 的物体**才可能给出在手位姿。现有 51 集演示
-**没有 tag、没有物体 id、没有在手窗口标注**。
+关键限制（来自 perception 自己的文档）：`docs/RETENTION_OBSERVABILITY.md` 明确写
+“没有带标签的 PiPER 在手序列，也没有真实滑移样本”；顶部相机只有对**带 tag 的
+物体**才可能给出在手位姿。现有 51 集演示没有 tag、没有物体 id、没有在手窗口标注。
 
-## 3. 数据门槛结果
+## 5. 数据门槛结果（保持 `d8b8b53`）
 
 | 项 | 结果 |
 |---|---|
@@ -57,22 +97,66 @@ d040 时 −21.29 mm，始终未落座；`place_result.json` 仍写 `insert_ok: 
 
 门槛要求至少 10 正 + 10 负（确认试验 30 正 + 60 负）。**未通过。**
 
-## 4. 为什么不能先跑 B/C
+## 6. 标签验收入口（本轮新增）
 
-1. **没有标签**：B/C 的输入可以构造，但评分没有 truth；任何“确认率/误确认率”都会
-   是自证。
-2. **没有物体身份**：51 集只有任务名“商品整理”；同一 A 区间不能跨物体套用。
-3. **没有在手窗口**：连续帧存在，但闭合→抬起→释放的窗口未标；遮挡/丢帧拒绝也
-   无法评分。
-4. **没有标定绑定**：provenance 只有关节范围；11-29 录制早于 11-30 相机标定包。
-5. **B 的输入源不完整**：`retention.observe` 需要存在性/身份/位移特征；现有数据
-   没有 tag 序列，也没有经独立验证的检测器输出。用未验证检测器喂 B，会把检测误差
-   记到 B 头上。
+按 [labeling.md](labeling.md) 读取独立标签清单，校验试次 ID、物体 ID、会话、视频
+哈希、标定版本和观察窗口；标签清单留在授权位置，仓库只收聚合报告。
 
-## 5. 实际运行与可复跑命令
+```bash
+python3 -I scripts/validate_labels.py \
+  --manifest "$LABEL_MANIFEST" --root "$DATA_ROOT" --check-files \
+  --gate feasibility --out data/label_acceptance.json
+```
+
+**分桶**：
+
+| 桶 | 含义 |
+|---|---|
+| `qualified` | 结构、物体/会话、视频哈希、标定、窗口、时间同步全部通过，标签为 `held / slipped / lost-or-empty` |
+| `unresolvable` | `unresolvable` 标签、`camera_bus_sync=missing`、窗口不足、未处理拒绝 |
+| `missing_label` | `label=null`、非独立来源、缺标注者/置信度/证据 |
+| `rejected` | 重复 `trial_id`、缺 ID/物体/会话、坏哈希、标定不匹配、窗口自相矛盾；重复记录**全部**拒绝 |
+
+**时间对齐分两笔记**：
+
+- `imported_frame_state_skew_ms`：导入文件内部的逐行差值（51 集为 0.0 ms）；
+- `camera_bus_sync`：相机—总线的**实测**同步（方法 + 数值）。缺失记
+  `time_alignment_missing` → `unresolvable`，不得用 `0.0 ms` 代替。
+
+**离线自检**（合成用例，[logs/label_validation_selftest.log](logs/label_validation_selftest.log)）：
+
+```text
+counts={'trials': 10, 'qualified': 3, 'unresolvable': 1, 'missing_label': 1, 'rejected': 5}
+```
+
+覆盖：有效 `held`/`slipped`/`held+place 失败` 计入；缺标签记 `missing_label`；
+重复 ID 两条都拒绝；缺 `camera_bus_sync` 记 `unresolvable`；标定不匹配、窗口矛盾、
+视频哈希不符记 `rejected`；10+10 可行性通过、9+10 失败；30+60 确认通过，
+零误确认单侧上界 4.87%。机器可读：
+[data/label_acceptance.selftest.json](data/label_acceptance.selftest.json)。
+
+## 7. 首批 10 正 + 10 负（已冻结）
+
+[data/batch1_plan.json](data/batch1_plan.json) 与 [batch1_checklist.md](batch1_checklist.md)
+固定了 20 个槽位；checker 通过（[logs/batch1_plan_check.log](logs/batch1_plan_check.log)）：
+
+| 项 | 值 |
+|---|---|
+| 正例 / 负例 | 10 / 10 |
+| 负例分层 | 滑移 4、空夹 4、闭合后未离台 2 |
+| 会话 | 2（`S-dev-01` dev、`S-val-01` val）；**不用最终留出集** |
+| 物体 | 托盘 `tray-128x86`、盒子 `box-86x128` 各 10 槽位 |
+| 复核 | 4/20（20%）由 `L2` 第二复核 |
+| 拒绝分支 | 5 个样本（遮挡/陈旧/乱序/错目标/丢帧各 1），不计入 10+10 |
+| 判定窗口 | `[close − 0.5 s, max(lift + 1.0 s, release)]`，主判定点 `lift + 1.0 s` |
+| 落座 | `place_outcome` 另记；`held + not_seated` 仍是正例，不是负例 |
+
+**当前授权仅限离线准备**；计划不授权采集、DDS、设备或运动。
+
+## 8. 实际运行与可复跑命令
 
 环境：Python 3.12.3、OpenCV 4.6.0（ArUco 可用）、pytest 7.4.4、16 vCPU；无 GPU
-参与。以下命令中的路径用环境变量，不在仓库记录本机绝对路径。
+参与。路径用环境变量，不在仓库记录本机绝对路径。
 
 ```bash
 export JCHENG_ROOT=${JCHENG_ROOT:-$HOME/01_Projects/jcheng-robotics}
@@ -80,7 +164,7 @@ export DATASET=${DATASET:-$HOME/datasets/jcheng-native/own-real-piper_x-20261129
 export QUALITY=${QUALITY:-$HOME/datasets/own-real-piper_x-20261129-000004.quality.json}
 ```
 
-### 5.1 数据审计（本轮新增，只读）
+### 8.1 数据审计（保持原结果）
 
 ```bash
 cd "$JCHENG_ROOT/jcheng-research/experiments/20261207-pixel-code-policy"
@@ -101,25 +185,30 @@ empty_close=0 counts_agree=True monotonic=True skew_ms_max=0.0 camera_cal=False
 grasp_plateau_mm min/median/max [35.0, 37.8, 42.6]; close_travel_mm [21.0, 35.8, 53.9]
 ```
 
-完整输出：[logs/audit_run.log](logs/audit_run.log)；机器可读结果：[data/audit.json](data/audit.json)。
-
-### 5.2 合成回归（现有实现，不改代码）
+### 8.2 标签验收入口与首批计划
 
 ```bash
-# perception: origin/main 的只读 worktree
+python3 -I scripts/validate_labels.py --self-test \
+  --out data/label_acceptance.selftest.json
+python3 -I scripts/check_batch_plan.py --plan data/batch1_plan.json \
+  --out data/batch1_plan_check.json
+```
+
+### 8.3 合成回归（现有实现，不改代码）
+
+```bash
+# perception / learning / skills / benchmark: origin/main 的只读 worktree
 git -C "$JCHENG_ROOT/jcheng-perception" worktree add --detach \
   "$JCHENG_ROOT/.worktrees/pcp-perception-20261207" origin/main
 cd "$JCHENG_ROOT/.worktrees/pcp-perception-20261207"
 python3 -m pytest -q tests/test_retention_observer.py tests/test_inhand_retention.py
 
-# learning: origin/main 的只读 worktree
 git -C "$JCHENG_ROOT/jcheng-learning" worktree add --detach \
   "$JCHENG_ROOT/.worktrees/pcp-learning-20261207" origin/main
 cd "$JCHENG_ROOT/.worktrees/pcp-learning-20261207"
 python3 -m pytest -q tests/test_replay_offline.py
 JCHENG_OCU_REAL_DATASET="$DATASET" python3 -m pytest -q tests/test_replay_offline.py
 
-# skills / benchmark: origin/main 的只读 worktree
 git -C "$JCHENG_ROOT/jcheng-skills" worktree add --detach \
   "$JCHENG_ROOT/.worktrees/pcp-skills-20261207" origin/main
 cd "$JCHENG_ROOT/.worktrees/pcp-skills-20261207" && python3 -m pytest -q tests
@@ -133,52 +222,45 @@ cd "$JCHENG_ROOT/.worktrees/pcp-benchmark-20261207" && bash scripts/check_repo_g
 
 | 检查 | 结果 | 日志 |
 |---|---|---|
-| perception retention（21 feature + 7 synthetic ArUco） | **28 passed**，0.38 s | [logs/perception_retention_tests.log](logs/perception_retention_tests.log) |
-| learning replay（合成） | **4 passed, 1 skipped**（缺 `JCHENG_OCU_REAL_DATASET`） | [logs/learning_replay_tests.log](logs/learning_replay_tests.log) |
-| learning replay（真实 ep_0000） | 511 帧，digest `sha256:52d33095…`，`OBSERVATION`，`motion_authority=none`，`hardware_access=false` | [logs/learning_replay_ep0000.log](logs/learning_replay_ep0000.log) |
-| skills 全套（`origin/main`） | **266 passed**，16.46 s | [logs/skills_tests.log](logs/skills_tests.log) |
+| perception retention（21 feature + 7 synthetic ArUco） | **28 passed** | [logs/perception_retention_tests.log](logs/perception_retention_tests.log) |
+| learning replay（合成） | **4 passed, 1 skipped** | [logs/learning_replay_tests.log](logs/learning_replay_tests.log) |
+| learning replay（真实 ep_0000） | 511 帧，digest `sha256:52d33095…` | [logs/learning_replay_ep0000.log](logs/learning_replay_ep0000.log) |
+| skills 全套（`origin/main`） | **266 passed** | [logs/skills_tests.log](logs/skills_tests.log) |
 | benchmark gate（`origin/main`） | **gate OK** | [logs/benchmark_gate.log](logs/benchmark_gate.log) |
+| 标签校验自检 | **self-test OK**（见 §6） | [logs/label_validation_selftest.log](logs/label_validation_selftest.log) |
+| 首批计划检查 | **passed=True**，10+10 / 2 会话 / 4 复核 | [logs/batch1_plan_check.log](logs/batch1_plan_check.log) |
 | research gate | **gate OK** | [logs/research_gate.log](logs/research_gate.log) |
 
-真实 ep_0000 的 digest 与 DTC 2026-12-06 批量回放记录一致
-（`sha256:52d33095…`），说明回放可复现；这不涉及任何留持判定。
-
-### 5.3 研究仓库门禁
-
-```bash
-cd "$JCHENG_ROOT/jcheng-research"   # 或本次工作 worktree
-bash scripts/check_repo_gate.sh
-```
-
-## 6. 本轮未执行
+## 9. 本轮未执行
 
 | 项 | 原因 |
 |---|---|
 | A 诊断评分 | 没有标签；A 只能逐物体重建区间 |
-| B 留持回放 | 没有标签与经独立验证的观测源 |
+| B 留持回放 | 10+10 合格标签尚未产生；观测源未独立验证 |
 | C 生成 | 依赖开发示教/标签；数据门禁未过 |
 | `result.md` | 真实回放未执行 |
 | 整仓集成 / 运行时 / 实机采集 | 超出本轮范围，需另行评审与授权 |
 
-## 7. 交付物与来源缺口
+## 10. 何时可以启动 B 的真实回放
 
-- 本目录：设计、数据审计、审计脚本、脱敏日志、采集/标注要求。
-- 调研报告：`reports/20261207-pixel-code-policy.md`（草稿；本轮以外部附件形式提供，未随本目录提交）。
-- **附件缺口**：报告引用的 `experiments/20261207-pixel-code-policy/design.md` 与
-  `logs/upstream-synthetic-smoke.jsonl` 在工作区与附件中**均不存在**。本目录的
-  `design.md` 依据报告 §10–§11 与 Owner 任务书重建，已在文首标注；上游三包冒烟
-  记录无法从现有附件复现，未计入本轮结论。
-- 原始视频/私有数据留在授权位置；本目录只含聚合计数、哈希与脱敏日志。
+以下全部满足后，才在冻结的可行性集上跑 B（仍为离线，不接运行时）：
 
-## 8. 下一步（补数据）
+1. 10 正 + 10 负全部 `qualified`，覆盖 ≥2 个录制会话；
+2. 每个试次的视频哈希、标定版本、观察窗口通过
+   `validate_labels.py --check-files`；
+3. `camera_bus_sync` 已测；导入文件逐行差值单独记录；
+4. 遮挡/陈旧/乱序/错目标/丢帧的拒绝分支已单独验证；
+5. 标签清单与哈希已冻结，标签未泄漏给 B/C；
+6. 单独的评分授权与运行记录已就绪。
 
-按 [labeling.md](labeling.md) 采集并独立标注：
+B 的可行性回放之后，才允许在开发示教上生成一版 C；C 仍只能使用与 B 相同的输入。
+C 的门槛是原版的零误确认、≥90% 正例确认，以及 +10 个百分点或 −100 ms（≤5 个
+百分点退化）二者之一；5 Hz 时 p95 ≤100 ms、p99 ≤200 ms。
 
-1. **10 正 + 10 负**先做可行性筛查；负例至少覆盖“抬起中滑移”“空夹”“闭合后未
-   离台”三类。
-2. 通过后扩到 **30 正 + 60 负**，按录制会话冻结开发/验证/最终留出，先冻结清单与
-   哈希，再跑 B、再生成一版 C。
-3. 评分同时报负例误确认、正例确认率、未知率、首次可靠判断中位时间和 p95/p99
-   延迟；C 的接受条件见 [design.md](design.md) §6。
-4. 若 C 不达门槛：保留 B，记录 C 的失败模式；若 B 在真实负例上误确认 > 0：B 也
-   只能作为离线基线，不得升级为“已验证留持观察器”。
+## 11. 下一步
+
+1. 按 [batch1_checklist.md](batch1_checklist.md) 采集首批 20 个槽位（需单独授权）。
+2. 用 `validate_labels.py` 验收；先达到 10 正 + 10 负 `qualified`，再冻结清单与哈希。
+3. 启动 B 的离线可行性回放；报告负例误确认、正例确认率、未知率、首次可靠判断
+   时间与 p50/p95/p99。
+4. 只有在 B 结果出来后，才生成一版 C；C 不达标则保留 B，并记录失败模式。

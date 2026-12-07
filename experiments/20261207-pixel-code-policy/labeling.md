@@ -3,7 +3,9 @@
 - **日期**：2026-12-07
 - **状态**：要求（供下一轮采集/标注评审）；本轮未采集、未标注
 - **适用**：PiPER X 固定工位，顶部 Gemini 335L 为主视角，腕部/侧视为可选
-- **设计门禁**：[design.md](design.md) §3；当前缺口：[data_audit.md](data_audit.md) §6
+- **设计门禁**：[design.md](design.md)（原版）与 [design_alignment.md](design_alignment.md)；当前缺口：[data_audit.md](data_audit.md) §6
+- **机器验收入口**：[data/label_manifest.schema.json](data/label_manifest.schema.json) · [scripts/validate_labels.py](scripts/validate_labels.py)
+- **首批清单**：[batch1_checklist.md](batch1_checklist.md) · [data/batch1_plan.json](data/batch1_plan.json)
 
 ---
 
@@ -17,22 +19,28 @@
 
 | 字段 | 要求 |
 |---|---|
-| `trial_id` | 稳定唯一，例如 `rg3-20261215-t004` |
-| `session` | 录制会话 id；同一会话不得跨开发/验证/留出 |
+| `trial_id` | 稳定唯一，例如 `rg3-20261215-t004`；重复即拒绝 |
+| `session_id` | 录制会话 id；同一会话不得跨开发/验证/留出 |
 | `object_id` | 试次级物体 id（例如 `tray-128x86-a`、`box-86x128-b`） |
 | `object_width_mm` | 夹持方向上的实测宽度；用于 A 区间与合理性检查 |
-| `grasp_axis` | 夹持方向/姿态（例如 `short-side`、`yaw=…`） |
+| `video_path` | 相对授权数据根；禁止绝对路径与 `..` |
 | `video_sha256` | 原始片段哈希；片段本身留在授权位置，不进 git |
 | `frames` / `fps` | 帧数与帧率 |
 | `window.close_s` | 闭合事件时间（相对片段起点） |
-| `window.lift_s` | 抬起开始时间 |
+| `window.lift_s` | 抬起开始时间；空夹为 `null` |
 | `window.release_s` | 释放或确认脱出时间 |
-| `calibration_id` | 该会话绑定的相机 + cell + TCP 标定版本 |
-| `label` | `held / slipped / lost-or-empty / unresolvable` |
+| `window.slip_s` | 首次可见滑移时间；`slipped` 必填，`held` 必须为 `null` |
+| `window.clip_duration_s` | 片段总长；用于检查前 0.5 s / 后 1.0 s 覆盖 |
+| `time_quality.imported_frame_state_skew_ms` | 导入文件逐行时间戳差；`0.0` 只是文件属性，不是同步证据 |
+| `time_quality.camera_bus_sync` | 相机—总线同步：`status`、`method`、`value_ms`；`missing` 即时间对齐缺失 |
+| `calibration_id` | 该会话绑定的相机 + cell + TCP 标定版本；必须等于 session 的版本 |
+| `label` | `held / slipped / lost-or-empty / unresolvable`；`null` 记缺标签 |
+| `negative_kind` | 负例细分：`slip / empty_close / not_lifted / other`；正例为 `null` |
 | `label_confidence` | 0–1 |
 | `label_source` | 必须是 `independent` |
-| `labeler` | 标注者代号（不是 B/C 调参者） |
-| `rejections` | 遮挡/陈旧/乱序/错目标/丢帧的起止时间与原因 |
+| `labeler` / `label_evidence` | 标注者代号；侧视录像或双复核的参考证据 |
+| `place_outcome` | `seated / not_seated / not_attempted / unknown`；与留持分开 |
+| `rejections` | 遮挡/陈旧/乱序/错目标/丢帧的起止时间、`handled` 与原因 |
 
 ## 2. 画面要求
 
@@ -44,6 +52,10 @@
    从画面标出，不用控制命令时间冒充。
 5. **标定**：每个会话开始前记录相机内参/外参、cell/工位变换、TCP 与夹爪单位；
    标定文件哈希写入清单。标定变更后必须新开会话。
+6. **参考证据**：原版设计要求独立侧视录像**或**两位复核者；两者至少满足一项。
+   侧视只用于判“物体是否仍在夹爪内”，不用于横向身份/位姿。
+7. **时间质量**：`camera_bus_sync` 必须是实测（方法 + 数值）；只记录导入文件的
+   逐行时间戳差不算同步。缺失同步记 `unresolvable`，不得用 `0.0 ms` 代替。
 
 ## 3. 标签定义与判读
 
@@ -79,10 +91,12 @@
 
 1. 标注者只拿到片段、事件候选和物体 id；**不**拿到 B/C 输出、阈值或调参记录。
 2. 标注者在片段上标 `close_s`、`lift_s`、首次滑移/脱出 `slip_s`、`release_s`，
-   再给标签与置信度。
+   再给标签、置信度与参考证据（侧视录像或双复核）。
 3. 第二标注者对 ≥20% 试次复核；分歧记 `unresolvable` 并保留两份理由。
-4. 标签文件（CSV/JSONL）与视频哈希一起冻结；评分器只读标签文件。
-5. 标签文件不进入 git；仓库只放聚合统计、清单和哈希。
+4. 标签写成 JSON 清单（schema：[data/label_manifest.schema.json](data/label_manifest.schema.json)），
+   与视频哈希一起冻结；评分器只读清单。
+5. 标签清单留在授权位置，**不进入公开仓库**；仓库只放 schema、校验器和聚合统计。
+   评分前标签不得泄漏给 B/C；`validate_labels.py` 默认只输出聚合计数。
 
 ## 6. 切分与冻结
 
@@ -104,6 +118,23 @@
 负例按 `slipped` + `lost-or-empty` 合计；`unresolvable` 不计入任何一类，单独报告。
 遮挡/陈旧/乱序/错目标/丢帧是**拒绝类**，不是负例。
 
+机器验收：
+
+```bash
+python3 -I scripts/validate_labels.py \
+  --manifest "$LABEL_MANIFEST" --root "$DATA_ROOT" --check-files \
+  --gate feasibility --out data/label_acceptance.json
+```
+
+- `counts.qualified`：结构、哈希、标定、窗口、时间同步全部通过；
+- `counts.unresolvable`：`unresolvable` 标签、`camera_bus_sync=missing`、窗口不足、
+  未处理拒绝；
+- `counts.missing_label`：`label=null`、非独立来源、缺标注者/置信度/证据；
+- `counts.rejected`：重复 `trial_id`、缺 ID/物体/会话、坏哈希、标定不匹配、窗口
+  自相矛盾；重复记录全部拒绝，不取第一条。
+- `gate.passed` 只在合格正例 ≥10、合格负例 ≥10、会话 ≥2、滑移 ≥2、
+  空夹/未离台 ≥2 时为真。
+
 ## 8. A 的物体专属区间
 
 对每个物体族，至少采集：
@@ -113,7 +144,8 @@
 - 5 次已知滑移/脱出（记录闭合平台与脱出时间）。
 
 A 的接受带取“正确夹持平台 ± 实测离散”，并与空夹平台分开；**不得**沿用托盘的
-54.0–59.5 mm 到其他物体。
+54.0–59.5 mm 到其他物体。本轮审计的 51 集演示平台为 35.0–42.6 mm（物件不同），
+只能说明区间是物体专属，不能作为任何新物体的 A 带。
 
 ## 9. 存储与合规
 

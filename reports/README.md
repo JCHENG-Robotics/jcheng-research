@@ -37,6 +37,7 @@ draft is never upgraded by appearing here. Themes follow
 | [OCU real-robot validation plan](20261206-ocu-real-robot-validation-plan.md) | system (cross: manipulation) | the checklist a future supervised session must satisfy; not executed and not an authorization | draft; not executed | none |
 | [OCU reproducibility guide](20261206-ocu-reproducibility.md) | datasets-benchmarks | exact offline commands, SHAs, seeds and known non-reproducible items | draft; commands exercised locally | [OCU-B01](../experiments/20261206-ocu-b01-retrieval/result.md) |
 | [HexaShell — cross-device skill reuse and physical verification](20261207-hexashell.md) | manipulation (cross: datasets-benchmarks, system, perception) | which design patterns to adopt and how to test transfer, bounded orchestration and tray seating | draft (2026-12-07); review pending; selected upstream tests only | [MVE-0 tray seating](../experiments/20261207-hexashell/design.md) and [MVE-1 transfer](../experiments/20261207-hexashell-transfer/design.md); designed, not run |
+| [Pixel Code Policy — first MVE on PiPER retention](20261207-pixel-code-policy.md) | manipulation (cross: perception, system, datasets-benchmarks) | whether a demo-generated offline observer (C) beats the existing retention observer (B) on "same object still held"; data gate first | draft (2026-12-07); review pending; original design and upstream smoke log restored; audit counts 0 independently labelled PiPER trials; data gate not passed; no real replay | [MVE directory](../experiments/20261207-pixel-code-policy/README.md); design/audit/label gate; B replay not started |
 
 Chinese edition: [GloVLA report DOCX](20261125-glovla-hybrid-factorization-eval.zh-CN.docx);
 the Markdown report remains the traceable version.
@@ -59,6 +60,7 @@ the Markdown report remains the traceable version.
 | [Skill false-success MVE-0](../experiments/20261206-skill-false-success/design.md) | datasets-benchmarks (cross: manipulation) | pre-registered design; not run | Generation-1 report above |
 | [HexaShell MVE-0 tray seating](../experiments/20261207-hexashell/design.md) | manipulation | design pending review; not run | [HexaShell report](20261207-hexashell.md) |
 | [HexaShell MVE-1 transfer](../experiments/20261207-hexashell-transfer/design.md) | manipulation (cross: datasets-benchmarks) | design pending review; not run | [HexaShell report](20261207-hexashell.md) |
+| [Pixel Code Policy retention MVE](../experiments/20261207-pixel-code-policy/design.md) | manipulation (cross: perception, system) | original design restored; data gate not passed (0 labelled trials); label acceptance + batch1 10+10 plan frozen; B replay not started | [Pixel Code Policy report](20261207-pixel-code-policy.md) |
 
 ## Themes with no report yet
 

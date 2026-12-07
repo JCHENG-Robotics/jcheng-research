@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Restored the Pixel Code Policy source set from the owner attachment: the
+  original design (canonical; 5 Hz p95 ≤100 ms / p99 ≤200 ms and the
+  zero-false-confirmation rules), the upstream three-bundle synthetic smoke log
+  (interface evidence only), the draft report and the source registry. Added
+  `design_alignment.md` (the reconstructed design is superseded), a label
+  manifest schema and validator with offline self-tests, and the frozen batch-1
+  10+10 collection/review plan. PiPER retention stays Inconclusive; B's real
+  replay is not started. No robot, DDS, camera, device or runtime repository
+  was touched.
 - Pre-registered MVE `experiments/20261207-pixel-code-policy/`: whether a
   PiPER X object is still held after lift, compared as A (gripper close travel,
   diagnostic), B (the `jcheng-perception` retention observer) and C (one
@@ -24,8 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (10 positive + 10 negative) fails. The real paired replay, C generation and
   `result.md` were not run; the decision is to collect and independently label
   data. Offline only: no robot, DDS, camera, device or runtime repository was
-  touched. The referenced report and upstream smoke log were supplied outside
-  this repository and are not committed.
+  touched. At that commit the referenced report and upstream smoke log were
+  supplied outside this repository; they were restored on 2026-12-07.
 - Draft report `reports/20261206-skill-contract-generation1.md`, source record
   `references/datasets-benchmarks/jcheng-skills-generation1.md` and the
   pre-registered MVE-0 `experiments/20261206-skill-false-success/design.md`:

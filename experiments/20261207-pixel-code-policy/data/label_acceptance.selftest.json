@@ -1,0 +1,187 @@
+{
+ "counts": {
+  "missing_label": 1,
+  "qualified": 3,
+  "rejected": 5,
+  "trials": 10,
+  "unresolvable": 1
+ },
+ "dataset_id": "selftest",
+ "duplicates": {
+  "rows": 2,
+  "trial_ids": 1
+ },
+ "fatal": [],
+ "frozen_at": "2026-12-07T00:00:00Z",
+ "gate": {
+  "bound_note": "One-sided 95% binomial upper bound for zero false confirmations; trial correlation weakens it.",
+  "mode": "feasibility",
+  "negative_subtypes": {
+   "slip": 1
+  },
+  "negatives": 1,
+  "passed": false,
+  "positives": 2,
+  "reasons": [
+   "positives_lt_10",
+   "negatives_lt_10",
+   "sessions_lt_2",
+   "slip_lt_2",
+   "empty_or_not_lifted_lt_2"
+  ],
+  "sessions": 1,
+  "warnings": [],
+  "zero_false_upper_bound": 0.95
+ },
+ "held_with_place_failure": 1,
+ "labels": {
+  "held": 8,
+  "missing": 1,
+  "slipped": 1
+ },
+ "manifest_sha256": "sha256:d71a8e93a070207bc702d4794301358ed98c53c01bfc3229545afcd81db990b5",
+ "place_outcome": {
+  "not_attempted": 9,
+  "not_seated": 1
+ },
+ "read_only": true,
+ "rejections": {},
+ "schema": "jcheng.pcp_retention_label_acceptance.v1",
+ "self_test": {
+  "cases": [
+   "valid held + slipped + held_with_place_failure counted",
+   "missing label counted",
+   "duplicate trial IDs rejected",
+   "missing camera-bus sync unresolvable",
+   "calibration mismatch rejected",
+   "invalid window rejected",
+   "bad video hash rejected",
+   "feasibility 10+10 passes / 9+10 fails",
+   "confirmation 30+60 passes; zero-false bound 4.87%"
+  ],
+  "passed": true
+ },
+ "sessions": {
+  "count": 2,
+  "qualified": 1
+ },
+ "splits": {
+  "dev": {
+   "held": 2,
+   "slipped": 1
+  }
+ },
+ "synthetic": true,
+ "time_quality": {
+  "camera_bus_sync_measured": 9,
+  "camera_bus_sync_missing": 1,
+  "imported_skew_missing": 0,
+  "imported_skew_present": 10
+ },
+ "trials": [
+  {
+   "label": "held",
+   "negative_kind": null,
+   "reasons": [],
+   "session_id": "S-dev",
+   "split": "dev",
+   "status": "qualified",
+   "trial_id": "T-held"
+  },
+  {
+   "label": "slipped",
+   "negative_kind": "slip",
+   "reasons": [],
+   "session_id": "S-dev",
+   "split": "dev",
+   "status": "qualified",
+   "trial_id": "T-slip"
+  },
+  {
+   "label": null,
+   "negative_kind": null,
+   "reasons": [
+    "label_missing"
+   ],
+   "session_id": "S-dev",
+   "split": "dev",
+   "status": "missing_label",
+   "trial_id": "T-missing"
+  },
+  {
+   "label": "held",
+   "negative_kind": null,
+   "reasons": [
+    "duplicate_trial_id"
+   ],
+   "session_id": "S-dev",
+   "split": "dev",
+   "status": "rejected",
+   "trial_id": "T-dup"
+  },
+  {
+   "label": "held",
+   "negative_kind": null,
+   "reasons": [
+    "duplicate_trial_id"
+   ],
+   "session_id": "S-dev",
+   "split": "dev",
+   "status": "rejected",
+   "trial_id": "T-dup"
+  },
+  {
+   "label": "held",
+   "negative_kind": null,
+   "reasons": [
+    "time_alignment_missing"
+   ],
+   "session_id": "S-dev",
+   "split": "dev",
+   "status": "unresolvable",
+   "trial_id": "T-nosync"
+  },
+  {
+   "label": "held",
+   "negative_kind": null,
+   "reasons": [
+    "calibration_mismatch"
+   ],
+   "session_id": "S-dev",
+   "split": "dev",
+   "status": "rejected",
+   "trial_id": "T-cal"
+  },
+  {
+   "label": "held",
+   "negative_kind": null,
+   "reasons": [
+    "window_lift_invalid"
+   ],
+   "session_id": "S-dev",
+   "split": "dev",
+   "status": "rejected",
+   "trial_id": "T-window"
+  },
+  {
+   "label": "held",
+   "negative_kind": null,
+   "reasons": [],
+   "session_id": "S-dev",
+   "split": "dev",
+   "status": "qualified",
+   "trial_id": "T-place"
+  },
+  {
+   "label": "held",
+   "negative_kind": null,
+   "reasons": [
+    "video_hash_mismatch"
+   ],
+   "session_id": "S-dev",
+   "split": "dev",
+   "status": "rejected",
+   "trial_id": "T-badhash"
+  }
+ ]
+}
