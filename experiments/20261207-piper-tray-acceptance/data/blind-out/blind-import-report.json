@@ -1,26 +1,44 @@
 {
   "batch_id": "blind-20261207-synthetic-v1",
-  "config_sha256": "sha256:1ac6428ec32deca7b7f3fdb5e7553f43a616155100b043bac38704a091e581a6",
+  "config_sha256": "sha256:0320fa316509ef9993adbadde837a61ce7316964ca8392b1b5a44710cfb18aef",
   "conflicts_rejected": 1,
   "coordinate_direction": "cell +y (lateral dy positive = toward the side camera)",
   "duplicates_collapsed": 1,
   "gaps": [
-    "no blind real trial in this batch; regression P03/P04 only",
-    "no independently confirmed seated actual placement",
-    "no real invalid observation; invalid cases are synthetic"
+    "formal blind_real count is separate from regression and synthetic",
+    "no independently confirmed seated actual placement yet",
+    "no real invalid observation in this batch"
   ],
   "imported_unique_trials": 10,
   "raw_rows": 13,
-  "rejected_rows": [
+  "real_invalid_rejected": 0,
+  "rejected_trials": [
     {
-      "reason": "conflicting_duplicate",
-      "row": 12,
+      "age_ms": "conflict",
+      "capture_time_utc": "1970-01-01T00:00:00Z",
+      "clock_comparable": true,
+      "clock_domain": "synthetic",
+      "evidence_paths": [],
+      "group": "synthetic_branch",
+      "independent": false,
+      "observation_status": "synthetic",
+      "partition": "blind_synthetic",
+      "real_trial": false,
+      "reasons": [
+        "conflicting_duplicate"
+      ],
+      "reference_label": "not_seated",
+      "reference_source": null,
+      "split": "blind_synthetic",
+      "stratum": "conflict",
       "trial_id": "blind-synth-conflict"
     }
   ],
-  "schema": "jcheng.research.tray.blind_import.v1",
+  "rejected_unique_trials": 1,
+  "schema": "jcheng.research.tray.blind_import.v2",
   "splits": {
     "blind_real": 0,
+    "blind_real_pilot": 0,
     "blind_synthetic": 8,
     "regression": 2
   },
@@ -46,5 +64,5 @@
     "lateral": "mm",
     "vertical": "mm"
   },
-  "validator_sha256": "sha256:ce47c4c5659da549ed3f100dc1bcb549af341a8ccab9668c9f6c1bf30764da30"
+  "validator_sha256": "sha256:c9554a7cd5fdebf82438768645bf1a87516aeb10e8f13d7623c0009ff06dbf06"
 }

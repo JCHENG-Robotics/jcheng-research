@@ -131,3 +131,20 @@
    的真实放置；真实样本由现场负责人另行安排。
 5. **回归**：P03/P04 保留为固定回归样本；静态 seated 帧因横向未评估从
    `seated` 变为 `UNKNOWN`，其技能 verdict 仍 `seated`，开发集匹配仍 4/4。
+
+## 9. 2026-12-07 round-3 amendment
+
+1. **分区**：`regression`（P03/P04）、`historical`（其余历史真实病例）、
+   `blind_real`（正式盲测）、`blind_real_pilot`（先导）、`synthetic_branch` /
+   `synthetic_invalid`、`dev_calibration`、`not_applicable` 分开计数。
+2. **正式 20/20/10 只统计 `blind_real`**；按唯一 `trial_id` 计算。性能判定与
+   样本到位分开：正式样本为 0 时性能 `not_evaluable`，到位 `not_met`，比率
+   `not_estimable`，不写成 0%/100%。
+3. **真实无效观测**：真实试次 + 缺失/过期/不可判/导入拒绝的记录保留 trial ID、
+   证据、原因和标签（若有）；导入拒绝写入 `blind-rejected.jsonl`，评估器以
+   `invalid_rejected` 计入 invalid，不从分母消失。重复试次只计一次；跨
+   `regression`/`blind_real` 的同一试次 quarantine。
+4. **采样包**：正式批次、先导批次、观测/标签模板、证据检查表、一条复跑命令；
+   先导批用于调参/校准，不计入正式 20/20/10。
+5. **测试**：补入正例后召回可计算；达到 20/20/10 后 readiness 翻转；分区隔离、
+   拒绝保留、重复折叠、跨分区 quarantine 均有回归测试。

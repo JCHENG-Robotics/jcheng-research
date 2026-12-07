@@ -1,0 +1,19 @@
+{
+  "schema": "jcheng.research.tray.blind_labels.v1",
+  "instructions": "Replace the placeholder trial ID with the real trial ID. One label per unique trial. The label author must not see validator predictions, overlays or the other label. For a blind_real seated/not_seated label, independent=true. Invalid observations may omit a seated/not_seated label, but keep the trial ID and evidence paths.",
+  "labels": {
+    "<trial_id>": {
+      "label": "seated | not_seated | unknown",
+      "scored": true,
+      "independent": true,
+      "source": "second view | independent measurement | operator visual (blind)",
+      "confidence": "high | medium | low",
+      "stratum": "seated | offset_left | offset_right | near_threshold | vertical_fail_lateral_aligned | invalid",
+      "evidence_paths": [
+        "path/to/blind-label-or-measurement"
+      ],
+      "captured_at": "YYYY-MM-DDTHH:MM:SSZ",
+      "calibration_id": "calibration session id"
+    }
+  }
+}

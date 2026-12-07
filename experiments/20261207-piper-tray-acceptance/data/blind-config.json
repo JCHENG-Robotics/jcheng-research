@@ -4,7 +4,7 @@
     "side_slot_check": "jcheng-perception@7a496cf84fc38b06231abc9cf4a55cf38980ffb0",
     "skill": "verification.verify_insertion@0.2.0",
     "validator": "run_validator.py",
-    "validator_sha256": "sha256:ce47c4c5659da549ed3f100dc1bcb549af341a8ccab9668c9f6c1bf30764da30"
+    "validator_sha256": "sha256:c9554a7cd5fdebf82438768645bf1a87516aeb10e8f13d7623c0009ff06dbf06"
   },
   "batch_id": "blind-20261207-synthetic-v1",
   "calibration": {

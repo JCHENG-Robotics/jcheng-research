@@ -17,21 +17,27 @@ def main() -> int:
 
     imported = json.loads(args.import_report.read_text(encoding="utf-8"))
     score = json.loads(args.score_summary.read_text(encoding="utf-8"))
+    branch = (score.get("synthetic") or {}).get("branch") or {}
+    branch_outcomes = branch.get("outcomes") or {}
+    blind_real = score.get("blind_real") or {}
     report = {
-        "schema": "jcheng.research.tray.blind_run.v1",
+        "schema": "jcheng.research.tray.blind_run.v2",
         "batch_id": imported.get("batch_id"),
         "import": {
             "raw_rows": imported.get("raw_rows"),
             "imported_unique_trials": imported.get("imported_unique_trials"),
             "duplicates_collapsed": imported.get("duplicates_collapsed"),
             "conflicts_rejected": imported.get("conflicts_rejected"),
+            "rejected_unique_trials": imported.get("rejected_unique_trials"),
+            "real_invalid_rejected": imported.get("real_invalid_rejected"),
             "splits": imported.get("splits"),
             "strata": imported.get("strata"),
         },
         "score": {
-            "groups": score.get("groups"),
-            "performance": score.get("performance"),
-            "synthetic_branch": score.get("synthetic_branch"),
+            "partitions": score.get("partition_counts"),
+            "blind_real": blind_real,
+            "regression": score.get("regression"),
+            "synthetic": score.get("synthetic"),
             "sample_readiness": score.get("sample_readiness"),
         },
         "holdout_coverage": {
@@ -45,11 +51,11 @@ def main() -> int:
         },
         "verdict": {
             "pipeline": "passed: import, dedup, conflict rejection and scoring ran",
-            "physical_performance": "inconclusive: no seated positive; only the two P03/P04 regression negatives",
-            "sample_readiness": score.get("sample_readiness", {}).get("verdict"),
+            "physical_performance": blind_real.get("verdict"),
+            "physical_reason": blind_real.get("verdict_reason"),
+            "sample_readiness": (score.get("sample_readiness") or {}).get("verdict"),
         },
-        "gaps": imported.get("gaps", [])
-        + score.get("limitations", []),
+        "gaps": imported.get("gaps", []),
     }
     args.out.write_text(
         json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
@@ -58,9 +64,9 @@ def main() -> int:
     print(
         "blind-run: {i} imported, {b} branch matches; physical {p}; readiness {r}".format(
             i=imported.get("imported_unique_trials"),
-            b=score.get("synthetic_branch", {}).get("match"),
-            p=score.get("performance", {}).get("verdict"),
-            r=score.get("sample_readiness", {}).get("verdict"),
+            b=branch_outcomes.get("branch_match"),
+            p=blind_real.get("verdict"),
+            r=(score.get("sample_readiness") or {}).get("verdict"),
         )
     )
     return 0

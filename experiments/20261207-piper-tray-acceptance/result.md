@@ -1,243 +1,182 @@
-# PiPER X 托盘工位：独立入槽验收离线验证器（结果，round 2）
+# PiPER X 托盘工位：真实盲测接收、评分与汇报（round 3）
 
 > 运行 2026-12-07（Australia/Perth），离线只读。没有机器人、DDS、相机进程
-> 或运动。证据等级 **S** 用于本机可复算的验证器/评估器计数；历史标签本身
-> 是既有裁决，不是本轮新测量。
+> 或运动。证据等级 **S** 用于本机可复算的分区计数和测试；历史标签是既有
+> 裁决，不是本轮新测量。
 >
-> 设计：[design.md](design.md)。MVE-0：
-> [../20261207-hexashell/result.md](../20261207-hexashell/result.md)。报告：
+> 基线：`dd4ad96`；仓库所有者已把 `origin/main` 合入当前分支（`175ed84`），
+> 本轮在其上继续。设计：[design.md](design.md)。契约候选：
+> [contract-candidate.md](contract-candidate.md)。报告：
 > [20261207-hexashell.md](../../reports/20261207-hexashell.md)。
-> 上一轮提交：`1c2d7db`；本轮在其上修改判定矩阵、评分分母和盲测导入。
 
 ## 结论
 
 | 项 | 结果 |
 |---|---|
-| 全量观测 / 唯一试次 | 42 / 41 |
-| 实际放置、有侧视观测 | **2**（12-06 P03/P04） |
-| 组合判定（技能 + 横向门） | **2/2 真阴性**，0 假阳性 |
-| 仅 `verify_insertion` depth | **2/2 假阳性**（横向 6–7 mm 未评估） |
-| 确认未坐实分母 | **6**（2 有侧视 + 4 缺侧视） |
-| 确认坐实分母 | **0** → 坐实召回 **不可估计** |
-| 组合假阳性率 | **0/6 = 0.0** |
-| 仅技能假阳性率 | **2/6 = 0.3333** |
-| 可判率（确认负例） | **2/6 = 0.3333** |
-| UNKNOWN 率（确认负例） | **4/6 = 0.6667** |
-| 静态标定帧 | **4/4** 技能 verdict 精确匹配；seated 帧的验收判定为 UNKNOWN（横向未评估） |
-| 合成分支回归 | **12/12** |
-| 无效观测 | **9/9 拒判**；真实无效观测 **0** |
-| 盲测导入 | 13 行 → **10 唯一试次**；1 重复折叠、1 冲突拒绝 |
-| 盲测评分 | 回归 P03/P04 **2/2 真阴性**；合成分支 **8/8**；无 blind real |
-| 20/20/10 样本到位 | 参考标签 0/6/0；可评分 0/2/0 → **not_met** |
-| 性能判定 | **inconclusive**（无坐实正例、仅 2 个可评分负例） |
+| 正式 `blind_real` 唯一试次 | **0** |
+| 正式可评分 `blind_real` | **0** → 性能 **not_evaluable** |
+| 正式 FPR / 坐实召回 | **not_estimable**（分母为 0） |
+| 正式样本到位（20/20/10） | **0/0/0 → not_met**，缺口 20/20/10 |
+| 回归 `regression` | 2 个唯一试次（P03/P04）：**2/2 真阴性**；仅技能 2/2 假阳性 |
+| 历史 `historical` | 6 个唯一试次：6 个真实无效观测（4 有 not_seated 标签、2 标签 unknown） |
+| 合成 `synthetic` | 分支 12/12；无效 9/9 |
+| 开发 `dev_calibration` | 4/4 技能 verdict 匹配 |
+| 先导批 `blind_real_pilot` | 2 个真实历史病例：1 导入、1 导入拒绝；**2 个真实无效观测** |
+| 分区评分测试 | **7 passed** |
+| 采样包 | 清单、标签模板、证据检查表、一条复跑命令、先导批导入测试 |
 
-本轮最重要的两个结果：
+核心变化：**正式 20/20/10 只统计 `blind_real`**。P03/P04 只作为
+`regression`，历史缺观测病例只作为 `historical`，合成分支/无效只作为
+`synthetic`；它们都不再计入正式样本到位数。样本到位与性能判定分开：
+当前性能 `not_evaluable`，到位 `not_met`。
 
-1. **判定矩阵修正后，P03/P04 仍是 `not_seated`**（回归保留）。静态 seated
-   帧从旧的 `seated` 变为 `UNKNOWN`，因为横向未评估；它的技能 verdict 仍是
-   `seated`，开发集匹配仍 4/4。
-2. **评分器按唯一试次计算**：假阳性分母是 6 个独立确认负例，不是 2 个有侧视
-   的病例。组合 FPR 0/6；仅技能 FPR 2/6。坐实召回 0/0 → 不可估计。
+## 1. 分区与计数
 
-## 1. 判定矩阵
+| 分区 | 唯一试次 | 说明 |
+|---|---:|---|
+| `regression` | 2 | 12-06 P03/P04，固定回归样本 |
+| `historical` | 6 | 12-01 P01/P03/P04、12-04、late-slot、12-05 live2 |
+| `blind_real` | **0** | 正式盲测；当前归档没有合格真实试次 |
+| `blind_real_pilot` | 2 | 先导批：12-01 P03、12-04 P01，仅测试导入/评分路径 |
+| `synthetic_branch` | 12 | 分支回归 |
+| `synthetic_invalid` | 9 | 硬门/无效观测回归 |
+| `dev_calibration` | 4 | 12-05 静态侧视帧 |
+| `not_applicable` | 8 | 未完成放置 |
 
-验证器对每个可判观测输出：
+所有指标按唯一 `trial_id` 计算；重复试次只计一次。同一试次跨
+`regression` 与 `blind_real` 出现时标记 `quarantined`，不合并、不进入正式
+分母。导入拒绝的真实试次保留在 `blind-rejected.jsonl`，在评分中作为
+`invalid_rejected` 出现，不从分母消失。
 
-| 垂直 | 横向 | 判定 |
-|---|---|---|
-| pass | pass | **seated** |
-| fail | pass / fail / unassessed | **not_seated** |
-| pass | fail | **not_seated** |
-| pass | unassessed | **UNKNOWN**（`unassessed:lateral`） |
-| unassessed | pass | **UNKNOWN**（`unassessed:vertical`） |
-| unassessed | unassessed | **UNKNOWN**（`unassessed:vertical+lateral`） |
-
-任何以下硬门先于轴判定，命中即 `UNKNOWN`：
-
-- 原始文件缺失、原始哈希缺失/不匹配、`raw_paths` 与 `raw_sha256` 数量不一致；
-- 标定文件缺失或哈希不匹配；
-- 时钟域缺失或不可比；
-- 观测年龄缺失（保持 `null`，不回填默认值）；
-- 观测过期（`age_ms > max_age_ms`）；
-- 无法关联试次；
-- 同一试次的多条观测给出冲突判定。
-
-`verify_insertion` 的 `lateral_assessed` 仍为 false；横向门是实验规则
-（`|dy| <= 3 mm`），不是产品能力。
-
-## 2. 回归前后差异
-
-对比 `1c2d7db` 的 `predictions.jsonl` 与本轮结果（[data/regression-diff.json](data/regression-diff.json)）：
-
-| 项 | 数量 |
-|---|---:|
-| 前唯一试次 | 25 |
-| 后唯一试次 | 41 |
-| 不变 | 24 |
-| 变化 | **1** |
-| 新增 | 16 |
-| 移除 | 0 |
-
-变化项只有：
-
-| 试次 | 前 | 后 | 原因 |
-|---|---|---|---|
-| `dev-20261205-seated` | `seated` | `unknown` | 横向未评估；双轴规则要求两轴都评估且通过 |
-
-P03/P04 回归保留：
-
-| 试次 | 前 | 后 | 技能 verdict |
-|---|---|---|---|
-| `A-20261206-P03` | `not_seated` | `not_seated` | `seated` |
-| `A-20261206-P04` | `not_seated` | `not_seated` | `seated` |
-
-前一轮的 26 行预测只覆盖 25 个唯一试次（`invalid-conflict` 两行）；本轮新增
-4 个硬门无效用例和 12 个合成分支用例。
-
-## 3. 逐试次结果（实际放置）
-
-全量 41 行见 [data/evaluation.jsonl](data/evaluation.jsonl)。实际放置与缺观测
-病例：
-
-| 试次 | 组 | 垂直 | 横向 | 预测 | 参考 | 结果 | 原因 |
-|---|---|---|---|---|---|---|---|
-| `A-20261206-P03` | linked | pass | fail (−7.0 mm) | `not_seated` | `not_seated` | **TN** | 技能 seated，横向失败 |
-| `A-20261206-P04` | linked | pass | fail (−6.5 mm) | `not_seated` | `not_seated` | **TN** | 同上 |
-| `A-20261201-P03` | missing | — | — | `unknown` | `not_seated` | abstain | 缺侧视 |
-| `A-20261201-P04` | missing | — | — | `unknown` | `not_seated` | abstain | 缺侧视 |
-| `A-20261204-P01` | missing | — | — | `unknown` | `not_seated` | abstain | 缺侧视 |
-| `late-slot-20261201` | missing | — | — | `unknown` | `not_seated` | abstain | 缺 post |
-| `A-20261201-P01` | missing | — | — | `unknown` | `unknown` | not scored | 参考不可判 |
-| `live2-20261205` | missing | — | — | `unknown` | `unknown` | not scored | 无 post |
-
-8 个未完成放置的病例（pick 失败、refused、partial、pick-only）记
-`not_applicable`，不进入物理分母。
-
-## 4. 评分器分母（唯一试次）
+## 2. 正式性能（`blind_real`）
 
 | 量 | 值 |
 |---|---:|
-| 确认负例 | 6 |
-| 确认正例 | 0 |
-| 有侧视的可评分实际放置 | 2 |
-| 有参考标签但缺侧视 | 4 |
-| 真阴性 | 2 |
-| 假阳性（组合） | 0 |
-| 拒判（UNKNOWN） | 4 |
-| 假阳性（仅技能） | 2 |
-| 组合 FPR | **0/6 = 0.0** |
-| 仅技能 FPR | **2/6 = 0.3333** |
-| 可判率 | **2/6 = 0.3333** |
-| UNKNOWN 率 | **4/6 = 0.6667** |
-| 坐实召回 | **0/0 → not estimable** |
-| 漏检率（正例） | **0/0 → not estimable** |
+| 可评分唯一试次 | 0 |
+| 确认负例（独立 not_seated） | 0 |
+| 确认正例（独立 seated） | 0 |
+| 真阴性 / 假阳性 / 真阳性 / 假阴性 | 0 / 0 / 0 / 0 |
+| FPR | **0/0 → not_estimable** |
+| 坐实召回 | **0/0 → not_estimable** |
+| 可判率 | **0/0 → not_estimable** |
 
-`判据`：确认负例 = 有独立 `not_seated` 标签的唯一试次；确认正例 = 有独立
-`seated` 标签的唯一试次。分母为 0 时输出 `not_estimable`，不输出 0%/100%。
-`样本到位`与`性能判定`分开：本轮性能 `inconclusive`，样本到位 `not_met`。
+正式判定：`blind_real.verdict = not_evaluable`，原因是“没有可评分的
+`blind_real` 试次”。这不是“0 假阳性”的性能结论，也不是通过。
 
-## 5. 开发集、无效观测与合成分支
+## 3. 样本到位（与性能分开）
 
-| 组 | 试次 | 结果 |
-|---|---:|---|
-| 静态标定帧 | 4 | 技能 verdict 4/4（empty / rim24 / rim44 / seated）；seated 帧验收判定 UNKNOWN（横向未评估） |
-| 合成无效观测 | 9 | 9/9 拒判：missing image、stale、unlinkable、calibration mismatch、hash count mismatch、hash mismatch、clock missing、clock incomparable、conflict |
-| 合成分支 | 12 | 12/12：双轴通过→seated；任轴超差→not_seated；横向/双轴未评估→unknown；年龄缺失→unknown；近阈值 ±2.9→seated；±4.0→not_seated |
-| 真实无效观测 | 0 | 未覆盖 |
-| 未完成放置 | 8 | not_applicable |
+| 类别 | 要求 | 参考标签可用 | 可评分 | 缺口 |
+|---|---:|---:|---:|---:|
+| 坐实 | 20 | 0 | 0 | 20 |
+| 未坐实 | 20 | 0 | 0 | 20 |
+| 无效 | 10 | 0 | 0 | 10 |
+| 合计 | 50 | 0 | 0 | 50 |
 
-合成正例只验证代码分支，不进入物理分母。静态 seated 帧是标定参考本身，不是
-执行。
+`sample_readiness.verdict = not_met`。分母为 0 的比率一律输出
+`not_estimable`，不输出 0%/100%。
 
-## 6. 盲测导入、去重与评分
+分层覆盖（`blind_real`）：
 
-冻结配置：[data/blind-config.json](data/blind-config.json)。冻结内容：
-验证器 SHA-256、`verify_insertion@0.2.0`、`side_slot_check` 7a496cf、
-`side_depth.py` SHA-256、两个标定哈希、坐标方向（cell +y）、单位（mm / mm /
-m / px）、候选容差（横向 3 mm、垂深 1 mm、drop 54/15 px）。
-
-盲测批次：[data/blind-batch.jsonl](data/blind-batch.jsonl)（13 行），标签单独在
-[data/blind-labels.json](data/blind-labels.json)。导入报告：
-[data/blind-out/blind-import-report.json](data/blind-out/blind-import-report.json)。
-
-| 项 | 值 |
-|---|---:|
-| 原始行 | 13 |
-| 导入唯一试次 | 10 |
-| 重复折叠 | 1 |
-| 冲突拒绝 | 1 |
-| 回归 | 2（P03/P04） |
-| blind synthetic | 8 |
-| blind real | **0** |
-
-导入后评分（[data/blind-out/summary.json](data/blind-out/summary.json)）：
-
-| 项 | 结果 |
-|---|---|
-| P03/P04 | 2/2 真阴性；仅技能 2/2 假阳性 |
-| 合成分支 | 8/8 |
-| 确认负例 / 正例 | 2 / 0 |
-| 组合 FPR | 0/2 |
-| 坐实召回 | 不可估计 |
-| 样本到位 | 0/2/0 → not_met |
-| 盲测流水线 | **passed**（导入、去重、冲突拒绝、评分均跑通） |
-
-盲测覆盖表（[data/blind-out/blind-run-summary.json](data/blind-out/blind-run-summary.json)）：
-
-| 分层 | 合成 | 真实 | 缺口 |
-|---|---:|---:|---|
-| 左偏 | 1 | 0 | 无真实左偏 |
-| 右偏 | 1 | 0 | 无真实右偏 |
-| 阈值附近 | 2 | 0 | 无真实近阈值 |
-| 垂直超差、横向对齐 | 2 | 0 | 无真实病例 |
-| 双轴通过 | 1 | 0 | 无真实坐实 |
-| 横向未评估 | 1 | 0 | 仅分支 |
-| 年龄缺失 | 1 | 0 | 仅分支 |
-| 独立确认坐实实际放置 | 0 | **0** | **最大缺口** |
-| 真实无效观测 | 0 | **0** | **未覆盖** |
-
-## 7. 样本到位（与性能分开）
-
-按符合预注册条件的**唯一试次**计算，合成用例不计入：
-
-| 类别 | 要求 | 参考标签可用 | 可评分（有侧视） |
+| 分层 | 目标 | 实际 | 缺口 |
 |---|---:|---:|---:|
-| 坐实 | 20 | 0 | 0 |
-| 未坐实 | 20 | 6 | 2 |
-| 无效 | 10 | 0 | 0 |
-| 合计 | 50 | 6 | 2 |
+| `seated` | 20 | 0 | 20 |
+| `offset_left` | 4 | 0 | 4 |
+| `offset_right` | 4 | 0 | 4 |
+| `near_threshold` | 4 | 0 | 4 |
+| `vertical_fail_lateral_aligned` | 4 | 0 | 4 |
+| `invalid` | 10 | 0 | 10 |
 
-`sample_readiness.verdict = not_met`。当前 20/20/10 差距：缺 20 个坐实、14 个
-未坐实、10 个真实无效；其中 4 个已确认未坐实缺侧视，不能进入可评分分母。
+## 4. 回归与历史诊断（不计入正式 20/20/10）
 
-## 8. 最小字段与契约候选
+### 4.1 `regression`（P03/P04）
 
-判定矩阵需要的最小观测字段：
+| 试次 | 垂直 | 横向 | 预测 | 参考 | 结果 |
+|---|---|---|---|---|---|
+| `A-20261206-P03` | pass | fail −7.0 mm | `not_seated` | `not_seated` | TN |
+| `A-20261206-P04` | pass | fail −6.5 mm | `not_seated` | `not_seated` | TN |
 
-| 组 | 字段 |
+回归诊断：可评分 2，FPR 0/2，坐实召回 0/0（不可估计）；仅
+`verify_insertion` 的 skill-only 预测 2/2 假阳性，说明横向门仍必要。
+
+### 4.2 `historical`（缺观测的真实病例）
+
+6 个唯一试次全部是真实无效观测：
+
+- `A-20261201-P03`、`A-20261201-P04`、`A-20261204-P01`、`late-slot-20261201`
+  → 参考 `not_seated`，缺侧视；
+- `A-20261201-P01`、`live2-20261205` → 参考 `unknown`，缺侧视/无 post。
+
+它们保留 trial ID、证据路径和原因（`missing_side_observation` /
+`missing_post_observation`），不进入正式分母。
+
+### 4.3 `synthetic` 与 `dev`
+
+- 合成分支 12/12：双轴通过→seated；任轴超差→not_seated；横向/双轴未评估
+  →unknown；年龄缺失→unknown；近阈值 ±2.9→seated；±4.0→not_seated。
+- 合成无效 9/9 拒判：missing image、stale、unlinkable、calibration
+  mismatch、hash count mismatch、hash mismatch、clock missing、clock
+  incomparable、conflict。
+- 开发静态帧 4/4 技能 verdict 匹配；seated 帧验收判定 UNKNOWN（横向未评估）。
+
+## 5. 先导批与真实无效观测路径
+
+先导批 [data/sampling-pack/pilot/](data/sampling-pack/pilot/) 复用两个真实
+历史病例，不进入正式 20/20/10：
+
+| 试次 | 导入 | 结果 | 原因 |
+|---|---|---|---|
+| `A-20261201-P03` | **拒绝** | `invalid_rejected` 保留 | `raw_hash_count_mismatch`；标签、证据、时间戳保留 |
+| `A-20261204-P01` | 导入 | `invalid_observation` | `unsupported_observation_type` / 缺侧视 |
+
+导入报告：1 导入、1 拒绝、1 real invalid rejected。评分报告：
+`blind_real_pilot.invalid_observations = 2`；正式 `blind_real = 0`。
+这证明“真实试次 + 观测缺失/导入拒绝”不会从分母消失，并保留可追溯记录。
+
+## 6. 采样包（首批真实试次）
+
+目录：[data/sampling-pack/](data/sampling-pack/)。
+
+| 文件 | 内容 |
 |---|---|
-| 试次 | `trial_id`, `session_id`, `attempt_id` |
-| 技能 | `skill_id`, `skill_version`, `binding_id` |
-| 观测 | `source`, `raw_paths[]`, `raw_sha256[]`（数量必须相等） |
-| 时间 | `capture_time`, `clock_domain`, `clock_comparable`, `age_ms`, `max_age_ms`（缺失保持 null） |
-| 标定 | `calibration_id`, `calibration_sha256` |
-| 质量 | `frames`, `bottom_sigma_mm`, `visible`, `valid` |
-| 垂直 | `bottom_mm` / `expected_bottom_mm` / `tolerance_mm` 或 `contour_drop_px` + 两个边界 |
-| 横向 | `lateral_dy_mm`, `lateral_tolerance_mm`, `lateral_assessed` |
-| 输出 | `vertical_assessed/pass`, `lateral_assessed/pass`, `verdict`, `unknown_reasons[]`, `evidence_class` |
+| [README.md](data/sampling-pack/README.md) | 使用方式、正式/先导区分、一条复跑命令 |
+| [sampling-plan.json](data/sampling-pack/sampling-plan.json) | 20/20/10、分层目标、冻结单位/容差、最小证据 |
+| [evidence-checklist.md](data/sampling-pack/evidence-checklist.md) | 每例证据清单、真实无效观测路径 |
+| [observations-template.jsonl](data/sampling-pack/observations-template.jsonl) | 观测模板（`blind_real`） |
+| [labels-template.json](data/sampling-pack/labels-template.json) | 独立标签模板；不得看到预测 |
+| [formal/](data/sampling-pack/formal/) | 正式批次占位（空 batch + 空 labels） |
+| [pilot/](data/sampling-pack/pilot/) | 真实历史先导批、导入/拒绝测试 |
 
-现有 `skill-invocation.v1` 的 observation 只有 `source/stamp_s/age_ms/valid`；
-`verify_insertion` 输出 `lateral_assessed: false` 且没有横向误差；`skill-result.v1`
-的 evidence 没有原始引用哈希。候选提案见
-[contract-candidate.md](contract-candidate.md)，只在 `jcheng-interfaces` 现有
-评审流程中提出，未改产品 schema。
+每例必须关联：实际放置命令/会话日志、释放后原始侧视帧、时间戳与时钟域、
+标定 ID/哈希、试次 ID、独立第二视角/独立测量盲标、`stratum`。正式
+`blind_real` 的标签作者不得看到预测或 overlay。
 
-## 9. 可复跑命令
+## 7. 回归测试
+
+[tests/test_blind_scoring.py](tests/test_blind_scoring.py)：
+
+1. 补入一个 seated 正例后，坐实召回从不可估计变为 1/1；
+2. 20/20/10 达到配额后 readiness 翻转为 `met`，移除 1 个 seated 后回到
+   `not_met`；
+3. P03/P04 regression 与 synthetic 不计入 `blind_real`；
+4. 导入拒绝的真实无效观测保留并计入 invalid；
+5. 重复 trial 只计一次；
+6. 跨 `regression`/`blind_real` 的同一 trial 被 quarantine；
+7. 重复拒绝记录只计一次。
+
+命令：
+
+```bash
+cd jcheng-research/experiments/20261207-piper-tray-acceptance
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests
+# 7 passed
+```
+
+## 8. 复跑命令
 
 ```bash
 cd jcheng-research/experiments/20261207-piper-tray-acceptance
 
-# 主验证器与评分器
+# 主验证器与分区评分
 python3 run_validator.py \
   --workspace-root <workspace> \
   --perception-root <perception-worktree-7a496cf> \
@@ -248,61 +187,57 @@ python3 run_evaluator.py \
   --references data/references.json \
   --out data
 
-# 回归前后差异
-python3 compare_regression.py \
-  --before data/regression-before.jsonl \
-  --after data/predictions.jsonl \
-  --out data/regression-diff.json \
-  --before-commit 1c2d7db
-
-# 盲测导入、评分、合并报告
+# 先导批导入 + 评分（真实无效观测路径）
 python3 blind_import.py \
-  --batch data/blind-batch.jsonl \
-  --labels data/blind-labels.json \
+  --batch data/sampling-pack/pilot/batch.jsonl \
+  --labels data/sampling-pack/pilot/labels.json \
   --config data/blind-config.json \
   --workspace-root <workspace> \
   --validator-path run_validator.py \
-  --out data/blind-out
+  --out data/pilot-out
 
 python3 run_validator.py ... \
-  --observations data/blind-out/blind-observations.jsonl \
-  --known-trials data/blind-out/blind-known-trials.json \
-  --out data/blind-out
+  --observations data/pilot-out/blind-observations.jsonl \
+  --known-trials data/pilot-out/blind-known-trials.json \
+  --out data/pilot-out
 
 python3 run_evaluator.py \
-  --predictions data/blind-out/predictions.jsonl \
-  --references data/blind-out/blind-references.json \
-  --out data/blind-out
-
-python3 blind_report.py \
-  --import-report data/blind-out/blind-import-report.json \
-  --score-summary data/blind-out/summary.json \
-  --out data/blind-out/blind-run-summary.json
+  --predictions data/pilot-out/predictions.jsonl \
+  --references data/pilot-out/blind-references.json \
+  --rejected data/pilot-out/blind-rejected.jsonl \
+  --plan data/sampling-pack/sampling-plan.json \
+  --out data/pilot-out
 ```
 
-固定版本：`side_slot_check.py` @ perception `7a496cf84fc38b06231abc9cf4a55cf38980ffb0`；
-`verification.verify_insertion@0.2.0` @ skills `93bfea6ac0891f593d4cfc7cfe121fbb18cac681`；
-操作侧 `side_depth.py` SHA-256 `21e804d2…`；标定 `seated_20261206.json`
-`894113bb…`；12-05 侧视参考 `f3f003c6…`。
+正式批次用 `data/sampling-pack/formal/batch.jsonl` 和 `labels.json`，命令
+见 [sampling-pack/README.md](data/sampling-pack/README.md)。
+
+## 9. 现场需要补的最少证据
+
+1. **20 个独立确认坐实的真实放置**，每个都有释放后侧视和第二个盲标。
+2. **20 个独立确认未坐实**，覆盖左偏、右偏、近阈值、垂直超差但横向对齐；
+   每个都有侧视和盲标。
+3. **10 个真实无效观测**：真实试次 + 缺失/过期/不可判证据 + 原因；导入拒绝
+   也要保留 trial ID 和证据路径。
+4. 每例：实际放置日志、原始侧视帧及哈希、时间戳/时钟域、标定 ID/哈希。
+5. 正式与先导分开；若首批用于调参/校准，登记为 `blind_real_pilot`，正式
+   留出另采。
 
 ## 10. 限制
 
-- 只有 2 个可评分的真实放置病例，都是 12-06 的横向偏位；没有坐实正例。
-- 4 个确认未坐实病例缺侧视；验证器只能拒判，不能检出。
-- 12-06 的侧深标签与操作者注记同源，没有第二视角/第二传感器。
-- 横向门是实验规则，不是产品能力；`verify_insertion` 仍不评估横向。
-- 9 个无效观测和 12 个分支用例都是合成；真实无效观测为 0。
-- 静态标定帧只用于开发/校准；seated 帧是参考本身。
-- 无真实运动、无授权；不能把离线结果写成硬件验收。
+- 正式 `blind_real` 为 0；当前没有可报告的真实 FPR 或坐实召回。
+- P03/P04 只用于回归，不能重新当作盲测。
+- 4 个历史 not_seated 病例缺侧视，只能作为历史无效观测。
+- 12-06 标签与操作者注记同源，没有第二视角/第二传感器。
+- 横向门仍是实验规则；`verify_insertion` 仍 `lateral_assessed: false`。
+- 先导批的两个病例是真实历史病例，但不是新采盲测样本。
 
 ## 11. 产物
 
-- [design.md](design.md), [contract-candidate.md](contract-candidate.md)
-- [run_validator.py](run_validator.py), [run_evaluator.py](run_evaluator.py), [compare_regression.py](compare_regression.py)
-- [blind_import.py](blind_import.py), [blind_report.py](blind_report.py)
-- [data/observations.jsonl](data/observations.jsonl), [data/references.json](data/references.json), [data/known-trials.json](data/known-trials.json)
-- [data/predictions.jsonl](data/predictions.jsonl), [data/evaluation.jsonl](data/evaluation.jsonl)
-- [data/summary.json](data/summary.json), [data/sampling-manifest.json](data/sampling-manifest.json), [data/validator-summary.json](data/validator-summary.json)
-- [data/regression-before.jsonl](data/regression-before.jsonl), [data/regression-diff.json](data/regression-diff.json)
-- [data/blind-config.json](data/blind-config.json), [data/blind-batch.jsonl](data/blind-batch.jsonl), [data/blind-labels.json](data/blind-labels.json)
-- [data/blind-out/blind-import-report.json](data/blind-out/blind-import-report.json), [data/blind-out/summary.json](data/blind-out/summary.json), [data/blind-out/blind-run-summary.json](data/blind-out/blind-run-summary.json)
+- [run_evaluator.py](run_evaluator.py)（分区、唯一试次、readiness）
+- [blind_import.py](blind_import.py)（拒绝记录、真实 trial/证据校验）
+- [tests/test_blind_scoring.py](tests/test_blind_scoring.py)
+- [data/summary.json](data/summary.json), [data/evaluation.jsonl](data/evaluation.jsonl), [data/sampling-manifest.json](data/sampling-manifest.json)
+- [data/sampling-pack/](data/sampling-pack/)
+- [data/pilot-out/](data/pilot-out/)（先导批导入/评分）
+- [data/regression-diff.json](data/regression-diff.json)
