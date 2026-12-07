@@ -190,6 +190,44 @@ v1 计划 [data/batch1_plan.json](data/batch1_plan.json) 保留为快照；v2 �
 
 **当前授权仅限离线准备**；计划不授权采集、DDS、设备或运动。
 
+## 7.1 P01 首个真实正例（离线准备完成，授权未到位）
+
+**P01 尚未采集、未标注、未验收，未计入首批。** 会话授权不在本轮输入中，因此没有
+开启相机/DDS/设备，也没有生成任何真实 P01 数据。
+
+离线包已就绪：
+
+- [p01_runbook.md](p01_runbook.md)：授权 → 录像 → 标定 → 同步 → 双标注 → 单条验收；
+- [scripts/sync_stats.py](scripts/sync_stats.py)：≥30 对相机—总线时间戳统计，
+  p95 ≤33.3 ms、max ≤50.0 ms；10 s 偏移判失败；
+- [data/p01_manifest.template.json](data/p01_manifest.template.json)：v2 单条 manifest 模板；
+- [data/p01_label_sheet.csv](data/p01_label_sheet.csv)：L1/L2 两位标注者的空白记录表。
+
+单条验收命令（获授权后使用，省略 `--gate`）：
+
+```bash
+python3 -I scripts/validate_labels.py \
+  --manifest "<authorized-root>/S-dev-01/p01_manifest.json" \
+  --root "<authorized-root>/S-dev-01" \
+  --check-files --details \
+  --out "<authorized-root>/S-dev-01/p01_acceptance.json"
+```
+
+**命令路径已用合成数据 dry-run 验证**（[logs/p01_command_dryrun_synthetic.log](logs/p01_command_dryrun_synthetic.log)，
+`dataset_id=SYNTHETIC-P01-DRYRUN-NOT-EVIDENCE`）：`qualified=1`、`fatal=[]`、
+`gate=None`、同步 p95/max 5/10 ms。**这不是 P01 结果，不是证据。**
+
+**待补项**：
+
+1. P01 的 per-session 授权（日期、操作者、范围、存储位置）。
+2. 连续录像（`close−0.5 s` 到 `decision+2 s`）、原始文件与 `sha256`。
+3. 会话标定包（相机/cell/TCP/夹爪）与 `calibration_id`/`hash`。
+4. ≥30 对 `camera_bus_sync` 样本，p95 ≤33.3 ms、max ≤50.0 ms。
+5. `L1` 与 `L2` 两位独立标注（`decision=lift+1.0`；后段滑移/落座单列）。
+6. 填好 manifest 后单条验收；`qualified=1` 且 `fatal=[]` 才计入首批第 1 个正例。
+
+P01 合格后直接计入冻结首批计划；失败则记录具体缺项，先修复再继续收样，不降低门槛。
+
 ## 8. 实际运行与可复跑命令
 
 环境：Python 3.12.3、OpenCV 4.6.0（ArUco 可用）、pytest 7.4.4、16 vCPU；无 GPU
@@ -275,6 +313,8 @@ cd "$JCHENG_ROOT/.worktrees/pcp-benchmark-20261207" && bash scripts/check_repo_g
 | 标签校验自检 v2 | **self-test OK**，21 行 / 8 qualified / 4 unresolvable / 1 missing / 8 rejected | [logs/label_validation_selftest.v2.log](logs/label_validation_selftest.v2.log) |
 | 首批计划检查 v2 | **passed=True**，10+10 / 4 滑移 + 6 空夹 / 2 观测样本 / 2 会话 / 4 复核 | [logs/batch1_plan_check.v2.log](logs/batch1_plan_check.v2.log) |
 | v2 回归（validator + plan self-test） | 7 个计划用例 + 15 个标签用例全部通过 | [logs/acceptance_regression.v2.log](logs/acceptance_regression.v2.log) |
+| camera-bus sync 自检 | 4 个用例：30 对有效通过、10 s 偏移拒绝、29 对拒绝、60 ms 拒绝 | [logs/sync_stats_selftest.log](logs/sync_stats_selftest.log) |
+| P01 单条命令 dry-run（合成） | `qualified=1`、`fatal=[]`、`gate=None`、p95/max 5/10 ms；**非证据** | [logs/p01_command_dryrun_synthetic.log](logs/p01_command_dryrun_synthetic.log) |
 | research gate | **gate OK** | [logs/research_gate.log](logs/research_gate.log) |
 
 ## 9. 本轮未执行

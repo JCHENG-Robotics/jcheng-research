@@ -1,0 +1,1 @@
+self-test OK: 4 cases; valid block={'status': 'measured', 'method': 'hardware-trigger', 'samples': 30, 'median_abs_ms': 14.5, 'p95_abs_ms': 28.0, 'max_abs_ms': 29.0}

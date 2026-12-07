@@ -4,6 +4,7 @@
 - **策略**：[data/acceptance_policy.v1.json](data/acceptance_policy.v1.json)
 - **验收入口**：[scripts/validate_labels.py](scripts/validate_labels.py) + [data/label_manifest.v2.schema.json](data/label_manifest.v2.schema.json)
 - **v1 快照**：[data/batch1_plan.json](data/batch1_plan.json)、[data/batch1_plan_check.json](data/batch1_plan_check.json)、[data/label_manifest.schema.json](data/label_manifest.schema.json)、[data/label_acceptance.selftest.json](data/label_acceptance.selftest.json)、[scripts/validate_labels_v1.py](scripts/validate_labels_v1.py)
+- **P01**：[p01_runbook.md](p01_runbook.md) · [scripts/sync_stats.py](scripts/sync_stats.py) · [data/p01_manifest.template.json](data/p01_manifest.template.json) · [data/p01_label_sheet.csv](data/p01_label_sheet.csv)
 - **状态**：v2 计划已冻结；**未采集、未标注、未回放**
 - **授权**：仅限离线准备。本清单不授权相机、DDS、设备、运动或实机采集；采集需单独的 per-session 授权。
 

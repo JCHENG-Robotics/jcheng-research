@@ -1,0 +1,18 @@
+# SYNTHETIC single-trial acceptance dry run — NOT P01 EVIDENCE
+# dataset_id: SYNTHETIC-P01-DRYRUN-NOT-EVIDENCE
+# command: python3 -I scripts/validate_labels.py --manifest <tmp>/p01_manifest.json
+#          --root <tmp> --check-files --details --out <tmp>/p01_acceptance.json
+# The fixture was generated only to exercise the command path; no camera, bus or
+# robot was opened and this file is not a P01 label, result or acceptance.
+counts={'trials': 1, 'qualified': 1, 'unresolvable': 0, 'missing_label': 0, 'rejected': 0}
+fatal=[]
+time_quality.camera_bus_sync_measured=1
+time_quality.camera_bus_sync_missing=0
+time_quality.camera_bus_sync_out_of_tolerance=0
+time_quality.camera_bus_sync_samples_lt_30=0
+sync.p95_abs_ms=5.0 (synthetic)
+sync.max_abs_ms=10.0 (synthetic)
+gate=None
+trial.status=qualified
+trial.label=held
+trial.reasons=[]

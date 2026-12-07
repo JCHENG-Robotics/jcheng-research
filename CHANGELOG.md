@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Pixel Code Policy P01 offline packet (2026-12-07): a collection/sync/labelling/
+  acceptance runbook, a camera-bus sync statistics tool (>=30 paired samples,
+  p95 <=33.3 ms, max <=50 ms; a 10 s offset fails), a v2 single-trial manifest
+  template and a two-labeler sheet. No session authorization was available, so
+  no capture, labelling or real acceptance was performed and P01 is not counted.
+  A synthetic dry run verified `--check-files --details` with `gate=None`.
 - Pixel Code Policy v2 label acceptance (2026-12-07): feasibility counts only
   dev/val and confirmation only holdout; duplicate physical trials (same video
   hash and overlapping `[close-0.5, decision]`) count once; camera-bus sync
