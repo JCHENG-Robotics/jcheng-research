@@ -1,0 +1,64 @@
+{
+ "cases": [
+  {
+   "episode_id": "mve2-constructed-stable-seated",
+   "source": "constructed",
+   "expected": {
+    "status": "valid",
+    "B": "success",
+    "spatial": "success",
+    "temporal": "success"
+   },
+   "actual": {
+    "status": "valid",
+    "reason": null,
+    "B": "success",
+    "spatial": "success",
+    "temporal": "success",
+    "temporal_reason": "spatial_success_window_ok"
+   },
+   "pass": true
+  },
+  {
+   "episode_id": "mve2-constructed-missing-release",
+   "source": "constructed",
+   "expected": {
+    "status": "invalid",
+    "reason": "release_time_missing",
+    "B": "success",
+    "spatial": "success",
+    "temporal": "unknown",
+    "temporal_reason": "release_time_missing"
+   },
+   "actual": {
+    "status": "invalid",
+    "reason": "release_time_missing",
+    "B": "success",
+    "spatial": "success",
+    "temporal": "unknown",
+    "temporal_reason": "release_time_missing"
+   },
+   "pass": true
+  },
+  {
+   "episode_id": "mve2-constructed-rebound",
+   "source": "constructed",
+   "expected": {
+    "status": "valid",
+    "B": "success",
+    "spatial": "success",
+    "temporal": "failure",
+    "temporal_reason": "rebound_in_window"
+   },
+   "actual": {
+    "status": "valid",
+    "reason": null,
+    "B": "success",
+    "spatial": "success",
+    "temporal": "failure",
+    "temporal_reason": "rebound_in_window"
+   },
+   "pass": true
+  }
+ ]
+}

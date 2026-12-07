@@ -82,40 +82,55 @@ report the session/cluster structure and do not treat frames as independent.
 
 ## 6. Episode record
 
-One JSON record per physical release:
+**Import contract:** the concrete record schema, field mapping and validation
+rules are in [collection_import.md](collection_import.md). Feed records through
+`tools/mve2_run.py`; `replay.py` alone does not accept this record. The snippet
+below is the minimum shape.
 
 ```json
 {
   "episode_id": "...",
   "session_id": "...",
   "attempt_id": "...",
-  "t_release": "ISO-8601 with offset and clock domain",
-  "t_window_start": "...",
-  "t_window_end": "...",
-  "command_outcome": "COMPLETED | UNKNOWN | PARTIAL | REFUSED",
-  "gripper_width_m": 0.0,
-  "target": {"frame": "cell", "pose": [0, 0, 0], "yaw_deg": 0, "calibration_id": "..."},
-  "tray": {"dimensions_m": [0.128, 0.086, 0.044], "mass_kg": 0.069},
-  "views": [
-    {"name": "top", "source": "...", "calibration_id": "...", "frames": ["..."]},
-    {"name": "side_depth", "source": "...", "calibration_id": "...", "frames": ["..."]},
-    {"name": "independent", "source": "...", "calibration_id": "...", "frames": ["..."]}
-  ],
+  "source": "pre_collection",
+  "clock_domain": "utc",
+  "t_release": "2026-12-07T12:00:00.000Z",
+  "command_outcome": "COMPLETED",
+  "views": {
+    "side_depth": {"source": "...", "calibration_id": "...", "clock_domain": "utc",
+      "frames": [{"t": "2026-12-07T12:00:00.100Z", "path": "..."}]},
+    "top": {"source": "...", "calibration_id": "...", "clock_domain": "utc",
+      "frames": [{"t": "2026-12-07T12:00:00.400Z", "path": "..."}],
+      "association": "inside_target"},
+    "independent": {"source": "...", "calibration_id": "...", "role": "ground_truth_only",
+      "frames": [{"t": "2026-12-07T12:00:00.400Z", "path": "..."}]}
+  },
   "candidate_features": {
-    "bottom_mm": 0.0, "dy_mm": 0.0, "width_mm": 0.0,
-    "frames": 0, "window_span_ms": 0, "bottom_sigma_mm": 0.0,
+    "bottom_mm": 4.46, "dy_mm": 0.0, "width_mm": 128.0,
+    "bottom_sigma_mm": 0.05, "bottom_values_mm": [4.45, 4.46, 4.46, 4.45],
+    "expected_depth_m": 0.00446, "tolerance_m": 0.002,
     "object_present": true, "target_visible": true,
     "scene_shift": false, "mask_fragmented": false,
-    "timestamp_class": "captured"
+    "object_target_association": "inside_target", "timestamp_class": "captured"
   },
   "ground_truth": {
-    "label": "seated | rim_blocked | lateral_offset | wrong_slot | rebound | unknown",
-    "source": "...", "independence": "independent",
+    "label": "seated", "source": "...", "independence": "independent",
     "reviewer": "...", "reviewed_at": "..."
-  },
-  "invalidation": {"reason": null, "note": ""}
+  }
 }
 ```
+
+Key differences from the earlier conceptual example:
+
+- `views` is an object with `side_depth`, `top`, `independent`; each frame is
+  an object with a captured `t` and a `path`.
+- `clock_domain` is declared and the release/frame timestamps are tz-aware.
+- `candidate_features` includes the expected depth, tolerance, bottom values,
+  association and timestamp class.
+- The importer computes `frame_span_ms` and `release_to_first/last_ms`; a
+  missing release or an invalid window is preserved as an explicit `unknown`
+  reason, not dropped.
+- The independent view and `ground_truth` are evaluation-only.
 
 Raw images and bags stay outside the research repository. The research record
 contains the derived manifest, hashes and the replay output only.
