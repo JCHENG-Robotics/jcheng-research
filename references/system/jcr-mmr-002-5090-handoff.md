@@ -1,26 +1,26 @@
-# K27-Agent 1015 handoff (5090, sanitized)
+# JCR-MMR-002-Agent 1015 handoff (5090, sanitized)
 
-- **Source**: 5090 `~/PycharmProjects/K27-Agent/HANDOFF_5090.md` (2026-11-02; owner's work)
+- **Source**: 5090 `~/PycharmProjects/JCR-MMR-002-Agent/HANDOFF_5090.md` (2026-11-02; owner's work)
 - **Access**: 2026-12-03
 - **Local copy**: this record (the full handoff, sanitized)
-- **Related**: [experiments/20261031-k27-instruction-grasp-agx/](../../experiments/20261031-k27-instruction-grasp-agx/README.md),
-  [k27-agx-docs.md](k27-agx-docs.md), the `jcheng-learning` `annot` extra
-  (PR #32) and the `jcheng-perception` K27 bottle-brand docs (PR #80)
+- **Related**: [experiments/20261031-jcr-mmr-002-instruction-grasp-agx/](../../experiments/20261031-jcr-mmr-002-instruction-grasp-agx/README.md),
+  [jcr-mmr-002-agx-docs.md](jcr-mmr-002-agx-docs.md), the `jcheng-learning` `annot` extra
+  (PR #32) and the `jcheng-perception` JCR-MMR-002 bottle-brand docs (PR #80)
 - **Sanitized**: `10.51.*`/`192.168.*` → `<site-ip>`; `/home/ums-*` →
   `/home/<site-user>`; Windows user paths → `<windows-user>`; the SSH key path →
   `<ssh-key>`; the user id → `<user>`
 - **Boundaries**: the `1015` corpus is internal-only (`consent: not recorded`,
   `redistribution: none`); the detector weights are not absorbed; YOLO-World is
-  AGPL-3.0. This handoff is the K27-Agent's, separate from the K27-AGX
+  AGPL-3.0. This handoff is the JCR-MMR-002-Agent's, separate from the JCR-MMR-002-AGX
   `1012-color` docs
 
 ---
 
-# HANDOFF_5090 — K27-Agent / YOLO-World 离线标注与品牌识别（接手文档）
+# HANDOFF_5090 — JCR-MMR-002-Agent / YOLO-World 离线标注与品牌识别（接手文档）
 
 > 写于 2026-11-02 15:55（Asia/Shanghai）。写给**下一个在这台机器上接手的 AI / 人**。
 > 本文档描述的是**这台机器（<site-host>）上的现状**，不是 AGX 机器人上的现状，两者不要混。
-> 上游权威手册在 AGX（<site-ip>）`/home/<site-user>/k27run/HANDOVER_AGX.md`，本文不替代它。
+> 上游权威手册在 AGX（<site-ip>）`/home/<site-user>/jcr-mmr-002run/HANDOVER_AGX.md`，本文不替代它。
 
 ---
 
@@ -36,7 +36,7 @@
 ## 1. 这台机器上有什么
 
 ```
-/home/<site-user>/PycharmProjects/K27-Agent/
+/home/<site-user>/PycharmProjects/JCR-MMR-002-Agent/
 ├── 1015/                        1.1 G   LeRobot v3.0 数据集（41 eps / 20652 帧 / 25 fps）
 ├── YOLO-World/                   87 M   实时两阶段检测演示（YOLO-World + DINOv2 认品牌）
 │   ├── stream.py               14 KB   实时主程序（要找的全部核心逻辑都在这里）
@@ -49,7 +49,7 @@
 │   ├── refs_neg/chips/*.jpg    4 张误检负参考（薯片袋）
 │   ├── debug/                  3 张历史存帧
 │   └── *.jpg / test.mp4        演示素材（1.png 静态图、test.mp4 约 25s 视频）
-└── k27_agent/
+└── jcr-mmr-002_agent/
     ├── offline_annot/          1.7 M   路径一：离线全量标注 + 示教质检
     │   ├── detector.py         7.8 KB  两阶段检测器（stream.py 的离线移植版）
     │   ├── annotate.py         6.4 KB  标注主脚本（帧对齐 + 断点续跑 + wrist 事件窗口）
@@ -64,18 +64,18 @@
         └── audit_annotations.py 19 KB  只读审计脚本（不跑模型，numpy+pyarrow 即可）
 ```
 
-**同步来源与完整性**（2026-11-02 15:44 从 Windows 主机 `C:\Users\<windows-user>\Desktop\K27-Agent\K27-Agent` 推送）：
+**同步来源与完整性**（2026-11-02 15:44 从 Windows 主机 `C:\Users\<windows-user>\Desktop\JCR-MMR-002-Agent\JCR-MMR-002-Agent` 推送）：
 60 个文件逐个 sha256 两两一致，tar sha256 = `a16c0943aa94c2e990f4c34023c79dc306fba754a65fce5518db30cf8daa198a`。
 关键文件 sha256（可用于确认没人改过）：
 
 | 文件 | sha256 |
 |---|---|
 | `YOLO-World/stream.py` | `b5f5220335bbbd9a687de1554b90b8c6d6931182dfbc25e3e3590d67e0f81c04` |
-| `k27_agent/offline_annot/detector.py` | `654fab3c784da6d54c61b875a78780ab440885e1e6f07e6e8c1db41f44b33c81` |
-| `k27_agent/offline_annot/annotate.py` | `e27f6ddabb663fab23c401eb65406f9c3ea2cff7e15a70ad6736fed859bf1db3` |
-| `k27_agent/offline_annot/qa.py` | `7cc3555d053f4f40cd85317f7a56f69eaf2f48e93be88344fd944758f35dda66` |
-| `k27_agent/offline_annot/config.yaml` | `676826d265691c2cb88e34ba90914492250ed748a2524525f1a917ab570c535a` |
-| `k27_agent/offline_annot/run_all.sh` | `f0b1e91c428fcc188853cd6c56e402e7b57cef6e2f62093fdbd2db2b36e19dca` |
+| `jcr-mmr-002_agent/offline_annot/detector.py` | `654fab3c784da6d54c61b875a78780ab440885e1e6f07e6e8c1db41f44b33c81` |
+| `jcr-mmr-002_agent/offline_annot/annotate.py` | `e27f6ddabb663fab23c401eb65406f9c3ea2cff7e15a70ad6736fed859bf1db3` |
+| `jcr-mmr-002_agent/offline_annot/qa.py` | `7cc3555d053f4f40cd85317f7a56f69eaf2f48e93be88344fd944758f35dda66` |
+| `jcr-mmr-002_agent/offline_annot/config.yaml` | `676826d265691c2cb88e34ba90914492250ed748a2524525f1a917ab570c535a` |
+| `jcr-mmr-002_agent/offline_annot/run_all.sh` | `f0b1e91c428fcc188853cd6c56e402e7b57cef6e2f62093fdbd2db2b36e19dca` |
 
 **没同步的东西（有意）**：`YOLO-World/weights/clip/ViT-B-32.pt`（338 MB）。现有代码已改用 timm 的
 `vit_small_patch14_dinov2`，没有任何脚本引用这个 CLIP 权重，属遗留物。需要时再单独传。
@@ -96,7 +96,7 @@
 
 注意：
 - 旧代码里的路径/注释/README 全是 **1012-color**；那批 63 集数据**不在这台机器上**。
-  要在本机复现 1012-color 的原始数字，得先从 AGX 取（`<site-ip>:/home/<site-user>/PycharmProjects/K27-Agent/1012-color`），
+  要在本机复现 1012-color 的原始数字，得先从 AGX 取（`<site-ip>:/home/<site-user>/PycharmProjects/JCR-MMR-002-Agent/1012-color`），
   AGX 的登录凭据不在这台机器上，需要人工提供。
 - 1015 是 4 个 task，品牌映射 `config.yaml` 已经覆盖（`task_brand_rules` 有 BE WTR/Fanta/Sprite/Coca-Cola 四条），**不用改映射**。
 - 1015 的 QA 基线**尚未建立**（§7 给出建立方法）。别拿 1012-color 的旧数字当 1015 的验收线。
@@ -110,7 +110,7 @@
 | 主机 | `<site-host>`，<site-ip>（= <site-ip>，同机双 IP），Ubuntu，登录用户 `<site-host>` |
 | GPU | **2 × RTX 5090 32 GB**。**GPU1 长期被别人占用（写文档时 30.9 GB）**，我们只用 GPU0 |
 | 磁盘 | `/` 剩 661 G 可用 |
-| Python | `/home/<site-user>/miniforge3/envs/k27act312/bin/python` → 3.12.16 |
+| Python | `/home/<site-user>/miniforge3/envs/jcr-mmr-002act312/bin/python` → 3.12.16 |
 | 关键包 | torch **2.11.0+cu130**（cuda available，2 卡）、ultralytics **8.4.193**、timm **1.0.30**、av **15.1.0**、pyarrow **26.0.0**、opencv-python **5.0.0.93**、numpy **2.2.6**、torchvision 0.26.0 |
 | DINOv2 权重 | 已在 `~/.cache/huggingface/hub/models--timm--vit_small_patch14_dinov2.lvd142m`，**无需联网下载** |
 | 外网 | `curl -I https://hf-mirror.com` 返回 200，可联网 |
@@ -125,12 +125,12 @@
 ## 4. 三条自检命令（只读，不写数据集）
 
 ```bash
-PY=/home/<site-user>/miniforge3/envs/k27act312/bin/python
+PY=/home/<site-user>/miniforge3/envs/jcr-mmr-002act312/bin/python
 export CUDA_VISIBLE_DEVICES=0          # GPU1 不是我们的
 export HF_ENDPOINT=https://hf-mirror.com
 
 # (1) 环境 + 静态图最小示例：应生成 result.png
-cd /home/<site-user>/PycharmProjects/K27-Agent/YOLO-World
+cd /home/<site-user>/PycharmProjects/JCR-MMR-002-Agent/YOLO-World
 $PY predict.py
 
 # (2) 离线视频演示（实时逻辑全跑一遍，不接相机）：应持续打印 FPS=xx | coke #1 | ...
@@ -147,28 +147,28 @@ $PY diag.py
 
 ## 5. 跑标注/QA 前必须改的两处配置
 
-### 5.1 `k27_agent/offline_annot/config.yaml`
+### 5.1 `jcr-mmr-002_agent/offline_annot/config.yaml`
 
 当前是 AGX 路径（`/home/<site-user>/...`），**在 5090 上直接跑会报文件不存在**。改成：
 
 ```yaml
-dataset_root:  /home/<site-user>/PycharmProjects/K27-Agent/1015
-refs_dir:      /home/<site-user>/PycharmProjects/K27-Agent/YOLO-World/refs
-refs_neg_dir:  /home/<site-user>/PycharmProjects/K27-Agent/YOLO-World/refs_neg
-weights:       /home/<site-user>/PycharmProjects/K27-Agent/YOLO-World/yolov8m-worldv2.pt
-out_dir:       /home/<site-user>/PycharmProjects/K27-Agent/k27_agent/offline_annot/out
+dataset_root:  /home/<site-user>/PycharmProjects/JCR-MMR-002-Agent/1015
+refs_dir:      /home/<site-user>/PycharmProjects/JCR-MMR-002-Agent/YOLO-World/refs
+refs_neg_dir:  /home/<site-user>/PycharmProjects/JCR-MMR-002-Agent/YOLO-World/refs_neg
+weights:       /home/<site-user>/PycharmProjects/JCR-MMR-002-Agent/YOLO-World/yolov8m-worldv2.pt
+out_dir:       /home/<site-user>/PycharmProjects/JCR-MMR-002-Agent/jcr-mmr-002_agent/offline_annot/out
 ```
 
 其余参数（imgsz 1280、conf 0.2、iou 0.5、gripper_close、wrist_window_s、库存窗口、brands、
 task_brand_rules）**先全部保持原值**，理由见 §10 一致性红线。
 唯一允许调的：`batch: 4 → 16`（32 G 显存、输入只有 640×480；只影响速度不影响结果）。
 
-### 5.2 `k27_agent/offline_annot/run_all.sh`
+### 5.2 `jcr-mmr-002_agent/offline_annot/run_all.sh`
 
 第 5 行 `PY=/home/<site-user>/anaconda3/envs/yolo/bin/python`（AGX 的 conda env）改为：
 
 ```bash
-PY=/home/<site-user>/miniforge3/envs/k27act312/bin/python
+PY=/home/<site-user>/miniforge3/envs/jcr-mmr-002act312/bin/python
 ```
 
 跑之前别忘了 `export CUDA_VISIBLE_DEVICES=0`。
@@ -194,7 +194,7 @@ PY=/home/<site-user>/miniforge3/envs/k27act312/bin/python
 归档命令：
 
 ```bash
-cd /home/<site-user>/PycharmProjects/K27-Agent/k27_agent/offline_annot
+cd /home/<site-user>/PycharmProjects/JCR-MMR-002-Agent/jcr-mmr-002_agent/offline_annot
 mkdir -p out/_archive_1012color
 mv out/annot_*.jsonl out/annot_*.jsonl.done out/annot_*.brands.json \
    out/detections.parquet out/detections_meta.json out/review out/run_all.log \
@@ -206,9 +206,9 @@ mv out/annot_*.jsonl out/annot_*.jsonl.done out/annot_*.brands.json \
 ## 7. 跑 1015：冒烟 → 全量 → 组装 → QA
 
 ```bash
-cd /home/<site-user>/PycharmProjects/K27-Agent/k27_agent/offline_annot
+cd /home/<site-user>/PycharmProjects/JCR-MMR-002-Agent/jcr-mmr-002_agent/offline_annot
 export CUDA_VISIBLE_DEVICES=0
-PY=/home/<site-user>/miniforge3/envs/k27act312/bin/python
+PY=/home/<site-user>/miniforge3/envs/jcr-mmr-002act312/bin/python
 
 # 7.1 冒烟：ep0 前 150 帧，打印 fps 和框数
 $PY annotate.py --camera front --only-episodes 0 --limit-model-frames 150
@@ -226,7 +226,7 @@ $PY ../tools/audit_annotations.py --dataset-root ../1015 --json out/audit_summar
 **1015 基线要先建**（原 HANDOFF 的基线数字是 1012-color 的，不能直接用）：
 
 ```bash
-cd /home/<site-user>/PycharmProjects/K27-Agent/k27_agent/offline_annot
+cd /home/<site-user>/PycharmProjects/JCR-MMR-002-Agent/jcr-mmr-002_agent/offline_annot
 $PY - <<'PY'
 import yaml
 from common import load_dataset_meta, load_frames_arrays, gripper_close_events, task_to_brand
@@ -308,7 +308,7 @@ PY
    不要 `nvidia-smi` 后 kill 别人的进程。
 4. **不要在没明确指令时重训/替换检测权重**（`yolov8m-worldv2.pt` 是现场验证过的）。
 5. **不要让 `config.yaml` 里残留 `/home/<site-user>` 路径**：那是 AGX 上的路径，在本机会静默指向不存在的文件。
-6. **不要动 AGX 机器人**（<site-ip>，双臂 + K27 底盘）：本机这堆代码是**离线**的。
+6. **不要动 AGX 机器人**（<site-ip>，双臂 + JCR-MMR-002 底盘）：本机这堆代码是**离线**的。
    要上机联调必须先读 AGX 上的 `HANDOVER_AGX.md`，且那是另一套凭据。
 7. 大改动（改检测逻辑、换模型、改 QA 判据）前，先在本文件末尾追加一条「变更记录」，
    写清动机、改动、影响面、如何回滚。
@@ -317,7 +317,7 @@ PY
 
 ## 11. 上游背景（为什么有这堆东西，一句话版）
 
-K27 是双臂 + 夹爪 + AMR 底盘的机器人，任务是从货架按**品牌**取瓶。数据流有两条：
+JCR-MMR-002 是双臂 + 夹爪 + AMR 底盘的机器人，任务是从货架按**品牌**取瓶。数据流有两条：
 
 - **路径一（本目录 `offline_annot`）**：对数据集逐帧两阶段检测（YOLO-World 找瓶 + DINOv2/HSV 认品牌），
   再结合动作流（夹爪闭合事件、货架库存消失、腕相机品牌）核验每条示教，产出 episode 白名单 + 目标框特征。
@@ -339,7 +339,7 @@ K27 是双臂 + 夹爪 + AMR 底盘的机器人，任务是从货架按**品牌*
 | 优先级 | 事 | 判据 |
 |---|---|---|
 | P0 | §4 三条自检 + §3 环境确认 | 三条命令都跑通，`diag.py` 认品牌结果与素材一致 |
-| P1 | §5 改配置 + §6 归档 out/ | `grep -rn "/home/<site-user>" k27_agent/offline_annot/` 只剩文档里的说明 |
+| P1 | §5 改配置 + §6 归档 out/ | `grep -rn "/home/<site-user>" jcr-mmr-002_agent/offline_annot/` 只剩文档里的说明 |
 | P2 | §7 冒烟 + 建 1015 基线 | 150 帧有稳定检出；事件统计出来；品牌与 task 一致 |
 | P3 | 全量 `bash run_all.sh` + `qa.py` | `wc -l out/annot_front.jsonl` == 20652；verdict 汇总合理；歧义率表记下来 |
 | P4 | 下游衔接（白名单 / 特征 / 补 refs） | 与主线需求对齐后再动，别先优化检测精度 |
@@ -350,11 +350,11 @@ K27 是双臂 + 夹爪 + AMR 底盘的机器人，任务是从货架按**品牌*
 
 | 文档 | 位置 | 说明 |
 |---|---|---|
-| 本文 | `/home/<site-user>/PycharmProjects/K27-Agent/HANDOFF_5090.md` | 本机现状与接手须知（唯一权威） |
+| 本文 | `/home/<site-user>/PycharmProjects/JCR-MMR-002-Agent/HANDOFF_5090.md` | 本机现状与接手须知（唯一权威） |
 | `offline_annot/HANDOFF.md` | 本目录 | 原作者写给「换高性能主机」的交接，算法/验证基线写得很细；**路径全是 AGX 的** |
 | `offline_annot/README.md` | 本目录 | 运行方式与产物格式的精简版 |
 | `YOLO-World/stream.py` 注释 | 本目录 | 两阶段检测的**原始实现**，detector.py 是它的逐函数移植；差异写在 detector.py 文件头 |
-| `AGX:/home/<site-user>/k27run/HANDOVER_AGX.md` | AGX 机器 | 真机链路、实验矩阵、失败根因；本文 §11 的来源 |
+| `AGX:/home/<site-user>/jcr-mmr-002run/HANDOVER_AGX.md` | AGX 机器 | 真机链路、实验矩阵、失败根因；本文 §11 的来源 |
 
 ---
 

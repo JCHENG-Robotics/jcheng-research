@@ -118,7 +118,7 @@
       "conflict_risk": "none",
       "dependencies": "native dataset",
       "evidence": "experience/inventory.py; evidence/20261206_ocu_b01",
-      "gap": "K27/Fubin absent locally",
+      "gap": "JCR-MMR-002/Owner-Teleop absent locally",
       "hardware_dependency": "none",
       "io_contract": "DatasetRecord/inventory v1",
       "offline_verifiability": "high",

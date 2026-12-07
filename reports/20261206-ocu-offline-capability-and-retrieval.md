@@ -81,9 +81,9 @@ in the Phase 0 capability matrix (`experiments/20261206-ocu-g1-audit/`).
 ## 05. Literature Review
 
 No external paper is used to support an OCU claim. The relevant prior work is
-internal: HXM-20261202 (K27 historical mining) and HXE-202603 (utilization,
+internal: HXM-20261202 (JCR-MMR-002 historical mining) and HXE-202603 (utilization,
 vision/identity/action experiments). HXE already reported that vision did not
-help action prediction and that K27 state is a command cache. OCU-B01 tests a
+help action prediction and that JCR-MMR-002 state is a command cache. OCU-B01 tests a
 different mechanism (cross-episode retrieval on measured PiPER data) and
 confirms a related negative: short-horizon absolute-action prediction is
 dominated by command persistence.
@@ -112,7 +112,7 @@ branch or file.
 - **Retrieval vs ZOH:** ZOH wins at both horizons and at every tested training
   size. The comparison is fair only for this metric and split; it does not rank
   "historical experience" in general.
-- **HXE vs OCU-B01:** HXE used K27 commanded state and wrist images; OCU-B01
+- **HXE vs OCU-B01:** HXE used JCR-MMR-002 commanded state and wrist images; OCU-B01
   used measured PiPER state/action without images. Their numbers are not
   directly comparable, and neither is a task-success result.
 - **v1 vs v2 benchmark:** v1 remains the runner for existing suites; v2 adds

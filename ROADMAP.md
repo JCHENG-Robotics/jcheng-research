@@ -9,7 +9,7 @@
 | Repository skeleton, protocol, report template, gate | Complete | `scripts/check_repo_gate.sh`; CI `research-gate` |
 | Investigation reports | 20 drafts, reviewer pending (2026-11-25 to 2026-12-03) | [reports index](reports/README.md) |
 | Experiment records | 13 records: 6 with `result.md`, 5 design-only, 2 replay/evidence directories (2026-12-04) | `experiments/`; [reports index](reports/README.md) |
-| Recent investigation batch | Drafts: nanoAstra VLM assessment, K27 historical experience mining/integration, analysis-scene replay reference, Xiaomi-Robotics-U1, K27-AGX instruction-grasp absorption, ERCS K27 event stream, 5090 π₀.₅/RL-token + AGX Thor records (2026-11-30 to 2026-12-04); earlier Manifold AI WorldScape, time quality / clock domains, Contact Harness, Mibot-RUA / RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT | [reports](reports/README.md) |
+| Recent investigation batch | Drafts: nanoAstra VLM assessment, JCR-MMR-002 historical experience mining/integration, analysis-scene replay reference, Xiaomi-Robotics-U1, JCR-MMR-002-AGX instruction-grasp absorption, ERCS JCR-MMR-002 event stream, 5090 π₀.₅/RL-token + AGX Thor records (2026-11-30 to 2026-12-04); earlier Manifold AI WorldScape, time quality / clock domains, Contact Harness, Mibot-RUA / RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT | [reports](reports/README.md) |
 | Any accepted research conclusion | None; no independent review has signed off | `ACCEPTANCE.md` |
 
 ## Milestones
@@ -23,7 +23,7 @@
 ## Next
 
 1. **Review the draft backlog.** Twenty reports are drafts with the reviewer
-   pending. Prioritise the newest batch (nanoAstra, K27 historical experience,
+   pending. Prioritise the newest batch (nanoAstra, JCR-MMR-002 historical experience,
    the analysis-scene replay, Contact Harness, Mibot-RUA / RoboDojo, Eden,
    RoboUniverse-10K, SmolVLA TensorRT) and record an explicit
    adopt/borrow/defer/reject decision. A draft is never cited as accepted.

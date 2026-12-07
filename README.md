@@ -11,12 +11,12 @@ runtime code**: nothing here is imported by, shipped to, or executed on the robo
 > investigation protocol, the report template and the output-directory contract,
 > plus **20 dated investigation reports and 13 experiment records** (6 with
 > `result.md`; 5 design-only; 2 replay/evidence directories). Recent drafts
-> cover nanoAstra (simulation-only, paused protocol), the K27 historical
+> cover nanoAstra (simulation-only, paused protocol), the JCR-MMR-002 historical
 > experience mining/integration report (CV beats neural at h8; ACT underfit),
 > the reproducible analysis-scene replay (64 picked / 68 placed, per-episode
-> identical to 2026-12-03), Xiaomi-Robotics-U1, the sanitized K27-AGX
+> identical to 2026-12-03), Xiaomi-Robotics-U1, the sanitized JCR-MMR-002-AGX
 > instruction-grasp delivery (detection 99.83%, real robot unverified), the
-> ERCS K27 event stream, and the 5090 π₀.₅/RL-token + Jetson AGX Thor
+> ERCS JCR-MMR-002 event stream, and the 5090 π₀.₅/RL-token + Jetson AGX Thor
 > deployment records (a read-only working-tree audit: no training, no weights
 > loaded, no metric reproduced). Earlier drafts cover Contact Harness,
 > Mibot-RUA / RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT, Manifold AI

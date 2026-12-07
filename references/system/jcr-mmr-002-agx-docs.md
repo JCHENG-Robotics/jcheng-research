@@ -1,11 +1,11 @@
-# K27-AGX instruction-grasp delivery docs (10 records, sanitized)
+# JCR-MMR-002-AGX instruction-grasp delivery docs (10 records, sanitized)
 
-- **Source**: 5090 `~/k27agx/k27agx/docs/` (2026-10-31 / 11-01; owner's work)
-- **Access**: 2026-12-03; read the 10 docs and the K27-Agent handoff; **not** re-run
-- **Local copy**: [experiments/20261031-k27-instruction-grasp-agx/](../../experiments/20261031-k27-instruction-grasp-agx/README.md)
-  (the 10 sanitized docs, [result.md](../../experiments/20261031-k27-instruction-grasp-agx/result.md))
-- **Related**: [k27-5090-handoff.md](k27-5090-handoff.md) (the K27-Agent 1015 handoff),
-  [the absorption report](../../reports/20261203-k27-instruction-grasp-absorption.md)
+- **Source**: 5090 `~/jcr-mmr-002agx/jcr-mmr-002agx/docs/` (2026-10-31 / 11-01; owner's work)
+- **Access**: 2026-12-03; read the 10 docs and the JCR-MMR-002-Agent handoff; **not** re-run
+- **Local copy**: [experiments/20261031-jcr-mmr-002-instruction-grasp-agx/](../../experiments/20261031-jcr-mmr-002-instruction-grasp-agx/README.md)
+  (the 10 sanitized docs, [result.md](../../experiments/20261031-jcr-mmr-002-instruction-grasp-agx/result.md))
+- **Related**: [jcr-mmr-002-5090-handoff.md](jcr-mmr-002-5090-handoff.md) (the JCR-MMR-002-Agent 1015 handoff),
+  [the absorption report](../../reports/20261203-jcr-mmr-002-instruction-grasp-absorption.md)
 
 ## Records
 
@@ -51,7 +51,7 @@ copies; no credentials were present.
 
 ## Boundaries
 
-- The `1012-color` corpus (63 eps) is Fubin-collected and internal-only
+- The `1012-color` corpus (63 eps) is Owner-Teleop-collected and internal-only
   (`consent: not recorded`, `redistribution: none`).
 - The ACT checkpoints (789 MB), the detector weights and the scripts are **not**
   absorbed. YOLO-World is AGPL-3.0; DINOv2 code is Apache-2.0 (weight card TBD).

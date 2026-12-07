@@ -1,18 +1,18 @@
-# K27-AGX instruction-grasp absorption — 2026-12-03
+# JCR-MMR-002-AGX instruction-grasp absorption — 2026-12-03
 
 - **Status**: draft; reference absorption; docs sanitized; **not re-run**
 - **Theme**: system (cross: manipulation, learning, perception)
-- **Records**: [k27-agx-docs](../references/system/k27-agx-docs.md),
-  [k27-5090-handoff](../references/system/k27-5090-handoff.md)
-- **Experiment**: [20261031-k27-instruction-grasp-agx](../experiments/20261031-k27-instruction-grasp-agx/README.md)
-  (the 10 sanitized docs + [result.md](../experiments/20261031-k27-instruction-grasp-agx/result.md))
+- **Records**: [jcr-mmr-002-agx-docs](../references/system/jcr-mmr-002-agx-docs.md),
+  [jcr-mmr-002-5090-handoff](../references/system/jcr-mmr-002-5090-handoff.md)
+- **Experiment**: [20261031-jcr-mmr-002-instruction-grasp-agx](../experiments/20261031-jcr-mmr-002-instruction-grasp-agx/README.md)
+  (the 10 sanitized docs + [result.md](../experiments/20261031-jcr-mmr-002-instruction-grasp-agx/result.md))
 
 ## Scope
 
-The K27-AGX instruction-grasp delivery: the detector + instruction parser +
+The JCR-MMR-002-AGX instruction-grasp delivery: the detector + instruction parser +
 front-end + ACT pipeline, the 2080Ti migration, the Monday pilot, the deploy
 checklist and the agent layer. The docs are the owner's internal delivery
-records from 2026-10-31/11-01. The K27-Agent `1015` handoff (a separate, later
+records from 2026-10-31/11-01. The JCR-MMR-002-Agent `1015` handoff (a separate, later
 stage) is the second record.
 
 ## What the docs report
@@ -32,14 +32,14 @@ stage) is the second record.
 | Absorbed | Not absorbed |
 |---|---|
 | the 10 sanitized docs | ACT checkpoints (789 MB, `ckpt/`) |
-| the K27-Agent 1015 handoff (sanitized) | detector weights (`yolov8*-worldv2.pt`) |
+| the JCR-MMR-002-Agent 1015 handoff (sanitized) | detector weights (`yolov8*-worldv2.pt`) |
 | the record + experiment README/result | `1012-color` / `1015` datasets |
-| | the K27-AGX `scripts/` and `offline_annot/` (P2) |
+| | the JCR-MMR-002-AGX `scripts/` and `offline_annot/` (P2) |
 | | the two linked records not in the docs tree (`20261030_act_offline_eval.md`, `20261031_sim_target_token.md`) and `assets/demo_pipeline.png` |
 
 ## Boundaries
 
-- The `1012-color` and `1015` corpora are Fubin/owner-collected and internal-only
+- The `1012-color` and `1015` corpora are Owner-Teleop/owner-collected and internal-only
   (`consent: not recorded`, `redistribution: none`).
 - Ultralytics YOLO-World is AGPL-3.0; DINOv2 code is Apache-2.0 (weight card
   TBD). No weights are in the repository.
@@ -50,14 +50,14 @@ stage) is the second record.
 ## Next
 
 - The optional `jcheng-learning` annotation/QA code (`annot` extra, PR #32) and
-  the `jcheng-perception` bottle-brand docs (PR #80) are the K27 P1 landings.
-- A 1015 annotate smoke and any K27-AGX re-run remain external/unauthorised.
-- Other K27 open items: the `ums-piper` recording-config checklist (blocked on
-  host access) and the K27 `scripts`/audit script (P2).
+  the `jcheng-perception` bottle-brand docs (PR #80) are the JCR-MMR-002 P1 landings.
+- A 1015 annotate smoke and any JCR-MMR-002-AGX re-run remain external/unauthorised.
+- Other JCR-MMR-002 open items: the `ums-piper` recording-config checklist (blocked on
+  host access) and the JCR-MMR-002 `scripts`/audit script (P2).
 
 ## Related
 
-- [K27-AGX docs record](../references/system/k27-agx-docs.md)
-- [K27-Agent 1015 handoff](../references/system/k27-5090-handoff.md)
-- [K27 P1 code: jcheng-learning PR #32](https://github.com/JCHENG-Robotics/jcheng-learning/pull/32)
-- [K27 perception docs: jcheng-perception PR #80](https://github.com/JCHENG-Robotics/jcheng-perception/pull/80)
+- [JCR-MMR-002-AGX docs record](../references/system/jcr-mmr-002-agx-docs.md)
+- [JCR-MMR-002-Agent 1015 handoff](../references/system/jcr-mmr-002-5090-handoff.md)
+- [JCR-MMR-002 P1 code: jcheng-learning PR #32](https://github.com/JCHENG-Robotics/jcheng-learning/pull/32)
+- [JCR-MMR-002 perception docs: jcheng-perception PR #80](https://github.com/JCHENG-Robotics/jcheng-perception/pull/80)

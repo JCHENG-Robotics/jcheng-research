@@ -1,4 +1,4 @@
-# K27 数据采集计划（真机落地版）
+# JCR-MMR-002 数据采集计划（真机落地版）
 
 创建：2026-10-31（离线实验期间编写，供周一/下周执行）
 关联：目标「按语言指令抓对目标」，验收 **正确品牌 ≥90% + 抓取成功 ≥80%**
@@ -51,7 +51,7 @@
 
 ## 4. 工位与相机（必须在部署工位）
 
-- front 相机固定在 K27 头部部署位置（高度/俯仰角与部署一致，拍照存档并记录数值）。
+- front 相机固定在 JCR-MMR-002 头部部署位置（高度/俯仰角与部署一致，拍照存档并记录数值）。
 - wrist_left / wrist_right 按部署安装，走线不遮挡视野。
 - 先用棋盘格标定三路内参 + front→base 手眼外参（B6），结果存 calib/。
 - 采集分辨率 640×480、25 fps（30 fps 相机做重采样，与现管线一致）。
@@ -59,7 +59,7 @@
   再继续采 200 条；否则整批数据作废。
 - **腕部尺度必须核对**（P8a，实验文档 §4.13）：ACT 约 80% 动作信息来自腕部相机，腕部图里目标瓶宽度
   放大 10% → 动作误差 +15%，1.3× → +70%。判据：夹爪闭合 ±10 帧内、活动臂腕部图目标瓶**宽度 120±12 px**
-  （脚本 `k27_calib_check.py --arm <right|left>`）。采集中途换镜头/支架后必须重测，参考值随新数据重算。
+  （脚本 `jcr-mmr-002_calib_check.py --arm <right|left>`）。采集中途换镜头/支架后必须重测，参考值随新数据重算。
 - 新数据录完当日用 `offline_annot/annotate.py` + `build_sidecar_remote.py` 生成标注与 sidecar，
   并在新数据上重算 120 px 腕部参考与 4 个（或更多）货位先验，写进部署清单。
 
@@ -80,20 +80,20 @@
 0. **一条命令跑完 1b–3（新，2026-10-31 14:5x）**：数据集落到 2080Ti 后
 
    ```bash
-   python k27_onboard_dataset.py --root <dataset_root> --repo-id k27/<name> --name <name> \
+   python jcr-mmr-002_onboard_dataset.py --root <dataset_root> --repo-id jcr-mmr-002/<name> --name <name> \
        --val-eps <held-out> --test-eps <held-out> --steps 30000 --batch 8
    ```
 
    它按顺序做：`validate`（FAIL>0 直接停，除非 `--force`）→ `annotate.py --camera front`（自动生成 config，
    refs/weights 走 2080Ti 路径）→ `build_sidecar_remote.py` → 训练（自动排除 val/test 的 episode）→
-   `eval_act --full_horizon` + `eval_mark`；产物集中在 `~/k27run/onboard/<name>/`（`validate.json`、
+   `eval_act --full_horizon` + `eval_mark`；产物集中在 `~/jcr-mmr-002run/onboard/<name>/`（`validate.json`、
    `annot/annot_front.jsonl`、`target_sidecar.jsonl`、`eval_*.json`、`report.json`），日志同名 `onboard.log`。
    只跑部分阶段用 `--stages validate,annot`；先看命令不执行用 `--dry-run`。
    注意：`eval_mark` 的干扰瓶 crop 默认仍用 1012 的 `crops.npz`（跨批合成），只用于域内对比，不是新数据自评。
 
 1. QA 脚本：检查帧数/丢帧、夹爪事件（闭合/张开）、task_text 与品牌一致、目标是否全程可见、
    起始/结束姿态是否在限位内；输出 qa_report.csv。
-1b. 结构体检（先跑，10 秒出结论）：`k27_validate_dataset.py --root <dataset> [--annot front.jsonl]`
+1b. 结构体检（先跑，10 秒出结论）：`jcr-mmr-002_validate_dataset.py --root <dataset> [--annot front.jsonl]`
    自动检查三路相机/尺寸、state-action 16 维、fps、episode 长度、**左右夹爪空闲基线是否对称**、
    |action−state| 分位与尾段占比、跨 episode 起始位姿离散度、task 文本是否含臂别/货位、
    目标 cx 覆盖（>4 个货位才够位置泛化）。在 1012-color 上的基线输出：
@@ -125,7 +125,7 @@
 - ACT 52M：chunk_size 50、n_action_steps 10–25、batch 16、lr 1e-5、30k steps、use_vae、kl_weight 10。
 - **默认先训 base（无增强）**：部署路线是「检测→选目标→擦除其余→ACT」，擦除已把干扰从 +20.1% 压到 +1.0%；
   再加 front 增强反而在闭环里变差（M1 0.2395 / M3 0.2289 vs base 0.1997）。只有要做 off-lane 跟随
-  或腕部尺度兜底时才加：`K27_AUG=relocate,mark`（位置跟随 0.73）或 `wzoom`（腕部 1.3× 惩罚 70.5%→7.9%）。
+  或腕部尺度兜底时才加：`JCR-MMR-002_AUG=relocate,mark`（位置跟随 0.73）或 `wzoom`（腕部 1.3× 惩罚 70.5%→7.9%）。
 - 每 5k 存 checkpoint；用 val 选择，不要用过拟合的 30k 默认。
 
 ### 7.2 真机验收协议（60 次）
@@ -153,13 +153,13 @@
 | 同品牌对过于接近（<70 px） | lane 先验失效、无法离线区分 | 间距 ≥120 px，贴标签时记录 |
 | 200 条采不完 | 时间不够 | 先做 A+B（128 条）即可重训；C 专项随后 |
 
-## 10. 采完先体检：`k27_data_check.py`（2026-11-01 新增）
+## 10. 采完先体检：`jcr-mmr-002_data_check.py`（2026-11-01 新增）
 
 新数据转档成 LeRobot 格式后、**在开训之前**先跑体检（秒级、只读 meta，不占 GPU）：
 
 ```bash
-python k27_data_check.py --root /path/new200 \
-    --ref /home/<site-user>/Convert_to_LerobotDataset/fubin_pipeline/1012-color --decode
+python jcr-mmr-002_data_check.py --root /path/new200 \
+    --ref /home/<site-user>/Convert_to_LerobotDataset/owner-teleop_pipeline/1012-color --decode
 ```
 
 - 期望：`DATA_CHECK: PASS`（WARN 允许，通常是额外 `source.*` 字段，ACT 会忽略）；**FAIL 不要开训**。
