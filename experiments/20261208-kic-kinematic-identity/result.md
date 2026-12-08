@@ -7,8 +7,21 @@
   `DEPLOYMENT READY = NO`
 
 All paths below are repository-relative in the JCHENG workspace. The detailed
-JSON evidence is in `jcheng-simulation/evidence/20261208_kic/` and
-`jcheng-learning/evidence/20261208_kic/`.
+JSON evidence is pinned to the feature branches that produced it:
+
+- `jcheng-simulation` branch `kic/g1-kinematic-identity-20261208` @
+  `ccb04fa509f25a92d17a203cb5321e8dcf23eee9`: `evidence/20261208_kic/`
+  (`ablation.json`, `mujoco_consistency.json`, `gazebo_consistency.json`,
+  `gazebo_runtime_zero.json`, `historical_fk.json`, `identifiability.json`,
+  `gripper_identity.json`, `reference_fk.json`, `SHA256SUMS`).
+- `jcheng-learning` branch `kic/g1-kinematic-identity-20261208` @
+  `92755d7f028bb0dd6ac5f518bc6db59b4b920785`: `evidence/20261208_kic/`
+  (`1127-20.audit.json`, `piper_20261129_085556_train.audit.json`,
+  `reference_frame_match.json`, `1127-20-reconstruction/`, `SHA256SUMS`).
+
+Both commits are on unmerged feature branches; re-running the scripts or
+changing the branch head changes these numbers, so cite the commit together
+with the path.
 
 ## 1. RQ1 — units dominate the reconstruction
 
@@ -130,17 +143,17 @@ This does **not** close the sim-to-real gap:
 
 ## 6. Claim ledger
 
-| Claim | Status | Evidence |
-|---|---|---|
-| The reference raw recorder mapping is `RANGE_M100_100` + calibrated degrees + 0.0995 m gripper stroke | SUPPORTED | exact first-frame match to `own-real-...-000004`; provenance calibration |
-| `1127-20` uses the same arm mapping | SUPPORTED UNDER ASSUMPTIONS | same schema/robot_type; no recorder manifest; applied as INFERRED |
-| `1127-20` arm columns are degrees | NOT SUPPORTED | 3,287 firmware violations and 1,352 below-base frames in the sampled data |
-| `1127-20` is unphysical under any sign convention | NOT SUPPORTED | normalized mapping gives 0 below-base frames; sign search is not a substitute for unit mapping |
-| Joint signs are uniquely identified | NOT SUPPORTED | 16 plausible candidates under firmware+base constraints |
-| Zero offsets are uniquely identified | NOT SUPPORTED | 26 plausible single-joint offsets |
-| URDF and MuJoCo are kinematically equivalent on the shared chain | SUPPORTED UNDER ASSUMPTIONS | 4.74e−7 m / 8.89e−7 rad max; same upstream geometry |
-| Gazebo runtime is equivalent for arbitrary states | NOT TESTED | only the zero state was readable |
-| The gripper physical gap is calibrated | NOT SUPPORTED | no measurement definition; model offset unresolved |
-| K2 independent historical pose is verified | NO | no independent observation |
-| K3 command replay is verified | NO | command semantics unconfirmed |
-| Real-robot safety is verified | NO | no real robot access in this task |
+| Claim | Status | Grade | Evidence |
+|---|---|---|---|
+| The reference raw recorder mapping is `RANGE_M100_100` + calibrated degrees + 0.0995 m gripper stroke | SUPPORTED | S | exact first-frame match to `own-real-...-000004`; provenance calibration |
+| `1127-20` uses the same arm mapping | SUPPORTED UNDER ASSUMPTIONS | C | same schema/robot_type; no recorder manifest; applied as INFERRED |
+| `1127-20` arm columns are degrees | NOT SUPPORTED | S | 3,287 firmware violations and 1,352 below-base frames in the sampled data |
+| `1127-20` is unphysical under any sign convention | NOT SUPPORTED | A | normalized mapping gives 0 below-base frames; sign search is not a substitute for unit mapping |
+| Joint signs are uniquely identified | NOT SUPPORTED | A | 16 plausible candidates under firmware+base constraints |
+| Zero offsets are uniquely identified | NOT SUPPORTED | A | 26 plausible single-joint offsets |
+| URDF and MuJoCo are kinematically equivalent on the shared chain | SUPPORTED UNDER ASSUMPTIONS | S | 4.74e−7 m / 8.89e−7 rad max; same upstream geometry |
+| Gazebo runtime is equivalent for arbitrary states | NOT TESTED | D | only the zero state was readable |
+| The gripper physical gap is calibrated | NOT SUPPORTED | C | no measurement definition; model offset unresolved |
+| K2 independent historical pose is verified | NO | D | no independent observation |
+| K3 command replay is verified | NO | D | command semantics unconfirmed |
+| Real-robot safety is verified | NO | D | no real robot access in this task |
