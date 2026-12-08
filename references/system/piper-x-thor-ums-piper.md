@@ -26,9 +26,8 @@ RLT 项目本身另见 [piper-x-rlt-thor.md](../manipulation/piper-x-rlt-thor.md
 | conda | `miniforge3/`，env `lr`（主用）、`flashrt`、`lingbotvla`、`sla` |
 | 使用状态 | 读取时处于**有人在用**状态（ZCode server 以该账号运行；`piper_RLtoken` 当日仍有改动） |
 
-**接入方式**：口令是**单个 ASCII 空格**。`sshpass -f <只含一个空格的文件>` 可用；
-`rsync -e "sshpass -f … ssh"` 会失败（rsync 重新解析 `-f` 当作自己的 filter 参数），
-须用包装脚本作 `-e`。主机关机时表现为 ARP `FAILED`（不是超时），需先上电。
+**接入方式**：只读盘点通过 SSH 人工登录完成；账号口令与密钥不在本记录中保存，也不写入
+仓库或 shell 历史。主机关机时表现为 ARP `FAILED`（不是超时），需先上电。
 
 ## 2. 驱动栈状态
 

@@ -5,8 +5,13 @@
   2026-12-08 运行，不是运行前预注册。任何"阈值未被事后调整"的说法都不成立，
   引用时必须带上本行。
 - **负责人**：J. Cheng（决策），ZCode（实现与运行）
-- **证据**：`jcheng-simulation` 工作树 `dtc-crm-sim`
-  `evidence/20261208_crm/*.json`、`docs/DTC-CRM-C2-C5-CONTACT-EVIDENCE.md`
+- **证据**：`jcheng-simulation` 分支 `dtc-crm/g1-contact-20261208` @
+  `5ed09b357c91f62cfe359592895d2f52e43d8f9f`（`git rev-parse HEAD`，已推送但
+  尚未合并到该仓库 `main`），`evidence/20261208_crm/{mujoco_c2c3,mujoco_c4c5,
+  gazebo_c2c3_joint6zero,gazebo_c2c3_no_contact,sensitivity,processes}.json` 与
+  `docs/DTC-CRM-C2-C5-CONTACT-EVIDENCE.md`；运行脚本
+  `scripts/dtc_crm_c2c3.py`、`dtc_crm_mujoco_c2c3.py`、`dtc_crm_mujoco_c4c5.py`、
+  `dtc_crm_sensitivity.py`。引用本实验的 S 级结论时必须同时引用该 commit。
 - **边界**：离线仿真。无机器人、无 CAN、无运动授权、无实机测量。证据等级 S
   仅指"在本机 MuJoCo 3.17 / Gazebo 8.15 上复现"。
 

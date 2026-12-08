@@ -125,7 +125,7 @@
 - ACT 52M：chunk_size 50、n_action_steps 10–25、batch 16、lr 1e-5、30k steps、use_vae、kl_weight 10。
 - **默认先训 base（无增强）**：部署路线是「检测→选目标→擦除其余→ACT」，擦除已把干扰从 +20.1% 压到 +1.0%；
   再加 front 增强反而在闭环里变差（M1 0.2395 / M3 0.2289 vs base 0.1997）。只有要做 off-lane 跟随
-  或腕部尺度兜底时才加：`JCR-MMR-002_AUG=relocate,mark`（位置跟随 0.73）或 `wzoom`（腕部 1.3× 惩罚 70.5%→7.9%）。
+  或腕部尺度兜底时才加：`K27_AUG=relocate,mark`（位置跟随 0.73）或 `wzoom`（腕部 1.3× 惩罚 70.5%→7.9%）。
 - 每 5k 存 checkpoint；用 val 选择，不要用过拟合的 30k 默认。
 
 ### 7.2 真机验收协议（60 次）
