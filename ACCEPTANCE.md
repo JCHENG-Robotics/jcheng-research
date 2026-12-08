@@ -13,6 +13,10 @@
 > static reading only (no training, no weights loaded, no metric reproduced),
 > and the nanoAstra headline is a paused simulation-only protocol.
 
+## Retention and tray precollection (2026-12-08)
+
+The merged precollection work is scoped to protocol and data checks. The prior formal tray scorer has zero scoreable blind trials. No new physical result is accepted here.
+
 ## Offline experiment results (2026-12-07)
 
 The [HexaShell run](experiments/20261207-hexashell-transfer/result.md) supports mock task semantics only (40/40 normal and 28/28 special-case classifications). The [tray scorer](experiments/20261207-piper-tray-acceptance/result.md) has zero scoreable formal blind trials; its 2/2 regression negatives are separate. The repository-level L0 gate retains its original scope.
