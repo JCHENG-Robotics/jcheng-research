@@ -1,0 +1,304 @@
+{
+ "schema": "jcheng.pcp_retention_batch_plan.v2",
+ "batch_id": "batch1-20261207-v2",
+ "frozen_at": "2026-12-07T00:00:00Z",
+ "authorization": "offline preparation only; no capture, motion, DDS or device access is authorized by this plan",
+ "retention_window": {
+  "lead_s": 0.5,
+  "primary_decision": "lift_s + 1.0",
+  "primary_question": "the same object is still held by the gripper at decision_s",
+  "post_decision": "a slip after decision_s goes to post_decision_slip_s; place_outcome is recorded separately",
+  "no_lift_rule": "no-lift empty close: decision_s = close_s + 1.0 and label lost-or-empty/empty_close; a closed-but-not-lifted held trial is observability-only and is not a retention negative",
+  "duplicate_rule": "same video_sha256 and overlapping [close_s-0.5, decision_s] = one physical trial; keep one qualified row and reject the rest"
+ },
+ "label_policy": "independent side-view video or two reviewers; blind to B/C outputs; labels stay outside the public repository until scoring",
+ "place_outcome_policy": "record seated / not_seated / not_attempted / unknown separately from retained / not_retained / unknown",
+ "sessions": {
+  "S-dev-01": {
+   "split": "dev",
+   "calibration_policy": "assign-at-capture-and-freeze-before-labeling"
+  },
+  "S-val-01": {
+   "split": "val",
+   "calibration_policy": "assign-at-capture-and-freeze-before-labeling"
+  }
+ },
+ "slots": [
+  {
+   "slot_id": "P01",
+   "session_id": "S-dev-01",
+   "object_id": "tray-128x86",
+   "object_width_mm": 86.0,
+   "target_label": "held",
+   "negative_kind": null,
+   "reviewer": "L1",
+   "second_review": true,
+   "second_reviewer": "L2"
+  },
+  {
+   "slot_id": "P02",
+   "session_id": "S-dev-01",
+   "object_id": "box-86x128",
+   "object_width_mm": 86.0,
+   "target_label": "held",
+   "negative_kind": null,
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "P03",
+   "session_id": "S-dev-01",
+   "object_id": "tray-128x86",
+   "object_width_mm": 86.0,
+   "target_label": "held",
+   "negative_kind": null,
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "P04",
+   "session_id": "S-dev-01",
+   "object_id": "box-86x128",
+   "object_width_mm": 86.0,
+   "target_label": "held",
+   "negative_kind": null,
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "P05",
+   "session_id": "S-dev-01",
+   "object_id": "tray-128x86",
+   "object_width_mm": 86.0,
+   "target_label": "held",
+   "negative_kind": null,
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "P06",
+   "session_id": "S-val-01",
+   "object_id": "box-86x128",
+   "object_width_mm": 86.0,
+   "target_label": "held",
+   "negative_kind": null,
+   "reviewer": "L1",
+   "second_review": true,
+   "second_reviewer": "L2"
+  },
+  {
+   "slot_id": "P07",
+   "session_id": "S-val-01",
+   "object_id": "tray-128x86",
+   "object_width_mm": 86.0,
+   "target_label": "held",
+   "negative_kind": null,
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "P08",
+   "session_id": "S-val-01",
+   "object_id": "box-86x128",
+   "object_width_mm": 86.0,
+   "target_label": "held",
+   "negative_kind": null,
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "P09",
+   "session_id": "S-val-01",
+   "object_id": "tray-128x86",
+   "object_width_mm": 86.0,
+   "target_label": "held",
+   "negative_kind": null,
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "P10",
+   "session_id": "S-val-01",
+   "object_id": "box-86x128",
+   "object_width_mm": 86.0,
+   "target_label": "held",
+   "negative_kind": null,
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "N01",
+   "session_id": "S-dev-01",
+   "object_id": "tray-128x86",
+   "object_width_mm": 86.0,
+   "target_label": "slipped",
+   "negative_kind": "slip",
+   "reviewer": "L1",
+   "second_review": true,
+   "second_reviewer": "L2"
+  },
+  {
+   "slot_id": "N02",
+   "session_id": "S-dev-01",
+   "object_id": "box-86x128",
+   "object_width_mm": 86.0,
+   "target_label": "slipped",
+   "negative_kind": "slip",
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "N03",
+   "session_id": "S-val-01",
+   "object_id": "tray-128x86",
+   "object_width_mm": 86.0,
+   "target_label": "slipped",
+   "negative_kind": "slip",
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "N04",
+   "session_id": "S-val-01",
+   "object_id": "box-86x128",
+   "object_width_mm": 86.0,
+   "target_label": "slipped",
+   "negative_kind": "slip",
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "N05",
+   "session_id": "S-dev-01",
+   "object_id": "tray-128x86",
+   "object_width_mm": 86.0,
+   "target_label": "lost-or-empty",
+   "negative_kind": "empty_close",
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "N06",
+   "session_id": "S-dev-01",
+   "object_id": "box-86x128",
+   "object_width_mm": 86.0,
+   "target_label": "lost-or-empty",
+   "negative_kind": "empty_close",
+   "reviewer": "L1",
+   "second_review": true,
+   "second_reviewer": "L2"
+  },
+  {
+   "slot_id": "N07",
+   "session_id": "S-val-01",
+   "object_id": "tray-128x86",
+   "object_width_mm": 86.0,
+   "target_label": "lost-or-empty",
+   "negative_kind": "empty_close",
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "N08",
+   "session_id": "S-val-01",
+   "object_id": "box-86x128",
+   "object_width_mm": 86.0,
+   "target_label": "lost-or-empty",
+   "negative_kind": "empty_close",
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "N09",
+   "session_id": "S-dev-01",
+   "object_id": "tray-128x86",
+   "object_width_mm": 86.0,
+   "target_label": "lost-or-empty",
+   "negative_kind": "empty_close",
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "slot_id": "N10",
+   "session_id": "S-val-01",
+   "object_id": "box-86x128",
+   "object_width_mm": 86.0,
+   "target_label": "lost-or-empty",
+   "negative_kind": "empty_close",
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  }
+ ],
+ "rejection_samples": [
+  {
+   "sample_id": "R-occlusion",
+   "code": "occlusion"
+  },
+  {
+   "sample_id": "R-stale",
+   "code": "stale"
+  },
+  {
+   "sample_id": "R-out-of-order",
+   "code": "out_of_order"
+  },
+  {
+   "sample_id": "R-wrong-target",
+   "code": "wrong_target"
+  },
+  {
+   "sample_id": "R-dropped",
+   "code": "dropped_frames"
+  }
+ ],
+ "supersedes": "batch1-20261207 (v1 snapshot: data/batch1_plan.json, hash in SHA256SUMS)",
+ "policy_id": "pcp-acceptance-20261207-v2",
+ "camera_bus_sync": {
+  "policy_id": "pcp-acceptance-20261207-v2",
+  "statistic": "paired camera-frame/bus-state timestamps per session: samples, median_abs_ms, p95_abs_ms, max_abs_ms",
+  "min_samples": 30,
+  "p95_abs_max_ms": 33.3,
+  "max_abs_max_ms": 50.0,
+  "denominator_rule": "missing, <30 samples or out-of-tolerance sync is unresolvable and excluded before the denominator"
+ },
+ "observability_samples": [
+  {
+   "sample_id": "O01",
+   "session_id": "S-dev-01",
+   "object_id": "tray-128x86",
+   "object_width_mm": 86.0,
+   "planned_observation": "closed but not lifted; label held/empty by observable state; not counted as a negative",
+   "counted_as_negative": false,
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  },
+  {
+   "sample_id": "O02",
+   "session_id": "S-val-01",
+   "object_id": "box-86x128",
+   "object_width_mm": 86.0,
+   "planned_observation": "closed but not lifted; label held/empty by observable state; not counted as a negative",
+   "counted_as_negative": false,
+   "reviewer": "L1",
+   "second_review": false,
+   "second_reviewer": null
+  }
+ ]
+}

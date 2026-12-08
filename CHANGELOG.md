@@ -16,6 +16,48 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- P01 sync sample counting (2026-12-08): count distinct original camera
+  frames; repeated rows for the same `camera_ns` count once, while different
+  camera frames may share one bus sample when the bus rate is lower. The
+  regression covers 30 repeats of one pair (`samples=1`, rejected) and 30
+  distinct frames (accepted under the existing p95/max gate). No capture or
+  labelling was performed; P01 remains uncounted.
+- Pixel Code Policy P01 offline packet (2026-12-07): a collection/sync/labelling/
+  acceptance runbook, a camera-bus sync statistics tool (>=30 paired samples,
+  p95 <=33.3 ms, max <=50 ms; a 10 s offset fails), a v2 single-trial manifest
+  template and a two-labeler sheet. No session authorization was available, so
+  no capture, labelling or real acceptance was performed and P01 is not counted.
+  A synthetic dry run verified `--check-files --details` with `gate=None`.
+- Pixel Code Policy v2 label acceptance (2026-12-07): feasibility counts only
+  dev/val and confirmation only holdout; duplicate physical trials (same video
+  hash and overlapping `[close-0.5, decision]`) count once; camera-bus sync
+  requires >=30 paired samples with p95 <=33.3 ms and max <=50 ms
+  (missing/out-of-tolerance excluded before the denominator); the primary
+  metric is fixed at `lift+1.0 s`, with post-decision slip and place outcome
+  recorded separately; a closed-but-not-lifted trial is an observability
+  sample, not a retention negative. The v1 design, audit and plan snapshots
+  are preserved.
+- Restored the Pixel Code Policy source set from the owner attachment: the
+  original design (canonical; 5 Hz p95 ≤100 ms / p99 ≤200 ms and the
+  zero-false-confirmation rules), the upstream three-bundle synthetic smoke log
+  (interface evidence only), the draft report and the source registry. Added
+  `design_alignment.md` (the reconstructed design is superseded), a label
+  manifest schema and validator with offline self-tests, and the frozen batch-1
+  10+10 collection/review plan. PiPER retention stays Inconclusive; B's real
+  replay is not started. No robot, DDS, camera, device or runtime repository
+  was touched.
+- Pre-registered MVE `experiments/20261207-pixel-code-policy/`: whether a
+  PiPER X object is still held after lift, compared as A (gripper close travel,
+  diagnostic), B (the `jcheng-perception` retention observer) and C (one
+  demo-generated offline visual observer). The read-only audit counts 57
+  recorded PiPER grasps, 52 replay-eligible (continuous frames) and **0
+  independently labelled**; all 56 PiPER trials are `unresolvable`, the 51/51
+  DTC observation replay is not a retention replay, and the data gate
+  (10 positive + 10 negative) fails. The real paired replay, C generation and
+  `result.md` were not run; the decision is to collect and independently label
+  data. Offline only: no robot, DDS, camera, device or runtime repository was
+  touched. At that commit the referenced report and upstream smoke log were
+  supplied outside this repository; they were restored on 2026-12-07.
 - Draft report `reports/20261207-evovla-stage-evidence.md`, source record
   `references/manipulation/20261207-evovla-stage-hallucination.md` and
   experiment `experiments/20261207-evovla-stage-evidence/`: a pre-registered

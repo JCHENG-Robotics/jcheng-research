@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng.local/research/pcp/label_manifest.v1.schema.json",
+  "title": "jcheng.pcp_retention_label_manifest.v1",
+  "description": "Research-local independent retention label manifest for the PiPER X PixelCodePolicy MVE. Labels stay outside the public repository until scoring; only this schema, the validator and aggregate acceptance reports are committed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "dataset_id", "frozen_at", "sessions", "trials"],
+  "properties": {
+    "schema": {"const": "jcheng.pcp_retention_label_manifest.v1"},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "frozen_at": {"type": "string", "minLength": 1},
+    "notes": {"type": "string"},
+    "sessions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["split", "calibration_id", "calibration_sha256"],
+        "properties": {
+          "split": {"enum": ["dev", "val", "holdout"]},
+          "calibration_id": {"type": "string", "minLength": 1},
+          "calibration_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "trials": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "trial_id", "session_id", "object_id", "object_width_mm",
+          "video_path", "video_sha256", "frames", "fps",
+          "window", "time_quality", "calibration_id",
+          "label", "label_confidence", "label_source", "labeler",
+          "label_evidence", "place_outcome"
+        ],
+        "properties": {
+          "trial_id": {"type": "string", "minLength": 1},
+          "session_id": {"type": "string", "minLength": 1},
+          "object_id": {"type": "string", "minLength": 1},
+          "object_width_mm": {"type": "number", "exclusiveMinimum": 0},
+          "video_path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Relative to the manifest root; no absolute path and no '..'."
+          },
+          "video_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "frames": {"type": "integer", "minimum": 1},
+          "fps": {"type": "number", "exclusiveMinimum": 0},
+          "window": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["close_s", "lift_s", "release_s", "slip_s", "clip_duration_s"],
+            "properties": {
+              "close_s": {"type": "number", "minimum": 0},
+              "lift_s": {"type": ["number", "null"]},
+              "release_s": {"type": ["number", "null"]},
+              "slip_s": {"type": ["number", "null"]},
+              "clip_duration_s": {"type": "number", "exclusiveMinimum": 0}
+            }
+          },
+          "time_quality": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["imported_frame_state_skew_ms", "camera_bus_sync"],
+            "properties": {
+              "imported_frame_state_skew_ms": {
+                "type": ["number", "null"],
+                "minimum": 0,
+                "description": "Per-line skew inside the imported file. 0.0 is a file property, not camera-bus synchronization evidence."
+              },
+              "camera_bus_sync": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["status", "method", "value_ms"],
+                "properties": {
+                  "status": {"enum": ["measured", "missing"]},
+                  "method": {"type": ["string", "null"]},
+                  "value_ms": {"type": ["number", "null"], "minimum": 0}
+                }
+              }
+            }
+          },
+          "calibration_id": {"type": "string", "minLength": 1},
+          "label": {"enum": ["held", "slipped", "lost-or-empty", "unresolvable", null]},
+          "label_confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "label_source": {"type": ["string", "null"]},
+          "labeler": {"type": ["string", "null"]},
+          "label_evidence": {"type": ["string", "null"]},
+          "negative_kind": {
+            "enum": ["slip", "empty_close", "not_lifted", "other", null],
+            "description": "Required for slipped and lost-or-empty labels; null for held/unresolvable."
+          },
+          "place_outcome": {"enum": ["seated", "not_seated", "not_attempted", "unknown"]},
+          "rejections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "start_s", "end_s", "handled"],
+              "properties": {
+                "code": {"enum": ["occlusion", "stale", "out_of_order", "wrong_target", "dropped_frames"]},
+                "start_s": {"type": "number", "minimum": 0},
+                "end_s": {"type": "number", "minimum": 0},
+                "handled": {"type": "boolean"},
+                "note": {"type": "string"}
+              }
+            }
+          },
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}
