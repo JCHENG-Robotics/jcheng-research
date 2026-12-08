@@ -47,6 +47,11 @@ variant_tmp="$(mktemp -d)"
   --root "$ROOT" \
   --manifest "$HERE/data/mve2_precollection/manifest.json" \
   > "$HERE/data/mve2_precollection/capture_plan.md"
+grep -q -- '--side-measure-json' \
+  "$HERE/data/mve2_precollection/capture_plan.md" || {
+  echo "capture plan is missing --side-measure-json" >&2
+  exit 1
+}
 "$PYTHON" "$HERE/tools/capture_precollection.py" \
   --mode replay \
   --root "$ROOT" \

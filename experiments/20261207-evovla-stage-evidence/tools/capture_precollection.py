@@ -109,6 +109,7 @@ def plan_text(manifest: dict[str, Any], root: Path) -> str:
             "- every 0x2A8 frame: opening mm, effort, status, monotonic receipt time",
             "- last below and first crossing of the release threshold, crossing interval",
             "- top frame IDs, depth_us/colour_us, host_us, clock domain, calibration ID",
+            "- candidate top frame: same-trial `top_capture/color.png` (override with `--candidate-image`)",
             "- side raw frame IDs, host read times, calibration ID (device time missing)",
             "- independent frame path and SHA-256",
             "",
@@ -136,6 +137,7 @@ def plan_text(manifest: dict[str, Any], root: Path) -> str:
             f"  --readonly-pythonpath /path/to/jcheng-vendor/jcheng_vendor \\",
             f"  --top-capture-command 'python3 depth_capture.py --frames 10 --out {{out}}' \\",
             f"  --side-capture-command 'python3 side_depth.py --capture --frames 4 --out {{out}}' \\",
+            f"  --side-measure-json /path/to/side_measure.json \\",
             f"  --independent-frame {independent} \\",
             f"  --operator-authorized --execute",
             "```",
@@ -453,6 +455,39 @@ def live_bundle(args: argparse.Namespace) -> dict[str, Any]:
             "live mode requires --operator-authorized and --execute; "
             "no hardware was touched"
         )
+    required = (
+        ("--episode-id", args.episode_id),
+        ("--token-file", args.token_file),
+        ("--contract-yaml", args.contract_yaml),
+        ("--system-pythonpath", args.system_pythonpath),
+        ("--readonly-pythonpath", args.readonly_pythonpath),
+        ("--top-capture-command", args.top_capture_command),
+        ("--side-capture-command", args.side_capture_command),
+        ("--side-measure-json", args.side_measure_json),
+        ("--independent-frame", args.independent_frame),
+    )
+    missing = [flag for flag, value in required if not value]
+    if missing:
+        raise SystemExit(
+            "live mode missing required arguments: "
+            + ", ".join(missing)
+            + "; no hardware was touched"
+        )
+    for flag, value in (
+        ("--token-file", args.token_file),
+        ("--contract-yaml", args.contract_yaml),
+        ("--side-measure-json", args.side_measure_json),
+        ("--independent-frame", args.independent_frame),
+    ):
+        if not Path(value).exists():
+            raise SystemExit(
+                f"{flag} does not exist: {value}; no hardware was touched"
+            )
+    if args.candidate_image and not Path(args.candidate_image).exists():
+        raise SystemExit(
+            f"--candidate-image does not exist: {args.candidate_image}; "
+            "no hardware was touched"
+        )
     for path in (args.system_pythonpath, args.readonly_pythonpath):
         sys.path.insert(0, path)
     from jcheng_system_core.transport import GatewayClient  # type: ignore
@@ -549,6 +584,13 @@ def live_bundle(args: argparse.Namespace) -> dict[str, Any]:
         execute_returned = time.monotonic()
         top_output, _ = top_proc.communicate(timeout=args.capture_timeout_s)
         side_output, _ = side_proc.communicate(timeout=args.capture_timeout_s)
+        candidate_image = (
+            Path(args.candidate_image)
+            if args.candidate_image
+            else top_out / "color.png"
+        )
+        if not candidate_image.exists():
+            raise SystemExit(f"candidate top frame missing: {candidate_image}")
     finally:
         stop.set()
         thread.join(timeout=2.0)
@@ -665,7 +707,7 @@ def live_bundle(args: argparse.Namespace) -> dict[str, Any]:
             "source": "gemini_335l_top",
             "serial": top_meta.get("serial"),
             "calibration_id": args.top_calibration_id,
-            "candidate_image": args.candidate_image,
+            "candidate_image": str(candidate_image),
             "device_epoch": args.device_epoch,
             "release_offset_from_first_frame_s": 0.0,
             "association": "outside_target",

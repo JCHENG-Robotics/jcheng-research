@@ -23,6 +23,7 @@
 - every 0x2A8 frame: opening mm, effort, status, monotonic receipt time
 - last below and first crossing of the release threshold, crossing interval
 - top frame IDs, depth_us/colour_us, host_us, clock domain, calibration ID
+- candidate top frame: same-trial `top_capture/color.png` (override with `--candidate-image`)
 - side raw frame IDs, host read times, calibration ID (device time missing)
 - independent frame path and SHA-256
 
@@ -50,6 +51,7 @@ python3 tools/capture_precollection.py --mode live \
   --readonly-pythonpath /path/to/jcheng-vendor/jcheng_vendor \
   --top-capture-command 'python3 depth_capture.py --frames 10 --out {out}' \
   --side-capture-command 'python3 side_depth.py --capture --frames 4 --out {out}' \
+  --side-measure-json /path/to/side_measure.json \
   --independent-frame servo_session/runs_20261205/side.png \
   --operator-authorized --execute
 ```

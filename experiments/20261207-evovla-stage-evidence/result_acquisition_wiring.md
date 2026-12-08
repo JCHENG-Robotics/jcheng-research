@@ -43,7 +43,7 @@ Live mode uses the existing components, not a new device owner or motion path:
 | Open request | `jcheng_system_core.transport.GatewayClient` `validate`/`execute`; `scope=gripper` lease | `command_id`/`episode_id`, lease_id, contract hash, request/accepted/execute monotonic times, responses |
 | Gripper feedback | `jcheng_vendor.piper_readonly.PiperReadOnlyBus` + `decode_gripper` (`0x2A8`) | every frame: opening mm, effort, status, `time.monotonic()` receipt |
 | Threshold crossing | the same feedback series | last below, first crossing, crossing interval, threshold |
-| Top camera | existing `depth_capture.py` (Orbbec) | meta path, frame IDs, `depth_us`/`colour_us`, `host_us`, clock domain, calibration ID |
+| Top camera | existing `depth_capture.py` (Orbbec) | meta path, frame IDs, `depth_us`/`colour_us`, `host_us`, clock domain, calibration ID; same-trial candidate defaults to `top_capture/color.png` |
 | Side camera | existing `side_depth.py --capture` (D435i `v4l2-ctl`) | raw frame IDs, host read times, calibration ID; device time is **missing** |
 | Side measurement | existing `side_depth.py` measurement JSON (`--side-measure-json`) | per-frame bottom values, `dy_mm`, `width_mm`, `bottom_sigma_mm` |
 | Independent view | a frame not consumed by the candidate | path, SHA-256, calibration ID, blind packet |
@@ -125,10 +125,14 @@ python3 tools/capture_precollection.py --mode live \
   --top-capture-command 'python3 depth_capture.py --frames 10 --out {out}' \
   --side-capture-command 'python3 side_depth.py --capture --frames 4 --out {out}' \
   --side-measure-json /path/to/side_measure.json \
-  --candidate-image /path/to/top_frame.png \
   --independent-frame /path/to/independent_side.png \
   --operator-authorized --execute
 ```
+
+The candidate top frame defaults to the same-trial `top_capture/color.png`;
+pass `--candidate-image` only to override it with a verified same-trial frame.
+The live mode now rejects missing required paths before it touches the gateway,
+the bus or either camera.
 
 After capture:
 
@@ -171,7 +175,7 @@ for a formal verdict are:
 |---|---|
 | `manifest.json` | `a7f903a7…` |
 | `manifest_real_variant.json` | see `reproduce_precollection.sh` |
-| `capture_plan.md` | `c8ec7e89…` |
+| `capture_plan.md` | `01afd225…` |
 | `capture_replay/episode_capture.jsonl` | `ab76a97a…` |
 | `capture_replay/episode_labeled.jsonl` | `ad0af984…` |
 | `capture_replay/capture_session.json` | `09421ef2…` |
