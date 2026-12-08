@@ -332,8 +332,21 @@ def classify_temporal(episode: dict[str, Any]) -> tuple[str, str]:
 
     The temporal group only changes a spatial success: it may turn it into a
     rebound failure or an unknown for an invalid window, timestamp or mask. It
-    never upgrades a spatial failure or unknown.
+    never upgrades a spatial failure or unknown. An MVE-2 import may carry a
+    `mve2.validation` / `mve2.timing` precondition (capture time source, clock
+    conversion, calibration, per-frame depth sequence, release/frame
+    comparability and the 2.0 s window); any invalid validation returns unknown
+    before the spatial verdict. MVE-1 records have no `mve2` field and are
+    unchanged.
     """
+
+    mve2 = episode.get("mve2") or {}
+    validation = mve2.get("validation") or {}
+    if validation and validation.get("status") != "valid":
+        return UNKNOWN, validation.get("reason", "validation_invalid")
+    timing = mve2.get("timing") or {}
+    if timing and not timing.get("valid", True):
+        return UNKNOWN, timing.get("reason", "timing_invalid")
 
     spatial_label, spatial_reason = classify_spatial(episode)
     if spatial_label != SUCCESS:
