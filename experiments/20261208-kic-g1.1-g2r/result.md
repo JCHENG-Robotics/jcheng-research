@@ -80,22 +80,28 @@ zero-state runtime remain separate PASS results from G1.
 
 ## 7. Claim ledger
 
-| Claim | Status |
-|---|---|
-| The 94 reference residuals are mapping errors | **NOT SUPPORTED** |
-| The 94 are unique-state dedup drops | **SUPPORTED** |
-| DTC 1127-20 arm columns are degrees | **NOT SUPPORTED / SUPERSEDED** |
-| The DTC release cluster survives unit correction | **SUPPORTED** |
-| Joint signs are uniquely identified | **NOT SUPPORTED** |
-| Zero offsets are uniquely identified | **NOT SUPPORTED** |
-| TCP is uniquely identified | **NOT SUPPORTED** |
-| Synthetic calibration recovers identifiable parameters | **SUPPORTED UNDER SYNTHETIC ASSUMPTIONS** |
-| Full 6D observation is required for G2 | **SUPPORTED (synthetic information)** |
-| Gazebo arbitrary-state runtime is verified | **NO / BLOCKED** |
-| K1 historical reconstruction passes | **SUPPORTED** |
-| K2 independent pose passes | **NO / BLOCKED** |
-| K3 command replay passes | **NO / BLOCKED** |
-| Physical calibration is complete | **NO** |
+Grades follow the research `AGENTS.md` §9 scale: **S** exact deterministic
+computation on committed data / source text, **A** model-internal or
+single-engine observation, **C** synthetic or assumption-dependent result,
+**D** not tested. The engine labels (L1/L2/L4) and accuracy levels A–D describe
+different things and are not evidence grades.
+
+| Claim | Status | Grade |
+|---|---|---|
+| The 94 reference residuals are mapping errors | **NOT SUPPORTED** | S |
+| The 94 are unique-state dedup drops | **SUPPORTED** | S |
+| DTC 1127-20 arm columns are degrees | **NOT SUPPORTED / SUPERSEDED** | S |
+| The DTC release cluster survives unit correction | **SUPPORTED** | A |
+| Joint signs are uniquely identified | **NOT SUPPORTED** | A |
+| Zero offsets are uniquely identified | **NOT SUPPORTED** | A |
+| TCP is uniquely identified | **NOT SUPPORTED** | A |
+| Synthetic calibration recovers identifiable parameters | **SUPPORTED UNDER SYNTHETIC ASSUMPTIONS** | C |
+| Full 6D observation is required for G2 | **SUPPORTED (synthetic information)** | C |
+| Gazebo arbitrary-state runtime is verified | **NO / BLOCKED** | B |
+| K1 historical reconstruction passes | **SUPPORTED** | S |
+| K2 independent pose passes | **NO / BLOCKED** | D |
+| K3 command replay passes | **NO / BLOCKED** | D |
+| Physical calibration is complete | **NO** | D |
 
 ## 8. Final status
 

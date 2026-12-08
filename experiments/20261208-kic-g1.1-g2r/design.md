@@ -70,7 +70,27 @@
 
 ## 6. Outputs
 
-`result.md`, `KIC-G1.1-REPORT.md`, `KIC-HISTORICAL-IMPACT-REPORT.md`,
-`KIC-IDENTIFIABILITY-REPORT.md`, `KIC-G2-READINESS-REPORT.md`,
-`KIC-G2-INDEPENDENT-OBSERVATION-PROTOCOL.md`, benchmark suites and machine-
-readable evidence.
+Evidence is pinned to `jcheng-simulation` branch
+`kic/g1-kinematic-identity-20261208` @
+`7b0c24f85b38adfb1e0fcdb68ff7b47966b5a85f` (PR #26 squash), which carries the
+G1.1 artifacts used here:
+
+- `evidence/20261208_kic_g11/calibration_synthetic.json` (sha256
+  `755881d798170a5a903ca50be5867d4c47388f0c25e9d8192eef1438f48222fc`)
+- `evidence/20261208_kic_g11/gazebo_runtime_blocker.json` (sha256
+  `d5956c97c2d8a19b5998c6fa24ec237c62c823cb07e29dd86dd402e53a20c146`)
+- `evidence/20261208_kic_g11/observation_protocol.json` (sha256
+  `ffcef51067d4f06a40c32deb5d6939ceaf6e7ca0a1c0b381c3767684a62355d8`)
+- `evidence/20261208_kic_g11/uncertainty.json` (sha256
+  `f3d79c92519edac2df7aff9ba461247d52d003b45630672667fc4c3aa85c120b`)
+- `evidence/20261208_kic_g11/SHA256SUMS` (full manifest)
+- reports at `KIC-G1.1-REPORT.md`, `KIC-HISTORICAL-IMPACT-REPORT.md`,
+  `KIC-IDENTIFIABILITY-REPORT.md`, `KIC-G2-READINESS-REPORT.md`,
+  `KIC-G2-INDEPENDENT-OBSERVATION-PROTOCOL.md`; scripts under `scripts/`
+  (`kic_calibration_synthetic.py`, `kic_gazebo_runtime_blocker.py`,
+  `kic_observation_protocol.py`, `kic_uncertainty.py`).
+
+This research checkout holds `result.md` and the narrative record; the G1 record
+cites `jcheng-simulation` `ccb04fa509f25a92d17a203cb5321e8dcf23eee9`
+(`evidence/20261208_kic/`). The machine-readable G1.1 artifacts live only at the
+pinned simulation revision above.
