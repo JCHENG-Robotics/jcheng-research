@@ -1,0 +1,69 @@
+# MVE-1 tabletop layouts L1 and L2 (offline, synthetic).
+#
+# Both layouts express the same task: every visible object goes to the drop
+# station of its class (`ore` -> ore_bin, `gangue` -> gangue_bin). Only the
+# station geometry differs.
+#
+# Provenance: the station vocabulary and the task semantics come from
+# jcheng-scenarios scenarios/ore_sorting at aa2d211 (scenario 0.1.0). That
+# published layout cannot be used unchanged:
+#   * it declares one goal destination (ore_bin) and leaves gangue_bin unused;
+#   * its stations are outside the ArmPi mock workspace (pick x=0.30,
+#     bins y=+-0.35 against a +-0.25 m mock workspace);
+#   * jcheng-scenarios has no layout/variant mechanism and its schemas reject
+#     extra keys.
+# These two layouts are therefore experiment fixtures, scaled into the joint
+# feasible workspace of both mock arms and extended with an explicit
+# class->station map. They are not new scenario profiles and are not committed
+# to jcheng-scenarios.
+
+schema: jcheng.research.mve1.scenes.v1
+source_scenario: ore_sorting@0.1.0
+source_scenario_sha: aa2d2114a082b7ca4e1c9f665a1d7b65614485f5
+basis: design_target
+class_to_station:
+  ore: ore_bin
+  gangue: gangue_bin
+
+object_offsets_m:
+  ore: {y: -0.040}
+  gangue: {y: 0.040}
+jitter_m:
+  x: 0.008
+  y: 0.004
+object_width_m: 0.040
+table_z_m: 0.020
+
+scenes:
+  L1:
+    description: >-
+      Scaled ore_sorting layout: pick surface in front of the arm, the two
+      drop stations symmetric left/right. Both stations are inside the ArmPi
+      mock workspace.
+    stations:
+      pick_surface:
+        pose: {x_m: 0.22, y_m: 0.00, z_m: 0.02, yaw_deg: 0.0}
+        footprint_m: {x_m: 0.12, y_m: 0.16}
+      ore_bin:
+        pose: {x_m: 0.22, y_m: -0.17, z_m: 0.02, yaw_deg: 0.0}
+        footprint_m: {x_m: 0.08, y_m: 0.08}
+      gangue_bin:
+        pose: {x_m: 0.22, y_m: 0.17, z_m: 0.02, yaw_deg: 0.0}
+        footprint_m: {x_m: 0.08, y_m: 0.08}
+
+  L2:
+    description: >-
+      Same task, second layout: the pick surface shifts 20 mm toward the arm,
+      the bins move inward/asymmetric, and the whole layout is treated as a
+      normal-range re-placement of the same stations. Still inside the ArmPi
+      mock workspace.
+    stations:
+      pick_surface:
+        pose: {x_m: 0.20, y_m: 0.00, z_m: 0.02, yaw_deg: 0.0}
+        footprint_m: {x_m: 0.14, y_m: 0.14}
+      ore_bin:
+        pose: {x_m: 0.24, y_m: -0.15, z_m: 0.02, yaw_deg: 0.0}
+        footprint_m: {x_m: 0.08, y_m: 0.08}
+      gangue_bin:
+        pose: {x_m: 0.20, y_m: 0.18, z_m: 0.02, yaw_deg: 0.0}
+        footprint_m: {x_m: 0.08, y_m: 0.08}

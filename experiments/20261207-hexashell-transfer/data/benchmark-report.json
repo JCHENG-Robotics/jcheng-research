@@ -1,0 +1,101 @@
+{
+  "dataset": {
+    "group_field": "trial",
+    "groups": 4,
+    "path": "benchmark-samples.jsonl",
+    "samples": 40,
+    "sha256": "968f532da95d4facb3ceca037ff3e797ef3cafe1d620422752cd45c5a2ab4e83",
+    "trials": 4
+  },
+  "generated_at": "2026-12-07T12:07:30Z",
+  "groups": [
+    {
+      "id": "armpi_ultra|L1",
+      "metrics": {
+        "task_success_rate": {
+          "count": 10,
+          "rate": 1.0
+        }
+      },
+      "samples": 10
+    },
+    {
+      "id": "armpi_ultra|L2",
+      "metrics": {
+        "task_success_rate": {
+          "count": 10,
+          "rate": 1.0
+        }
+      },
+      "samples": 10
+    },
+    {
+      "id": "piper_x|L1",
+      "metrics": {
+        "task_success_rate": {
+          "count": 10,
+          "rate": 1.0
+        }
+      },
+      "samples": 10
+    },
+    {
+      "id": "piper_x|L2",
+      "metrics": {
+        "task_success_rate": {
+          "count": 10,
+          "rate": 1.0
+        }
+      },
+      "samples": 10
+    }
+  ],
+  "host": "offline-workstation",
+  "limitations": [
+    "Mock gateway only; a success is a deterministic command/state model.",
+    "No camera, perception, IK, contact, friction or physics.",
+    "The four trial cells are device x layout; they are not independent hardware trials.",
+    "No threshold is registered, so the benchmark result is informational.",
+    "Data source is mock; this result is not a hardware or recorded-data result and must not be reported as one.",
+    "A benchmark threshold is a project gate, not a safety certification.",
+    "The unit of analysis is the declared trial: the suite-level rate is the mean of the per-trial rates, and the number of trials, not the number of rows, is the independent sample count."
+  ],
+  "metrics": {
+    "task_success_rate": {
+      "count": 40,
+      "declared_aggregate": "rate",
+      "group_count": 4,
+      "kind": "success_rate",
+      "pooled_rate": 1.0,
+      "rate": 1.0,
+      "source": "success",
+      "unit": "ratio",
+      "unit_of_analysis": "trial"
+    }
+  },
+  "notes": [
+    "MVE-1 deterministic mock baseline; four device x layout cells."
+  ],
+  "operator": "mve1-harness",
+  "report_kind": "benchmark-report",
+  "result": "inconclusive",
+  "result_reason": "suite declares no thresholds; the result is informational",
+  "schema_version": 1,
+  "suite": {
+    "data_source": "mock",
+    "description": "Deterministic mock baseline: 10 seeds per device x layout cell, one fixed task graph, skill versions and acceptance function. Task semantics only; no perception, contact or physics.",
+    "id": "hexashell-mve1-cross-device-v1",
+    "level": "L2",
+    "min_groups": 4,
+    "min_samples": 40,
+    "path": "benchmark-suite.yaml",
+    "sample_unit": "trial",
+    "sha256": "065f2e7031754db9797384f1dc2fb48b3a34af183716b3902bc5d58d50ef9bd3",
+    "title": "HexaShell MVE-1 cross-device categorical sorting (mock)"
+  },
+  "thresholds": [],
+  "tool": {
+    "name": "jcheng-benchmark",
+    "version": "0.2.0"
+  }
+}

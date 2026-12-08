@@ -1,0 +1,22 @@
+schema_version: 1
+suite: hexashell-mve1-cross-device-v1
+title: HexaShell MVE-1 cross-device categorical sorting (mock)
+level: L2
+data_source: mock
+description: 'Deterministic mock baseline: 10 seeds per device x layout cell, one
+  fixed task graph, skill versions and acceptance function. Task semantics only; no
+  perception, contact or physics.'
+min_samples: 40
+sample_unit: trial
+min_groups: 4
+metrics:
+- id: task_success_rate
+  kind: success_rate
+  source: success
+  unit: ratio
+thresholds: []
+limitations:
+- Mock gateway only; a success is a deterministic command/state model.
+- No camera, perception, IK, contact, friction or physics.
+- The four trial cells are device x layout; they are not independent hardware trials.
+- No threshold is registered, so the benchmark result is informational.

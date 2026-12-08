@@ -1,0 +1,64 @@
+{
+  "batch_id": "blind-20261207-synthetic-v1",
+  "config_sha256": "sha256:0320fa316509ef9993adbadde837a61ce7316964ca8392b1b5a44710cfb18aef",
+  "conflicts_rejected": 0,
+  "coordinate_direction": "cell +y (lateral dy positive = toward the side camera)",
+  "duplicates_collapsed": 0,
+  "gaps": [
+    "formal blind_real count is separate from regression and synthetic",
+    "no independently confirmed seated actual placement yet",
+    "real invalid observations are listed in blind-rejected.jsonl"
+  ],
+  "imported_unique_trials": 1,
+  "raw_rows": 2,
+  "real_invalid_rejected": 1,
+  "rejected_trials": [
+    {
+      "age_ms": 100,
+      "capture_time_utc": "2026-12-01T10:41:00Z",
+      "clock_comparable": true,
+      "clock_domain": "orin_session_20261201",
+      "evidence_paths": [
+        "jcheng-system/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/README.md",
+        "jcheng-system/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/session_place.json"
+      ],
+      "group": "blind_real",
+      "independent": true,
+      "observation_status": "missing",
+      "partition": "blind_real_pilot",
+      "real_trial": true,
+      "reasons": [
+        "raw_hash_count_mismatch"
+      ],
+      "reference_label": "not_seated",
+      "reference_source": "operator visual: tray slid out",
+      "split": "blind_real_pilot",
+      "stratum": "pilot_invalid",
+      "trial_id": "A-20261201-P03"
+    }
+  ],
+  "rejected_unique_trials": 1,
+  "schema": "jcheng.research.tray.blind_import.v2",
+  "splits": {
+    "blind_real": 0,
+    "blind_real_pilot": 1,
+    "blind_synthetic": 0,
+    "regression": 0
+  },
+  "strata": {
+    "pilot_invalid": 1
+  },
+  "tolerances": {
+    "empty_max_drop_px": 15.0,
+    "lateral_mm": 3.0,
+    "seated_min_drop_px": 54.0,
+    "vertical_depth_m": 0.001
+  },
+  "units": {
+    "contour_drop": "px",
+    "depth_input": "m",
+    "lateral": "mm",
+    "vertical": "mm"
+  },
+  "validator_sha256": "sha256:c9554a7cd5fdebf82438768645bf1a87516aeb10e8f13d7623c0009ff06dbf06"
+}

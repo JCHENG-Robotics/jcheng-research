@@ -1,0 +1,68 @@
+# MVE-1 device bindings (offline).
+#
+# Both entries are MOCK fixtures, not the measured robots:
+#   * binding.mock.armpi5 / mock.embodiment.armpi5
+#   * binding.mock.piper6 / mock.embodiment.piper6
+# Source: jcheng-skills registry and profiles at 93bfea6.
+#
+# The real PiPER X candidate binding (binding.candidate.piper_x_cell) is
+# `not_admitted` on origin/main and cannot be loaded by the catalog. It is not
+# used here; the piper6 mock binding is the only loadable offline binding.
+#
+# Joint targets and gripper positions are placeholders for command-shape and
+# task-semantics tests. They are NOT IK, NOT calibrated poses and NOT a
+# hardware-feasibility claim. The PiPER gripper is metric in the real device
+# (m), while the applications recipe field is named position_rad; the mock
+# does not convert units. This mismatch is recorded as an adaptation gap.
+
+schema: jcheng.research.mve1.devices.v1
+
+devices:
+  armpi_ultra:
+    display_name: ArmPi Ultra
+    binding_id: binding.mock.armpi5
+    profile_id: mock.embodiment.armpi5
+    modeled_device_refs: [hiwonder.armpi-ultra, hiwonder.armpi-ultra-gripper]
+    source_repo: jcheng-skills
+    source_sha: 93bfea6ac0891f593d4cfc7cfe121fbb18cac681
+    joint_names: [joint1, joint2, joint3, joint4, joint5]
+    pre_grasp_joint_positions: [0.40, 0.30, -0.80, 0.40, 0.0]
+    transfer_joint_positions: [-0.60, 0.20, -0.50, 0.20, 0.0]
+    gripper_close: 0.35
+    gripper_open: 2.0
+    gripper_unit: canonical_rad
+    workspace:
+      x: [-0.25, 0.25]
+      y: [-0.25, 0.25]
+      z: [0.02, 0.30]
+    aperture_max_m: 0.06
+    verification: Unverified
+    limitations:
+      - Mock fixture values chosen for test coverage; not device facts.
+      - The published ore_sorting layout (bins at y=+-0.35, pick at x=0.30) is outside this mock workspace.
+      - Five-joint arm; a six-joint recipe must not be sent to this binding.
+
+  piper_x:
+    display_name: PiPER X
+    binding_id: binding.mock.piper6
+    profile_id: mock.embodiment.piper6
+    modeled_device_refs: [agilex.piper-x, agilex.agx-gripper]
+    source_repo: jcheng-skills
+    source_sha: 93bfea6ac0891f593d4cfc7cfe121fbb18cac681
+    joint_names: [joint1, joint2, joint3, joint4, joint5, joint6]
+    pre_grasp_joint_positions: [0.40, 0.30, -0.80, 0.40, 0.0, 0.0]
+    transfer_joint_positions: [-0.60, 0.20, -0.50, 0.20, 0.0, 0.0]
+    gripper_close: 0.025
+    gripper_open: 0.0995
+    gripper_unit: m
+    workspace:
+      x: [-0.45, 0.45]
+      y: [-0.45, 0.45]
+      z: [0.02, 0.50]
+    aperture_max_m: 0.125
+    verification: Unverified
+    limitations:
+      - Mock fixture values chosen for test coverage; not device facts.
+      - The real PiPER X binding is candidate/not_admitted; this is a mock shape only.
+      - Gripper values are metres while the recipe field is position_rad.
+      - Joint targets are not checked against the PiPER vendor limits.

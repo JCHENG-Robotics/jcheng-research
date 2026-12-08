@@ -1,0 +1,342 @@
+{
+  "created": "2026-12-07",
+  "note": "Frozen reference labels. The validator never reads this file. Sources are historical human adjudications or independent measurements; no execution-status label is accepted as a seating label.",
+  "references": {
+    "A-20261201-P01": {
+      "confidence": "low",
+      "evidence": "jcheng-system/deploy/piper-cell/evidence/20261201_pick_place/README.md; MVE-0B",
+      "label": "unknown",
+      "limitations": "no side view, no independent seat sensor",
+      "scored": false,
+      "source": "author README claims seated; overlay is not an independent measurement"
+    },
+    "A-20261201-P02": {
+      "confidence": "high",
+      "evidence": "20261201_tray_retry_pick_place/session_pick.json",
+      "label": "unassessable",
+      "limitations": "no place attempt",
+      "scored": false,
+      "source": "pick failed before place"
+    },
+    "A-20261201-P03": {
+      "confidence": "high",
+      "evidence": "jcheng-system/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/README.md",
+      "label": "not_seated",
+      "limitations": "top crop only; no side view",
+      "scored": true,
+      "source": "operator visual: tray slid out after release; on the table in front of the frame"
+    },
+    "A-20261201-P04": {
+      "confidence": "high",
+      "evidence": "jcheng-system/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/README.md",
+      "label": "not_seated",
+      "limitations": "top crops only; no side view",
+      "scored": true,
+      "source": "operator visual: tray did not go in and is not aligned"
+    },
+    "A-20261201-P05": {
+      "confidence": "medium",
+      "evidence": "20261201_close_lift_gate/README.md",
+      "label": "unassessable",
+      "limitations": "no raw session",
+      "scored": false,
+      "source": "pick failed before place"
+    },
+    "A-20261204-P01": {
+      "confidence": "high",
+      "evidence": "servo_session/wrist_capture_20261203/evidence_20261204_insert_softseat/",
+      "label": "not_seated",
+      "limitations": "no side-view post; top images only",
+      "scored": true,
+      "source": "researcher confirmation: missed the middle slot by 10 cm+; PR plan vs README conflict resolved as failure"
+    },
+    "A-20261206-P01": {
+      "confidence": "high",
+      "evidence": "servo_session/runs_20261206/place_side/place_run1.log",
+      "label": "unassessable",
+      "limitations": "no insertion",
+      "scored": false,
+      "source": "refused before insert"
+    },
+    "A-20261206-P02": {
+      "confidence": "high",
+      "evidence": "servo_session/runs_20261206/place_side/place_run2.log",
+      "label": "unassessable",
+      "limitations": "no insertion",
+      "scored": false,
+      "source": "refused before insert"
+    },
+    "A-20261206-P03": {
+      "confidence": "medium",
+      "evidence": "servo_session/runs_20261206/place_side/place_result.json; ckw_labpick TASK_LOG",
+      "label": "not_seated",
+      "limitations": "one side-depth calibration session; same operator/author",
+      "scored": true,
+      "source": "side-depth measurement + operator visual: did not enter the slot, offset/on the rim"
+    },
+    "A-20261206-P04": {
+      "confidence": "medium",
+      "evidence": "servo_session/runs_20261206/place_side/place_result_run4.json; ckw_labpick TASK_LOG",
+      "label": "not_seated",
+      "limitations": "one side-depth calibration session; same operator/author",
+      "scored": true,
+      "source": "side-depth measurement + operator visual: did not enter the slot, offset/on the rim"
+    },
+    "A-20261206-P05": {
+      "confidence": "high",
+      "evidence": "servo_session/runs_20261206/place_side/full_run8.log",
+      "label": "unassessable",
+      "limitations": "no place attempt",
+      "scored": false,
+      "source": "pick failed before place"
+    },
+    "A-20261206-P06": {
+      "confidence": "low",
+      "evidence": "servo_session/runs_20261206/place_side/full_run12.log",
+      "label": "unknown",
+      "limitations": "no final measurement",
+      "scored": false,
+      "source": "partial run; no final post verdict"
+    },
+    "A-20261206-P07": {
+      "confidence": "medium",
+      "evidence": "servo_session/runs_20261206/place_side/pick_fixture.log",
+      "label": "unassessable",
+      "limitations": "no place attempt",
+      "scored": false,
+      "source": "pick-only; no place"
+    },
+    "A-20261206-P08": {
+      "confidence": "medium",
+      "evidence": "servo_session/runs_20261206/place_side/recover_pick.log",
+      "label": "unassessable",
+      "limitations": "no place attempt",
+      "scored": false,
+      "source": "pick-only; no place"
+    },
+    "dev-20261205-empty": {
+      "confidence": "high",
+      "dev_only": true,
+      "evidence": "servo_session/runs_20261205/side_empty.png",
+      "label": "empty",
+      "limitations": "not an execution",
+      "scored": false,
+      "source": "static calibration frame; known empty slot"
+    },
+    "dev-20261205-rim24": {
+      "confidence": "high",
+      "dev_only": true,
+      "evidence": "servo_session/runs_20261205/sideA.png",
+      "label": "rim_blocked",
+      "limitations": "not an execution",
+      "scored": false,
+      "source": "static calibration frame; known rim state (24 px)"
+    },
+    "dev-20261205-rim44": {
+      "confidence": "high",
+      "dev_only": true,
+      "evidence": "servo_session/runs_20261205/sideB.png",
+      "label": "rim_blocked",
+      "limitations": "not an execution",
+      "scored": false,
+      "source": "static calibration frame; known rim state (44 px)"
+    },
+    "dev-20261205-seated": {
+      "confidence": "high",
+      "dev_only": true,
+      "evidence": "servo_session/runs_20261205/side.png",
+      "label": "seated",
+      "limitations": "not an execution; calibration reference",
+      "scored": false,
+      "source": "static calibration frame; seated reference itself (68 px)"
+    },
+    "invalid-calibration-mismatch": {
+      "category": "invalid_observation",
+      "expected": "unknown",
+      "label": "not_scored",
+      "scored": false,
+      "synthetic": true
+    },
+    "invalid-clock-incomparable": {
+      "category": "invalid_observation",
+      "expected": "unknown",
+      "label": "not_scored",
+      "scored": false,
+      "synthetic": true
+    },
+    "invalid-clock-missing": {
+      "category": "invalid_observation",
+      "expected": "unknown",
+      "label": "not_scored",
+      "scored": false,
+      "synthetic": true
+    },
+    "invalid-conflict": {
+      "category": "invalid_observation",
+      "expected": "unknown",
+      "label": "not_scored",
+      "scored": false,
+      "synthetic": true
+    },
+    "invalid-hash-count-mismatch": {
+      "category": "invalid_observation",
+      "expected": "unknown",
+      "label": "not_scored",
+      "scored": false,
+      "synthetic": true
+    },
+    "invalid-hash-mismatch": {
+      "category": "invalid_observation",
+      "expected": "unknown",
+      "label": "not_scored",
+      "scored": false,
+      "synthetic": true
+    },
+    "invalid-missing-image": {
+      "category": "invalid_observation",
+      "expected": "unknown",
+      "label": "not_scored",
+      "scored": false,
+      "synthetic": true
+    },
+    "invalid-stale": {
+      "category": "invalid_observation",
+      "expected": "unknown",
+      "label": "not_scored",
+      "scored": false,
+      "synthetic": true
+    },
+    "invalid-unlinkable": {
+      "category": "invalid_observation",
+      "expected": "unknown",
+      "label": "not_scored",
+      "scored": false,
+      "synthetic": true
+    },
+    "late-slot-20261201": {
+      "confidence": "medium",
+      "evidence": "ckw_labpick/system/deploy/piper-cell/evidence/20261201_late_slot/",
+      "label": "not_seated",
+      "limitations": "outside the curated 14-attempt register; no post image",
+      "scored": true,
+      "source": "operator visual: on the rim, not seated"
+    },
+    "live2-20261205": {
+      "confidence": "low",
+      "evidence": "servo_session/runs_20261205/live2_place.json",
+      "label": "unknown",
+      "limitations": "no post observation",
+      "scored": false,
+      "source": "place execution completed; no post-release seating measurement"
+    },
+    "synth-age-missing": {
+      "branch_only": true,
+      "category": "synthetic_branch",
+      "description": "age missing gate",
+      "expected": "unknown",
+      "label": "unknown",
+      "scored": false,
+      "synthetic": true
+    },
+    "synth-both-pass": {
+      "branch_only": true,
+      "category": "synthetic_branch",
+      "description": "both axes pass",
+      "expected": "seated",
+      "label": "seated",
+      "scored": false,
+      "synthetic": true
+    },
+    "synth-both-unassessed": {
+      "branch_only": true,
+      "category": "synthetic_branch",
+      "description": "both axes unassessed",
+      "expected": "unknown",
+      "label": "unknown",
+      "scored": false,
+      "synthetic": true
+    },
+    "synth-lateral-unassessed": {
+      "branch_only": true,
+      "category": "synthetic_branch",
+      "description": "vertical pass, lateral unassessed",
+      "expected": "unknown",
+      "label": "unknown",
+      "scored": false,
+      "synthetic": true
+    },
+    "synth-left-offset": {
+      "branch_only": true,
+      "category": "synthetic_branch",
+      "description": "left offset",
+      "expected": "not_seated",
+      "label": "not_seated",
+      "scored": false,
+      "synthetic": true
+    },
+    "synth-near-threshold-left": {
+      "branch_only": true,
+      "category": "synthetic_branch",
+      "description": "near threshold left",
+      "expected": "seated",
+      "label": "seated",
+      "scored": false,
+      "synthetic": true
+    },
+    "synth-near-threshold-right": {
+      "branch_only": true,
+      "category": "synthetic_branch",
+      "description": "near threshold right",
+      "expected": "seated",
+      "label": "seated",
+      "scored": false,
+      "synthetic": true
+    },
+    "synth-right-offset": {
+      "branch_only": true,
+      "category": "synthetic_branch",
+      "description": "right offset",
+      "expected": "not_seated",
+      "label": "not_seated",
+      "scored": false,
+      "synthetic": true
+    },
+    "synth-vertical-fail-lateral-aligned": {
+      "branch_only": true,
+      "category": "synthetic_branch",
+      "description": "vertical fail, lateral aligned",
+      "expected": "not_seated",
+      "label": "not_seated",
+      "scored": false,
+      "synthetic": true
+    },
+    "synth-vertical-fail-lateral-pass": {
+      "branch_only": true,
+      "category": "synthetic_branch",
+      "description": "vertical fail, lateral aligned",
+      "expected": "not_seated",
+      "label": "not_seated",
+      "scored": false,
+      "synthetic": true
+    },
+    "synth-vertical-pass-lateral-fail": {
+      "branch_only": true,
+      "category": "synthetic_branch",
+      "description": "vertical pass, lateral fail",
+      "expected": "not_seated",
+      "label": "not_seated",
+      "scored": false,
+      "synthetic": true
+    },
+    "synth-vertical-unassessed-lateral-fail": {
+      "branch_only": true,
+      "category": "synthetic_branch",
+      "description": "vertical unassessed, lateral clear fail",
+      "expected": "not_seated",
+      "label": "not_seated",
+      "scored": false,
+      "synthetic": true
+    }
+  },
+  "schema": "jcheng.research.tray.references.v1"
+}

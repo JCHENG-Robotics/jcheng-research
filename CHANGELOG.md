@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- The [HexaShell mock baseline](experiments/20261207-hexashell-transfer/result.md) accepted 40/40 nominal cases over four device/layout groups. The [EvoVLA-inspired gate](reports/20261207-evovla-stage-evidence.md) is formally inconclusive; the [tray acceptance workflow](experiments/20261207-piper-tray-acceptance/result.md) has zero formally scoreable blind trials.
+
 - OCU Closure L2/L3 (2026-12-06): exploratory engineering-verification protocol,
   results, claim-evidence matrix and threats to validity for one Gazebo physics
   sub-task and one real-data replay episode. The OCU-B01 negative result is
@@ -72,6 +74,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (missing `dy`, NaN `dy`, negative window) now return `unknown`. The original
   result and frozen manifests are unchanged; v1 is reproduced from
   `tools/replay_v1_snapshot.py`.
+- MVE-2 offline import/validation entry
+  `experiments/20261207-evovla-stage-evidence/tools/mve2_run.py`: converts the
+  collection record contract to the replay format, preserves IDs, physical
+  labels, independence and invalid reasons, and computes the frame span and
+  release-to-frame times separately. Three constructed cases pass: stable
+  seated (B/S/T success), missing release (temporal `unknown`), rebound
+  (spatial success, temporal failure). No hardware.
+- MVE-2 pre-collection hardening
+  `experiments/20261207-evovla-stage-evidence/result_mve2_precollection.md`:
+  capture time-source and traceable clock-domain conversion checks, side-depth
+  calibration, per-frame depth sequence validation, duplicate `episode_id`
+  detection with retained conflicts, and a formal/constructed/fixture
+  denominator split. Three constructed cases pass 3/3, the mixed denominator
+  fixture 19/19, and the nine MVE-1 artifacts remain byte-identical to
+  `b4fcb43`. No hardware.
 - Draft report `reports/20261206-skill-contract-generation1.md`, source record
   `references/datasets-benchmarks/jcheng-skills-generation1.md` and the
   pre-registered MVE-0 `experiments/20261206-skill-false-success/design.md`:

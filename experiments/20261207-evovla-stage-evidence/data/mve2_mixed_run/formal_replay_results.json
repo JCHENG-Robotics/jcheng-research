@@ -1,0 +1,274 @@
+{
+ "episodes": {
+  "counts": {
+   "total_records": 2,
+   "assessable": 2,
+   "unassessable": 0,
+   "positive": 1,
+   "negative": 1,
+   "unknown_ground_truth": 0,
+   "formal_independent": 2
+  },
+  "classifiers": {
+   "A": {
+    "false_advance": {
+     "numerator": 1,
+     "denominator": 1,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "true_success_recall": {
+     "numerator": 1,
+     "denominator": 1,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "decision_coverage": {
+     "numerator": 2,
+     "denominator": 2,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "negative_decision_coverage": {
+     "numerator": 1,
+     "denominator": 1,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "unknown_rate": {
+     "numerator": 0,
+     "denominator": 2,
+     "rate": 0.0,
+     "status": "estimated"
+    },
+    "latency": {
+     "p50_ms": 0.0,
+     "p95_ms": 0.0,
+     "n": 2,
+     "missing": 0,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   },
+   "B": {
+    "false_advance": {
+     "numerator": 1,
+     "denominator": 1,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "true_success_recall": {
+     "numerator": 1,
+     "denominator": 1,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "decision_coverage": {
+     "numerator": 2,
+     "denominator": 2,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "negative_decision_coverage": {
+     "numerator": 1,
+     "denominator": 1,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "unknown_rate": {
+     "numerator": 0,
+     "denominator": 2,
+     "rate": 0.0,
+     "status": "estimated"
+    },
+    "latency": {
+     "p50_ms": 400.0,
+     "p95_ms": 400.0,
+     "n": 2,
+     "missing": 0,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   },
+   "spatial": {
+    "false_advance": {
+     "numerator": 1,
+     "denominator": 1,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "true_success_recall": {
+     "numerator": 1,
+     "denominator": 1,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "decision_coverage": {
+     "numerator": 2,
+     "denominator": 2,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "negative_decision_coverage": {
+     "numerator": 1,
+     "denominator": 1,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "unknown_rate": {
+     "numerator": 0,
+     "denominator": 2,
+     "rate": 0.0,
+     "status": "estimated"
+    },
+    "latency": {
+     "p50_ms": 400.0,
+     "p95_ms": 400.0,
+     "n": 2,
+     "missing": 0,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   },
+   "temporal": {
+    "false_advance": {
+     "numerator": 0,
+     "denominator": 1,
+     "rate": 0.0,
+     "status": "estimated"
+    },
+    "true_success_recall": {
+     "numerator": 1,
+     "denominator": 1,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "decision_coverage": {
+     "numerator": 2,
+     "denominator": 2,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "negative_decision_coverage": {
+     "numerator": 1,
+     "denominator": 1,
+     "rate": 1.0,
+     "status": "estimated"
+    },
+    "unknown_rate": {
+     "numerator": 0,
+     "denominator": 2,
+     "rate": 0.0,
+     "status": "estimated"
+    },
+    "latency": {
+     "p50_ms": 400.0,
+     "p95_ms": 400.0,
+     "n": 2,
+     "missing": 0,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   }
+  },
+  "paired": [
+   {
+    "episode_id": "mixed-real-seated-b",
+    "ground_truth": "success",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "success",
+     "reason": "spatial_success_window_ok"
+    },
+    "changed_by": "none"
+   },
+   {
+    "episode_id": "mixed-real-rebound",
+    "ground_truth": "failure",
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "failure",
+     "reason": "rebound_in_window"
+    },
+    "changed_by": "temporal"
+   }
+  ],
+  "change_counts": {
+   "historical_spatial_changes": 0,
+   "historical_temporal_changes": 1
+  },
+  "formal_subset": {
+   "episodes": [
+    "mixed-real-seated-b",
+    "mixed-real-rebound"
+   ],
+   "A": [
+    [
+     "success",
+     "command_completed"
+    ],
+    [
+     "success",
+     "command_completed"
+    ]
+   ],
+   "B": [
+    [
+     "success",
+     "depth_within_tolerance"
+    ],
+    [
+     "success",
+     "depth_within_tolerance"
+    ]
+   ],
+   "spatial": [
+    [
+     "success",
+     "spatial_confirmation"
+    ],
+    [
+     "success",
+     "spatial_confirmation"
+    ]
+   ],
+   "temporal": [
+    [
+     "success",
+     "spatial_success_window_ok"
+    ],
+    [
+     "failure",
+     "rebound_in_window"
+    ]
+   ]
+  },
+  "formal_status": "estimated_on_independent_subset",
+  "sample_target": {
+   "positives_required": 30,
+   "negatives_required": 30,
+   "positives_actual": 1,
+   "negatives_actual": 1,
+   "formal_conclusion": "inconclusive",
+   "reason": "the frozen set has no independent positives and five negatives; the 30/30 target is not met"
+  }
+ }
+}

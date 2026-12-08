@@ -1,0 +1,56 @@
+{
+  "schema": "jcheng.research.tray.sampling_plan.v1",
+  "created": "2026-12-07",
+  "station": "PiPER X fixed tray cell, single arm",
+  "formal_partition": "blind_real",
+  "formal_required": {
+    "seated": 20,
+    "not_seated": 20,
+    "invalid": 10
+  },
+  "strata": {
+    "seated": 20,
+    "offset_left": 4,
+    "offset_right": 4,
+    "near_threshold": 4,
+    "vertical_fail_lateral_aligned": 4,
+    "invalid": 10
+  },
+  "frozen_tolerances": {
+    "lateral_mm": 3.0,
+    "vertical_depth_m": 0.001,
+    "seated_min_drop_px": 54.0,
+    "empty_max_drop_px": 15.0
+  },
+  "coordinate_direction": "cell +y (lateral dy positive = toward the side camera)",
+  "units": {
+    "vertical": "mm",
+    "lateral": "mm",
+    "depth_input": "m",
+    "contour_drop": "px"
+  },
+  "minimum_evidence": {
+    "seated": [
+      "proven actual placement with trial_id and command/session log",
+      "post-release side-view raw frames (depth series or contour frame) from the frozen side camera",
+      "capture timestamp and clock domain comparable to the placement log",
+      "calibration id and sha256 for the seated reference",
+      "independent seated label from a second view or independent measurement, blind to predictions"
+    ],
+    "not_seated": [
+      "proven actual placement with trial_id and command/session log",
+      "post-release side-view raw frames",
+      "capture timestamp and clock domain",
+      "calibration id and sha256",
+      "independent label: offset direction (left/right), near-threshold, or vertical-fail-lateral-aligned"
+    ],
+    "invalid": [
+      "proven actual placement with trial_id and session/command log",
+      "evidence of the missing/stale/unjudgeable observation",
+      "reason code and evidence paths",
+      "independent label if available; not required for the invalid quota"
+    ]
+  },
+  "pilot_policy": "A pilot batch (blind_real_pilot) may be used for tuning or calibration, but is never counted toward the formal 20/20/10. The formal blind_real holdout is collected separately after the algorithm, calibration, units and tolerances are frozen.",
+  "import_command": "python3 blind_import.py --batch data/sampling-pack/formal/batch.jsonl --labels data/sampling-pack/formal/labels.json --config data/blind-config.json --workspace-root <workspace> --validator-path run_validator.py --out data/formal-out"
+}

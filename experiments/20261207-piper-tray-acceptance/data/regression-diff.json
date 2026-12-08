@@ -1,0 +1,385 @@
+{
+  "after_label": "working-tree",
+  "before_commit": "1c2d7db",
+  "regression_holdouts": [
+    {
+      "group": "linked_place",
+      "prediction": "not_seated",
+      "skill_only_prediction": "seated",
+      "status": "unchanged",
+      "trial_id": "A-20261206-P03"
+    },
+    {
+      "group": "linked_place",
+      "prediction": "not_seated",
+      "skill_only_prediction": "seated",
+      "status": "unchanged",
+      "trial_id": "A-20261206-P04"
+    }
+  ],
+  "schema": "jcheng.research.tray.regression_diff.v1",
+  "summary": {
+    "added": 16,
+    "after_trials": 41,
+    "before_trials": 25,
+    "changed": 1,
+    "removed": 0,
+    "unchanged": 24
+  },
+  "trials": [
+    {
+      "group": "missing_observation",
+      "prediction": "unknown",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "A-20261201-P01"
+    },
+    {
+      "group": "not_applicable",
+      "prediction": "not_applicable",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "A-20261201-P02"
+    },
+    {
+      "group": "missing_observation",
+      "prediction": "unknown",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "A-20261201-P03"
+    },
+    {
+      "group": "missing_observation",
+      "prediction": "unknown",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "A-20261201-P04"
+    },
+    {
+      "group": "not_applicable",
+      "prediction": "not_applicable",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "A-20261201-P05"
+    },
+    {
+      "group": "missing_observation",
+      "prediction": "unknown",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "A-20261204-P01"
+    },
+    {
+      "group": "not_applicable",
+      "prediction": "not_applicable",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "A-20261206-P01"
+    },
+    {
+      "group": "not_applicable",
+      "prediction": "not_applicable",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "A-20261206-P02"
+    },
+    {
+      "group": "linked_place",
+      "prediction": "not_seated",
+      "skill_only_prediction": "seated",
+      "status": "unchanged",
+      "trial_id": "A-20261206-P03"
+    },
+    {
+      "group": "linked_place",
+      "prediction": "not_seated",
+      "skill_only_prediction": "seated",
+      "status": "unchanged",
+      "trial_id": "A-20261206-P04"
+    },
+    {
+      "group": "not_applicable",
+      "prediction": "not_applicable",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "A-20261206-P05"
+    },
+    {
+      "group": "not_applicable",
+      "prediction": "not_applicable",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "A-20261206-P06"
+    },
+    {
+      "group": "not_applicable",
+      "prediction": "not_applicable",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "A-20261206-P07"
+    },
+    {
+      "group": "not_applicable",
+      "prediction": "not_applicable",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "A-20261206-P08"
+    },
+    {
+      "group": "dev_calibration",
+      "prediction": "not_seated",
+      "skill_only_prediction": "not_seated",
+      "status": "unchanged",
+      "trial_id": "dev-20261205-empty"
+    },
+    {
+      "group": "dev_calibration",
+      "prediction": "not_seated",
+      "skill_only_prediction": "not_seated",
+      "status": "unchanged",
+      "trial_id": "dev-20261205-rim24"
+    },
+    {
+      "group": "dev_calibration",
+      "prediction": "not_seated",
+      "skill_only_prediction": "not_seated",
+      "status": "unchanged",
+      "trial_id": "dev-20261205-rim44"
+    },
+    {
+      "after_prediction": "unknown",
+      "after_skill_only": "seated",
+      "after_unknown_reasons": [
+        "unassessed:lateral"
+      ],
+      "before_prediction": "seated",
+      "before_skill_only": "seated",
+      "group": "dev_calibration",
+      "status": "changed",
+      "trial_id": "dev-20261205-seated"
+    },
+    {
+      "group": "invalid_observation",
+      "prediction": "unknown",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "invalid-calibration-mismatch"
+    },
+    {
+      "after": {
+        "group": "invalid_observation",
+        "prediction": "unknown",
+        "skill_only_prediction": null,
+        "unknown_reasons": [
+          "clock_incomparable"
+        ]
+      },
+      "status": "added",
+      "trial_id": "invalid-clock-incomparable"
+    },
+    {
+      "after": {
+        "group": "invalid_observation",
+        "prediction": "unknown",
+        "skill_only_prediction": null,
+        "unknown_reasons": [
+          "clock_missing"
+        ]
+      },
+      "status": "added",
+      "trial_id": "invalid-clock-missing"
+    },
+    {
+      "group": "invalid_observation",
+      "prediction": "unknown",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "invalid-conflict"
+    },
+    {
+      "after": {
+        "group": "invalid_observation",
+        "prediction": "unknown",
+        "skill_only_prediction": null,
+        "unknown_reasons": [
+          "raw_hash_count_mismatch"
+        ]
+      },
+      "status": "added",
+      "trial_id": "invalid-hash-count-mismatch"
+    },
+    {
+      "after": {
+        "group": "invalid_observation",
+        "prediction": "unknown",
+        "skill_only_prediction": null,
+        "unknown_reasons": [
+          "raw_hash_mismatch"
+        ]
+      },
+      "status": "added",
+      "trial_id": "invalid-hash-mismatch"
+    },
+    {
+      "group": "invalid_observation",
+      "prediction": "unknown",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "invalid-missing-image"
+    },
+    {
+      "group": "invalid_observation",
+      "prediction": "unknown",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "invalid-stale"
+    },
+    {
+      "group": "invalid_observation",
+      "prediction": "unknown",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "invalid-unlinkable"
+    },
+    {
+      "group": "missing_observation",
+      "prediction": "unknown",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "late-slot-20261201"
+    },
+    {
+      "group": "missing_observation",
+      "prediction": "unknown",
+      "skill_only_prediction": null,
+      "status": "unchanged",
+      "trial_id": "live2-20261205"
+    },
+    {
+      "after": {
+        "group": "synthetic_branch",
+        "prediction": "unknown",
+        "skill_only_prediction": null,
+        "unknown_reasons": [
+          "observation_age_missing"
+        ]
+      },
+      "status": "added",
+      "trial_id": "synth-age-missing"
+    },
+    {
+      "after": {
+        "group": "synthetic_branch",
+        "prediction": "seated",
+        "skill_only_prediction": "seated",
+        "unknown_reasons": []
+      },
+      "status": "added",
+      "trial_id": "synth-both-pass"
+    },
+    {
+      "after": {
+        "group": "synthetic_branch",
+        "prediction": "unknown",
+        "skill_only_prediction": null,
+        "unknown_reasons": [
+          "unassessed:vertical+lateral"
+        ]
+      },
+      "status": "added",
+      "trial_id": "synth-both-unassessed"
+    },
+    {
+      "after": {
+        "group": "synthetic_branch",
+        "prediction": "unknown",
+        "skill_only_prediction": "seated",
+        "unknown_reasons": [
+          "unassessed:lateral"
+        ]
+      },
+      "status": "added",
+      "trial_id": "synth-lateral-unassessed"
+    },
+    {
+      "after": {
+        "group": "synthetic_branch",
+        "prediction": "not_seated",
+        "skill_only_prediction": "seated",
+        "unknown_reasons": []
+      },
+      "status": "added",
+      "trial_id": "synth-left-offset"
+    },
+    {
+      "after": {
+        "group": "synthetic_branch",
+        "prediction": "seated",
+        "skill_only_prediction": "seated",
+        "unknown_reasons": []
+      },
+      "status": "added",
+      "trial_id": "synth-near-threshold-left"
+    },
+    {
+      "after": {
+        "group": "synthetic_branch",
+        "prediction": "seated",
+        "skill_only_prediction": "seated",
+        "unknown_reasons": []
+      },
+      "status": "added",
+      "trial_id": "synth-near-threshold-right"
+    },
+    {
+      "after": {
+        "group": "synthetic_branch",
+        "prediction": "not_seated",
+        "skill_only_prediction": "seated",
+        "unknown_reasons": []
+      },
+      "status": "added",
+      "trial_id": "synth-right-offset"
+    },
+    {
+      "after": {
+        "group": "synthetic_branch",
+        "prediction": "not_seated",
+        "skill_only_prediction": "not_seated",
+        "unknown_reasons": []
+      },
+      "status": "added",
+      "trial_id": "synth-vertical-fail-lateral-aligned"
+    },
+    {
+      "after": {
+        "group": "synthetic_branch",
+        "prediction": "not_seated",
+        "skill_only_prediction": "not_seated",
+        "unknown_reasons": []
+      },
+      "status": "added",
+      "trial_id": "synth-vertical-fail-lateral-pass"
+    },
+    {
+      "after": {
+        "group": "synthetic_branch",
+        "prediction": "not_seated",
+        "skill_only_prediction": "seated",
+        "unknown_reasons": []
+      },
+      "status": "added",
+      "trial_id": "synth-vertical-pass-lateral-fail"
+    },
+    {
+      "after": {
+        "group": "synthetic_branch",
+        "prediction": "not_seated",
+        "skill_only_prediction": null,
+        "unknown_reasons": []
+      },
+      "status": "added",
+      "trial_id": "synth-vertical-unassessed-lateral-fail"
+    }
+  ]
+}

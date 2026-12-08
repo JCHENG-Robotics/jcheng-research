@@ -15,6 +15,22 @@
 > original C verdict (4/6 changed by spatial, 0/6 by temporal); the three
 > invalid inputs (missing `dy`, NaN `dy`, negative window) now return
 > `unknown`. The original result snapshot is at commit `1cfd999`.
+>
+> MVE-2 offline preparation (2026-12-07): the collection-record importer and
+> end-to-end entry are `tools/mve2_import.py` and `tools/mve2_run.py`. Three
+> constructed cases pass: stable seated → B/S/T success; missing release →
+> temporal `unknown` (`release_time_missing`); rebound → B/S success, temporal
+> failure (`rebound_in_window`). See
+> [`result_mve2.md`](../experiments/20261207-evovla-stage-evidence/result_mve2.md).
+> No hardware.
+>
+> Pre-collection hardening (2026-12-08): capture time sources, traceable
+> clock-domain conversions, side-depth calibration, per-frame depth sequences
+> and duplicate `episode_id` are now validated; formal statistics use only
+> real + independent + valid trials, and constructed/fixture records are
+> reported separately. Three constructed cases pass 3/3 and the mixed
+> denominator fixture 19/19. See
+> [`result_mve2_precollection.md`](../experiments/20261207-evovla-stage-evidence/result_mve2_precollection.md).
 
 ## 01. Executive Summary
 

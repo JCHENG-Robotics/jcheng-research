@@ -1,0 +1,68 @@
+{
+  "batch_id": "blind-20261207-synthetic-v1",
+  "config_sha256": "sha256:0320fa316509ef9993adbadde837a61ce7316964ca8392b1b5a44710cfb18aef",
+  "conflicts_rejected": 1,
+  "coordinate_direction": "cell +y (lateral dy positive = toward the side camera)",
+  "duplicates_collapsed": 1,
+  "gaps": [
+    "formal blind_real count is separate from regression and synthetic",
+    "no independently confirmed seated actual placement yet",
+    "no real invalid observation in this batch"
+  ],
+  "imported_unique_trials": 10,
+  "raw_rows": 13,
+  "real_invalid_rejected": 0,
+  "rejected_trials": [
+    {
+      "age_ms": "conflict",
+      "capture_time_utc": "1970-01-01T00:00:00Z",
+      "clock_comparable": true,
+      "clock_domain": "synthetic",
+      "evidence_paths": [],
+      "group": "synthetic_branch",
+      "independent": false,
+      "observation_status": "synthetic",
+      "partition": "blind_synthetic",
+      "real_trial": false,
+      "reasons": [
+        "conflicting_duplicate"
+      ],
+      "reference_label": "not_seated",
+      "reference_source": null,
+      "split": "blind_synthetic",
+      "stratum": "conflict",
+      "trial_id": "blind-synth-conflict"
+    }
+  ],
+  "rejected_unique_trials": 1,
+  "schema": "jcheng.research.tray.blind_import.v2",
+  "splits": {
+    "blind_real": 0,
+    "blind_real_pilot": 0,
+    "blind_synthetic": 8,
+    "regression": 2
+  },
+  "strata": {
+    "age_missing": 1,
+    "both_pass": 1,
+    "lateral_unassessed": 1,
+    "left_offset": 1,
+    "near_threshold": 2,
+    "regression": 2,
+    "right_offset": 1,
+    "vertical_fail_lateral_aligned": 1
+  },
+  "tolerances": {
+    "empty_max_drop_px": 15.0,
+    "lateral_mm": 3.0,
+    "seated_min_drop_px": 54.0,
+    "vertical_depth_m": 0.001
+  },
+  "units": {
+    "contour_drop": "px",
+    "depth_input": "m",
+    "lateral": "mm",
+    "vertical": "mm"
+  },
+  "validator_sha256": "sha256:c9554a7cd5fdebf82438768645bf1a87516aeb10e8f13d7623c0009ff06dbf06"
+}
