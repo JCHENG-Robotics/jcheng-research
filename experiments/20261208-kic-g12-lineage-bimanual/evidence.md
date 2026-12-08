@@ -11,9 +11,9 @@ used for the image, bimanual and synthetic solver conclusions.
 | [Solver validation][validation] | `73611ac6e40d4fa9591425face897392a33bae6e` | `9ff5fe02f1171c697512d2efc8e26e1745fc109b668a8226f5d61f8edf6c065c` |
 | [Synthetic solver and gauge cases][synthetic] | `73611ac6e40d4fa9591425face897392a33bae6e` | `b44f565a7e203c353c30d228d6a72bd488fdf8c5ce2e5569818ceb6ef110434c` |
 
-The same simulation revision contains the [K2 admissibility audit][k2],
-[Gazebo probe][gazebo], [reference FK diagnostics tests][studio] and
-[mixed-DOF portability tests][portability].
+The simulation revisions also pin the [K2 admissibility audit][k2],
+[Gazebo probe][gazebo], [diagnostics tests for missing FK and model
+fingerprint mismatches][studio] and [mixed-DOF portability tests][portability].
 
 ## Reproduce the reference checks
 
@@ -59,5 +59,5 @@ runs.
 [synthetic]: https://github.com/JCHENG-Robotics/jcheng-simulation/blob/73611ac6e40d4fa9591425face897392a33bae6e/evidence/20261208_kic_g12/calibration_synthetic.json
 [k2]: https://github.com/JCHENG-Robotics/jcheng-simulation/blob/73611ac6e40d4fa9591425face897392a33bae6e/docs/KIC-INDEPENDENT-EVIDENCE-RECOVERY.md
 [gazebo]: https://github.com/JCHENG-Robotics/jcheng-simulation/blob/73611ac6e40d4fa9591425face897392a33bae6e/evidence/20261208_kic_g12/gazebo_runtime_blocker.json
-[studio]: https://github.com/JCHENG-Robotics/jcheng-simulation/blob/73611ac6e40d4fa9591425face897392a33bae6e/tests/test_kic_diagnostics.py
+[studio]: https://github.com/JCHENG-Robotics/jcheng-simulation/blob/33b18b54912f982fffe8271870f420458f47b6fe/tests/test_kic_diagnostics.py
 [portability]: https://github.com/JCHENG-Robotics/jcheng-simulation/blob/73611ac6e40d4fa9591425face897392a33bae6e/tests/test_kic_portability.py
