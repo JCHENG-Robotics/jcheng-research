@@ -1,6 +1,6 @@
 # OCM-20261208-G1-REPORT
 
-日期 2026-12-08（Australia/Perth） · 证据等级 L2 · 当前阶段为分支验证和独立审查交接。
+日期 2026-12-08（Australia/Perth） · 证据等级 L2 · 已完成分支验证和适用的合并后回归。
 
 ## 1. 执行摘要（A）
 
@@ -32,11 +32,11 @@ CRM 原版的 C4/C5 失败及 0/27 参数结果得到方向一致的复现。独
 
 | 仓库 | 初始 main | OCM 分支 / 最终范围 | PR / CI / 审查 / 合并后 |
 |---|---|---|---|
-| Simulation | `3d328cd` | `feat/ocm-g1-object-centric-manipulation-20261208` · 冻结运行 `ae5419b`，审查后复跑 `868e196` | [#29](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/29)；独立审查已通过最新实现；本地门禁 168 通过、3 跳过 |
-| Benchmark | `f99c578` | 同名 feat · `1230459` | [#27](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/27)；独立审查请求；本地门禁通过 |
-| Research | `c17936f` | `docs/ocm-g1-object-centric-manipulation-20261208` · 本报告、协议记录和汇总 | [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58)；本地门禁通过 |
-| Ops | `ecb3060` | 同名 feat · 安全债审计与活动记录 | [#69](https://github.com/JCHENG-Robotics/jcheng-ops/pull/69)；本地门禁 9 通过 |
-| Perception | `d64470b` | 只读审计 | 保留 retention / 既有录制回放；新增实现留在 Simulation 实验范围 |
+| Simulation | `3d328cd` | `feat/ocm-g1-object-centric-manipulation-20261208` · 冻结运行 `ae5419b`，审查后复跑 `868e196` | [#29](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/29)。独立审查已通过最新实现。本地门禁 168 通过、3 跳过 |
+| Benchmark | `f99c578` | 同名 feat · `1230459` | [#27](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/27) 已合并。实际 main `d671a91` 门禁通过并复现 12 个 v2 结果 |
+| Research | `c17936f` | `docs/ocm-g1-object-centric-manipulation-20261208` · 本报告、协议记录和汇总 | [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58)。本地门禁通过 |
+| Ops | `ecb3060` | 安全债审计合并 `80784cf`，活动记录分支 `chore/ocm-g1-activity-20261208` · `9e2b4dc` | [#69](https://github.com/JCHENG-Robotics/jcheng-ops/pull/69) 已合并。实际 main `038d69b` 门禁 9 通过。活动记录 [#70](https://github.com/JCHENG-Robotics/jcheng-ops/pull/70) 已提交 |
+| Perception | `d64470b` | 只读审计 | 保留 retention / 既有录制回放。新增实现留在 Simulation 实验范围 |
 | Interfaces | `cb786d3` | 只读 0.9.0 | 维持正式版合约 |
 | System | `e5f1fff` | 只读 RSH | 生产授权边界无改动 |
 | Applications | `e8604c1` | 只读 | 等待验证过的接触阶段守卫 |
@@ -46,13 +46,13 @@ CRM 原版的 C4/C5 失败及 0/27 参数结果得到方向一致的复现。独
 
 ## 3. 研究问题与参考（O）
 
-H1/H6：在同一种受控工况，带物体反馈能否比末端跟踪更好地减小实际托盘位移误差？H2/H4：掌握准确状态后，小幅命令的有效区间、方向和拒绝条件是什么？H3：RGB-D 路径在虚拟场景能否接近 oracle，其精度和延迟如何？H5：平滑轨迹与物体反馈是否交互？机械自定心、真实摩擦扰动、触觉融合、Hybrid VLA 迁移均保留为待检验假设。
+H1/H6 比较同工况下末端跟踪与物体反馈的实际托盘误差。H2/H4 评估已掌握物体状态时，小幅命令的有效区间、方向和拒绝条件。H3 衡量虚拟 RGB-D 和 oracle 的表现差距及视觉延迟。H5 考察平滑轨迹与物体反馈的交互。机械自定心、真实摩擦扰动、触觉融合、Hybrid VLA 迁移均保留为待检验假设。
 
 采用由物体与槽口 3D 位姿构成的二维 PBVS。Chaumette 与 Hutchinson 的教程区分图像特征误差与三维位姿误差，提供控制方式的定义。Horn 论证了已对应点的刚体绝对定向问题。此实现用 SVD 注册，不要求四元数求解器。Motion Cones 的平面接触推送研究和 Kolbert 等人的接触动力学验证支持对接触状态和可行方向分开建模。此处的局部经验映射从真实物理步进拟合，适用范围限于所探测的命令和接触模式。 [参考与阅读范围](../references/manipulation/ocm-visual-servo-and-contact.md)
 
 ## 4. 状态、坐标和手内估计（C、D）
 
-右手坐标、米和弧度、齐次矩阵，`T_parent_child` 将点从 child 映射到 parent。W 与 B 在此场景重合。E 是 `link6` 法兰本体，G 是模型 `gripper_link`，与 KIC 的结构 gripper 名称只能做模型级映射；O 是托盘底面原点，S 是开口 XY 中心的夹具底部原点。相机 C 采用 optical x 向右、y 向下、z 向前。仿真时钟同一采样点计算 `T_E_O = inv(T_B_E) @ T_B_O` 和 `T_S_O = inv(T_B_S) @ T_B_O`。当前只存在实验内部表示。
+右手坐标、米和弧度、齐次矩阵，`T_parent_child` 将点从 child 映射到 parent。W 与 B 在此场景重合。E 是 `link6` 法兰本体，G 是模型 `gripper_link`，与 KIC 的结构 gripper 名称只能做模型级映射。O 是托盘底面原点，S 是开口 XY 中心的夹具底部原点。相机 C 采用 optical x 向右、y 向下、z 向前。仿真时钟同一采样点计算 `T_E_O = inv(T_B_E) @ T_B_O` 和 `T_S_O = inv(T_B_S) @ T_B_O`。当前只存在实验内部表示。
 
 记录中保留世界物体位姿、手内位姿、槽相对位姿和真值来源，估计包含时间戳、可用性、标记像素数、拟合残差、策略不确定度、平移及旋转滑移，连续有效估计可生成速度。B1 的固定手内变换推算标记为 `KINEMATIC_PREDICTION`。判定运动的接触存在是单独标记的仿真特权输入，视觉估计器的输入是实际 RGB、深度、内参和已知标记布局。
 
@@ -95,11 +95,11 @@ B3 相对 B0 的配对误差差值中位数为确认批 −3.961 mm、留出批 
 
 C5 预检先检查连续拿取、搬运及 Level D。达到门槛时还需有效观测、位置与姿态投影包络、误差边界和正余隙。托盘外形 128×86×44 mm、69 g、5.6 mm 壁厚，模型开口 129×87 mm，侧隙 0.5 mm/侧，模型凹槽深 4.89 mm。145.68 mm 不用于新的坐标换算。完整成功仍要求模型内真实进槽、深度、接触、释放后稳定和夹爪退出。平滑名义 B5 端点为 0.813 mm，预检因 Level D 未达而终止，C5 入槽命令数为 0。原 CRM 完整失效数据单独存档。
 
-瞬时遮挡 B5 只重观察一次，有效帧回来后用 3 次修正达到 1.177 mm；B3 在首帧丢失后保持 5.631 mm。持续遮挡、过期、两视图外参冲突、12 mm 深度偏移和开放夹爪控制均发出 0 次 OCM 修正。B5 允许一次追加观察，不包含重新抓取、入槽恢复、越过卡边或提高夹持力。 [负控与 C5 判定](../experiments/20261208-ocm-generation-1/data/summary.json)
+瞬时遮挡 B5 只重观察一次，有效帧回来后用 3 次修正达到 1.177 mm。B3 在首帧丢失后保持 5.631 mm。持续遮挡、过期、两视图外参冲突、12 mm 深度偏移和开放夹爪控制均发出 0 次 OCM 修正。B5 允许一次追加观察，不包含重新抓取、入槽恢复、越过卡边或提高夹持力。 [负控与 C5 判定](../experiments/20261208-ocm-generation-1/data/summary.json)
 
 ## 9. 消融及留出（L、M）
 
-已隔离：初次固定变换与物体连续反馈、oracle 与渲染观测、响应门禁、零动作漂移、有无一次重观察、三个 X 初始化偏置下的平滑/阶跃因子。物体响应门禁在留出 `held_xy_smooth` 停止后，B5 约 0.952 mm，B3 约 0.186 mm。门禁保守停止的准确性代价应与限制盲目重复修正的收益并列。B5 的正式模式同时启用门禁和一次重观察，单个缺帧场景可隔离重观察，全部样本不能视为纯单因素比较。B6–B8 所需的同模型 GSH 夹持/自定心/重新抓取因子未做组合实验。还缺少滤波、图像延迟连续扫掠、不同余隙与恢复的交互。
+消融对照覆盖初次固定变换、连续物体反馈、oracle、渲染观测、响应门禁、零动作漂移、重观察，以及三个 X 初始偏置下的平滑与阶跃轨迹。物体响应门禁在留出 `held_xy_smooth` 停止后，B5 约 0.952 mm，B3 约 0.186 mm。门禁保守停止的准确性代价应与限制盲目重复修正的收益并列。B5 的正式模式同时启用门禁和一次重观察，单个缺帧场景可隔离重观察，全部样本不能视为纯单因素比较。B6–B8 所需的同模型 GSH 夹持/自定心/重新抓取因子未做组合实验。还缺少滤波、图像延迟连续扫掠、不同余隙与恢复的交互。
 
 探索运行与正式结果分开。控制代码在 `ae5419b4ac4657786054787684b45338c1a3d9cc` 提交后，原样启动确认批和 4 个明确不同工况的留出批。留出集来自同一家族的模拟参数表，尚无另一引擎、外部实验员或物理独立验证。
 
@@ -113,10 +113,10 @@ Benchmark v2 `ocm-c4-transport-v1` 对每个观察/控制臂单独运行。适�
 |---|---|---|---|
 | OCM-C01 | H1/H6 | SUPPORTED UNDER MODEL ASSUMPTIONS | 3.17.0 冻结确认批，B3 对 B0 改善 9/10，残留低摩擦失败 |
 | OCM-C02 | H2 | OBSERVED | 16 个有界局部响应试次，−3 mm 历史低 X 响应和单独接触后有效秩下降 |
-| OCM-C03 | H3 | SUPPORTED UNDER MODEL ASSUMPTIONS | 实际渲染 RGB-D 形成闭环；B3 与 B2 名义及集内性能接近，理想标记环境 |
-| OCM-C04 | H4 | OBSERVED | 门禁在留出低响应窗口停止，也降低一次 Level D 结果；持续失去观测零修正 |
+| OCM-C03 | H3 | SUPPORTED UNDER MODEL ASSUMPTIONS | 实际渲染 RGB-D 形成闭环。B3 与 B2 名义及集内性能接近，理想标记环境 |
+| OCM-C04 | H4 | OBSERVED | 门禁在留出低响应窗口停止，也降低一次 Level D 结果。持续失去观测零修正 |
 | OCM-C05 | H5 | INCONCLUSIVE | 有平滑运动与反馈的配对工况，缺少等条件夹持系统、自定心交互及跨引擎验证 |
-| OCM-C06 | C5、现实 | NOT TESTED | C5 预检拒绝；无独立物理测量或现场操作 |
+| OCM-C06 | C5、现实 | NOT TESTED | C5 预检拒绝。无独立物理测量或现场操作 |
 
 原始 CRM 负结果、X-002 与 KIC/GSH 未解决语义均保留。实际动作和再次渲染能由快照、时间戳、状态轨迹和 checksum 恢复。报告由相同模拟工作树和源码哈希生成。全部摘要及散点的输入为真实批次数据。 [试次、模型和摘要](../experiments/20261208-ocm-generation-1/data/summary.json)
 
@@ -126,32 +126,32 @@ Benchmark v2 `ocm-c4-transport-v1` 对每个观察/控制臂单独运行。适�
 |---|---|---|
 | 0 Offline Safety | PASS | 进程自有 MuJoCo 后端，零机器人连接、驱动器和后备路径 |
 | 1 Repository Isolation | PASS | 四个 OCM 专用工作树，其他工作树只读 |
-| 2 Baseline Integrity | PARTIAL | C4/C5 与 0/27 复现；部分 C3、探针和接触差异未定因 |
+| 2 Baseline Integrity | PARTIAL | C4/C5 与 0/27 复现。部分 C3、探针和接触差异未定因 |
 | 3 Frame Consistency | PASS | 仿真 frame、同期变换与相机来源有记录 |
 | 4 In-Hand Pose | PASS | 带标记 RGB-D 模型和真值评测 |
 | 5 Observation Integrity | PASS | oracle、RGB-D、预测与侧视回放分路 |
 | 6 Controllability | PASS | 16 次局部动作诊断，主动门禁在留出试验触发 |
 | 7 Oracle Closed Loop | PASS | 真实 MuJoCo 反馈改变指令和托盘状态 |
 | 8 Rendered-Vision Closed Loop | PASS | 真实像素到估计、动作与后续像素 |
-| 9 Slip / Grasp Awareness | PARTIAL | 模型内阈值一致和掉件负控；缺少真实、独立样本 |
+| 9 Slip / Grasp Awareness | PARTIAL | 模型内阈值一致和掉件负控。缺少真实、独立样本 |
 | 10 C4 Transport | PARTIAL | 量化 A–D，严格套件性能不通过 |
 | 11 C5 Insertion | BLOCKED | C5 预检阶段拒绝，完整操作未验证 |
-| 12 Bounded Recovery | PARTIAL | 一次重观察；入槽/重抓恢复未执行 |
+| 12 Bounded Recovery | PARTIAL | 一次重观察。入槽/重抓恢复未执行 |
 | 13 Fair Comparison | PASS | B0–B5 匹配范围内成立 |
-| 14 Strict Ablation | PARTIAL | 观测、固定抓取预测、门禁、轨迹；剩余组合未覆盖 |
-| 15 Independent Validation | PARTIAL | 4 个同模型留出工况；独立外部试验缺失 |
+| 14 Strict Ablation | PARTIAL | 观测、固定抓取预测、门禁、轨迹。剩余组合未覆盖 |
+| 15 Independent Validation | PARTIAL | 4 个同模型留出工况。独立外部试验缺失 |
 | 16 Benchmark Integration | PASS | v2 读取实际 C4 产物并保留 FAIL |
 | 17 Research Integrity | PASS | 保留负结果、阈值、证据范围和未执行项 |
 | 18 Runtime Safety | PASS | 分支无 System、接口契约和运行时运动授权改动 |
 | 19 Concurrent Governance | PASS | 模型与其他专项分支只读 |
-| 20 Evidence Reproducibility | PARTIAL | 测试 SHA、版本、模型、网格指纹和产物校验锁定；CRM 历史部分数字仍未精确复现 |
+| 20 Evidence Reproducibility | PARTIAL | 测试 SHA、版本、模型、网格指纹和产物校验锁定。CRM 历史部分数字仍未精确复现 |
 
 | 能力 | 判定与证据范围 |
 |---|---|
 | CRM BASELINE REPRODUCED | PARTIAL · 失败机制与参数结果方向一致，存在历史重跑差异 |
 | CANONICAL OBJECT STATE READY | YES · 实验内部表示与矩阵 |
 | IN-HAND POSE ESTIMATION READY | YES · 声明的虚拟标记与 RGB-D 场景 |
-| OBJECT SLIP DETECTION READY / OBJECT STATE UNCERTAINTY READY | PARTIAL · 模型内阈值对照；经验策略误差边界 |
+| OBJECT SLIP DETECTION READY / OBJECT STATE UNCERTAINTY READY | PARTIAL · 模型内阈值对照。经验策略误差边界 |
 | SIMULATION ORACLE FEEDBACK VERIFIED / RENDERED-IMAGE POSE ESTIMATION VERIFIED | YES · 各自的 MuJoCo 观测流 |
 | HISTORICAL IMAGE ESTIMATION VERIFIED | PARTIAL · 实拍侧视轮廓与参考门禁 |
 | REAL-IMAGE PHYSICAL POSE ACCURACY VERIFIED | NO · 缺独立计量基准 |
@@ -170,7 +170,7 @@ Benchmark v2 `ocm-c4-transport-v1` 对每个观察/控制臂单独运行。适�
 | BENCHMARK INTEGRATION READY | PARTIAL · C4 真实 v2 执行，其他工作流独立判定待接入 |
 | RESEARCH REPRODUCIBILITY READY | YES · 范围限于 OCM 3.17.0 模型、可访问的许可网格和发布证据 |
 | STUDIO VIEWER READY | NO · 没有经验证的 OCM UI |
-| POST-MERGE REGRESSION VERIFIED | BLOCKED · 等待独立审查与正式合并 |
+| POST-MERGE REGRESSION VERIFIED | PARTIAL · Benchmark 与 Ops 安全债已在实际 main 验证。Simulation、Research 与 Ops 活动记录依发布状态跟进 |
 | DIGITAL TWIN PHYSICS CALIBRATED | NO · 接触、摩擦、槽及外参未实测标定 |
 | REAL-ROBOT SAFETY VERIFIED / FUNCTIONAL SAFETY CERTIFIED / DEPLOYMENT READY | NO / NO / NO |
 
