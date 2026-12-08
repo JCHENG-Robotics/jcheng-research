@@ -1,0 +1,186 @@
+{
+ "episodes": {
+  "counts": {
+   "total_records": 0,
+   "assessable": 0,
+   "unassessable": 0,
+   "positive": 0,
+   "negative": 0,
+   "unknown_ground_truth": 0,
+   "formal_independent": 0
+  },
+  "classifiers": {
+   "A": {
+    "false_advance": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "true_success_recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "decision_coverage": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "negative_decision_coverage": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "unknown_rate": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "latency": {
+     "p50_ms": null,
+     "p95_ms": null,
+     "n": 0,
+     "missing": 0,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   },
+   "B": {
+    "false_advance": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "true_success_recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "decision_coverage": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "negative_decision_coverage": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "unknown_rate": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "latency": {
+     "p50_ms": null,
+     "p95_ms": null,
+     "n": 0,
+     "missing": 0,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   },
+   "spatial": {
+    "false_advance": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "true_success_recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "decision_coverage": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "negative_decision_coverage": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "unknown_rate": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "latency": {
+     "p50_ms": null,
+     "p95_ms": null,
+     "n": 0,
+     "missing": 0,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   },
+   "temporal": {
+    "false_advance": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "true_success_recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "decision_coverage": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "negative_decision_coverage": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "unknown_rate": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    "latency": {
+     "p50_ms": null,
+     "p95_ms": null,
+     "n": 0,
+     "missing": 0,
+     "source": "episode latency_ms; A is 0 at command completion"
+    }
+   }
+  },
+  "paired": [],
+  "change_counts": {
+   "historical_spatial_changes": 0,
+   "historical_temporal_changes": 0
+  },
+  "formal_subset": null,
+  "formal_status": "NOT_ESTIMABLE",
+  "sample_target": {
+   "positives_required": 30,
+   "negatives_required": 30,
+   "positives_actual": 0,
+   "negatives_actual": 0,
+   "formal_conclusion": "inconclusive",
+   "reason": "the frozen set has no independent positives and five negatives; the 30/30 target is not met"
+  }
+ }
+}

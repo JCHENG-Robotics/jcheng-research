@@ -1,0 +1,54 @@
+{
+ "episode_id": "piper-precol-001",
+ "session_id": "piper-precol-constructed-20261208",
+ "attempt_id": "piper-precol-001",
+ "packet_status": "template_pending_real_frames",
+ "candidate_data_included": false,
+ "candidate_verdicts_included": false,
+ "ground_truth_included": false,
+ "frames": [
+  {
+   "frame_id": "blind_side_000",
+   "path": "servo_session/runs_20261205/side.png",
+   "sha256": "sha256:50199483c2e0a976c5b01b4fe1d4332bd7da36b08c792b281639d99e0ce691a7",
+   "mtime": "2026-12-05T14:53:43.983492Z",
+   "calibration_id": "side_ref_20261205"
+  }
+ ],
+ "calibration_ids": [
+  "side_ref_20261205"
+ ],
+ "label_schema": [
+  {
+   "value": "seated",
+   "definition": "tray fully down in the target slot"
+  },
+  {
+   "value": "rim_blocked",
+   "definition": "tray resting on the rim, not down"
+  },
+  {
+   "value": "lateral_offset",
+   "definition": "tray at seating height but laterally offset"
+  },
+  {
+   "value": "wrong_slot",
+   "definition": "tray outside or in a different slot"
+  },
+  {
+   "value": "rebound",
+   "definition": "tray appears seated at release and moves out within 2 s"
+  },
+  {
+   "value": "unknown",
+   "definition": "occluded, stale, conflicting or insufficient evidence"
+  }
+ ],
+ "labels_template_path": "blind_labels_template.json",
+ "instructions": [
+  "Use only the frames listed here; do not open candidate features, candidate verdicts or prior labels.",
+  "Label the tray state after the release, not the command outcome.",
+  "If the tray is occluded, the timestamps are unusable or the views disagree, choose unknown and note why.",
+  "Return the completed blind_labels_template.json with reviewer and reviewed_at filled."
+ ]
+}

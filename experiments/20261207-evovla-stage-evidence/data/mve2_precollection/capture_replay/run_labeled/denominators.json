@@ -1,0 +1,31 @@
+{
+ "summary": {
+  "inputs": 1,
+  "valid": 0,
+  "invalid": 1,
+  "duplicates": 0,
+  "assessable": 1,
+  "not_assessable": 0,
+  "formal_eligible": 0,
+  "constructed": 0,
+  "fixture": 0,
+  "reasons": {
+   "side_time_source_not_captured": 1
+  }
+ },
+ "formal": {
+  "records": 0,
+  "positives": 0,
+  "negatives": 0,
+  "unknown_gt": 0,
+  "independent": 0
+ },
+ "constructed": {
+  "records": 0
+ },
+ "fixture": {
+  "records": 0
+ },
+ "duplicates": 0,
+ "conflicts": 0
+}

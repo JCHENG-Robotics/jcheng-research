@@ -1,0 +1,9 @@
+{
+  "episode_id": "piper-precol-001",
+  "label": "seated",
+  "label_schema_version": "mve2-physical-label-v1",
+  "reviewer": "offline fixture (not a real annotator)",
+  "reviewed_at": "2026-12-08T10:50:00Z",
+  "independence": "independent",
+  "notes": "Contract test only; the blind label is a fixture and must not be read as a real annotation."
+}

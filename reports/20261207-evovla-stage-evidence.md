@@ -41,6 +41,16 @@
 > `episode_id` carries no candidate data or labels. See
 > [`result_precollection_export.md`](../experiments/20261207-evovla-stage-evidence/result_precollection_export.md).
 > No hardware.
+>
+> Acquisition wiring (2026-12-08): `capture_precollection.py` adds
+> plan/replay/live modes over the existing gateway, read-only `0x2A8` feedback
+> and camera capture entries. The constructed export is fixture-locked: a
+> real/independent manifest still exports as constructed and contributes
+> `formal_eligible=0`. The live-shaped replay record keeps the side depth on
+> `host_read`, so its temporal verdict stays `unknown`; the blind packet merge
+> verifies frame hashes and candidate/blind separation. See
+> [`result_acquisition_wiring.md`](../experiments/20261207-evovla-stage-evidence/result_acquisition_wiring.md).
+> No hardware was run.
 
 ## 01. Executive Summary
 

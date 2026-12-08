@@ -1,0 +1,137 @@
+{
+ "episode_id": "piper-precol-001",
+ "command_id": "piper-precol-001-open",
+ "mode": "replay",
+ "open_request": {
+  "event_path": "ckw_labpick/system/deploy/piper-cell/evidence/20261206_place_bias_side_depth/gateway_run12_tail.jsonl",
+  "line": 2,
+  "kind": "GRIPPER",
+  "target_m": 0.0995,
+  "outcome": "COMPLETED",
+  "message": "gripper target 0.0995 m, effort 1.00 N.m; feedback angle 99.200",
+  "feedback_mm": 99.2,
+  "raw_receipt_time": null,
+  "receipt_clock": "host_monotonic (piper_readonly.PiperChannelState.gripper_at; not exported)",
+  "timestamp_source": "missing"
+ },
+ "gripper_series": {
+  "threshold_m": 0.09,
+  "threshold_mm": 90.0,
+  "last_below": {
+   "index": 2,
+   "value_mm": 89.8,
+   "time_s": 0.1
+  },
+  "first_crossing": {
+   "index": 3,
+   "value_mm": 90.4,
+   "time_s": 0.15
+  },
+  "crossing_interval_ms": 50.0,
+  "clock": "host_monotonic",
+  "timestamp_source": "constructed"
+ },
+ "top_capture": {
+  "meta": "data/mve2_precollection/capture_meta_1201.json",
+  "frames": [
+   {
+    "frame_id": "frame_000",
+    "device_us": 22480298057,
+    "host_us": 1796112768284598,
+    "colour_us": 22480298038,
+    "device_time": "2026-12-01T06:14:40.298057Z",
+    "host_read_time": "2026-12-01T08:12:48.284598Z",
+    "depth_mm": 4.45
+   },
+   {
+    "frame_id": "frame_001",
+    "device_us": 22480364803,
+    "host_us": 1796112768669143,
+    "colour_us": 22480364784,
+    "device_time": "2026-12-01T06:14:40.364803Z",
+    "host_read_time": "2026-12-01T08:12:48.669143Z",
+    "depth_mm": 4.46
+   },
+   {
+    "frame_id": "frame_002",
+    "device_us": 22480398176,
+    "host_us": 1796112768672753,
+    "colour_us": 22480398157,
+    "device_time": "2026-12-01T06:14:40.398176Z",
+    "host_read_time": "2026-12-01T08:12:48.672753Z",
+    "depth_mm": 4.46
+   },
+   {
+    "frame_id": "frame_003",
+    "device_us": 22480431549,
+    "host_us": 1796112768676074,
+    "colour_us": 22480431530,
+    "device_time": "2026-12-01T06:14:40.431549Z",
+    "host_read_time": "2026-12-01T08:12:48.676074Z",
+    "depth_mm": 4.45
+   }
+  ]
+ },
+ "side_capture": {
+  "source": "d435i_side_v4l2",
+  "calibration_id": "side_ref_20261205",
+  "device_time": null,
+  "host_read_time": "2026-12-06T09:00:00+00:00",
+  "frames": [
+   {
+    "t": "2026-12-06T09:00:00Z",
+    "frame_id": "side_host_read_000",
+    "depth_mm": 4.37,
+    "host_read_time": "2026-12-06T09:00:00Z",
+    "device_time": null
+   },
+   {
+    "t": "2026-12-06T09:00:00.033000Z",
+    "frame_id": "side_host_read_001",
+    "depth_mm": 4.4,
+    "host_read_time": "2026-12-06T09:00:00.033000Z",
+    "device_time": null
+   },
+   {
+    "t": "2026-12-06T09:00:00.066000Z",
+    "frame_id": "side_host_read_002",
+    "depth_mm": 4.36,
+    "host_read_time": "2026-12-06T09:00:00.066000Z",
+    "device_time": null
+   },
+   {
+    "t": "2026-12-06T09:00:00.099000Z",
+    "frame_id": "side_host_read_003",
+    "depth_mm": 4.37,
+    "host_read_time": "2026-12-06T09:00:00.099000Z",
+    "device_time": null
+   }
+  ],
+  "timestamp_source": "host_read"
+ },
+ "independent": [
+  {
+   "frame_id": "blind_side_000",
+   "path": "servo_session/runs_20261205/side.png",
+   "sha256": "sha256:50199483c2e0a976c5b01b4fe1d4332bd7da36b08c792b281639d99e0ce691a7",
+   "mtime": "2026-12-05T14:53:43.983492Z",
+   "calibration_id": "side_ref_20261205"
+  }
+ ],
+ "blind_packet": "blind_packet.json",
+ "missing_signals": [
+  "side_capture.device_time",
+  "side_capture.per_frame_timestamp",
+  "side_capture.frame_id_to_depth_value",
+  "top_capture.device_to_host_boot_anchor",
+  "independent.reviewer_label",
+  "release_threshold_pin",
+  "operator_authorization_for_real_session"
+ ],
+ "source_hashes": {
+  "manifest": "sha256:a7f903a7007afc17ad0f4a3140160c41446344ff59a70c0ad52346cac598a88b",
+  "capture_meta": "sha256:04f46fcc25b47762136f3ae5ceae5c49e67be54e25d5454165af80ac4c1f2832",
+  "open_event": "sha256:67209de793df9147cd9188ad014fa54ded2553f09653dbef9e699e4919d50106",
+  "servo_session/runs_20261205/side.png": "sha256:50199483c2e0a976c5b01b4fe1d4332bd7da36b08c792b281639d99e0ce691a7"
+ }
+}

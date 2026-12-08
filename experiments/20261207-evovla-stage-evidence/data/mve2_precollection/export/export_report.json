@@ -1,6 +1,15 @@
 {
  "episode_id": "piper-precol-001",
  "constructed": true,
+ "fixture_lock": {
+  "enabled": true,
+  "forced_source": "constructed",
+  "forced_trial_class": "constructed",
+  "forced_independence": "constructed",
+  "requested_source": "constructed",
+  "requested_trial_class": "constructed",
+  "requested_independence": "constructed"
+ },
  "open_request": {
   "event_path": "ckw_labpick/system/deploy/piper-cell/evidence/20261206_place_bias_side_depth/gateway_run12_tail.jsonl",
   "line": 2,
@@ -29,6 +38,26 @@
   "crossing_interval_ms": 50.0,
   "clock": "host_monotonic",
   "timestamp_source": "constructed"
+ },
+ "evidence_separation": {
+  "episode_id_match": true,
+  "candidate_image": {
+   "path": "servo_session/runs_20261205/seated_top.png",
+   "sha256": "sha256:dc30e9ad5d95375fd2cafb419c31a5c5f7ce7a69ab75e5c6a29df6d2ee051ac1"
+  },
+  "blind_frames": [
+   {
+    "frame_id": "blind_side_000",
+    "path": "servo_session/runs_20261205/side.png",
+    "sha256": "sha256:50199483c2e0a976c5b01b4fe1d4332bd7da36b08c792b281639d99e0ce691a7"
+   }
+  ],
+  "overlap": [],
+  "blind_packet_flags": {
+   "candidate_data_included": false,
+   "candidate_verdicts_included": false,
+   "ground_truth_included": false
+  }
  },
  "camera_sources": {
   "top": {
@@ -88,20 +117,12 @@
    "timestamp_source": "host_read"
   },
   "independent": {
-   "calibration_ids": {
-    "top": "calib_cell_to_top_20261130",
-    "side": "side_ref_20261205"
-   },
+   "calibration_ids": [
+    "side_ref_20261205"
+   ],
    "frames": [
     {
-     "frame_id": "independent_000",
-     "path": "servo_session/runs_20261205/seated_top.png",
-     "sha256": "sha256:dc30e9ad5d95375fd2cafb419c31a5c5f7ce7a69ab75e5c6a29df6d2ee051ac1",
-     "mtime": "2026-12-05T14:31:39.916230Z",
-     "calibration_id": "calib_cell_to_top_20261130"
-    },
-    {
-     "frame_id": "independent_001",
+     "frame_id": "blind_side_000",
      "path": "servo_session/runs_20261205/side.png",
      "sha256": "sha256:50199483c2e0a976c5b01b4fe1d4332bd7da36b08c792b281639d99e0ce691a7",
      "mtime": "2026-12-05T14:53:43.983492Z",
@@ -126,12 +147,11 @@
   "operator_authorization \u2014 the real pre-collection needs a separate per-session authorization"
  ],
  "source_hashes": {
-  "manifest": "sha256:12ee183bcc5146a2dcf978201ead187141edd52a35ec194a600810147c5838bd",
+  "manifest": "sha256:a7f903a7007afc17ad0f4a3140160c41446344ff59a70c0ad52346cac598a88b",
   "capture_meta_1201": "sha256:04f46fcc25b47762136f3ae5ceae5c49e67be54e25d5454165af80ac4c1f2832",
   "open_event": "sha256:67209de793df9147cd9188ad014fa54ded2553f09653dbef9e699e4919d50106",
   "side_measure": "sha256:ff4086e451f5064f0864f05888d28e4f62c779f207d4ad0873d0e987cd99d1e8",
   "side_ref": "sha256:f3f003c67ab681221bcac13267161e48579018d114f213ade410512cdf5d29b5",
-  "servo_session/runs_20261205/seated_top.png": "sha256:dc30e9ad5d95375fd2cafb419c31a5c5f7ce7a69ab75e5c6a29df6d2ee051ac1",
   "servo_session/runs_20261205/side.png": "sha256:50199483c2e0a976c5b01b4fe1d4332bd7da36b08c792b281639d99e0ce691a7"
  }
 }

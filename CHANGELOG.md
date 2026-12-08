@@ -54,6 +54,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   blind observation packet with the same `episode_id`. Complete valid/T
   success; missing clock `clock_domain_mismatch`/T unknown; side host-read
   `side_time_source_not_captured`/T unknown. No hardware.
+- MVE-2 acquisition wiring
+  `experiments/20261207-evovla-stage-evidence/result_acquisition_wiring.md`:
+  `capture_precollection.py` plan/replay/live over the existing gateway
+  (`scope=gripper` lease, validate/execute), the read-only `0x2A8` feedback and
+  the existing top/side capture entries; fixture-locked constructed export
+  (real/independent manifest still formal=0); live-shaped capture replay with
+  side host-read → T unknown; blind packet merge with frame/hash separation.
+  No hardware was run.
 - Draft report `reports/20261206-skill-contract-generation1.md`, source record
   `references/datasets-benchmarks/jcheng-skills-generation1.md` and the
   pre-registered MVE-0 `experiments/20261206-skill-false-success/design.md`:

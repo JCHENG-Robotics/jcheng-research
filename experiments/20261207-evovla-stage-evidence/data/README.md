@@ -106,6 +106,22 @@ The export is read-only against the recorded artifacts; the raw frames stay in
 export and the three acceptance checks. The complete/missing-clock records are
 constructed fixtures; the blind packet is a template.
 
+### Acquisition wiring (2026-12-08)
+
+| Path | Role |
+|---|---|
+| `mve2_precollection/manifest_real_variant.json` | fixture-lock regression manifest (claims real/independent; export must stay constructed) |
+| `mve2_precollection/blind_labels_completed_fixture.json` | completed blind label for the merge contract test; not a real annotation |
+| `mve2_precollection/capture_plan.md` | printed live wiring plan; no hardware |
+| `mve2_precollection/capture_replay/episode_capture.jsonl` | live-shaped record: side host-read, blind label pending |
+| `mve2_precollection/capture_replay/episode_labeled.jsonl` | the same record after the blind packet merge |
+| `mve2_precollection/capture_replay/capture_session.json` | open request, crossing, camera frames, hashes and missing signals |
+| `mve2_precollection/capture_replay/run*/` | `mve2_run.py` acceptance runs for the capture and labeled records |
+
+`tools/capture_precollection.py` implements `plan`/`replay`/`live`;
+`tools/merge_blind_label.py` verifies and merges the blind packet. The live
+mode is not executed in this round; it needs a separate operator authorization.
+
 ## Rebuild and verify
 
 ```bash

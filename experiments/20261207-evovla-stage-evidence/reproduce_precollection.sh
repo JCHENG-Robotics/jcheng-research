@@ -28,12 +28,52 @@ for name in complete missing_clock side_host_read; do
     >/tmp/precollection_${name}.log
 done
 
-"$PYTHON" - "$HERE" <<'PY'
+# Fixture-lock regression: a manifest that claims real/independent must still
+# be exported as constructed and must contribute zero formal records.
+variant_tmp="$(mktemp -d)"
+"$PYTHON" "$HERE/tools/export_precollection.py" \
+  --root "$ROOT" \
+  --manifest "$HERE/data/mve2_precollection/manifest_real_variant.json" \
+  --out-dir "$variant_tmp/export" \
+  >/dev/null
+"$PYTHON" "$HERE/tools/mve2_run.py" \
+  --input "$variant_tmp/export/episode_complete.jsonl" \
+  --out-dir "$variant_tmp/run" \
+  >/dev/null
+
+# Capture wiring: plan, replay fixture and blind-packet merge.
+"$PYTHON" "$HERE/tools/capture_precollection.py" \
+  --mode plan \
+  --root "$ROOT" \
+  --manifest "$HERE/data/mve2_precollection/manifest.json" \
+  > "$HERE/data/mve2_precollection/capture_plan.md"
+"$PYTHON" "$HERE/tools/capture_precollection.py" \
+  --mode replay \
+  --root "$ROOT" \
+  --manifest "$HERE/data/mve2_precollection/manifest.json" \
+  --out-dir "$HERE/data/mve2_precollection/capture_replay"
+"$PYTHON" "$HERE/tools/mve2_run.py" \
+  --input "$HERE/data/mve2_precollection/capture_replay/episode_capture.jsonl" \
+  --out-dir "$HERE/data/mve2_precollection/capture_replay/run" \
+  >/dev/null
+"$PYTHON" "$HERE/tools/merge_blind_label.py" \
+  --root "$ROOT" \
+  --record "$HERE/data/mve2_precollection/capture_replay/episode_capture.jsonl" \
+  --packet "$HERE/data/mve2_precollection/capture_replay/blind_packet.json" \
+  --labels "$HERE/data/mve2_precollection/blind_labels_completed_fixture.json" \
+  --out "$HERE/data/mve2_precollection/capture_replay/episode_labeled.jsonl"
+"$PYTHON" "$HERE/tools/mve2_run.py" \
+  --input "$HERE/data/mve2_precollection/capture_replay/episode_labeled.jsonl" \
+  --out-dir "$HERE/data/mve2_precollection/capture_replay/run_labeled" \
+  >/dev/null
+
+"$PYTHON" - "$HERE" "$variant_tmp" <<'PY'
 import json
 import sys
 from pathlib import Path
 
 here = Path(sys.argv[1])
+variant = Path(sys.argv[2])
 base = here / "data/mve2_precollection"
 
 def rows(name):
@@ -80,10 +120,67 @@ assert any(
     for item in report["missing_fields"]
 ), report
 
+variant_report = json.loads(
+    (variant / "export" / "export_report.json").read_text()
+)
+assert variant_report["fixture_lock"]["requested_source"] == "pre_collection", variant_report
+assert variant_report["fixture_lock"]["requested_independence"] == "independent", variant_report
+assert variant_report["fixture_lock"]["forced_source"] == "constructed", variant_report
+assert variant_report["fixture_lock"]["forced_independence"] == "constructed", variant_report
+
+variant_row = json.loads(
+    (variant / "run" / "import_report.json").read_text()
+)["rows"][0]
+assert variant_row["source"] == "constructed", variant_row
+assert variant_row["trial_class"] == "constructed", variant_row
+assert variant_row["formal_eligible"] is False, variant_row
+variant_den = json.loads((variant / "run" / "denominators.json").read_text())
+assert variant_den["summary"]["formal_eligible"] == 0, variant_den
+assert variant_den["formal"]["records"] == 0, variant_den
+assert variant_den["constructed"]["records"] == 1, variant_den
+
+capture_row = json.loads(
+    (base / "capture_replay" / "run" / "import_report.json").read_text()
+)["rows"][0]
+assert capture_row["status"] == "invalid", capture_row
+assert capture_row["reason"] == "side_time_source_not_captured", capture_row
+assert capture_row["verdicts"]["temporal"]["label"] == "unknown", capture_row
+assert capture_row["formal_eligible"] is False, capture_row
+
+labeled = json.loads(
+    (base / "capture_replay" / "episode_labeled.jsonl").read_text().splitlines()[0]
+)
+assert labeled["ground_truth"]["label"] == "seated", labeled
+assert labeled["ground_truth"]["independence"] == "independent", labeled
+assert (
+    labeled["precollection"]["blind_label"]["candidate_blind_path_overlap"]
+    == []
+), labeled
+assert (
+    labeled["precollection"]["blind_label"]["candidate_blind_hash_overlap"]
+    == []
+), labeled
+
+labeled_row = json.loads(
+    (base / "capture_replay" / "run_labeled" / "import_report.json").read_text()
+)["rows"][0]
+assert labeled_row["ground_truth_label"] == "success", labeled_row
+assert labeled_row["independence"] == "independent", labeled_row
+assert labeled_row["reason"] == "side_time_source_not_captured", labeled_row
+assert labeled_row["verdicts"]["temporal"]["label"] == "unknown", labeled_row
+assert labeled_row["formal_eligible"] is False, labeled_row
+labeled_den = json.loads(
+    (base / "capture_replay" / "run_labeled" / "denominators.json").read_text()
+)
+assert labeled_den["summary"]["formal_eligible"] == 0, labeled_den
+
 print(
     "PASS complete=valid/T-success; "
     "missing-clock=clock_domain_mismatch/T-unknown; "
     "side-host-read=side_time_source_not_captured/T-unknown; "
+    "fixture-lock requested real/independent -> constructed/formal=0; "
+    "capture-replay side-host-read -> T-unknown/formal=0; "
+    "blind label merged with frame/hash separation; "
     "blind packet=no candidate data/blank labels"
 )
 PY
@@ -102,4 +199,11 @@ sha256sum \
   "$HERE/data/mve2_precollection/export/export_report.md" \
   "$HERE/data/mve2_precollection/run_complete/import_report.json" \
   "$HERE/data/mve2_precollection/run_missing_clock/import_report.json" \
-  "$HERE/data/mve2_precollection/run_side_host_read/import_report.json"
+  "$HERE/data/mve2_precollection/run_side_host_read/import_report.json" \
+  "$HERE/data/mve2_precollection/capture_plan.md" \
+  "$HERE/data/mve2_precollection/capture_replay/episode_capture.jsonl" \
+  "$HERE/data/mve2_precollection/capture_replay/episode_labeled.jsonl" \
+  "$HERE/data/mve2_precollection/capture_replay/capture_session.json" \
+  "$HERE/data/mve2_precollection/capture_replay/blind_packet.json" \
+  "$HERE/data/mve2_precollection/capture_replay/run/import_report.json" \
+  "$HERE/data/mve2_precollection/capture_replay/run_labeled/import_report.json"

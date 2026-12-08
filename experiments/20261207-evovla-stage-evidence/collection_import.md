@@ -348,3 +348,33 @@ replace its frames/labels. The fields still missing before that session are
 listed in `result_precollection_export.md` §5 (raw open receipt time, raw
 gripper series, side device time, side frame identity, top device-to-host boot
 anchor, independent reviewer label, release threshold, operator authorization).
+
+## 12. Acquisition wiring
+
+`tools/capture_precollection.py` is the operator-side orchestrator:
+
+| Mode | Behaviour |
+|---|---|
+| `plan` | prints the exact gateway/read-only/camera wiring and the missing signals; no hardware |
+| `replay` | consumes the recorded manifest and writes a live-shaped capture bundle for offline acceptance |
+| `live` | uses `GatewayClient` (`scope=gripper` lease, validate/execute), `PiperReadOnlyBus`/`0x2A8`, the existing `depth_capture.py`/`side_depth.py`; requires `--operator-authorized --execute` and `--side-measure-json` |
+
+The live wiring records the `command_id`/`episode_id`, the gateway request and
+acceptance times, every `0x2A8` frame with its `time.monotonic()` receipt, the
+release-threshold crossing, the top frame IDs/device times/host read
+times/calibration, the side raw frame IDs/host read times/calibration, and the
+independent frame hashes. It does not add a second camera owner, motion path or
+DDS participant.
+
+The constructed export is **fixture-locked**: even if the manifest declares
+`source=pre_collection` / `trial_class=real` / `independence=independent`, the
+record stays constructed and `formal_eligible=0`. The regression is
+`manifest_real_variant.json`.
+
+`tools/merge_blind_label.py` verifies the packet/record episode IDs, every blind
+frame hash, the no-candidate-data flags, and candidate/blind path/hash
+disjointness before merging the blind label. A live record whose side depth is
+host-read only stays invalid for the temporal verdict after the merge.
+
+Reproduce all of it with `bash reproduce_precollection.sh`. The live command
+and the actual missing signals are in `result_acquisition_wiring.md` §5–§6.

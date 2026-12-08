@@ -188,25 +188,24 @@ def independent_frames(
     frames = []
     hashes = {}
     for index, value in enumerate(manifest["independent"]["frames"]):
-        path = resolve(root, value)
+        if not isinstance(value, dict) or "path" not in value:
+            raise SystemExit("independent.frames entries must be objects with path")
+        path_value = str(value["path"])
+        path = resolve(root, path_value)
         if not path.is_file():
             raise SystemExit(f"independent frame missing: {path}")
         digest = sha256(path)
-        hashes[value] = digest
+        hashes[path_value] = digest
         stat = path.stat()
         frames.append(
             {
-                "frame_id": f"independent_{index:03d}",
-                "path": value,
+                "frame_id": str(value.get("frame_id") or f"independent_{index:03d}"),
+                "path": path_value,
                 "sha256": digest,
                 "mtime": iso(
                     datetime.fromtimestamp(stat.st_mtime, tz=timezone.utc)
                 ),
-                "calibration_id": manifest["independent"]["calibration_ids"][
-                    "top"
-                    if index == 0
-                    else "side"
-                ],
+                "calibration_id": str(value.get("calibration_id") or "unknown"),
             }
         )
     return frames, hashes
@@ -253,11 +252,22 @@ def build_complete(
     }
     ground_truth = {
         "label": manifest["ground_truth"]["label"],
-        "source": manifest["ground_truth"]["source"],
+        "source": "constructed_state_reference",
         "confidence": "high",
-        "independence": manifest["ground_truth"]["independence"],
-        "reviewer": manifest["ground_truth"]["reviewer"],
-        "note": manifest["ground_truth"]["note"],
+        "independence": "constructed",
+        "reviewer": "constructed fixture",
+        "note": manifest["ground_truth"].get("note", ""),
+    }
+    fixture_lock = {
+        "enabled": True,
+        "forced_source": "constructed",
+        "forced_trial_class": "constructed",
+        "forced_independence": "constructed",
+        "requested_source": manifest.get("source"),
+        "requested_trial_class": manifest.get("trial_class"),
+        "requested_independence": (manifest.get("ground_truth") or {}).get(
+            "independence"
+        ),
     }
     precollection = {
         "release_clock": "gemini_device_us_epoch",
@@ -282,7 +292,7 @@ def build_complete(
                     "device_us": frame["device_us"],
                     "host_us": frame["host_us"],
                     "device_time": frame["device_time"],
-                    "host_read_time": frame["host_read_time"],
+                    "host_read_time": frame.get("host_read_time"),
                 }
                 for frame in top
             ],
@@ -293,13 +303,14 @@ def build_complete(
         "independent_packet": "blind_packet.json",
         "candidate": candidate,
         "constructed": True,
+        "fixture_lock": fixture_lock,
     }
     return {
         "episode_id": manifest["episode_id"],
         "session_id": manifest["session_id"],
         "attempt_id": manifest["attempt_id"],
-        "source": manifest["source"],
-        "trial_class": manifest["trial_class"],
+        "source": "constructed",
+        "trial_class": "constructed",
         "time_source": "sensor_capture",
         "clock_domain": "gemini_device_us_epoch",
         "t_release": iso(release_dt),
@@ -322,14 +333,14 @@ def build_complete(
                     {
                         "t": top_frame["device_time"],
                         "frame_id": top_frame["frame_id"],
-                        "path": manifest["independent"]["frames"][0],
+                        "path": manifest["top_capture"]["candidate_image"],
                     }
                 ],
                 "association": manifest["top_capture"]["association"],
             },
             "independent": {
                 "source": "blind_packet_template",
-                "calibration_id": manifest["independent"]["calibration_ids"]["top"],
+                "calibration_id": independent[0]["calibration_id"],
                 "clock_domain": "host_epoch",
                 "time_source": "derived",
                 "role": "ground_truth_only",
@@ -442,7 +453,7 @@ def build_side_host_read(
             },
             "independent": {
                 "source": "blind_packet_template",
-                "calibration_id": manifest["independent"]["calibration_ids"]["top"],
+                "calibration_id": independent[0]["calibration_id"],
                 "clock_domain": "host_epoch",
                 "time_source": "derived",
                 "role": "ground_truth_only",
@@ -486,7 +497,7 @@ def blind_packet(
         "candidate_verdicts_included": False,
         "ground_truth_included": False,
         "frames": independent,
-        "calibration_ids": manifest["independent"]["calibration_ids"],
+        "calibration_ids": sorted({frame["calibration_id"] for frame in independent}),
         "label_schema": [
             {"value": "seated", "definition": "tray fully down in the target slot"},
             {"value": "rim_blocked", "definition": "tray resting on the rim, not down"},
@@ -552,6 +563,30 @@ def render_report(report: dict[str, Any]) -> str:
         "",
         "**Constructed offline fixture; not a physical trial.**",
         "",
+        "## Fixture lock",
+        "",
+        "| Field | Value |",
+        "|---|---|",
+        f"| Enabled | {report['fixture_lock']['enabled']} |",
+        f"| Requested source | {report['fixture_lock']['requested_source']} |",
+        f"| Requested trial class | {report['fixture_lock']['requested_trial_class']} |",
+        f"| Requested independence | {report['fixture_lock']['requested_independence']} |",
+        f"| Forced source | {report['fixture_lock']['forced_source']} |",
+        f"| Forced trial class | {report['fixture_lock']['forced_trial_class']} |",
+        f"| Forced independence | {report['fixture_lock']['forced_independence']} |",
+        "",
+        "## Evidence separation",
+        "",
+        "| Evidence | Path | SHA-256 |",
+        "|---|---|---|",
+        f"| Candidate image | `{report['evidence_separation']['candidate_image']['path']}` | `{report['evidence_separation']['candidate_image']['sha256']}` |",
+        *[
+            f"| Blind {frame['frame_id']} | `{frame['path']}` | `{frame['sha256']}` |"
+            for frame in report["evidence_separation"]["blind_frames"]
+        ],
+        f"| Overlap | — | {report['evidence_separation']['overlap'] or 'none'} |",
+        f"| Blind flags | — | {report['evidence_separation']['blind_packet_flags']} |",
+        "",
         "## Open request",
         "",
         "| Field | Value |",
@@ -581,7 +616,7 @@ def render_report(report: dict[str, Any]) -> str:
         "|---|---|---|---|---|---|---|---|",
         f"| Top (Orbbec) | `depth_us` / `colour_us` | `host_us` | `{report['camera_sources']['top']['calibration_id']}` | `frame_000..frame_003` | constructed seated reference | device and host times recorded; release uses the device clock; host read times are evidence only | valid |",
         f"| Side (D435i) | **none** | file mtime only | `{report['camera_sources']['side']['calibration_id']}` | none written | recorded P03 post series | **none** | `side_time_source_not_captured` |",
-        f"| Independent | derived | file mtime | `{report['camera_sources']['independent']['calibration_ids']['top']}` / `{report['camera_sources']['independent']['calibration_ids']['side']}` | blind packet IDs | not consumed | blind packet only | not a candidate input |",
+        f"| Independent | derived | file mtime | {', '.join(report['camera_sources']['independent']['calibration_ids'])} | blind packet IDs | not consumed | blind packet only | not a candidate input |",
         "",
         "## Records",
         "",
@@ -596,6 +631,90 @@ def render_report(report: dict[str, Any]) -> str:
         *[f"- {item}" for item in report["missing_fields"]],
     ]
     return "\n".join(lines) + "\n"
+
+
+def _self_test() -> None:
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import mve2_import
+
+    manifest = {
+        "episode_id": "fixture-lock-self-test",
+        "session_id": "self-test",
+        "attempt_id": "self-test",
+        "source": "pre_collection",
+        "trial_class": "real",
+        "top_capture": {
+            "calibration_id": "cal",
+            "device_epoch": "2026-12-01T00:00:00Z",
+            "candidate_image": "x.png",
+            "release_offset_from_first_frame_s": 0.2,
+            "association": "inside_target",
+        },
+        "gripper_series": {"clock": "host_monotonic"},
+        "side_capture": {
+            "source": "side",
+            "calibration_id": "side",
+            "recorded_measure": "x",
+            "per_frame_depth_mm": [4.46],
+            "bottom_mm": 4.46,
+            "dy_mm": 0.0,
+            "width_mm": 128.0,
+            "bottom_sigma_mm": 0.05,
+            "host_read_time": "2026-12-01T00:00:00Z",
+            "timestamp_source": "host_read",
+        },
+        "independent": {
+            "frames": [
+                {
+                    "path": "side.png",
+                    "calibration_id": "side",
+                    "frame_id": "blind",
+                }
+            ]
+        },
+        "ground_truth": {
+            "label": "seated",
+            "source": "independent_view",
+            "independence": "independent",
+            "reviewer": "r",
+            "note": "",
+        },
+    }
+    top = [
+        {
+            "device_time": "2026-12-01T00:00:01.0Z",
+            "frame_id": "frame_000",
+            "depth_mm": 4.46,
+            "device_us": 1_000_000,
+            "host_us": 1_000_000,
+        }
+    ]
+    independent = [
+        {
+            "frame_id": "blind",
+            "path": "side.png",
+            "sha256": "sha256:x",
+            "calibration_id": "side",
+            "mtime": "2026-12-01T00:00:00Z",
+        }
+    ]
+    record = build_complete(
+        manifest,
+        top,
+        independent,
+        {"kind": "GRIPPER"},
+        {"crossing_interval_ms": 50.0},
+        {},
+    )
+    assert record["source"] == "constructed"
+    assert record["trial_class"] == "constructed"
+    assert record["ground_truth"]["independence"] == "constructed"
+    _, row = mve2_import.import_record(record)
+    assert row["trial_class"] == "constructed"
+    assert row["formal_eligible"] is False
+    print("self-test OK")
 
 
 def main() -> int:
@@ -615,7 +734,11 @@ def main() -> int:
         type=Path,
         default=Path(__file__).resolve().parents[1] / "data" / "mve2_precollection" / "export",
     )
+    parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
+    if args.self_test:
+        _self_test()
+        return 0
     root = args.root.resolve()
     manifest_path = args.manifest if args.manifest.is_absolute() else root / args.manifest
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -654,11 +777,46 @@ def main() -> int:
         "side_ref": sha256(resolve(root, "servo_session/runs_20261205/side_ref.json")),
         **independent_hashes,
     }
+    candidate_image = resolve(root, manifest["top_capture"]["candidate_image"])
+    if not candidate_image.is_file():
+        raise SystemExit(f"candidate image missing: {candidate_image}")
+    candidate_digest = sha256(candidate_image)
+    blind_digests = {frame["sha256"] for frame in independent}
+    overlap = sorted({candidate_digest} & blind_digests)
+    if overlap:
+        raise SystemExit(
+            "candidate and blind frames overlap: " + ", ".join(overlap)
+        )
+    evidence_separation = {
+        "episode_id_match": True,
+        "candidate_image": {
+            "path": manifest["top_capture"]["candidate_image"],
+            "sha256": candidate_digest,
+        },
+        "blind_frames": [
+            {
+                "frame_id": frame["frame_id"],
+                "path": frame["path"],
+                "sha256": frame["sha256"],
+            }
+            for frame in independent
+        ],
+        "overlap": overlap,
+        "blind_packet_flags": {
+            "candidate_data_included": packet["candidate_data_included"],
+            "candidate_verdicts_included": packet[
+                "candidate_verdicts_included"
+            ],
+            "ground_truth_included": packet["ground_truth_included"],
+        },
+    }
     report = {
         "episode_id": manifest["episode_id"],
         "constructed": True,
+        "fixture_lock": complete["precollection"]["fixture_lock"],
         "open_request": open_event,
         "gripper_series": crossing_result,
+        "evidence_separation": evidence_separation,
         "camera_sources": {
             "top": {
                 "source": manifest["top_capture"]["source"],
@@ -675,7 +833,9 @@ def main() -> int:
                 "timestamp_source": "host_read",
             },
             "independent": {
-                "calibration_ids": manifest["independent"]["calibration_ids"],
+                "calibration_ids": sorted(
+                    {frame["calibration_id"] for frame in independent}
+                ),
                 "frames": independent,
             },
         },
