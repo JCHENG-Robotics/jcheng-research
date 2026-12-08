@@ -36,7 +36,7 @@ H1/H6 比较同工况下末端跟踪与物体反馈的实际托盘误差。H2/H4
 
 | 仓库 | 初始 main | OCM 分支 / 最终范围 | PR / CI / 审查 / 合并后 |
 |---|---|---|---|
-| Simulation | `3d328cd` | `feat/ocm-g1-object-centric-manipulation-20261208` · 冻结运行 `ae5419b`，审查后复跑 `868e196` | [#29](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/29)。独立审查已通过最新实现。本地门禁 168 通过、3 跳过 |
+| Simulation | `3d328cd` | `feat/ocm-g1-object-centric-manipulation-20261208` · 冻结运行 `ae5419b`，审查后复跑 `868e196` | [#29](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/29)。已合并。实际 main `3357da3` 门禁 169 通过、3 跳过，复现六个仿真批次 |
 | Benchmark | `f99c578` | 同名 feat · `1230459` | [#27](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/27) 已合并。实际 main `d671a91` 门禁通过并复现 12 个 v2 结果 |
 | Research | `c17936f` | `docs/ocm-g1-object-centric-manipulation-20261208` · 本报告、协议记录和汇总 | [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58)。本地门禁通过 |
 | Ops | `ecb3060` | 安全债审计合并 `80784cf`，活动记录分支 `chore/ocm-g1-activity-20261208` · `9e2b4dc` | [#69](https://github.com/JCHENG-Robotics/jcheng-ops/pull/69) 已合并。实际 main `038d69b` 门禁 9 通过。活动记录 [#70](https://github.com/JCHENG-Robotics/jcheng-ops/pull/70) 已提交 |
@@ -96,6 +96,9 @@ B3 相对 B0 的配对误差差值中位数为确认批 −3.961 mm、留出批 
 探索运行与正式结果分开。控制代码在 `ae5419b4ac4657786054787684b45338c1a3d9cc` 提交后，原样启动确认批和 4 个明确不同工况的留出批。留出集来自同一家族的模拟参数表，尚无另一引擎、外部实验员或物理独立验证。
 
 审查发现剩余保持窗口的持续接触守卫遗漏。提交 `868e196b880e63da6da47f06964e48f9b1383316` 修复守卫并增加回归。原冻结结果保留，同表复跑对比了 120 个去除墙钟开销的结果记录，物理和判定均一致。补丁批次校验了 128 项产物，12 项重评的指标和判定与冻结批一致。 [审查后复跑证据](../experiments/20261208-ocm-generation-1/data/review-verification.json) [冻结协议](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/ae5419b4ac4657786054787684b45338c1a3d9cc/docs/OCM-G1-PROTOCOL.md)
+
+
+**S · Simulation 合并后回归。** 在实际 main `3357da383968a34588124a6e4e352b8b019cc9a1` 运行门禁，169 通过、3 跳过。用 MuJoCo 3.17.0 重跑名义、确认、留出、负控、动作响应和 C5 预检六个批次，校验 128 项。排除墙钟计时后，120 条测量和判定记录与审查版一致。8 个快照的深度数组逐值一致，RGB 每个快照有 2–58 个通道值相差 1 个灰阶，估计输出与决策均一致。Benchmark 实际 main `d671a91` 对这批新产物重新评分，12 项指标及 FAIL 判定均复现。合并后的 GSH 依赖更新了接触力统计代码，证据保留实际源码指纹。 [合并后对照](../experiments/20261208-ocm-generation-1/data/main-regression.json)
 
 ## 08. Critical Findings
 
@@ -190,7 +193,7 @@ Benchmark v2 `ocm-c4-transport-v1` 对每个观察/控制臂单独运行。适�
 | BENCHMARK INTEGRATION READY | S | PARTIAL · C4 真实 v2 执行，其他工作流独立判定待接入 |
 | RESEARCH REPRODUCIBILITY READY | S | YES · 范围限于 OCM 3.17.0 模型、可访问的许可网格和发布证据 |
 | STUDIO VIEWER READY | D | NO · 没有经验证的 OCM UI |
-| POST-MERGE REGRESSION VERIFIED | A | PARTIAL · Benchmark 与 Ops 安全债已在实际 main 验证。Simulation、Research 与 Ops 活动记录依发布状态跟进 |
+| POST-MERGE REGRESSION VERIFIED | S | PARTIAL · Simulation、Benchmark 与 Ops 安全债已在实际 main 验证。Research 与 Ops 活动记录仍在审查中 |
 | DIGITAL TWIN PHYSICS CALIBRATED | D | NO · 接触、摩擦、槽及外参未实测标定 |
 | REAL-ROBOT SAFETY VERIFIED / FUNCTIONAL SAFETY CERTIFIED / DEPLOYMENT READY | D | NO / NO / NO |
 
