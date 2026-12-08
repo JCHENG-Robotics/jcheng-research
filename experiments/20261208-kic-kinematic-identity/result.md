@@ -64,9 +64,13 @@ However, under the declared firmware envelope and the base-plane constraint:
   J1, J4, J5 and J6 can be flipped without leaving the envelope or going below
   the base plane. The sign set is therefore
   `NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA`.
-- **26** single-joint zero-offset alternatives (among ±1° and ±5° tested) remain
-  plausible. A J4 −5° offset would remove the 63 URDF-limit violations, but it
-  is a model-limit-fitting counterexample, **not adopted**.
+- **30** single-joint offset configurations were tested (−5°, −1°, 0°, +1°,
+  +5° on each of the six arm joints). **26** stay inside the firmware envelope
+  and above the base plane; six of those are the zero-offset baseline, so they
+  leave **20 non-zero single-joint offset alternatives**. Excluding the
+  baselines, the offset model is `NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA`. A
+  J4 −5° offset would remove the 63 URDF-limit violations, but it is a
+  model-limit-fitting counterexample, **not adopted**.
 - Flange, gripper-base and 150 mm tool TCP candidates shift the reported path;
   no independent pose selects one. TCP is `NOT_IDENTIFIABLE_WITHOUT_INDEPENDENT_POSE`.
 
@@ -150,7 +154,7 @@ This does **not** close the sim-to-real gap:
 | `1127-20` arm columns are degrees | NOT SUPPORTED | S | 3,287 firmware violations and 1,352 below-base frames in the sampled data |
 | `1127-20` is unphysical under any sign convention | NOT SUPPORTED | A | normalized mapping gives 0 below-base frames; sign search is not a substitute for unit mapping |
 | Joint signs are uniquely identified | NOT SUPPORTED | A | 16 plausible candidates under firmware+base constraints |
-| Zero offsets are uniquely identified | NOT SUPPORTED | A | 26 plausible single-joint offsets |
+| Zero offsets are uniquely identified | NOT SUPPORTED | A | 30 tested; 26 inside firmware/base (6 zero baselines) → 20 non-zero alternatives |
 | URDF and MuJoCo are kinematically equivalent on the shared chain | SUPPORTED UNDER ASSUMPTIONS | S | 4.74e−7 m / 8.89e−7 rad max; same upstream geometry |
 | Gazebo runtime is equivalent for arbitrary states | NOT TESTED | D | only the zero state was readable |
 | The gripper physical gap is calibrated | NOT SUPPORTED | C | no measurement definition; model offset unresolved |
