@@ -135,6 +135,26 @@ replication.
   reported as a separate rate and never silently dropped from the error
   statistics.
 
+### 8.1 Amendment — block 1 outcome and block 2 protocol
+
+Block 1 ran as registered (protocol sha256 `8f972d87ee35e8…c95aa9e`, 240
+development scenarios, B0–B7). Its selection rule returned **B7_oracle**, which
+uses simulator ground truth for the pre-grasp pose and is not deployable: no
+registered group paired G0 with the minimum-jerk profile, so no deployable
+candidate could satisfy the rule. The outcome is retained in `result.md`; no
+block-1 scenario was reused.
+
+Block 2 is a **registered replacement** for the selection stage, not a rerun of
+block 1. Protocol `gsh-g1-confirmatory-2` (sha256
+`74c4289c15d88259bdc22ba698eb6971ba0ed0152f665d6b6e9d3df3d4ed9e16`) was written
+before the block-2 runs and registers B0, B8 (G0 + minimum-jerk), B9 (V20 +
+minimum-jerk) and B10 (G0 + minimum-jerk + oracle, a bound) on a disjoint
+scenario grid (x ∈ {±0.6, ±1.6} mm, y ∈ {0.30, 0.45} mm, μ ∈ {0.22, 0.38}).
+Its selection rule adds an explicit deployability filter (`correction=False`)
+and chose B8 from B0/B8/B9 before the held-out statistics were computed.
+Deviations from this section as originally written: new scenario grid, B8–B10
+naming, deployability filter. The block-2 held-out set was run once.
+
 ## 9. What would falsify the main conclusion
 
 If, with the motion profile held smooth, the object-to-gripper drift did **not**

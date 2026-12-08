@@ -16,38 +16,52 @@ DEPLOYMENT READY          = NO
 ## Headline
 
 The inherited explanation for the 7.12 mm C4 transport error — "the tray slides
-inside the pinch, so it is decoupled from arm motion" — is **refuted**. The tray
-is rigidly held; it is displaced by the arm's own step response during the first
-few hundred milliseconds of each move, and then it stays put.
+inside the pinch, so it is decoupled from arm motion" — is **not supported as a
+continuous-slip mechanism**. The object-to-gripper transform is *not* perfectly
+rigid: 2.63 mm (lift) and 3.16 mm (transport) of relative motion appear during
+the first few hundred milliseconds of a step move. That motion is transient and
+settles; what persists is a slow static creep of ≈56 µm/s (0.55 mm over 10 s,
+both lift profiles), not the 7.2 mm transport residual. The residual instead
+tracks the arm's own step response, and is removed by smoothing the motion.
 
 Trajectory shaping alone reduced the held-out median transport error from
 **7.364 mm to 1.076 mm** (paired median −5.82 mm, 95 % CI [−10.57, −2.31],
 Cliff's δ = −0.75) with no change to geometry, friction, clamp or controller.
 
-With the grasp rigid, what remains is not slip: the transport residual
-correlates with the pre-grasp offset at **r = 0.9984**. The C4 accuracy problem
-becomes a *centering* problem.
+With the impulsive part removed, what remains is not continuous slip: the
+transport residual correlates with the pre-grasp offset at **r = 0.9984**. The
+C4 accuracy problem becomes a *centering* problem.
 
 Level D (0.4 mm) was **not** reached by any deployable configuration. It was
 reached only with oracle pre-grasp centering (0.028 mm), which is a diagnostic
 upper bound.
 
+Evidence grades (research `AGENTS.md` §9): **S** exact deterministic computation
+on committed artifacts, **A** model-internal single-engine observation,
+**B** reproducible interface/probe result, **C** synthetic or
+assumption-dependent, **D** not tested.
+
 ## Results
 
-### Static stability is not the problem
+### Static stability is not the dominant problem, but creep is real
 
-Hold duration 0.5 → 10 s, μ = 0.30, minimum-jerk and step lifts both:
+Hold duration 0.5 → 10 s, μ = 0.30, `E_static.json` `hold_durations` (step lift)
+and `hold_durations_smooth_lift` (minimum-jerk lift):
 
-| hold | object-to-gripper drift | rotation | grasp kept |
-|---|---|---|---|
-| 0.5 s | 0.027 mm | 0.000° | 16/16 |
-| 2 s | 0.027 mm | 0.026° | 16/16 |
-| 5 s | 0.027 mm | 0.065° | 16/16 |
-| 10 s | 0.027 mm | 0.129° | 16/16 |
+| hold | drift, step lift | drift, smooth lift | rotation, step | grasp kept |
+|---|---|---|---|---|
+| 0.5 s | 0.027 mm | 0.027 mm | 0.000° | 16/16 |
+| 2 s | 0.112 mm | 0.110 mm | 0.026° | 16/16 |
+| 5 s | 0.281 mm | 0.275 mm | 0.065° | 16/16 |
+| 10 s | 0.564 mm | 0.550 mm | 0.129° | 16/16 |
 
-No creep. A 20× longer hold adds no translational slip, so there is nothing for
-friction to fix in the static regime: transport error is friction-sensitive
-(23.2 mm at μ = 0.15 → 2.1 mm at μ = 0.60) while static drift is friction-flat.
+This is **not** a no-creep result. Both profiles show an approximately constant
+≈56 µm/s relative drift while the grip stays closed, so a 10 s hold accumulates
+0.55–0.56 mm and exceeds the 0.4 mm Level D allowance. The creep rate is
+friction-flat, while the transport error is strongly friction-sensitive
+(23.2 mm at μ = 0.15 → 2.1 mm at μ = 0.60). The two effects are therefore
+separate: sustained static creep is real but slow and not the lever for the
+7.2 mm transport residual.
 
 ### Dynamic slip is impulsive
 
@@ -113,10 +127,42 @@ a contact-topology effect, not a smooth sensitivity.
 With smooth motion the ranking inverts for accuracy: flat 0.017 mm vs V20
 3.30 mm at 1 mm offset. Geometry buys grasp robustness and spends pose accuracy.
 
-### Confirmatory block 2 (pre-registered, disjoint scenarios)
+### Confirmatory block 1 (registered; selection returned a non-deployable group)
 
-Protocol hash `74c4289c15d88259…`, written before the runs. 16 scenarios,
-x ∈ {±0.6, ±1.6} mm, y ∈ {0.30, 0.45} mm, μ ∈ {0.22, 0.38}.
+Protocol `gsh-g1-confirmatory-1`, full sha256
+`8f972d87ee35e810036ce02ff9233eb7ffff936184c7211df35693447c95aa9e`,
+registered before the runs: 240 development scenarios (x ∈ {−2, −1, 0, 1,
+2} mm, y ∈ {0, 0.5} mm, μ ∈ {0.20, 0.30, 0.40}) over groups B0–B7 and the
+selection rule *"among groups with grasp success ≥ 0.90, lowest median
+transport error; ties by lower mean peak speed"*, applied once to the
+development set.
+
+That rule selected **B7_oracle** (1.00 grasp rate, 0.016 mm median), which uses
+simulator ground truth for the pre-grasp pose and is **not deployable**. The
+other development diagnostics show why: B1_geometry and B6_combined both had a
+0.50 grasp rate, and the best deployable group (B4_transport_only) sat at
+2.757 mm. The registered protocol had never included the deployable
+G0 + minimum-jerk combination, so no deployable candidate could win. The block-1
+held-out run (32 scenarios, `H_ablation.json`) therefore compares B0 (median
+6.020 mm) with B7 (0.017 mm) only; it is retained here as a diagnostic, not as
+the confirmatory result.
+
+This is a design omission, not a data failure. Block 1's outcome and its
+non-deployable selection are kept as required by `AGENTS.md`; no scenario from
+block 1 was reused.
+
+### Confirmatory block 2 (pre-registered replacement, disjoint scenarios)
+
+Protocol `gsh-g1-confirmatory-2`, full sha256
+`74c4289c15d88259bdc22ba698eb6971ba0ed0152f665d6b6e9d3df3d4ed9e16`, written
+before the block-2 runs on a disjoint scenario set. It registers the deployable
+candidates B0, B8 (G0 + minimum-jerk), B9 (V20 + minimum-jerk) and the
+non-deployable bound B10 (G0 + minimum-jerk + oracle centering) on 16 disjoint
+scenarios: x ∈ {±0.6, ±1.6} mm, y ∈ {0.30, 0.45} mm, μ ∈ {0.22, 0.38}. The
+selection rule excludes `correction=True` groups; **B8 was chosen from
+B0/B8/B9** on median transport error before the held-out statistics below were
+reported. Deviations from the original design: new scenario grid, new group
+naming (B8–B10), and a deployability filter in the selection rule.
 
 | group | deployable | median | mean | max | level D |
 |---|---|---|---|---|---|
@@ -133,14 +179,20 @@ by less than 0.02 mm.
 
 ## Hypothesis outcomes
 
-| id | verdict |
-|---|---|
-| H1 measured pad face improves stability | **weakly supported** (0.69 mm impulsive, 0.011 mm smooth) |
-| H2 initial offset affects slip | **supported, asymmetric** — closing axis is catastrophic and non-monotone |
-| H3 acceleration/jerk affect stability | **supported** — 85 % of the error |
-| H4 self-centering reduces offset | **supported in simulation** (1/5 → 5/5) |
-| H5 geometry × control interaction | **supported** — substitutable, not additive |
-| H6 EE error ≠ object error | **supported** — r = −0.571; EE 0.105 mm vs object residual 4.73 mm |
+| id | verdict | grade |
+|---|---|---|
+| H1 measured pad face improves stability | **weakly supported** (0.69 mm impulsive, 0.011 mm smooth) | A |
+| H2 initial offset affects slip | **supported, asymmetric** — closing axis is catastrophic and non-monotone | A |
+| H3 acceleration/jerk affect stability | **supported** — 85 % of the error | A |
+| H4 self-centering reduces offset | **supported in simulation** (1/5 → 5/5) | A |
+| H5 geometry × control interaction | **supported** — substitutable, not additive | A |
+| H6 EE error ≠ object error | **supported** — r = −0.571; EE 0.105 mm vs object residual 4.73 mm | A |
+
+The headline reduction (B0 → B8) and the offset/residual correlation
+(r = 0.9984) are both grade **A**: model-internal MuJoCo observations on one
+engine, with no physical replication. The causal reading ("the arm's step
+response moves the tray inside the pinch") is an inference from those
+observations and carries the same grade, not a higher one.
 
 ## Negative results kept
 
@@ -167,16 +219,29 @@ real cell with a step command and with a jerk-limited profile — has not been r
 
 ## Reproduce
 
-```bash
-python scripts/gsh_baseline.py     --out evidence/20261208_gsh
-python scripts/gsh_gripper.py      --out evidence/20261208_gsh
-python scripts/gsh_static.py       --out evidence/20261208_gsh
-python scripts/gsh_transport.py    --out evidence/20261208_gsh
-python scripts/gsh_geometry.py     --out evidence/20261208_gsh
-python scripts/gsh_selfcentering.py --out evidence/20261208_gsh
-python scripts/gsh_ablation.py     --out evidence/20261208_gsh
-python scripts/gsh_confirm2.py     --out evidence/20261208_gsh
-```
+Scripts and artifacts are pinned to `jcheng-simulation` branch
+`gsh/g1-grasp-stability-20261208` @
+`68645d2cd57811ff4a8922161a85a4224c45e368` (PR #25 head; manifest commit
+`docs(gsh): campaign manifest with per-artifact checksums`):
 
-Scripts live in `jcheng-simulation/scripts/`; artifacts in
-`jcheng-simulation/evidence/20261208_gsh/`.
+- `evidence/20261208_gsh/MANIFEST.json` — repository heads, engine and model
+  parameters, protocol hashes, every artifact sha256 and byte size;
+- `evidence/20261208_gsh/{A_baseline,C_gripper,E_static,F_transport,BD_geometry_centering,G_selfcentering,H_ablation,H2_confirmatory_block2}/`;
+- `evidence/20261208_gsh/H_ablation/H1_protocol.json` (block-1 protocol);
+- `evidence/20261208_gsh/H2_confirmatory_block2/H2_protocol.json` and
+  `H2_confirmatory.json` (block-2 protocol and results);
+- scripts `scripts/gsh_lab.py`, `gsh_baseline.py`, `gsh_gripper.py`,
+  `gsh_static.py`, `gsh_transport.py`, `gsh_geometry.py`,
+  `gsh_selfcentering.py`, `gsh_ablation.py`, `gsh_confirm2.py`.
+
+```bash
+git -C jcheng-simulation checkout 68645d2cd57811ff4a8922161a85a4224c45e368
+python scripts/gsh_baseline.py      --out evidence/20261208_gsh
+python scripts/gsh_gripper.py       --out evidence/20261208_gsh
+python scripts/gsh_static.py        --out evidence/20261208_gsh
+python scripts/gsh_transport.py     --out evidence/20261208_gsh
+python scripts/gsh_geometry.py      --out evidence/20261208_gsh
+python scripts/gsh_selfcentering.py --out evidence/20261208_gsh
+python scripts/gsh_ablation.py      --out evidence/20261208_gsh
+python scripts/gsh_confirm2.py      --out evidence/20261208_gsh
+```
