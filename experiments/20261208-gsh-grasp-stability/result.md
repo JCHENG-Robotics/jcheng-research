@@ -24,9 +24,11 @@ settles; what persists is a slow static creep of ≈56 µm/s (0.55 mm over 10 s,
 both lift profiles), not the 7.2 mm transport residual. The residual instead
 tracks the arm's own step response, and is removed by smoothing the motion.
 
-Trajectory shaping alone reduced the held-out median transport error from
-**7.364 mm to 1.076 mm** (paired median −5.82 mm, 95 % CI [−10.57, −2.31],
+Trajectory shaping alone reduced the **selection-set** median transport error
+from **7.364 mm to 1.076 mm** (paired median −5.82 mm, 95 % CI [−10.57, −2.31],
 Cliff's δ = −0.75) with no change to geometry, friction, clamp or controller.
+This is not an independent confirmation: the same 16 scenarios were used to
+choose B8 and to report its statistics (see the block-2 note below).
 
 With the impulsive part removed, what remains is not continuous slip: the
 transport residual correlates with the pre-grasp offset at **r = 0.9984**. The
@@ -143,7 +145,7 @@ other development diagnostics show why: B1_geometry and B6_combined both had a
 0.50 grasp rate, and the best deployable group (B4_transport_only) sat at
 2.757 mm. The registered protocol had never included the deployable
 G0 + minimum-jerk combination, so no deployable candidate could win. The block-1
-held-out run (32 scenarios, `H_ablation.json`) therefore compares B0 (median
+block-1 evaluation run (32 scenarios, `H_ablation.json`) therefore compares B0 (median
 6.020 mm) with B7 (0.017 mm) only; it is retained here as a diagnostic, not as
 the confirmatory result.
 
@@ -160,9 +162,15 @@ candidates B0, B8 (G0 + minimum-jerk), B9 (V20 + minimum-jerk) and the
 non-deployable bound B10 (G0 + minimum-jerk + oracle centering) on 16 disjoint
 scenarios: x ∈ {±0.6, ±1.6} mm, y ∈ {0.30, 0.45} mm, μ ∈ {0.22, 0.38}. The
 selection rule excludes `correction=True` groups; **B8 was chosen from
-B0/B8/B9** on median transport error before the held-out statistics below were
-reported. Deviations from the original design: new scenario grid, new group
-naming (B8–B10), and a deployability filter in the selection rule.
+B0/B8/B9** on median transport error over the block-2 grid, and the statistics
+below are computed on that **same** grid. The scenarios are disjoint from
+block 1, but they are not independent of the block-2 selection: choosing the
+winner before reporting does not remove selection bias. The B8 comparison is
+therefore a **selection-set comparison**, not an untouched held-out
+confirmation; a separate development grid plus an untouched evaluation grid is
+required before the word "held-out" can be used. Deviations from the original
+design: new scenario grid, new group naming (B8–B10), a deployability filter in
+the selection rule, and no independent evaluation set.
 
 | group | deployable | median | mean | max | level D |
 |---|---|---|---|---|---|

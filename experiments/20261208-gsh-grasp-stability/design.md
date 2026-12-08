@@ -151,9 +151,12 @@ before the block-2 runs and registers B0, B8 (G0 + minimum-jerk), B9 (V20 +
 minimum-jerk) and B10 (G0 + minimum-jerk + oracle, a bound) on a disjoint
 scenario grid (x ∈ {±0.6, ±1.6} mm, y ∈ {0.30, 0.45} mm, μ ∈ {0.22, 0.38}).
 Its selection rule adds an explicit deployability filter (`correction=False`)
-and chose B8 from B0/B8/B9 before the held-out statistics were computed.
-Deviations from this section as originally written: new scenario grid, B8–B10
-naming, deployability filter. The block-2 held-out set was run once.
+and chose B8 from B0/B8/B9 on the block-2 grid. The statistics in `result.md`
+are then computed on that same grid, so they are a **selection-set**
+comparison, not an untouched held-out evaluation; a second untouched grid would
+be needed for the latter. Deviations from this section as originally written:
+new scenario grid, B8–B10 naming, deployability filter, and no independent
+evaluation set.
 
 ## 9. What would falsify the main conclusion
 
