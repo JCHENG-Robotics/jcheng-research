@@ -12,10 +12,11 @@ JSON evidence is in `jcheng-simulation/evidence/20261208_kic/` and
 
 ## 1. RQ1 — units dominate the reconstruction
 
-The reference raw capture `piper_20261129_085556_train` maps to the canonical
-own-real dataset's first frame exactly through the recorder calibration
-(`RANGE_M100_100` → calibrated degrees → radians; gripper `0..100` → `0.0995 m`).
-This is a deterministic numeric match, not a fit.
+The reference raw capture `piper_20261129_085556_train` maps through the recorder
+calibration (`RANGE_M100_100` → calibrated degrees → radians; gripper `0..100`
+→ `0.0995 m`) and reproduces 26,033 / 26,127 canonical native states at
+five-decimal rounding (99.64%); the first frame is exact. This is a deterministic
+numeric match, not a fit.
 
 For `1127-20` (20 episodes, 9,600 frames), the same arm mapping gives:
 
