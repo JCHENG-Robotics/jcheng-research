@@ -34,14 +34,21 @@ With the impulsive part removed, what remains is not continuous slip: the
 transport residual correlates with the pre-grasp offset at **r = 0.9984**. The
 C4 accuracy problem becomes a *centering* problem.
 
-Level D (0.4 mm) was **not** reached by any deployable configuration. It was
-reached only with oracle pre-grasp centering (0.028 mm), which is a diagnostic
-upper bound.
+On the block-2 offset grid, Level D (0.4 mm) was **not** reached by any
+deployable configuration; only oracle pre-grasp centering (0.028 mm) reached
+it, as a diagnostic upper bound. This is a robustness statement for that grid,
+not a claim that no deployable configuration reaches 0.4 mm at nominal
+centering: the exploratory profile and geometry tables below report 0.017–0.028
+mm under smooth motion on their own nominal grids.
 
-Evidence grades (research `AGENTS.md` §9): **S** exact deterministic computation
-on committed artifacts, **A** model-internal single-engine observation,
-**B** reproducible interface/probe result, **C** synthetic or
-assumption-dependent, **D** not tested.
+Evidence grades follow the research `AGENTS.md` §9 definitions: **S** a
+reproducible measurement in the current target system; **A** highly relevant
+primary research, public experiment or source-code evidence; **B** credible but
+indirect research or engineering evidence; **C** a reasonable inference from the
+available evidence that still needs validation; **D** an unverified assumption
+or exploratory idea. Model-internal MuJoCo measurements are graded **A** here
+(they are observations in a surrogate system, not measurements on the target
+robot); causal readings of them are graded **C**.
 
 ## Results
 
@@ -197,10 +204,12 @@ by less than 0.02 mm.
 | H6 EE error ≠ object error | **supported** — r = −0.571; EE 0.105 mm vs object residual 4.73 mm | A |
 
 The headline reduction (B0 → B8) and the offset/residual correlation
-(r = 0.9984) are both grade **A**: model-internal MuJoCo observations on one
-engine, with no physical replication. The causal reading ("the arm's step
-response moves the tray inside the pinch") is an inference from those
-observations and carries the same grade, not a higher one.
+(r = 0.9984) are **observations**, grade **A**: model-internal MuJoCo results on
+one engine, with no measurement on the target robot. The causal reading ("the
+arm's step response moves the tray inside the pinch") is a **C**-grade
+inference from those observations: it is plausible and consistent with the
+phase data, but it has not been validated in a physical system. Downstream
+readers should not treat the two as equally strong.
 
 ## Negative results kept
 
