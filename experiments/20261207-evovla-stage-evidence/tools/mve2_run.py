@@ -1,23 +1,32 @@
 #!/usr/bin/env python3
 """MVE-2 offline end-to-end entry: collection record -> import -> B/S/T replay.
 
-The entry reads the MVE-2 collection records, runs them through
-`mve2_import.import_record`, and replays A/B/B+spatial/B+spatial+temporal with
-the existing `replay.py` functions. It writes:
+The entry reads the MVE-2 collection records, runs them through the same
+`mve2_import.import_records` entry, and replays A/B/B+spatial/B+spatial+temporal
+with the existing `replay.py` functions. It writes:
 
 * `episodes.jsonl` — the converted replay records;
-* `import_report.json` / `.md` — one audit row per input, with the invalid
-  reason and the per-group verdicts;
-* `replay_results.json` — the `replay.evaluate` payload;
-* `replay_summary.md` — the group metrics;
-* `acceptance.json` / `.md` — the three constructed end-to-end cases.
+* `import_report.json` / `.md` — one audit row per input, with the trial class,
+  formal eligibility, invalid reason and per-group verdicts; duplicate
+  `episode_id` conflicts are retained in a separate section;
+* `formal_replay_results.json` / `formal_summary.md` — only real trials with an
+  independent label and a valid record;
+* `constructed_replay_results.json` / `constructed_summary.md` — constructed
+  records, reported separately;
+* `denominators.json` / `denominators.md` — the exact input partition;
+* `acceptance.json` / `.md` — the three constructed end-to-end cases;
+* `mixed_acceptance.json` / `.md` — the mixed-input denominator acceptance.
 
-No device, DDS, camera or motion is used.
+Duplicate `episode_id` exits 3 after writing the audit outputs. A failed
+acceptance exits 2. No device, DDS, camera or motion is used.
 
 Usage:
     python3 tools/mve2_run.py \
         --input data/mve2_constructed.jsonl \
-        --out-dir data/mve2_run
+        --out-dir data/mve2_precollection_constructed
+    python3 tools/mve2_run.py \
+        --input data/mve2_mixed_fixture.jsonl \
+        --out-dir data/mve2_mixed_run
 """
 
 from __future__ import annotations
@@ -68,6 +77,18 @@ EXPECTED = {
     },
 }
 
+MIXED_EXPECTED = {
+    "inputs": 11,
+    "valid": 4,
+    "invalid": 5,
+    "duplicates": 2,
+    "assessable": 9,
+    "not_assessable": 2,
+    "formal_eligible": 2,
+    "constructed": 1,
+    "fixture": 1,
+}
+
 
 def _verdict(pair: tuple[str, str]) -> dict[str, str]:
     return {"label": pair[0], "reason": pair[1]}
@@ -108,6 +129,14 @@ def _trace(row: dict[str, Any]) -> str:
         f"release_to_first={timing['release_to_first_ms']}ms",
         f"release_to_last={timing['release_to_last_ms']}ms",
         f"within_2s={timing['within_2s']}",
+        "sources="
+        + "/".join(
+            [
+                timing["release_time_source"],
+                timing["side_time_source"],
+                timing["top_time_source"],
+            ]
+        ),
     ]
     verdict_bits = [
         f"{name}={verdicts[name]['label']}({verdicts[name]['reason']})"
@@ -168,46 +197,70 @@ def evaluate_rows(
         row["trace"] = _trace(row)
 
 
-def render_import_markdown(rows: list[dict[str, Any]], summary: dict[str, Any]) -> str:
+def render_import_markdown(
+    rows: list[dict[str, Any]],
+    summary: dict[str, Any],
+    conflicts: list[dict[str, Any]],
+) -> str:
     lines = [
         "# MVE-2 import + replay",
         "",
         (
             f"Inputs: {summary['inputs']} · valid: {summary['valid']} · "
-            f"invalid: {summary['invalid']} · assessable: "
-            f"{summary['assessable']} · not assessable: "
-            f"{summary['not_assessable']}"
+            f"invalid: {summary['invalid']} · duplicates: "
+            f"{summary['duplicates']} · assessable: {summary['assessable']} · "
+            f"not assessable: {summary['not_assessable']} · formal-eligible: "
+            f"{summary['formal_eligible']} · constructed: "
+            f"{summary['constructed']} · fixture: {summary['fixture']}"
         ),
         "",
-        "| Episode | Source | Status | Reason | GT | B | B+spatial | B+spatial+temporal | Changed by | Candidate-only | Frame span ms | Release→first ms | Release→last ms |",
-        "|---|---|---|---|---|---|---|---|---|---|---:|---:|---:|",
+        "| Episode | Source | Class | Status | Reason | Formal | GT | B | B+spatial | B+spatial+temporal | Changed by | Candidate-only | Frame span ms | Release→first ms | Release→last ms | Time source | Depth sequence |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---:|---:|---:|---|---|",
     ]
     for row in rows:
         timing = row["timing"]
+        depth = row["depth_sequence"]
         verdicts = row["verdicts"]
         lines.append(
-            f"| {row['episode_id']} | {row['source']} | {row['status']} | "
-            f"{row['reason'] or ''} | {row['ground_truth_label'] or ''} | "
+            f"| {row['episode_id']} | {row['source']} | {row['trial_class']} | "
+            f"{row['status']} | {row['reason'] or ''} | "
+            f"{row['formal_eligible']} | {row['ground_truth_label'] or ''} | "
             f"{verdicts['B']['label']} | {verdicts['spatial']['label']} | "
-            f"{verdicts['temporal']['label']} ({verdicts['temporal']['reason']}) | "
-            f"{row['changed_by']} | {row['candidate_only_check']} | "
-            f"{timing['frame_span_ms']} | {timing['release_to_first_ms']} | "
-            f"{timing['release_to_last_ms']} |"
+            f"{verdicts['temporal']['label']} "
+            f"({verdicts['temporal']['reason']}) | {row['changed_by']} | "
+            f"{row['candidate_only_check']} | {timing['frame_span_ms']} | "
+            f"{timing['release_to_first_ms']} | {timing['release_to_last_ms']} | "
+            f"{timing['release_time_source']} / {timing['side_time_source']} / "
+            f"{timing['top_time_source']} | "
+            f"{depth['source'] or ''} ({depth['value_count']}/{depth['frame_count']})"
+            f"{'' if depth['valid'] else ' ' + str(depth['reason'])} |"
         )
+    if conflicts:
+        lines.append("")
+        lines.append("## Duplicate episode_id conflicts")
+        lines.append("")
+        for conflict in conflicts:
+            lines.append(
+                f"- `{conflict['episode_id']}` at input indices "
+                f"{conflict['input_indices']}: all records retained for audit "
+                "and excluded from the denominators."
+            )
     return "\n".join(lines) + "\n"
 
 
-def render_replay_summary(results: dict[str, Any]) -> str:
+def render_group_summary(
+    results: dict[str, Any], title: str, note: str
+) -> str:
     counts = results["counts"]
     lines = [
-        "# MVE-2 constructed replay summary",
+        f"# {title}",
         "",
         (
-            "**Constructed fixture; not a physical success rate.** "
             f"Records: {counts['total_records']} · assessable: "
             f"{counts['assessable']} · positive: {counts['positive']} · "
-            f"negative: {counts['negative']} · independent-GT: "
-            f"{counts['formal_independent']}."
+            f"negative: {counts['negative']} · unknown-GT: "
+            f"{counts['unknown_ground_truth']} · independent-GT: "
+            f"{counts['formal_independent']}. {note}"
         ),
         "",
         "| Group | False advance | Recall | Coverage | Negative coverage | Unknown | p50 / p95 latency |",
@@ -228,11 +281,6 @@ def render_replay_summary(results: dict[str, Any]) -> str:
         f"Spatial changes B: {results['change_counts']['historical_spatial_changes']}; "
         f"temporal changes B+spatial: "
         f"{results['change_counts']['historical_temporal_changes']}."
-    )
-    lines.append("")
-    lines.append(
-        "The formal subset is empty because the records are constructed "
-        "(`independence=constructed`); the formal conclusion is inconclusive."
     )
     return "\n".join(lines) + "\n"
 
@@ -284,6 +332,165 @@ def render_acceptance(results: list[dict[str, Any]]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def mixed_acceptance_rows(
+    rows: list[dict[str, Any]],
+    summary: dict[str, Any],
+    conflicts: list[dict[str, Any]],
+    denominators: dict[str, Any],
+    formal_results: dict[str, Any],
+    constructed_results: dict[str, Any],
+) -> list[dict[str, Any]]:
+    actual = {
+        **{key: summary[key] for key in MIXED_EXPECTED},
+        "conflicts": len(conflicts),
+        "formal_positives": denominators["formal"]["positives"],
+        "formal_negatives": denominators["formal"]["negatives"],
+        "formal_temporal_fa": formal_results["classifiers"]["temporal"][
+            "false_advance"
+        ],
+        "formal_temporal_recall": formal_results["classifiers"]["temporal"][
+            "true_success_recall"
+        ],
+        "constructed_temporal_recall": constructed_results["classifiers"][
+            "temporal"
+        ]["true_success_recall"],
+        "invalid_temporal_success": sum(
+            1
+            for row in rows
+            if row["status"] == "invalid"
+            and row["verdicts"]["temporal"]["label"] == "success"
+        ),
+        "conversion_fixture_valid": sum(
+            1
+            for row in rows
+            if row["episode_id"] == "mixed-cross-domain-with-conversion"
+            and row["status"] == "valid"
+        ),
+        "conversion_fixture_temporal_success": sum(
+            1
+            for row in rows
+            if row["episode_id"] == "mixed-cross-domain-with-conversion"
+            and row["verdicts"]["temporal"]["label"] == "success"
+        ),
+        "conversion_fixture_conversions": sum(
+            len(row["time_conversions"])
+            for row in rows
+            if row["episode_id"] == "mixed-cross-domain-with-conversion"
+        ),
+    }
+    checks = [
+        ("inputs", actual["inputs"], MIXED_EXPECTED["inputs"]),
+        ("valid", actual["valid"], MIXED_EXPECTED["valid"]),
+        ("invalid", actual["invalid"], MIXED_EXPECTED["invalid"]),
+        ("duplicates", actual["duplicates"], MIXED_EXPECTED["duplicates"]),
+        ("assessable", actual["assessable"], MIXED_EXPECTED["assessable"]),
+        (
+            "not_assessable",
+            actual["not_assessable"],
+            MIXED_EXPECTED["not_assessable"],
+        ),
+        (
+            "formal_eligible",
+            actual["formal_eligible"],
+            MIXED_EXPECTED["formal_eligible"],
+        ),
+        ("constructed", actual["constructed"], MIXED_EXPECTED["constructed"]),
+        ("fixture", actual["fixture"], MIXED_EXPECTED["fixture"]),
+        ("conflicts", actual["conflicts"], 1),
+        ("formal_positives", actual["formal_positives"], 1),
+        ("formal_negatives", actual["formal_negatives"], 1),
+        (
+            "formal_temporal_fa",
+            (
+                actual["formal_temporal_fa"]["numerator"],
+                actual["formal_temporal_fa"]["denominator"],
+            ),
+            (0, 1),
+        ),
+        (
+            "formal_temporal_recall",
+            (
+                actual["formal_temporal_recall"]["numerator"],
+                actual["formal_temporal_recall"]["denominator"],
+            ),
+            (1, 1),
+        ),
+        (
+            "constructed_temporal_recall",
+            (
+                actual["constructed_temporal_recall"]["numerator"],
+                actual["constructed_temporal_recall"]["denominator"],
+            ),
+            (1, 1),
+        ),
+        ("invalid_temporal_success", actual["invalid_temporal_success"], 0),
+        ("conversion_fixture_valid", actual["conversion_fixture_valid"], 1),
+        (
+            "conversion_fixture_temporal_success",
+            actual["conversion_fixture_temporal_success"],
+            1,
+        ),
+        (
+            "conversion_fixture_conversions",
+            actual["conversion_fixture_conversions"],
+            1,
+        ),
+    ]
+    return [
+        {
+            "check": name,
+            "actual": value,
+            "expected": expected,
+            "pass": value == expected,
+        }
+        for name, value, expected in checks
+    ]
+
+
+def render_mixed_acceptance(results: list[dict[str, Any]]) -> str:
+    lines = [
+        "# MVE-2 mixed-input denominator acceptance",
+        "",
+        "The mixed fixture is a contract test, not a physical result. It contains "
+        "real-like records, one constructed record, one fixture with a traceable "
+        "cross-domain conversion, invalid real-like records and a duplicate "
+        "`episode_id`.",
+        "",
+        "| Check | Actual | Expected | Result |",
+        "|---|---|---|---|",
+    ]
+    for row in results:
+        lines.append(
+            f"| {row['check']} | {row['actual']} | {row['expected']} | "
+            f"{'PASS' if row['pass'] else 'FAIL'} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def render_denominators(denominators: dict[str, Any]) -> str:
+    summary = denominators["summary"]
+    lines = [
+        "# MVE-2 input partition",
+        "",
+        "| Bucket | Count |",
+        "|---|---:|",
+        f"| Inputs | {summary['inputs']} |",
+        f"| Valid records | {summary['valid']} |",
+        f"| Invalid records | {summary['invalid']} |",
+        f"| Duplicate `episode_id` records | {summary['duplicates']} |",
+        f"| Assessable (GT present) | {summary['assessable']} |",
+        f"| Not assessable | {summary['not_assessable']} |",
+        f"| Formal eligible (real + independent + valid) | {summary['formal_eligible']} |",
+        f"| Constructed | {summary['constructed']} |",
+        f"| Fixture | {summary['fixture']} |",
+        f"| Conflict groups | {denominators['conflicts']} |",
+        f"| Formal positives | {denominators['formal']['positives']} |",
+        f"| Formal negatives | {denominators['formal']['negatives']} |",
+        f"| Constructed cases | {denominators['constructed']['records']} |",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -294,15 +501,67 @@ def main() -> int:
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "data" / "mve2_run",
+        default=Path(__file__).resolve().parents[1]
+        / "data"
+        / "mve2_precollection_run",
     )
     args = parser.parse_args()
 
     records = mve2_import.load_records(args.input)
-    replay_records, rows, summary = mve2_import.import_records(records)
+    replay_records, rows, summary, conflicts = mve2_import.import_records(
+        records
+    )
     evaluate_rows(replay_records, rows)
 
-    results = replay.evaluate(replay_records)
+    formal_records = [
+        record
+        for record in replay_records
+        if record.get("mve2", {}).get("formal_eligible")
+    ]
+    constructed_records = [
+        record
+        for record in replay_records
+        if record.get("mve2", {}).get("trial_class") == "constructed"
+        and record.get("assessable")
+    ]
+    fixture_records = [
+        record
+        for record in replay_records
+        if record.get("mve2", {}).get("trial_class") == "fixture"
+        and record.get("assessable")
+    ]
+
+    formal_results = replay.evaluate(formal_records)
+    constructed_results = replay.evaluate(constructed_records)
+    denominators = {
+        "summary": summary,
+        "formal": {
+            "records": len(formal_records),
+            "positives": formal_results["counts"]["positive"],
+            "negatives": formal_results["counts"]["negative"],
+            "unknown_gt": formal_results["counts"]["unknown_ground_truth"],
+            "independent": formal_results["counts"]["formal_independent"],
+        },
+        "constructed": {"records": len(constructed_records)},
+        "fixture": {"records": len(fixture_records)},
+        "duplicates": summary["duplicates"],
+        "conflicts": len(conflicts),
+    }
+    mixed = any(
+        str(row.get("episode_id") or "").startswith("mixed-") for row in rows
+    )
+    mixed_results = (
+        mixed_acceptance_rows(
+            rows,
+            summary,
+            conflicts,
+            denominators,
+            formal_results,
+            constructed_results,
+        )
+        if mixed
+        else []
+    )
     acceptance = acceptance_rows(rows)
 
     out = args.out_dir
@@ -311,26 +570,87 @@ def main() -> int:
         for record in replay_records:
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
     (out / "import_report.json").write_text(
-        json.dumps({"summary": summary, "rows": rows}, indent=1) + "\n",
+        json.dumps(
+            {"summary": summary, "rows": rows, "conflicts": conflicts},
+            indent=1,
+        )
+        + "\n",
         encoding="utf-8",
     )
     (out / "import_report.md").write_text(
-        render_import_markdown(rows, summary), encoding="utf-8"
+        render_import_markdown(rows, summary, conflicts), encoding="utf-8"
     )
-    (out / "replay_results.json").write_text(
-        json.dumps({"episodes": results}, indent=1) + "\n", encoding="utf-8"
+    (out / "formal_replay_results.json").write_text(
+        json.dumps({"episodes": formal_results}, indent=1) + "\n",
+        encoding="utf-8",
     )
-    (out / "replay_summary.md").write_text(
-        render_replay_summary(results), encoding="utf-8"
+    (out / "formal_summary.md").write_text(
+        render_group_summary(
+            formal_results,
+            "MVE-2 formal statistics — real trials with independent GT only",
+            "Constructed, fixture, duplicate and invalid records are excluded.",
+        ),
+        encoding="utf-8",
+    )
+    (out / "constructed_replay_results.json").write_text(
+        json.dumps({"episodes": constructed_results}, indent=1) + "\n",
+        encoding="utf-8",
+    )
+    (out / "constructed_summary.md").write_text(
+        render_group_summary(
+            constructed_results,
+            "MVE-2 constructed state logic — separate from the formal denominator",
+            "Constructed fixture; not a physical success rate.",
+        ),
+        encoding="utf-8",
+    )
+    (out / "denominators.json").write_text(
+        json.dumps(denominators, indent=1) + "\n", encoding="utf-8"
+    )
+    (out / "denominators.md").write_text(
+        render_denominators(denominators), encoding="utf-8"
     )
     (out / "acceptance.json").write_text(
-        json.dumps({"cases": acceptance}, indent=1) + "\n", encoding="utf-8"
+        json.dumps({"cases": acceptance}, indent=1) + "\n",
+        encoding="utf-8",
     )
-    (out / "acceptance.md").write_text(render_acceptance(acceptance), encoding="utf-8")
+    (out / "acceptance.md").write_text(
+        render_acceptance(acceptance), encoding="utf-8"
+    )
+    if mixed_results:
+        (out / "mixed_acceptance.json").write_text(
+            json.dumps({"checks": mixed_results}, indent=1) + "\n",
+            encoding="utf-8",
+        )
+        (out / "mixed_acceptance.md").write_text(
+            render_mixed_acceptance(mixed_results), encoding="utf-8"
+        )
 
-    print(render_import_markdown(rows, summary))
-    print(render_acceptance(acceptance))
-    if not all(row["pass"] for row in acceptance):
+    print(render_import_markdown(rows, summary, conflicts))
+    if acceptance:
+        print(render_acceptance(acceptance))
+    print(render_group_summary(
+        formal_results,
+        "MVE-2 formal statistics",
+        "Real + independent + valid only; constructed/fixture/duplicate/invalid excluded.",
+    ))
+    print(render_group_summary(
+        constructed_results,
+        "MVE-2 constructed state logic",
+        "Constructed only; not a physical success rate.",
+    ))
+    if mixed_results:
+        print(render_mixed_acceptance(mixed_results))
+
+    if summary["duplicates"]:
+        print(
+            "ERROR: duplicate episode_id detected; conflicting records "
+            "retained for audit and excluded from the denominators."
+        )
+        return 3
+    if acceptance and not all(row["pass"] for row in acceptance):
+        return 2
+    if mixed_results and not all(row["pass"] for row in mixed_results):
         return 2
     return 0
 

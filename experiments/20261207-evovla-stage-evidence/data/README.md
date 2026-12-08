@@ -72,6 +72,22 @@ record contract is `../collection_import.md`; the run narrative is
 `../result_mve2.md`; `reproduce_mve2.sh` reproduces it. The MVE-1 frozen JSONL
 and the v1/v2 result files are unchanged.
 
+### Pre-collection hardening (2026-12-08)
+
+| Path | Role |
+|---|---|
+| `mve2_mixed_fixture.jsonl` | 11-record mixed denominator fixture (real-like, constructed, fixture, invalid and duplicate IDs); contract test only |
+| `mve2_precollection_constructed/` | hardened run over the three constructed cases; `acceptance.json` 3/3 PASS |
+| `mve2_mixed_run/` | hardened run over the mixed fixture; duplicate exit 3; `mixed_acceptance.json` 19/19 PASS |
+| `mve2_run/` | the earlier MVE-2 snapshot (before the `time_source` fields); kept as history, not regenerated |
+| `tools/build_mve2_mixed_fixture.py` | regenerates the mixed fixture |
+
+`mve2_constructed.jsonl` now carries `time_source: sensor_capture` at the record
+and view level. The earlier `mve2_run/` snapshot predates that field and is kept
+for history; the hardened results are in the two `mve2_*_run` directories
+above. `result_mve2_precollection.md` records the guards, counterexamples and
+the first pre-collection gaps.
+
 ## Rebuild and verify
 
 ```bash

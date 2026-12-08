@@ -37,6 +37,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   release-to-frame times separately. Three constructed cases pass: stable
   seated (B/S/T success), missing release (temporal `unknown`), rebound
   (spatial success, temporal failure). No hardware.
+- MVE-2 pre-collection hardening
+  `experiments/20261207-evovla-stage-evidence/result_mve2_precollection.md`:
+  capture time-source and traceable clock-domain conversion checks, side-depth
+  calibration, per-frame depth sequence validation, duplicate `episode_id`
+  detection with retained conflicts, and a formal/constructed/fixture
+  denominator split. Three constructed cases pass 3/3, the mixed denominator
+  fixture 19/19, and the nine MVE-1 artifacts remain byte-identical to
+  `b4fcb43`. No hardware.
 - Draft report `reports/20261206-skill-contract-generation1.md`, source record
   `references/datasets-benchmarks/jcheng-skills-generation1.md` and the
   pre-registered MVE-0 `experiments/20261206-skill-false-success/design.md`:

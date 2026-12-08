@@ -63,6 +63,7 @@ the Markdown report remains the traceable version.
 | [PiPER X tray blind acceptance](../experiments/20261207-piper-tray-acceptance/result.md) | manipulation (cross: perception, system) | run 2026-12-07 round 3; formal blind_real 0 → not_evaluable; regression 2/2 TN; historical 6 invalid; synthetic 12/12 + 9/9; pilot 2 real invalid (1 rejected); sampling pack; readiness not_met | [HexaShell report](20261207-hexashell.md) |
 | [EvoVLA stage-evidence MVE-1](../experiments/20261207-evovla-stage-evidence/design.md) | manipulation (cross: datasets-benchmarks) | exploratory replay run 2026-12-07; formal inconclusive; C 0/5 vs B 2/5 false advance | [EvoVLA stage-evidence report](20261207-evovla-stage-evidence.md) |
 | [EvoVLA MVE-2 import entry](../experiments/20261207-evovla-stage-evidence/result_mve2.md) | manipulation (cross: datasets-benchmarks) | offline constructed acceptance 3/3; mixed denominator fixture; no hardware | [EvoVLA stage-evidence report](20261207-evovla-stage-evidence.md) |
+| [EvoVLA MVE-2 pre-collection hardening](../experiments/20261207-evovla-stage-evidence/result_mve2_precollection.md) | manipulation (cross: datasets-benchmarks) | offline counterexample regression; mixed denominator 11 inputs; 3/3 constructed; 9 MVE-1 artifacts byte-identical; no hardware | [EvoVLA stage-evidence report](20261207-evovla-stage-evidence.md) |
 
 ## Themes with no report yet
 
