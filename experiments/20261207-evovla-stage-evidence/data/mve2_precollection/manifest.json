@@ -1,0 +1,77 @@
+{
+  "episode_id": "piper-precol-001",
+  "session_id": "piper-precol-constructed-20261208",
+  "attempt_id": "piper-precol-001",
+  "source": "constructed",
+  "trial_class": "constructed",
+  "release_threshold_m": 0.09,
+  "release_threshold_source": "constructed release threshold (owner 2026-12-06 open-rad 91 mm; 90 mm assumed here); the real session must pin it",
+  "open_event": {
+    "path": "ckw_labpick/system/deploy/piper-cell/evidence/20261206_place_bias_side_depth/gateway_run12_tail.jsonl",
+    "kind": "GRIPPER",
+    "target": 0.0995,
+    "expected_feedback_mm": 99.2,
+    "note": "The gateway GRIPPER event records target/outcome/message but no receipt timestamp. The read-only 0x2A8 receipt clock is time.monotonic() (PiperChannelState.gripper_at), which the event log does not export."
+  },
+  "gripper_series": {
+    "recorded_closed_mm": 55.9,
+    "recorded_open_mm": 99.2,
+    "values_mm": [55.9, 80.0, 89.8, 90.4, 99.2],
+    "times_monotonic_s": [0.0, 0.05, 0.1, 0.15, 0.2],
+    "clock": "host_monotonic",
+    "timestamp_source": "constructed",
+    "note": "Endpoints 55.9/99.2 are recorded in gateway_run12_tail.jsonl; the intermediate frames and times are constructed for the offline acceptance. The crossing interval is preserved."
+  },
+  "top_capture": {
+    "meta": "data/mve2_precollection/capture_meta_1201.json",
+    "source": "gemini_335l_top",
+    "serial": "CP2C8630023G",
+    "calibration_id": "calib_cell_to_top_20261130",
+    "frame_indices": [0, 1, 2, 3],
+    "device_epoch": "2026-12-01T00:00:00Z",
+    "per_frame_depth_mm": [4.45, 4.46, 4.46, 4.45],
+    "depth_source": "constructed from the 2026-12-05 seated reference; capture_meta_1201.json has timestamps but no per-frame depth array in this workspace",
+    "release_offset_from_first_frame_s": 0.284598,
+    "association": "inside_target",
+    "note": "The meta records depth_us (device time), colour_us, host_us (host read time), host_time, serial and profiles. The device clock is used as the release clock; the host read times are kept as conversion evidence, not claimed as sensor capture time."
+  },
+  "side_capture": {
+    "source": "d435i_side_v4l2",
+    "calibration_id": "side_ref_20261205",
+    "recorded_measure": "servo_session/runs_20261206/place_side/place_result.json",
+    "per_frame_depth_mm": [4.37, 4.4, 4.36, 4.37],
+    "bottom_mm": 4.38,
+    "dy_mm": -7.0,
+    "width_mm": 116.72,
+    "bottom_sigma_mm": 0.22,
+    "device_time": null,
+    "host_read_time": "2026-12-06T09:00:00+00:00",
+    "timestamp_source": "host_read",
+    "note": "side_depth.py capture uses v4l2-ctl on /dev/video12 and writes raw depth_*.raw files only; no device or host timestamps are written. The values are the recorded 2026-12-06 post series (A-20261201-P03, failure)."
+  },
+  "independent": {
+    "frames": [
+      "servo_session/runs_20261205/seated_top.png",
+      "servo_session/runs_20261205/side.png"
+    ],
+    "calibration_ids": {
+      "top": "calib_cell_to_top_20261130",
+      "side": "side_ref_20261205"
+    },
+    "role": "ground_truth_only",
+    "note": "Blind packet template; no candidate features, candidate verdicts or prior labels."
+  },
+  "ground_truth": {
+    "label": "seated",
+    "source": "constructed_state_reference",
+    "independence": "constructed",
+    "reviewer": "constructed fixture",
+    "note": "Offline acceptance truth from the 2026-12-05 seated reference. The blind packet is blank for the real annotator."
+  },
+  "side_ground_truth": {
+    "label": "rim_blocked",
+    "source": "G0-R1 A-20261201-P03",
+    "independence": "operator",
+    "note": "The recorded side post series is a failure; this record is a source-inventory fixture, not a formal trial."
+  }
+}

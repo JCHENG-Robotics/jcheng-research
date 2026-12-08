@@ -88,6 +88,24 @@ for history; the hardened results are in the two `mve2_*_run` directories
 above. `result_mve2_precollection.md` records the guards, counterexamples and
 the first pre-collection gaps.
 
+### Pre-collection export (2026-12-08)
+
+| Path | Role |
+|---|---|
+| `mve2_precollection/manifest.json` | constructed attempt: open event, gripper series, threshold, Orbbec/D435i sources, calibration IDs |
+| `mve2_precollection/capture_meta_1201.json` | recorded Orbbec capture meta (device `depth_us`/`colour_us`, host `host_us`, serial, 10 frames) |
+| `mve2_precollection/export/episode_complete.jsonl` | complete MVE-2 record; top device clock; valid |
+| `mve2_precollection/export/episode_missing_clock.jsonl` | missing clock conversion; expected `clock_domain_mismatch` |
+| `mve2_precollection/export/episode_side_host_read.jsonl` | D435i host-read only; expected `side_time_source_not_captured` |
+| `mve2_precollection/export/blind_packet.json` / `.md` | blind observation packet, same episode_id, no candidate data |
+| `mve2_precollection/export/export_report.json` / `.md` | open request, crossing, camera inventory and missing fields |
+| `mve2_precollection/run_*/import_report.json` | the three `mve2_run.py` acceptance runs |
+
+The export is read-only against the recorded artifacts; the raw frames stay in
+`servo_session/` and `ckw_labpick/`. `reproduce_precollection.sh` reproduces the
+export and the three acceptance checks. The complete/missing-clock records are
+constructed fixtures; the blind packet is a template.
+
 ## Rebuild and verify
 
 ```bash

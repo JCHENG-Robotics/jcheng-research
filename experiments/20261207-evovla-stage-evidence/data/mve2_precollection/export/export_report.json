@@ -1,0 +1,137 @@
+{
+ "episode_id": "piper-precol-001",
+ "constructed": true,
+ "open_request": {
+  "event_path": "ckw_labpick/system/deploy/piper-cell/evidence/20261206_place_bias_side_depth/gateway_run12_tail.jsonl",
+  "line": 2,
+  "kind": "GRIPPER",
+  "target_m": 0.0995,
+  "outcome": "COMPLETED",
+  "message": "gripper target 0.0995 m, effort 1.00 N.m; feedback angle 99.200",
+  "feedback_mm": 99.2,
+  "raw_receipt_time": null,
+  "receipt_clock": "host_monotonic (piper_readonly.PiperChannelState.gripper_at; not exported)",
+  "timestamp_source": "missing"
+ },
+ "gripper_series": {
+  "threshold_m": 0.09,
+  "threshold_mm": 90.0,
+  "last_below": {
+   "index": 2,
+   "value_mm": 89.8,
+   "time_s": 0.1
+  },
+  "first_crossing": {
+   "index": 3,
+   "value_mm": 90.4,
+   "time_s": 0.15
+  },
+  "crossing_interval_ms": 50.0,
+  "clock": "host_monotonic",
+  "timestamp_source": "constructed"
+ },
+ "camera_sources": {
+  "top": {
+   "source": "gemini_335l_top",
+   "serial": "CP2C8630023G",
+   "calibration_id": "calib_cell_to_top_20261130",
+   "frames": [
+    {
+     "frame_id": "frame_000",
+     "device_us": 22480298057,
+     "host_us": 1796112768284598,
+     "colour_us": 22480298038,
+     "device_time": "2026-12-01T06:14:40.298057Z",
+     "host_read_time": "2026-12-01T08:12:48.284598Z",
+     "depth_mm": 4.45
+    },
+    {
+     "frame_id": "frame_001",
+     "device_us": 22480364803,
+     "host_us": 1796112768669143,
+     "colour_us": 22480364784,
+     "device_time": "2026-12-01T06:14:40.364803Z",
+     "host_read_time": "2026-12-01T08:12:48.669143Z",
+     "depth_mm": 4.46
+    },
+    {
+     "frame_id": "frame_002",
+     "device_us": 22480398176,
+     "host_us": 1796112768672753,
+     "colour_us": 22480398157,
+     "device_time": "2026-12-01T06:14:40.398176Z",
+     "host_read_time": "2026-12-01T08:12:48.672753Z",
+     "depth_mm": 4.46
+    },
+    {
+     "frame_id": "frame_003",
+     "device_us": 22480431549,
+     "host_us": 1796112768676074,
+     "colour_us": 22480431530,
+     "device_time": "2026-12-01T06:14:40.431549Z",
+     "host_read_time": "2026-12-01T08:12:48.676074Z",
+     "depth_mm": 4.45
+    }
+   ]
+  },
+  "side": {
+   "source": "d435i_side_v4l2",
+   "calibration_id": "side_ref_20261205",
+   "device_time": null,
+   "host_read_time": "2026-12-06T09:00:00+00:00",
+   "per_frame_depth_mm": [
+    4.37,
+    4.4,
+    4.36,
+    4.37
+   ],
+   "timestamp_source": "host_read"
+  },
+  "independent": {
+   "calibration_ids": {
+    "top": "calib_cell_to_top_20261130",
+    "side": "side_ref_20261205"
+   },
+   "frames": [
+    {
+     "frame_id": "independent_000",
+     "path": "servo_session/runs_20261205/seated_top.png",
+     "sha256": "sha256:dc30e9ad5d95375fd2cafb419c31a5c5f7ce7a69ab75e5c6a29df6d2ee051ac1",
+     "mtime": "2026-12-05T14:31:39.916230Z",
+     "calibration_id": "calib_cell_to_top_20261130"
+    },
+    {
+     "frame_id": "independent_001",
+     "path": "servo_session/runs_20261205/side.png",
+     "sha256": "sha256:50199483c2e0a976c5b01b4fe1d4332bd7da36b08c792b281639d99e0ce691a7",
+     "mtime": "2026-12-05T14:53:43.983492Z",
+     "calibration_id": "side_ref_20261205"
+    }
+   ]
+  }
+ },
+ "records": {
+  "complete": "valid / B,S,T success",
+  "missing_clock": "invalid / clock_domain_mismatch / T unknown",
+  "side_host_read": "invalid / side_time_source_not_captured / T unknown"
+ },
+ "missing_fields": [
+  "open_request.raw_receipt_time \u2014 the gateway GRIPPER event has no receipt timestamp",
+  "gripper_series.raw_receipt_times \u2014 only the closed/open endpoints are recorded; intermediate times are constructed",
+  "side_capture.device_time \u2014 the D435i v4l2-ctl path writes raw frames only",
+  "side_capture.per_frame_timestamp \u2014 the recorded P03 series has values but no frame timestamps or frame IDs",
+  "top_capture.device_to_host_conversion \u2014 host read times are recorded, but no boot-time anchor maps the device clock to host epoch",
+  "independent.reviewer_label \u2014 the blind packet is a blank template; no independent human label yet",
+  "release_threshold \u2014 90 mm is assumed; the real session must pin it from the gripper/tray geometry",
+  "operator_authorization \u2014 the real pre-collection needs a separate per-session authorization"
+ ],
+ "source_hashes": {
+  "manifest": "sha256:12ee183bcc5146a2dcf978201ead187141edd52a35ec194a600810147c5838bd",
+  "capture_meta_1201": "sha256:04f46fcc25b47762136f3ae5ceae5c49e67be54e25d5454165af80ac4c1f2832",
+  "open_event": "sha256:67209de793df9147cd9188ad014fa54ded2553f09653dbef9e699e4919d50106",
+  "side_measure": "sha256:ff4086e451f5064f0864f05888d28e4f62c779f207d4ad0873d0e987cd99d1e8",
+  "side_ref": "sha256:f3f003c67ab681221bcac13267161e48579018d114f213ade410512cdf5d29b5",
+  "servo_session/runs_20261205/seated_top.png": "sha256:dc30e9ad5d95375fd2cafb419c31a5c5f7ce7a69ab75e5c6a29df6d2ee051ac1",
+  "servo_session/runs_20261205/side.png": "sha256:50199483c2e0a976c5b01b4fe1d4332bd7da36b08c792b281639d99e0ce691a7"
+ }
+}

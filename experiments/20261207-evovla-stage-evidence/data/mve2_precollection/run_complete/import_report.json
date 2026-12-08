@@ -1,0 +1,116 @@
+{
+ "summary": {
+  "inputs": 1,
+  "valid": 1,
+  "invalid": 0,
+  "duplicates": 0,
+  "assessable": 1,
+  "not_assessable": 0,
+  "formal_eligible": 0,
+  "constructed": 1,
+  "fixture": 0,
+  "reasons": {}
+ },
+ "rows": [
+  {
+   "episode_id": "piper-precol-001",
+   "session_id": "piper-precol-constructed-20261208",
+   "attempt_id": "piper-precol-001",
+   "source": "constructed",
+   "trial_class": "constructed",
+   "status": "valid",
+   "reason": null,
+   "warnings": [],
+   "assessable": true,
+   "formal_eligible": false,
+   "duplicate_of": null,
+   "conflict_group": null,
+   "physical_label": "seated",
+   "ground_truth_label": "success",
+   "independence": "constructed",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-01T06:14:40.013459Z",
+    "release_parsed": "2026-12-01T06:14:40.013459+00:00",
+    "release_status": "ok",
+    "release_domain": "gemini_device_us_epoch",
+    "release_time_source": "sensor_capture",
+    "side_domain": "gemini_device_us_epoch",
+    "side_time_source": "sensor_capture",
+    "top_domain": "gemini_device_us_epoch",
+    "top_time_source": "sensor_capture",
+    "time_conversions": [],
+    "clock_domain": "gemini_device_us_epoch",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 133.492,
+    "release_to_first_ms": 284.598,
+    "release_to_last_ms": 418.09,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "time_sources": {
+    "release": "sensor_capture",
+    "side_depth": "sensor_capture",
+    "top": "sensor_capture"
+   },
+   "time_conversions": [],
+   "depth_sequence": {
+    "source": "side_depth.frames",
+    "frame_count": 4,
+    "value_count": 4,
+    "values_mm": [
+     4.45,
+     4.46,
+     4.46,
+     4.45
+    ],
+    "valid": true,
+    "reason": null
+   },
+   "side_calibration_id": "calib_cell_to_top_20261130",
+   "top_calibration_id": "calib_cell_to_top_20261130",
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "input_index": 0,
+   "verdicts": {
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "success",
+     "reason": "spatial_success_window_ok"
+    }
+   },
+   "candidate_only_check": "pass",
+   "changed_by": "none",
+   "trace": "status=valid; reason=None; frame_span=133.492ms; release_to_first=284.598ms; release_to_last=418.09ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=success(command_completed); B=success(depth_within_tolerance); spatial=success(spatial_confirmation); temporal=success(spatial_success_window_ok)"
+  }
+ ],
+ "conflicts": []
+}

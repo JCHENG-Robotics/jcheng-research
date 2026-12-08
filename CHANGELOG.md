@@ -45,6 +45,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   denominator split. Three constructed cases pass 3/3, the mixed denominator
   fixture 19/19, and the nine MVE-1 artifacts remain byte-identical to
   `b4fcb43`. No hardware.
+- MVE-2 pre-collection export
+  `experiments/20261207-evovla-stage-evidence/result_precollection_export.md`:
+  the gateway GRIPPER event (target 0.0995 m, feedback 99.2 mm, no receipt
+  timestamp), the constructed gripper crossing (89.8→90.4 mm, 50 ms), the
+  Orbbec device/host times and the D435i host-read-only source exported into a
+  complete record, a missing-clock record and a side host-read record, plus a
+  blind observation packet with the same `episode_id`. Complete valid/T
+  success; missing clock `clock_domain_mismatch`/T unknown; side host-read
+  `side_time_source_not_captured`/T unknown. No hardware.
 - Draft report `reports/20261206-skill-contract-generation1.md`, source record
   `references/datasets-benchmarks/jcheng-skills-generation1.md` and the
   pre-registered MVE-0 `experiments/20261206-skill-false-success/design.md`:

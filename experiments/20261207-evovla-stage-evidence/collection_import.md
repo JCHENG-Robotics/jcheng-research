@@ -321,3 +321,30 @@ This contract is offline. It does not collect, does not move the arm and does
 not validate a physical rate. The constructed and mixed fixtures exercise the
 import, validation and denominator logic; the first real pre-collection still
 requires the checklist above and a separately authorized session.
+
+## 11. Pre-collection export chain
+
+`tools/export_precollection.py` consumes `data/mve2_precollection/manifest.json`
+and the recorded gateway/Orbbec/D435i artifacts, then writes:
+
+| Output | Role |
+|---|---|
+| `episode_complete.jsonl` | complete record using the top device clock; expected `valid`, B/S/T success |
+| `episode_missing_clock.jsonl` | side view declared on `host_epoch`, no conversion; expected `clock_domain_mismatch`, T unknown |
+| `episode_side_host_read.jsonl` | recorded D435i post series with host-read time only; expected `side_time_source_not_captured`, T unknown |
+| `blind_packet.json` / `.md` | independent observation packet with the same `episode_id`; no candidate features, verdicts or prior labels |
+| `blind_labels_template.json` | blank label form for the blind annotator |
+| `export_report.json` / `.md` | open request, gripper crossing, camera source inventory and missing fields |
+
+Reproduce:
+
+```bash
+JCHENG_ROOT=/path/to/jcheng-robotics bash reproduce_precollection.sh
+```
+
+The complete and missing-clock records are constructed fixtures, not physical
+trials. The blind packet is a template; the first real pre-collection must
+replace its frames/labels. The fields still missing before that session are
+listed in `result_precollection_export.md` §5 (raw open receipt time, raw
+gripper series, side device time, side frame identity, top device-to-host boot
+anchor, independent reviewer label, release threshold, operator authorization).

@@ -64,6 +64,7 @@ the Markdown report remains the traceable version.
 | [EvoVLA stage-evidence MVE-1](../experiments/20261207-evovla-stage-evidence/design.md) | manipulation (cross: datasets-benchmarks) | exploratory replay run 2026-12-07; formal inconclusive; C 0/5 vs B 2/5 false advance | [EvoVLA stage-evidence report](20261207-evovla-stage-evidence.md) |
 | [EvoVLA MVE-2 import entry](../experiments/20261207-evovla-stage-evidence/result_mve2.md) | manipulation (cross: datasets-benchmarks) | offline constructed acceptance 3/3; mixed denominator fixture; no hardware | [EvoVLA stage-evidence report](20261207-evovla-stage-evidence.md) |
 | [EvoVLA MVE-2 pre-collection hardening](../experiments/20261207-evovla-stage-evidence/result_mve2_precollection.md) | manipulation (cross: datasets-benchmarks) | offline counterexample regression; mixed denominator 11 inputs; 3/3 constructed; 9 MVE-1 artifacts byte-identical; no hardware | [EvoVLA stage-evidence report](20261207-evovla-stage-evidence.md) |
+| [EvoVLA pre-collection export](../experiments/20261207-evovla-stage-evidence/result_precollection_export.md) | manipulation (cross: datasets-benchmarks, system, perception) | offline export/import/replay; complete record valid/T success; missing clock and side host-read rejected; blind packet template; no hardware | [EvoVLA stage-evidence report](20261207-evovla-stage-evidence.md) |
 
 ## Themes with no report yet
 

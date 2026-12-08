@@ -31,6 +31,16 @@
 > reported separately. Three constructed cases pass 3/3 and the mixed
 > denominator fixture 19/19. See
 > [`result_mve2_precollection.md`](../experiments/20261207-evovla-stage-evidence/result_mve2_precollection.md).
+>
+> First pre-collection export (2026-12-08): the gateway GRIPPER event (target
+> 0.0995 m, feedback 99.2 mm, **no receipt timestamp**) and the recorded
+> Orbbec/D435i sources are exported into one complete record, one missing-clock
+> record and one side host-read record. Complete: valid/B/S/T success; missing
+> clock: `clock_domain_mismatch`/T unknown; side host-read:
+> `side_time_source_not_captured`/T unknown. A blind packet with the same
+> `episode_id` carries no candidate data or labels. See
+> [`result_precollection_export.md`](../experiments/20261207-evovla-stage-evidence/result_precollection_export.md).
+> No hardware.
 
 ## 01. Executive Summary
 
