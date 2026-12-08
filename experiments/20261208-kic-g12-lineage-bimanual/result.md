@@ -6,6 +6,8 @@
 - **Safety:** `REAL-ROBOT SAFETY VERIFIED = NO`,
   `FUNCTIONAL SAFETY CERTIFIED = NO`, `DEPLOYMENT READY = NO`
 
+[Version-pinned evidence, checksums and reproduction commands](evidence.md)
+
 ## 1. Image-level dedup is reproduced
 
 Decoded the actual reference videos and applied the importer's
@@ -20,14 +22,15 @@ consecutive-frame duplicate rule with decoded-pixel SHA-256:
 | Unique-state drops | 94 |
 | Episode kept-count matches | 51 / 51 |
 | Episode state-sequence matches | 51 / 51 |
-| Sample PNG-vs-raw hash | match |
+| Sample top-camera PNG-vs-raw hashes | 51 / 51 |
 | Duplicate camera counts | top 381, left wrist 242 |
 
 The static state sequence is exact. The native timeline is re-timed and
 compressed by **19.53 s** total (max 0.93 s per episode). Five unique-state drops
-occur during gripper motion; state jumps across unique drops are below the
-baseline one-frame step. This is a **temporal training-data bias**, not a
-kinematic mapping error.
+occur during gripper motion. The seven-coordinate jump norm has a p95 of
+0.01694 and maximum of 0.03615, versus a baseline median of 0.01446. This
+descriptive norm mixes radians and metres. The kept state sequence matches
+in order, and re-timing compresses the training sequence.
 
 ## 2. Bimanual 14-D identity is partial
 
@@ -35,8 +38,10 @@ kinematic mapping error.
 - `1123-50`: right arm inactive (max σ 0.012 vs 38.06 left).
 - `1124-100`: right arm partially active (17.02 vs 40.14 left).
 - Per-arm FK: zero firmware-limit violations under the inferred mapping.
-- Left/right identity: AMBIGUOUS; block swap changes wrist positions by
-  0.50–0.77 m mean.
+- Left/right identity: AMBIGUOUS; block swap changes model-frame wrist positions
+  by 0.188–0.201 m on average across the three datasets.
+- The defined +10 mm X and +1° Z model-base perturbation changes relative
+  translation by 9.90–10.55 mm on average across the three datasets.
 - Inter-arm extrinsic: UNKNOWN; model-default identity relative pose spans up
   to ~0.45 m / 2.5 rad.
 - Synchronization: shared 14-D row only; hardware sync UNKNOWN.
@@ -88,28 +93,34 @@ conversion result.
 
 ## 7. Claim ledger
 
-| Claim | Status |
-|---|---|
-| 586-frame dedup is reproduced from actual images | **SUPPORTED** |
-| Static kinematic states are exact | **SUPPORTED** |
-| Native training timeline is compressed | **SUPPORTED** |
-| 94 unique-state drops are mapping errors | **NOT SUPPORTED** |
-| Left/right bimanual identity is verified | **NOT SUPPORTED** |
-| Inter-arm extrinsic is verified | **NO / UNKNOWN** |
-| Calibration solver recovers identifiable synthetic parameters | **SUPPORTED UNDER SYNTHETIC ASSUMPTIONS** |
-| Covariance is physically calibrated | **NOT SUPPORTED** |
-| Independent historical K2 pose exists | **NO** |
-| Gazebo arbitrary-state runtime is verified | **NO / BLOCKED** |
-| Studio diagnostic UI is integrated | **NO; CLI/API ready** |
-| Cross-robot support is physically verified | **NO; synthetic/adapter scope only** |
-| Physical calibration is complete | **NO** |
+Grades apply to each claim in its stated scope.
+
+| Claim | Status | Grade and basis |
+|---|---|---|
+| 586 reference drops match the duplicate-image rule | **SUPPORTED** | **S**, reference videos and per-drop paired hashes |
+| The reference kept state sequence matches exactly | **SUPPORTED** | **S**, 51 episode sequence comparisons |
+| The reference native training timeline is compressed | **SUPPORTED** | **S**, raw and native timestamps |
+| The 94 unique-state drops are attributed to dedup in the reference capture | **SUPPORTED** | **S**, paired image hashes and canonical comparison |
+| The three 14-D recordings differ in second-block activity | **SUPPORTED** | **S**, sampled recorded joint values |
+| Each block admits firmware-limit-compatible FK under the recorder hypothesis | **INFERRED** | **C**, per-arm FK depends on the inferred recording semantics |
+| Physical left/right assignment is known | **AMBIGUOUS** | **D**, no independent physical arm identity |
+| Physical inter-arm extrinsic is known | **NO / UNKNOWN** | **D**, model-identity and perturbation outcomes only |
+| The solver recovers identifiable synthetic parameters | **SUPPORTED** | **S**, scoped to the named synthetic experiments and held-out poses |
+| Covariance is physically calibrated | **UNVERIFIED** | **D**, physical coverage unmeasured |
+| No admissible historical K2 pose was found in the inspected files | **BLOCKED** | **B**, artifact inventory and admissibility audit |
+| Arbitrary-state runtime is blocked in the probed Gazebo setup | **BLOCKED** | **S**, scoped to the observed Gazebo 8.15.0 interfaces |
+| Read-only Studio CLI/API responds to supplied evidence | **AVAILABLE** | **S**, offline CLI/API and fail-closed FK tests |
+| The Studio product UI is integrated | **PENDING** | **D**, product integration still pending |
+| Mixed-DOF model/adapter FK works in the tested fixtures | **SUPPORTED** | **S**, synthetic mixed-joint test and local Gate-2 model when available |
+| Second robot physical portability is verified | **UNVERIFIED** | **D**, physical portability unmeasured |
+| Physical calibration was performed | **NO** | **D** for any physical accuracy claim, all work offline |
 
 ## 8. Final status
 
 | Item | Status |
 |---|---|
 | G1/G1.1 integration | PARTIAL |
-| Post-merge regression | PASS for merged learning/benchmark/ops; NOT RUN for open KIC |
+| Post-merge regression | PASS for merged simulation/learning/benchmark/ops scope; open PRs verified separately |
 | Historical dataset coverage | 10/10 inventoried; 1 raw verified; 8 inferred/unknown |
 | Historical lineage | PASS (image-level) |
 | Bimanual reconstruction | PARTIAL |

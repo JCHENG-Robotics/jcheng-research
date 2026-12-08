@@ -1,10 +1,10 @@
 # KIC G1.2 — image lineage, bimanual identity and solver robustness
 
-- **Task:** `TASK-KIC-20260812-G12-G2R1`
+- **Task:** `TASK-KIC-20261208-G12-G2R1`
 - **Date:** 2026-12-08
 - **Status:** executed offline; no real robot/device/motion
 - **Predecessors:** KIC G1, G1.1
-- **Engineering report:** `jcheng-simulation/KIC-G1.2-REPORT.md`
+- **Engineering report and reproduction:** [version-pinned evidence](evidence.md)
 
 ## Questions
 
@@ -43,7 +43,7 @@
 
 | Gate | Criterion |
 |---|---|
-| Image dedup | 586 kept/drop counts, 94 unique, 0 native mismatch, image hash sample match |
+| Image dedup | 25,541 kept, 586 dropped, 94 unique drops, all 51 episode counts and state sequences match, and all 51 top-camera PNG samples match |
 | Temporal | compression and gripper-motion drops quantified |
 | Bimanual | per-arm FK, swap/perturbation, explicit extrinsic UNKNOWN |
 | Solver | per-unit errors, coverage, multi-start, robust loss, held-out |
