@@ -9,3 +9,10 @@ The digests in the dataset refer to raw local runs and are retained to
 support reproduction. The committed data file contains compact measured
 values and covers all confirmatory and held-out trials. Simulation snapshot
 arrays and full physics trajectories are retained with the local runs.
+
+Review identified a missing contact guard during unused hold intervals.
+Revision `868e196b880e63da6da47f06964e48f9b1383316` closes that path and
+rejects alignment success after a contact stop. The patched runner preserved
+every measured trial result and all 12 Benchmark v2 decisions. The
+[verification record](data/review-verification.json) keeps both sets of
+manifest fingerprints. Wall-clock timing is excluded from the comparison.

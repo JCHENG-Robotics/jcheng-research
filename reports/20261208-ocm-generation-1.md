@@ -32,10 +32,10 @@ CRM 原版的 C4/C5 失败及 0/27 参数结果得到方向一致的复现。独
 
 | 仓库 | 初始 main | OCM 分支 / 最终范围 | PR / CI / 审查 / 合并后 |
 |---|---|---|---|
-| Simulation | `3d328cd` | `feat/ocm-g1-object-centric-manipulation-20261208` · 冻结实现与运行 SHA `ae5419b` | [#29](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/29)；独立审查请求；本地门禁 167 通过、3 跳过 |
+| Simulation | `3d328cd` | `feat/ocm-g1-object-centric-manipulation-20261208` · 冻结运行 `ae5419b`，审查后复跑 `868e196` | [#29](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/29)；独立审查已通过最新实现；本地门禁 168 通过、3 跳过 |
 | Benchmark | `f99c578` | 同名 feat · `1230459` | [#27](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/27)；独立审查请求；本地门禁通过 |
-| Research | `c17936f` | `docs/ocm-g1-object-centric-manipulation-20261208` · 本报告、协议记录和汇总 | 见交付快照；本地门禁通过 |
-| Ops | `ecb3060` | 同名 feat · 安全债审计与活动记录 | 见交付快照；本地门禁 9 通过 |
+| Research | `c17936f` | `docs/ocm-g1-object-centric-manipulation-20261208` · 本报告、协议记录和汇总 | [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58)；本地门禁通过 |
+| Ops | `ecb3060` | 同名 feat · 安全债审计与活动记录 | [#69](https://github.com/JCHENG-Robotics/jcheng-ops/pull/69)；本地门禁 9 通过 |
 | Perception | `d64470b` | 只读审计 | 保留 retention / 既有录制回放；新增实现留在 Simulation 实验范围 |
 | Interfaces | `cb786d3` | 只读 0.9.0 | 维持正式版合约 |
 | System | `e5f1fff` | 只读 RSH | 生产授权边界无改动 |
@@ -101,7 +101,9 @@ C5 预检先检查连续拿取、搬运及 Level D。达到门槛时还需有效
 
 已隔离：初次固定变换与物体连续反馈、oracle 与渲染观测、响应门禁、零动作漂移、有无一次重观察、三个 X 初始化偏置下的平滑/阶跃因子。物体响应门禁在留出 `held_xy_smooth` 停止后，B5 约 0.952 mm，B3 约 0.186 mm。门禁保守停止的准确性代价应与限制盲目重复修正的收益并列。B5 的正式模式同时启用门禁和一次重观察，单个缺帧场景可隔离重观察，全部样本不能视为纯单因素比较。B6–B8 所需的同模型 GSH 夹持/自定心/重新抓取因子未做组合实验。还缺少滤波、图像延迟连续扫掠、不同余隙与恢复的交互。
 
-探索运行与正式结果分开。控制代码在 `ae5419b4ac4657786054787684b45338c1a3d9cc` 提交后，原样启动确认批和 4 个明确不同工况的留出批。留出集来自同一家族的模拟参数表，尚无另一引擎、外部实验员或物理独立验证。 [冻结协议](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/ae5419b4ac4657786054787684b45338c1a3d9cc/docs/OCM-G1-PROTOCOL.md)
+探索运行与正式结果分开。控制代码在 `ae5419b4ac4657786054787684b45338c1a3d9cc` 提交后，原样启动确认批和 4 个明确不同工况的留出批。留出集来自同一家族的模拟参数表，尚无另一引擎、外部实验员或物理独立验证。
+
+审查发现剩余保持窗口的持续接触守卫遗漏。提交 `868e196b880e63da6da47f06964e48f9b1383316` 修复守卫并增加回归。原冻结结果保留，同表复跑对比了 120 个去除墙钟开销的结果记录，物理和判定均一致。补丁批次校验了 128 项产物，12 项重评的指标和判定与冻结批一致。 [审查后复跑证据](../experiments/20261208-ocm-generation-1/data/review-verification.json) [冻结协议](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/ae5419b4ac4657786054787684b45338c1a3d9cc/docs/OCM-G1-PROTOCOL.md)
 
 ## 10. Benchmark、声明与证据（N、O）
 
