@@ -217,6 +217,15 @@ engine; X-002 is blocked on non-equivalent collision geometry, not resolved.
 **No hardware claim is made.** The direct test — the same 154 mm carry on the
 real cell with a step command and with a jerk-limited profile — has not been run.
 
+**Evidence vintage.** The numbers above come from the pinned simulation revision
+`68645d2c…`. Later review fixes to `scripts/gsh_lab.py` (V-wing tilt axis,
+contact-force split, quintic/septic profile order, tray yaw, joint-side clamp
+limit) post-date that evidence, so the self-centering, contact-force, profile,
+yaw and clamp-ceiling results are **pending re-measurement** on the 5090 host.
+The static-hold table was re-derived from the committed `E_static.json` and is
+current. Grade A stands for the measurements as recorded; the re-run may move
+their values, not the simulation-only scope.
+
 ## Reproduce
 
 Scripts and artifacts are pinned to `jcheng-simulation` branch
