@@ -1,0 +1,1323 @@
+{
+ "summary": {
+  "inputs": 11,
+  "valid": 4,
+  "invalid": 5,
+  "duplicates": 2,
+  "assessable": 9,
+  "not_assessable": 2,
+  "formal_eligible": 2,
+  "constructed": 1,
+  "fixture": 1,
+  "reasons": {
+   "duplicate_episode_id": 2,
+   "side_depth_calibration_missing": 1,
+   "depth_sequence_missing": 1,
+   "depth_sequence_frame_mismatch": 1,
+   "depth_sequence_non_finite": 1,
+   "clock_domain_mismatch": 1
+  }
+ },
+ "rows": [
+  {
+   "episode_id": "mixed-real-seated-a",
+   "session_id": "mve2-mixed-20261208",
+   "attempt_id": "mixed-001",
+   "source": "pre_collection",
+   "trial_class": "real",
+   "status": "duplicate",
+   "reason": "duplicate_episode_id",
+   "warnings": [],
+   "assessable": false,
+   "formal_eligible": false,
+   "duplicate_of": "mixed-real-seated-a",
+   "conflict_group": "mixed-real-seated-a",
+   "physical_label": "seated",
+   "ground_truth_label": "success",
+   "independence": "independent",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-08T12:00:00.000Z",
+    "release_parsed": "2026-12-08T12:00:00+00:00",
+    "release_status": "ok",
+    "release_domain": "utc",
+    "release_time_source": "sensor_capture",
+    "side_domain": "utc",
+    "side_time_source": "sensor_capture",
+    "top_domain": "utc",
+    "top_time_source": "sensor_capture",
+    "time_conversions": [],
+    "clock_domain": "utc",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": 100.0,
+    "release_to_last_ms": 400.0,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "time_sources": {
+    "release": "sensor_capture",
+    "side_depth": "sensor_capture",
+    "top": "sensor_capture"
+   },
+   "time_conversions": [],
+   "depth_sequence": {
+    "source": "candidate_features.bottom_values_mm",
+    "frame_count": 4,
+    "value_count": 4,
+    "values_mm": [
+     4.45,
+     4.46,
+     4.46,
+     4.45
+    ],
+    "valid": true,
+    "reason": null
+   },
+   "side_calibration_id": "side_ref_fixture",
+   "top_calibration_id": "top_fixture",
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "input_index": 0,
+   "verdicts": {
+    "A": {
+     "label": "unknown",
+     "reason": "not_assessable:duplicate_episode_id"
+    },
+    "B": {
+     "label": "unknown",
+     "reason": "not_assessable:duplicate_episode_id"
+    },
+    "spatial": {
+     "label": "unknown",
+     "reason": "not_assessable:duplicate_episode_id"
+    },
+    "temporal": {
+     "label": "unknown",
+     "reason": "not_assessable:duplicate_episode_id"
+    }
+   },
+   "candidate_only_check": "not_run",
+   "changed_by": "none",
+   "trace": "status=duplicate; reason=duplicate_episode_id; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=unknown(not_assessable:duplicate_episode_id); B=unknown(not_assessable:duplicate_episode_id); spatial=unknown(not_assessable:duplicate_episode_id); temporal=unknown(not_assessable:duplicate_episode_id)"
+  },
+  {
+   "episode_id": "mixed-real-seated-a",
+   "session_id": "mve2-mixed-20261208",
+   "attempt_id": "mixed-002",
+   "source": "pre_collection",
+   "trial_class": "real",
+   "status": "duplicate",
+   "reason": "duplicate_episode_id",
+   "warnings": [],
+   "assessable": false,
+   "formal_eligible": false,
+   "duplicate_of": "mixed-real-seated-a",
+   "conflict_group": "mixed-real-seated-a",
+   "physical_label": "seated",
+   "ground_truth_label": "success",
+   "independence": "independent",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-08T12:00:00.000Z",
+    "release_parsed": "2026-12-08T12:00:00+00:00",
+    "release_status": "ok",
+    "release_domain": "utc",
+    "release_time_source": "sensor_capture",
+    "side_domain": "utc",
+    "side_time_source": "sensor_capture",
+    "top_domain": "utc",
+    "top_time_source": "sensor_capture",
+    "time_conversions": [],
+    "clock_domain": "utc",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": 100.0,
+    "release_to_last_ms": 400.0,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "time_sources": {
+    "release": "sensor_capture",
+    "side_depth": "sensor_capture",
+    "top": "sensor_capture"
+   },
+   "time_conversions": [],
+   "depth_sequence": {
+    "source": "candidate_features.bottom_values_mm",
+    "frame_count": 4,
+    "value_count": 4,
+    "values_mm": [
+     4.44,
+     4.45,
+     4.45,
+     4.44
+    ],
+    "valid": true,
+    "reason": null
+   },
+   "side_calibration_id": "side_ref_fixture",
+   "top_calibration_id": "top_fixture",
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "input_index": 1,
+   "verdicts": {
+    "A": {
+     "label": "unknown",
+     "reason": "not_assessable:duplicate_episode_id"
+    },
+    "B": {
+     "label": "unknown",
+     "reason": "not_assessable:duplicate_episode_id"
+    },
+    "spatial": {
+     "label": "unknown",
+     "reason": "not_assessable:duplicate_episode_id"
+    },
+    "temporal": {
+     "label": "unknown",
+     "reason": "not_assessable:duplicate_episode_id"
+    }
+   },
+   "candidate_only_check": "not_run",
+   "changed_by": "none",
+   "trace": "status=duplicate; reason=duplicate_episode_id; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=unknown(not_assessable:duplicate_episode_id); B=unknown(not_assessable:duplicate_episode_id); spatial=unknown(not_assessable:duplicate_episode_id); temporal=unknown(not_assessable:duplicate_episode_id)"
+  },
+  {
+   "episode_id": "mixed-real-seated-b",
+   "session_id": "mve2-mixed-20261208",
+   "attempt_id": "mixed-003",
+   "source": "pre_collection",
+   "trial_class": "real",
+   "status": "valid",
+   "reason": null,
+   "warnings": [],
+   "assessable": true,
+   "formal_eligible": true,
+   "duplicate_of": null,
+   "conflict_group": null,
+   "physical_label": "seated",
+   "ground_truth_label": "success",
+   "independence": "independent",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-08T12:00:00.000Z",
+    "release_parsed": "2026-12-08T12:00:00+00:00",
+    "release_status": "ok",
+    "release_domain": "utc",
+    "release_time_source": "sensor_capture",
+    "side_domain": "utc",
+    "side_time_source": "sensor_capture",
+    "top_domain": "utc",
+    "top_time_source": "sensor_capture",
+    "time_conversions": [],
+    "clock_domain": "utc",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": 100.0,
+    "release_to_last_ms": 400.0,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "time_sources": {
+    "release": "sensor_capture",
+    "side_depth": "sensor_capture",
+    "top": "sensor_capture"
+   },
+   "time_conversions": [],
+   "depth_sequence": {
+    "source": "candidate_features.bottom_values_mm",
+    "frame_count": 4,
+    "value_count": 4,
+    "values_mm": [
+     4.45,
+     4.46,
+     4.46,
+     4.45
+    ],
+    "valid": true,
+    "reason": null
+   },
+   "side_calibration_id": "side_ref_fixture",
+   "top_calibration_id": "top_fixture",
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "input_index": 2,
+   "verdicts": {
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "success",
+     "reason": "spatial_success_window_ok"
+    }
+   },
+   "candidate_only_check": "pass",
+   "changed_by": "none",
+   "trace": "status=valid; reason=None; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=success(command_completed); B=success(depth_within_tolerance); spatial=success(spatial_confirmation); temporal=success(spatial_success_window_ok)"
+  },
+  {
+   "episode_id": "mixed-real-rebound",
+   "session_id": "mve2-mixed-20261208",
+   "attempt_id": "mixed-004",
+   "source": "pre_collection",
+   "trial_class": "real",
+   "status": "valid",
+   "reason": null,
+   "warnings": [],
+   "assessable": true,
+   "formal_eligible": true,
+   "duplicate_of": null,
+   "conflict_group": null,
+   "physical_label": "rebound",
+   "ground_truth_label": "failure",
+   "independence": "independent",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-08T12:00:00.000Z",
+    "release_parsed": "2026-12-08T12:00:00+00:00",
+    "release_status": "ok",
+    "release_domain": "utc",
+    "release_time_source": "sensor_capture",
+    "side_domain": "utc",
+    "side_time_source": "sensor_capture",
+    "top_domain": "utc",
+    "top_time_source": "sensor_capture",
+    "time_conversions": [],
+    "clock_domain": "utc",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": 100.0,
+    "release_to_last_ms": 400.0,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "time_sources": {
+    "release": "sensor_capture",
+    "side_depth": "sensor_capture",
+    "top": "sensor_capture"
+   },
+   "time_conversions": [],
+   "depth_sequence": {
+    "source": "candidate_features.bottom_values_mm",
+    "frame_count": 4,
+    "value_count": 4,
+    "values_mm": [
+     4.46,
+     4.46,
+     6.8,
+     6.8
+    ],
+    "valid": true,
+    "reason": null
+   },
+   "side_calibration_id": "side_ref_fixture",
+   "top_calibration_id": "top_fixture",
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "input_index": 3,
+   "verdicts": {
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "failure",
+     "reason": "rebound_in_window"
+    }
+   },
+   "candidate_only_check": "pass",
+   "changed_by": "temporal",
+   "trace": "status=valid; reason=None; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=success(command_completed); B=success(depth_within_tolerance); spatial=success(spatial_confirmation); temporal=failure(rebound_in_window)"
+  },
+  {
+   "episode_id": "mixed-constructed-stable",
+   "session_id": "mve2-mixed-20261208",
+   "attempt_id": "mixed-005",
+   "source": "constructed",
+   "trial_class": "constructed",
+   "status": "valid",
+   "reason": null,
+   "warnings": [],
+   "assessable": true,
+   "formal_eligible": false,
+   "duplicate_of": null,
+   "conflict_group": null,
+   "physical_label": "seated",
+   "ground_truth_label": "success",
+   "independence": "constructed",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-08T12:00:00.000Z",
+    "release_parsed": "2026-12-08T12:00:00+00:00",
+    "release_status": "ok",
+    "release_domain": "utc",
+    "release_time_source": "sensor_capture",
+    "side_domain": "utc",
+    "side_time_source": "sensor_capture",
+    "top_domain": "utc",
+    "top_time_source": "sensor_capture",
+    "time_conversions": [],
+    "clock_domain": "utc",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": 100.0,
+    "release_to_last_ms": 400.0,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "time_sources": {
+    "release": "sensor_capture",
+    "side_depth": "sensor_capture",
+    "top": "sensor_capture"
+   },
+   "time_conversions": [],
+   "depth_sequence": {
+    "source": "candidate_features.bottom_values_mm",
+    "frame_count": 4,
+    "value_count": 4,
+    "values_mm": [
+     4.45,
+     4.46,
+     4.46,
+     4.45
+    ],
+    "valid": true,
+    "reason": null
+   },
+   "side_calibration_id": "side_ref_fixture",
+   "top_calibration_id": "top_fixture",
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "input_index": 4,
+   "verdicts": {
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "success",
+     "reason": "spatial_success_window_ok"
+    }
+   },
+   "candidate_only_check": "pass",
+   "changed_by": "none",
+   "trace": "status=valid; reason=None; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=success(command_completed); B=success(depth_within_tolerance); spatial=success(spatial_confirmation); temporal=success(spatial_success_window_ok)"
+  },
+  {
+   "episode_id": "mixed-missing-side-calibration",
+   "session_id": "mve2-mixed-20261208",
+   "attempt_id": "mixed-006",
+   "source": "pre_collection",
+   "trial_class": "real",
+   "status": "invalid",
+   "reason": "side_depth_calibration_missing",
+   "warnings": [],
+   "assessable": true,
+   "formal_eligible": false,
+   "duplicate_of": null,
+   "conflict_group": null,
+   "physical_label": "seated",
+   "ground_truth_label": "success",
+   "independence": "independent",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-08T12:00:00.000Z",
+    "release_parsed": "2026-12-08T12:00:00+00:00",
+    "release_status": "ok",
+    "release_domain": "utc",
+    "release_time_source": "sensor_capture",
+    "side_domain": "utc",
+    "side_time_source": "sensor_capture",
+    "top_domain": "utc",
+    "top_time_source": "sensor_capture",
+    "time_conversions": [],
+    "clock_domain": "utc",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": 100.0,
+    "release_to_last_ms": 400.0,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "time_sources": {
+    "release": "sensor_capture",
+    "side_depth": "sensor_capture",
+    "top": "sensor_capture"
+   },
+   "time_conversions": [],
+   "depth_sequence": {
+    "source": "candidate_features.bottom_values_mm",
+    "frame_count": 4,
+    "value_count": 4,
+    "values_mm": [
+     4.45,
+     4.46,
+     4.46,
+     4.45
+    ],
+    "valid": true,
+    "reason": null
+   },
+   "side_calibration_id": null,
+   "top_calibration_id": "top_fixture",
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "input_index": 5,
+   "verdicts": {
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "unknown",
+     "reason": "side_depth_calibration_missing"
+    }
+   },
+   "candidate_only_check": "pass",
+   "changed_by": "temporal",
+   "trace": "status=invalid; reason=side_depth_calibration_missing; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=success(command_completed); B=success(depth_within_tolerance); spatial=success(spatial_confirmation); temporal=unknown(side_depth_calibration_missing)"
+  },
+  {
+   "episode_id": "mixed-missing-depth-sequence",
+   "session_id": "mve2-mixed-20261208",
+   "attempt_id": "mixed-007",
+   "source": "pre_collection",
+   "trial_class": "real",
+   "status": "invalid",
+   "reason": "depth_sequence_missing",
+   "warnings": [],
+   "assessable": true,
+   "formal_eligible": false,
+   "duplicate_of": null,
+   "conflict_group": null,
+   "physical_label": "seated",
+   "ground_truth_label": "success",
+   "independence": "independent",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-08T12:00:00.000Z",
+    "release_parsed": "2026-12-08T12:00:00+00:00",
+    "release_status": "ok",
+    "release_domain": "utc",
+    "release_time_source": "sensor_capture",
+    "side_domain": "utc",
+    "side_time_source": "sensor_capture",
+    "top_domain": "utc",
+    "top_time_source": "sensor_capture",
+    "time_conversions": [],
+    "clock_domain": "utc",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": 100.0,
+    "release_to_last_ms": 400.0,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "time_sources": {
+    "release": "sensor_capture",
+    "side_depth": "sensor_capture",
+    "top": "sensor_capture"
+   },
+   "time_conversions": [],
+   "depth_sequence": {
+    "source": null,
+    "frame_count": 4,
+    "value_count": 0,
+    "values_mm": [],
+    "valid": false,
+    "reason": "depth_sequence_missing"
+   },
+   "side_calibration_id": "side_ref_fixture",
+   "top_calibration_id": "top_fixture",
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "input_index": 6,
+   "verdicts": {
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "unknown",
+     "reason": "depth_sequence_missing"
+    }
+   },
+   "candidate_only_check": "pass",
+   "changed_by": "temporal",
+   "trace": "status=invalid; reason=depth_sequence_missing; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=success(command_completed); B=success(depth_within_tolerance); spatial=success(spatial_confirmation); temporal=unknown(depth_sequence_missing)"
+  },
+  {
+   "episode_id": "mixed-depth-sequence-mismatch",
+   "session_id": "mve2-mixed-20261208",
+   "attempt_id": "mixed-008",
+   "source": "pre_collection",
+   "trial_class": "real",
+   "status": "invalid",
+   "reason": "depth_sequence_frame_mismatch",
+   "warnings": [],
+   "assessable": true,
+   "formal_eligible": false,
+   "duplicate_of": null,
+   "conflict_group": null,
+   "physical_label": "seated",
+   "ground_truth_label": "success",
+   "independence": "independent",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-08T12:00:00.000Z",
+    "release_parsed": "2026-12-08T12:00:00+00:00",
+    "release_status": "ok",
+    "release_domain": "utc",
+    "release_time_source": "sensor_capture",
+    "side_domain": "utc",
+    "side_time_source": "sensor_capture",
+    "top_domain": "utc",
+    "top_time_source": "sensor_capture",
+    "time_conversions": [],
+    "clock_domain": "utc",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": 100.0,
+    "release_to_last_ms": 400.0,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "time_sources": {
+    "release": "sensor_capture",
+    "side_depth": "sensor_capture",
+    "top": "sensor_capture"
+   },
+   "time_conversions": [],
+   "depth_sequence": {
+    "source": null,
+    "frame_count": 4,
+    "value_count": 3,
+    "values_mm": [],
+    "valid": false,
+    "reason": "depth_sequence_frame_mismatch"
+   },
+   "side_calibration_id": "side_ref_fixture",
+   "top_calibration_id": "top_fixture",
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "input_index": 7,
+   "verdicts": {
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "unknown",
+     "reason": "depth_sequence_frame_mismatch"
+    }
+   },
+   "candidate_only_check": "pass",
+   "changed_by": "temporal",
+   "trace": "status=invalid; reason=depth_sequence_frame_mismatch; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=success(command_completed); B=success(depth_within_tolerance); spatial=success(spatial_confirmation); temporal=unknown(depth_sequence_frame_mismatch)"
+  },
+  {
+   "episode_id": "mixed-depth-sequence-nonfinite",
+   "session_id": "mve2-mixed-20261208",
+   "attempt_id": "mixed-009",
+   "source": "pre_collection",
+   "trial_class": "real",
+   "status": "invalid",
+   "reason": "depth_sequence_non_finite",
+   "warnings": [],
+   "assessable": true,
+   "formal_eligible": false,
+   "duplicate_of": null,
+   "conflict_group": null,
+   "physical_label": "seated",
+   "ground_truth_label": "success",
+   "independence": "independent",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-08T12:00:00.000Z",
+    "release_parsed": "2026-12-08T12:00:00+00:00",
+    "release_status": "ok",
+    "release_domain": "utc",
+    "release_time_source": "sensor_capture",
+    "side_domain": "utc",
+    "side_time_source": "sensor_capture",
+    "top_domain": "utc",
+    "top_time_source": "sensor_capture",
+    "time_conversions": [],
+    "clock_domain": "utc",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": 100.0,
+    "release_to_last_ms": 400.0,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "time_sources": {
+    "release": "sensor_capture",
+    "side_depth": "sensor_capture",
+    "top": "sensor_capture"
+   },
+   "time_conversions": [],
+   "depth_sequence": {
+    "source": null,
+    "frame_count": 4,
+    "value_count": 4,
+    "values_mm": [],
+    "valid": false,
+    "reason": "depth_sequence_non_finite"
+   },
+   "side_calibration_id": "side_ref_fixture",
+   "top_calibration_id": "top_fixture",
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "input_index": 8,
+   "verdicts": {
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "unknown",
+     "reason": "depth_sequence_non_finite"
+    }
+   },
+   "candidate_only_check": "pass",
+   "changed_by": "temporal",
+   "trace": "status=invalid; reason=depth_sequence_non_finite; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=success(command_completed); B=success(depth_within_tolerance); spatial=success(spatial_confirmation); temporal=unknown(depth_sequence_non_finite)"
+  },
+  {
+   "episode_id": "mixed-cross-domain-no-conversion",
+   "session_id": "mve2-mixed-20261208",
+   "attempt_id": "mixed-010",
+   "source": "pre_collection",
+   "trial_class": "real",
+   "status": "invalid",
+   "reason": "clock_domain_mismatch",
+   "warnings": [],
+   "assessable": true,
+   "formal_eligible": false,
+   "duplicate_of": null,
+   "conflict_group": null,
+   "physical_label": "seated",
+   "ground_truth_label": "success",
+   "independence": "independent",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-08T12:00:00.000Z",
+    "release_parsed": "2026-12-08T12:00:00+00:00",
+    "release_status": "ok",
+    "release_domain": "utc",
+    "release_time_source": "sensor_capture",
+    "side_domain": "side_clock",
+    "side_time_source": "sensor_capture",
+    "top_domain": "utc",
+    "top_time_source": "sensor_capture",
+    "time_conversions": [],
+    "clock_domain": "mixed",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": 100.0,
+    "release_to_last_ms": 400.0,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "time_sources": {
+    "release": "sensor_capture",
+    "side_depth": "sensor_capture",
+    "top": "sensor_capture"
+   },
+   "time_conversions": [],
+   "depth_sequence": {
+    "source": "candidate_features.bottom_values_mm",
+    "frame_count": 4,
+    "value_count": 4,
+    "values_mm": [
+     4.45,
+     4.46,
+     4.46,
+     4.45
+    ],
+    "valid": true,
+    "reason": null
+   },
+   "side_calibration_id": "side_ref_fixture",
+   "top_calibration_id": "top_fixture",
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "input_index": 9,
+   "verdicts": {
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "unknown",
+     "reason": "clock_domain_mismatch"
+    }
+   },
+   "candidate_only_check": "pass",
+   "changed_by": "temporal",
+   "trace": "status=invalid; reason=clock_domain_mismatch; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=success(command_completed); B=success(depth_within_tolerance); spatial=success(spatial_confirmation); temporal=unknown(clock_domain_mismatch)"
+  },
+  {
+   "episode_id": "mixed-cross-domain-with-conversion",
+   "session_id": "mve2-mixed-20261208",
+   "attempt_id": "mixed-011",
+   "source": "fixture",
+   "trial_class": "fixture",
+   "status": "valid",
+   "reason": null,
+   "warnings": [],
+   "assessable": true,
+   "formal_eligible": false,
+   "duplicate_of": null,
+   "conflict_group": null,
+   "physical_label": "seated",
+   "ground_truth_label": "success",
+   "independence": "fixture",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-08T12:00:00.000Z",
+    "release_parsed": "2026-12-08T12:00:00+00:00",
+    "release_status": "ok",
+    "release_domain": "utc",
+    "release_time_source": "sensor_capture",
+    "side_domain": "side_clock",
+    "side_time_source": "sensor_capture",
+    "top_domain": "utc",
+    "top_time_source": "sensor_capture",
+    "time_conversions": [
+     {
+      "from_domain": "side_clock",
+      "to_domain": "utc",
+      "offset_ms": 1000.0,
+      "method": "session_log_offset",
+      "evidence": "mixed fixture: side clock = UTC - 1000 ms",
+      "view": "side_depth"
+     }
+    ],
+    "clock_domain": "utc",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": 100.0,
+    "release_to_last_ms": 400.0,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "time_sources": {
+    "release": "sensor_capture",
+    "side_depth": "sensor_capture",
+    "top": "sensor_capture"
+   },
+   "time_conversions": [
+    {
+     "from_domain": "side_clock",
+     "to_domain": "utc",
+     "offset_ms": 1000.0,
+     "method": "session_log_offset",
+     "evidence": "mixed fixture: side clock = UTC - 1000 ms",
+     "view": "side_depth"
+    }
+   ],
+   "depth_sequence": {
+    "source": "candidate_features.bottom_values_mm",
+    "frame_count": 4,
+    "value_count": 4,
+    "values_mm": [
+     4.45,
+     4.46,
+     4.46,
+     4.45
+    ],
+    "valid": true,
+    "reason": null
+   },
+   "side_calibration_id": "side_ref_fixture",
+   "top_calibration_id": "top_fixture",
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "input_index": 10,
+   "verdicts": {
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "success",
+     "reason": "spatial_success_window_ok"
+    }
+   },
+   "candidate_only_check": "pass",
+   "changed_by": "none",
+   "trace": "status=valid; reason=None; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=success(command_completed); B=success(depth_within_tolerance); spatial=success(spatial_confirmation); temporal=success(spatial_success_window_ok)"
+  }
+ ],
+ "conflicts": [
+  {
+   "episode_id": "mixed-real-seated-a",
+   "input_indices": [
+    0,
+    1
+   ],
+   "rows": [
+    {
+     "episode_id": "mixed-real-seated-a",
+     "session_id": "mve2-mixed-20261208",
+     "attempt_id": "mixed-001",
+     "source": "pre_collection",
+     "trial_class": "real",
+     "status": "duplicate",
+     "reason": "duplicate_episode_id",
+     "warnings": [],
+     "assessable": false,
+     "formal_eligible": false,
+     "duplicate_of": "mixed-real-seated-a",
+     "conflict_group": "mixed-real-seated-a",
+     "physical_label": "seated",
+     "ground_truth_label": "success",
+     "independence": "independent",
+     "candidate_visible_only": true,
+     "independent_view_present": true,
+     "timing": {
+      "release_time": "2026-12-08T12:00:00.000Z",
+      "release_parsed": "2026-12-08T12:00:00+00:00",
+      "release_status": "ok",
+      "release_domain": "utc",
+      "release_time_source": "sensor_capture",
+      "side_domain": "utc",
+      "side_time_source": "sensor_capture",
+      "top_domain": "utc",
+      "top_time_source": "sensor_capture",
+      "time_conversions": [],
+      "clock_domain": "utc",
+      "comparable": true,
+      "frame_count": 4,
+      "frame_span_ms": 300.0,
+      "release_to_first_ms": 100.0,
+      "release_to_last_ms": 400.0,
+      "within_2s": true,
+      "valid": true,
+      "reason": null
+     },
+     "time_sources": {
+      "release": "sensor_capture",
+      "side_depth": "sensor_capture",
+      "top": "sensor_capture"
+     },
+     "time_conversions": [],
+     "depth_sequence": {
+      "source": "candidate_features.bottom_values_mm",
+      "frame_count": 4,
+      "value_count": 4,
+      "values_mm": [
+       4.45,
+       4.46,
+       4.46,
+       4.45
+      ],
+      "valid": true,
+      "reason": null
+     },
+     "side_calibration_id": "side_ref_fixture",
+     "top_calibration_id": "top_fixture",
+     "candidate_fields": [
+      "bottom_mm",
+      "bottom_sigma_mm",
+      "bottom_values_mm",
+      "dx_mm",
+      "dy_mm",
+      "expected_depth_m",
+      "mask_fragmented",
+      "object_present",
+      "object_target_association",
+      "scene_shift",
+      "target_visible",
+      "timestamp_class",
+      "tolerance_m",
+      "width_mm"
+     ],
+     "input_index": 0,
+     "verdicts": {
+      "A": {
+       "label": "unknown",
+       "reason": "not_assessable:duplicate_episode_id"
+      },
+      "B": {
+       "label": "unknown",
+       "reason": "not_assessable:duplicate_episode_id"
+      },
+      "spatial": {
+       "label": "unknown",
+       "reason": "not_assessable:duplicate_episode_id"
+      },
+      "temporal": {
+       "label": "unknown",
+       "reason": "not_assessable:duplicate_episode_id"
+      }
+     },
+     "candidate_only_check": "not_run",
+     "changed_by": "none",
+     "trace": "status=duplicate; reason=duplicate_episode_id; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=unknown(not_assessable:duplicate_episode_id); B=unknown(not_assessable:duplicate_episode_id); spatial=unknown(not_assessable:duplicate_episode_id); temporal=unknown(not_assessable:duplicate_episode_id)"
+    },
+    {
+     "episode_id": "mixed-real-seated-a",
+     "session_id": "mve2-mixed-20261208",
+     "attempt_id": "mixed-002",
+     "source": "pre_collection",
+     "trial_class": "real",
+     "status": "duplicate",
+     "reason": "duplicate_episode_id",
+     "warnings": [],
+     "assessable": false,
+     "formal_eligible": false,
+     "duplicate_of": "mixed-real-seated-a",
+     "conflict_group": "mixed-real-seated-a",
+     "physical_label": "seated",
+     "ground_truth_label": "success",
+     "independence": "independent",
+     "candidate_visible_only": true,
+     "independent_view_present": true,
+     "timing": {
+      "release_time": "2026-12-08T12:00:00.000Z",
+      "release_parsed": "2026-12-08T12:00:00+00:00",
+      "release_status": "ok",
+      "release_domain": "utc",
+      "release_time_source": "sensor_capture",
+      "side_domain": "utc",
+      "side_time_source": "sensor_capture",
+      "top_domain": "utc",
+      "top_time_source": "sensor_capture",
+      "time_conversions": [],
+      "clock_domain": "utc",
+      "comparable": true,
+      "frame_count": 4,
+      "frame_span_ms": 300.0,
+      "release_to_first_ms": 100.0,
+      "release_to_last_ms": 400.0,
+      "within_2s": true,
+      "valid": true,
+      "reason": null
+     },
+     "time_sources": {
+      "release": "sensor_capture",
+      "side_depth": "sensor_capture",
+      "top": "sensor_capture"
+     },
+     "time_conversions": [],
+     "depth_sequence": {
+      "source": "candidate_features.bottom_values_mm",
+      "frame_count": 4,
+      "value_count": 4,
+      "values_mm": [
+       4.44,
+       4.45,
+       4.45,
+       4.44
+      ],
+      "valid": true,
+      "reason": null
+     },
+     "side_calibration_id": "side_ref_fixture",
+     "top_calibration_id": "top_fixture",
+     "candidate_fields": [
+      "bottom_mm",
+      "bottom_sigma_mm",
+      "bottom_values_mm",
+      "dx_mm",
+      "dy_mm",
+      "expected_depth_m",
+      "mask_fragmented",
+      "object_present",
+      "object_target_association",
+      "scene_shift",
+      "target_visible",
+      "timestamp_class",
+      "tolerance_m",
+      "width_mm"
+     ],
+     "input_index": 1,
+     "verdicts": {
+      "A": {
+       "label": "unknown",
+       "reason": "not_assessable:duplicate_episode_id"
+      },
+      "B": {
+       "label": "unknown",
+       "reason": "not_assessable:duplicate_episode_id"
+      },
+      "spatial": {
+       "label": "unknown",
+       "reason": "not_assessable:duplicate_episode_id"
+      },
+      "temporal": {
+       "label": "unknown",
+       "reason": "not_assessable:duplicate_episode_id"
+      }
+     },
+     "candidate_only_check": "not_run",
+     "changed_by": "none",
+     "trace": "status=duplicate; reason=duplicate_episode_id; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; sources=sensor_capture/sensor_capture/sensor_capture; A=unknown(not_assessable:duplicate_episode_id); B=unknown(not_assessable:duplicate_episode_id); spatial=unknown(not_assessable:duplicate_episode_id); temporal=unknown(not_assessable:duplicate_episode_id)"
+    }
+   ]
+  }
+ ]
+}

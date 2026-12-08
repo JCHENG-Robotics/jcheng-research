@@ -1,0 +1,30 @@
+{
+  "algorithm": {
+    "side_depth_sha256": "sha256:21e804d2f95f1a4e55721e2fef7a7317d0c91a09470017ebe43ed05d7eb8857d",
+    "side_slot_check": "jcheng-perception@7a496cf84fc38b06231abc9cf4a55cf38980ffb0",
+    "skill": "verification.verify_insertion@0.2.0",
+    "validator": "run_validator.py",
+    "validator_sha256": "sha256:c9554a7cd5fdebf82438768645bf1a87516aeb10e8f13d7623c0009ff06dbf06"
+  },
+  "batch_id": "blind-20261207-synthetic-v1",
+  "calibration": {
+    "seated_20261206_sha256": "sha256:894113bb922e95e0ced8f7749eac1a57dd142f33a854ffcb1eca674308032215",
+    "side_ref_sha256": "sha256:f3f003c67ab681221bcac13267161e48579018d114f213ade410512cdf5d29b5"
+  },
+  "coordinate_direction": "cell +y (lateral dy positive = toward the side camera)",
+  "frozen_at": "2026-12-07T12:30:00Z",
+  "schema": "jcheng.research.tray.blind_config.v1",
+  "status": "candidate; single-station experiment only",
+  "tolerances": {
+    "empty_max_drop_px": 15.0,
+    "lateral_mm": 3.0,
+    "seated_min_drop_px": 54.0,
+    "vertical_depth_m": 0.001
+  },
+  "units": {
+    "contour_drop": "px",
+    "depth_input": "m",
+    "lateral": "mm",
+    "vertical": "mm"
+  }
+}

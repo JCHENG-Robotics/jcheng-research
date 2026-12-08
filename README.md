@@ -7,14 +7,18 @@ technology selection, root-cause analysis and pre-registered experiment design f
 the ArmPi Ultra platform. This repository produces **reports and decisions, not
 runtime code**: nothing here is imported by, shipped to, or executed on the robot.
 
-> Status: **Experimental** — v0.1.0 as of 2026-12-03. The repository contains the
+> Status: **Experimental** — v0.1.0 as of 2026-12-06. The repository contains the
 > investigation protocol, the report template and the output-directory contract,
-> plus **18 dated investigation reports and 12 experiment records** (6 with
-> `result.md`, 6 design-only). Recent drafts cover Xiaomi-Robotics-U1, the
-> sanitized JCR-MMR-002-AGX instruction-grasp delivery (detection 99.83%, real robot
-> unverified), the ERCS JCR-MMR-002 event stream, and the 5090 π₀.₅/RL-token + Jetson
-> AGX Thor deployment records (a read-only working-tree audit: no training, no
-> weights loaded, no metric reproduced). Earlier drafts cover Contact Harness,
+> plus **20 dated investigation reports and 13 experiment records** (6 with
+> `result.md`; 5 design-only; 2 replay/evidence directories). Recent drafts
+> cover nanoAstra (simulation-only, paused protocol), the JCR-MMR-002 historical
+> experience mining/integration report (CV beats neural at h8; ACT underfit),
+> the reproducible analysis-scene replay (64 picked / 68 placed, per-episode
+> identical to 2026-12-03), Xiaomi-Robotics-U1, the sanitized JCR-MMR-002-AGX
+> instruction-grasp delivery (detection 99.83%, real robot unverified), the
+> ERCS JCR-MMR-002 event stream, and the 5090 π₀.₅/RL-token + Jetson AGX Thor
+> deployment records (a read-only working-tree audit: no training, no weights
+> loaded, no metric reproduced). Earlier drafts cover Contact Harness,
 > Mibot-RUA / RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT, Manifold AI
 > WorldScape and time quality / clock domains. **Every report remains a
 > draft with the reviewer pending; none is accepted as a technical, product or
@@ -23,6 +27,10 @@ runtime code**: nothing here is imported by, shipped to, or executed on the robo
 > English canonical; the Chinese README is a translation.
 
 ---
+
+## Offline experiment results (2026-12-07)
+
+The [HexaShell mock baseline](experiments/20261207-hexashell-transfer/result.md) accepted 40/40 nominal cases over four device/layout groups. The [EvoVLA-inspired gate](reports/20261207-evovla-stage-evidence.md) is formally inconclusive; the [tray acceptance workflow](experiments/20261207-piper-tray-acceptance/result.md) has zero formally scoreable blind trials.
 
 ## 1. Why this repository exists
 

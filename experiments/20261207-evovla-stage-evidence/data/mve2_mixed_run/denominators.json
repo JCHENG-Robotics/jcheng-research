@@ -1,0 +1,36 @@
+{
+ "summary": {
+  "inputs": 11,
+  "valid": 4,
+  "invalid": 5,
+  "duplicates": 2,
+  "assessable": 9,
+  "not_assessable": 2,
+  "formal_eligible": 2,
+  "constructed": 1,
+  "fixture": 1,
+  "reasons": {
+   "duplicate_episode_id": 2,
+   "side_depth_calibration_missing": 1,
+   "depth_sequence_missing": 1,
+   "depth_sequence_frame_mismatch": 1,
+   "depth_sequence_non_finite": 1,
+   "clock_domain_mismatch": 1
+  }
+ },
+ "formal": {
+  "records": 2,
+  "positives": 1,
+  "negatives": 1,
+  "unknown_gt": 0,
+  "independent": 2
+ },
+ "constructed": {
+  "records": 1
+ },
+ "fixture": {
+  "records": 1
+ },
+ "duplicates": 2,
+ "conflicts": 1
+}

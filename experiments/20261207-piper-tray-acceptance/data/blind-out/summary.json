@@ -1,0 +1,341 @@
+{
+  "all_trials": 11,
+  "blind_real": {
+    "coverage": {
+      "counts": {},
+      "gap": {
+        "invalid": 10,
+        "near_threshold": 4,
+        "offset_left": 4,
+        "offset_right": 4,
+        "seated": 20,
+        "vertical_fail_lateral_aligned": 4
+      },
+      "targets": {
+        "invalid": 10,
+        "near_threshold": 4,
+        "offset_left": 4,
+        "offset_right": 4,
+        "seated": 20,
+        "vertical_fail_lateral_aligned": 4
+      },
+      "uncovered": [
+        "seated",
+        "offset_left",
+        "offset_right",
+        "near_threshold",
+        "vertical_fail_lateral_aligned",
+        "invalid"
+      ]
+    },
+    "performance": {
+      "confirmed_negative": 0,
+      "confirmed_positive": 0,
+      "false_negative": 0,
+      "false_negative_rate": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null,
+        "status": "not_estimable"
+      },
+      "false_positive": 0,
+      "false_positive_rate": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null,
+        "status": "not_estimable"
+      },
+      "invalid_observations": 0,
+      "judgeable": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null,
+        "status": "not_estimable"
+      },
+      "quarantined": 0,
+      "scoreable": 0,
+      "seated_recall": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null,
+        "status": "not_estimable"
+      },
+      "true_negative": 0,
+      "true_positive": 0,
+      "unscored_unknown": 0
+    },
+    "readiness": {
+      "count_basis": "unique blind_real trial_id; regression/historical/synthetic excluded",
+      "gap": {
+        "invalid": 10,
+        "not_seated": 20,
+        "seated": 20
+      },
+      "met": false,
+      "reference_ready_unique_trials": {
+        "invalid": 0,
+        "not_seated": 0,
+        "seated": 0
+      },
+      "required": {
+        "invalid": 10,
+        "not_seated": 20,
+        "seated": 20
+      },
+      "scoreable_unique_trials": {
+        "invalid": 0,
+        "not_seated": 0,
+        "seated": 0
+      },
+      "verdict": "not_met"
+    },
+    "verdict": "not_evaluable",
+    "verdict_reason": "no scoreable blind_real trials"
+  },
+  "blind_real_pilot": {
+    "confirmed_negative": 0,
+    "confirmed_positive": 0,
+    "false_negative": 0,
+    "false_negative_rate": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "false_positive": 0,
+    "false_positive_rate": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "invalid_observations": 0,
+    "judgeable": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "quarantined": 0,
+    "scoreable": 0,
+    "seated_recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "true_negative": 0,
+    "true_positive": 0,
+    "unscored_unknown": 0
+  },
+  "dev_calibration": {
+    "outcomes": {},
+    "trials": 0
+  },
+  "historical": {
+    "confirmed_negative": 0,
+    "confirmed_positive": 0,
+    "false_negative": 0,
+    "false_negative_rate": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "false_positive": 0,
+    "false_positive_rate": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "invalid_observations": 0,
+    "judgeable": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "quarantined": 0,
+    "scoreable": 0,
+    "seated_recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "true_negative": 0,
+    "true_positive": 0,
+    "unscored_unknown": 0
+  },
+  "inputs": {
+    "plan_sha256": "sha256:3365594ebacc7278e533910dd90a3e82198f3e92894c23ca2e879d5359d4981a",
+    "predictions_sha256": "sha256:f2c7368ef5bf06c1e44eebc636e1a13a1687da8222763e629efdc2fe464cb75a",
+    "references_sha256": "sha256:3f4a060eb658ba35556856ba9ffb856cf0046c828593498b18918c9c67f2bf98",
+    "rejected_sha256": "sha256:0256bc1bd6bd9072640ce390692c9cf37d5aabc83f7d4f7c49a5cd7a2a10a7aa"
+  },
+  "not_applicable": {
+    "outcomes": {},
+    "trials": 0
+  },
+  "partition_counts": {
+    "regression": 2,
+    "synthetic_branch": 9
+  },
+  "partitions": {
+    "regression": {
+      "confirmed_negative": 2,
+      "confirmed_positive": 0,
+      "false_negative": 0,
+      "false_negative_rate": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null,
+        "status": "not_estimable"
+      },
+      "false_positive": 0,
+      "false_positive_rate": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": 0.0,
+        "status": "estimated"
+      },
+      "invalid_observations": 0,
+      "judgeable": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": 1.0,
+        "status": "estimated"
+      },
+      "quarantined": 0,
+      "scoreable": 2,
+      "seated_recall": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null,
+        "status": "not_estimable"
+      },
+      "true_negative": 2,
+      "true_positive": 0,
+      "unscored_unknown": 0
+    },
+    "synthetic_branch": {
+      "outcomes": {
+        "branch_match": 8,
+        "invalid_rejected": 1
+      },
+      "trials": 9
+    }
+  },
+  "performance": {
+    "confirmed_negative": 0,
+    "confirmed_positive": 0,
+    "false_negative": 0,
+    "false_negative_rate": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "false_positive": 0,
+    "false_positive_rate": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "invalid_observations": 0,
+    "judgeable": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "quarantined": 0,
+    "scoreable": 0,
+    "seated_recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "true_negative": 0,
+    "true_positive": 0,
+    "unscored_unknown": 0
+  },
+  "regression": {
+    "confirmed_negative": 2,
+    "confirmed_positive": 0,
+    "false_negative": 0,
+    "false_negative_rate": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "false_positive": 0,
+    "false_positive_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "rate": 0.0,
+      "status": "estimated"
+    },
+    "invalid_observations": 0,
+    "judgeable": {
+      "denominator": 2,
+      "numerator": 2,
+      "rate": 1.0,
+      "status": "estimated"
+    },
+    "quarantined": 0,
+    "scoreable": 2,
+    "seated_recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null,
+      "status": "not_estimable"
+    },
+    "true_negative": 2,
+    "true_positive": 0,
+    "unscored_unknown": 0
+  },
+  "sample_readiness": {
+    "count_basis": "unique blind_real trial_id; regression/historical/synthetic excluded",
+    "gap": {
+      "invalid": 10,
+      "not_seated": 20,
+      "seated": 20
+    },
+    "met": false,
+    "reference_ready_unique_trials": {
+      "invalid": 0,
+      "not_seated": 0,
+      "seated": 0
+    },
+    "required": {
+      "invalid": 10,
+      "not_seated": 20,
+      "seated": 20
+    },
+    "scoreable_unique_trials": {
+      "invalid": 0,
+      "not_seated": 0,
+      "seated": 0
+    },
+    "verdict": "not_met"
+  },
+  "schema": "jcheng.research.tray.evaluation_summary.v3",
+  "synthetic": {
+    "branch": {
+      "outcomes": {
+        "branch_match": 8,
+        "invalid_rejected": 1
+      },
+      "trials": 9
+    },
+    "invalid": {
+      "outcomes": {},
+      "trials": 0
+    }
+  }
+}

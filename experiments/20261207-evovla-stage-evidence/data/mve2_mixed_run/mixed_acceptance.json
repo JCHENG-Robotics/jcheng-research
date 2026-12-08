@@ -1,0 +1,136 @@
+{
+ "checks": [
+  {
+   "check": "inputs",
+   "actual": 11,
+   "expected": 11,
+   "pass": true
+  },
+  {
+   "check": "valid",
+   "actual": 4,
+   "expected": 4,
+   "pass": true
+  },
+  {
+   "check": "invalid",
+   "actual": 5,
+   "expected": 5,
+   "pass": true
+  },
+  {
+   "check": "duplicates",
+   "actual": 2,
+   "expected": 2,
+   "pass": true
+  },
+  {
+   "check": "assessable",
+   "actual": 9,
+   "expected": 9,
+   "pass": true
+  },
+  {
+   "check": "not_assessable",
+   "actual": 2,
+   "expected": 2,
+   "pass": true
+  },
+  {
+   "check": "formal_eligible",
+   "actual": 2,
+   "expected": 2,
+   "pass": true
+  },
+  {
+   "check": "constructed",
+   "actual": 1,
+   "expected": 1,
+   "pass": true
+  },
+  {
+   "check": "fixture",
+   "actual": 1,
+   "expected": 1,
+   "pass": true
+  },
+  {
+   "check": "conflicts",
+   "actual": 1,
+   "expected": 1,
+   "pass": true
+  },
+  {
+   "check": "formal_positives",
+   "actual": 1,
+   "expected": 1,
+   "pass": true
+  },
+  {
+   "check": "formal_negatives",
+   "actual": 1,
+   "expected": 1,
+   "pass": true
+  },
+  {
+   "check": "formal_temporal_fa",
+   "actual": [
+    0,
+    1
+   ],
+   "expected": [
+    0,
+    1
+   ],
+   "pass": true
+  },
+  {
+   "check": "formal_temporal_recall",
+   "actual": [
+    1,
+    1
+   ],
+   "expected": [
+    1,
+    1
+   ],
+   "pass": true
+  },
+  {
+   "check": "constructed_temporal_recall",
+   "actual": [
+    1,
+    1
+   ],
+   "expected": [
+    1,
+    1
+   ],
+   "pass": true
+  },
+  {
+   "check": "invalid_temporal_success",
+   "actual": 0,
+   "expected": 0,
+   "pass": true
+  },
+  {
+   "check": "conversion_fixture_valid",
+   "actual": 1,
+   "expected": 1,
+   "pass": true
+  },
+  {
+   "check": "conversion_fixture_temporal_success",
+   "actual": 1,
+   "expected": 1,
+   "pass": true
+  },
+  {
+   "check": "conversion_fixture_conversions",
+   "actual": 1,
+   "expected": 1,
+   "pass": true
+  }
+ ]
+}

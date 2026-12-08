@@ -7,7 +7,120 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- The [HexaShell mock baseline](experiments/20261207-hexashell-transfer/result.md) accepted 40/40 nominal cases over four device/layout groups. The [EvoVLA-inspired gate](reports/20261207-evovla-stage-evidence.md) is formally inconclusive; the [tray acceptance workflow](experiments/20261207-piper-tray-acceptance/result.md) has zero formally scoreable blind trials.
+
+- OCU Closure L2/L3 (2026-12-06): exploratory engineering-verification protocol,
+  results, claim-evidence matrix and threats to validity for one Gazebo physics
+  sub-task and one real-data replay episode. The OCU-B01 negative result is
+  preserved unchanged.
+
 ### Added
+
+- P01 sync sample counting (2026-12-08): count distinct original camera
+  frames; repeated rows for the same `camera_ns` count once, while different
+  camera frames may share one bus sample when the bus rate is lower. The
+  regression covers 30 repeats of one pair (`samples=1`, rejected) and 30
+  distinct frames (accepted under the existing p95/max gate). No capture or
+  labelling was performed; P01 remains uncounted.
+- Pixel Code Policy P01 offline packet (2026-12-07): a collection/sync/labelling/
+  acceptance runbook, a camera-bus sync statistics tool (>=30 paired samples,
+  p95 <=33.3 ms, max <=50 ms; a 10 s offset fails), a v2 single-trial manifest
+  template and a two-labeler sheet. No session authorization was available, so
+  no capture, labelling or real acceptance was performed and P01 is not counted.
+  A synthetic dry run verified `--check-files --details` with `gate=None`.
+- Pixel Code Policy v2 label acceptance (2026-12-07): feasibility counts only
+  dev/val and confirmation only holdout; duplicate physical trials (same video
+  hash and overlapping `[close-0.5, decision]`) count once; camera-bus sync
+  requires >=30 paired samples with p95 <=33.3 ms and max <=50 ms
+  (missing/out-of-tolerance excluded before the denominator); the primary
+  metric is fixed at `lift+1.0 s`, with post-decision slip and place outcome
+  recorded separately; a closed-but-not-lifted trial is an observability
+  sample, not a retention negative. The v1 design, audit and plan snapshots
+  are preserved.
+- Restored the Pixel Code Policy source set from the owner attachment: the
+  original design (canonical; 5 Hz p95 ≤100 ms / p99 ≤200 ms and the
+  zero-false-confirmation rules), the upstream three-bundle synthetic smoke log
+  (interface evidence only), the draft report and the source registry. Added
+  `design_alignment.md` (the reconstructed design is superseded), a label
+  manifest schema and validator with offline self-tests, and the frozen batch-1
+  10+10 collection/review plan. PiPER retention stays Inconclusive; B's real
+  replay is not started. No robot, DDS, camera, device or runtime repository
+  was touched.
+- Pre-registered MVE `experiments/20261207-pixel-code-policy/`: whether a
+  PiPER X object is still held after lift, compared as A (gripper close travel,
+  diagnostic), B (the `jcheng-perception` retention observer) and C (one
+  demo-generated offline visual observer). The read-only audit counts 57
+  recorded PiPER grasps, 52 replay-eligible (continuous frames) and **0
+  independently labelled**; all 56 PiPER trials are `unresolvable`, the 51/51
+  DTC observation replay is not a retention replay, and the data gate
+  (10 positive + 10 negative) fails. The real paired replay, C generation and
+  `result.md` were not run; the decision is to collect and independently label
+  data. Offline only: no robot, DDS, camera, device or runtime repository was
+  touched. At that commit the referenced report and upstream smoke log were
+  supplied outside this repository; they were restored on 2026-12-07.
+- Draft report `reports/20261207-evovla-stage-evidence.md`, source record
+  `references/manipulation/20261207-evovla-stage-hallucination.md` and
+  experiment `experiments/20261207-evovla-stage-evidence/`: a pre-registered
+  historical replay of the PiPER X tray place, testing whether a deterministic
+  short-window/object–target gate reduces the "command COMPLETED, tray not
+  seated" false advance. The frozen set has 0 positives, 5 negatives and 0
+  independent labels, so the formal result is `inconclusive`; the exploratory
+  A/B/C replay reports 5/5, 2/5 and 0/5 false advances. No robot, DDS, device or
+  motion was used.
+- Follow-up `experiments/20261207-evovla-stage-evidence/result_followup.md`:
+  split B / B+spatial / B+spatial+temporal on the same six historical
+  episodes. Spatial evidence alone reproduces every original C verdict
+  (4/6 changed by spatial, 0/6 by temporal); the three invalid-input paths
+  (missing `dy`, NaN `dy`, negative window) now return `unknown`. The original
+  result and frozen manifests are unchanged; v1 is reproduced from
+  `tools/replay_v1_snapshot.py`.
+- MVE-2 offline import/validation entry
+  `experiments/20261207-evovla-stage-evidence/tools/mve2_run.py`: converts the
+  collection record contract to the replay format, preserves IDs, physical
+  labels, independence and invalid reasons, and computes the frame span and
+  release-to-frame times separately. Three constructed cases pass: stable
+  seated (B/S/T success), missing release (temporal `unknown`), rebound
+  (spatial success, temporal failure). No hardware.
+- MVE-2 pre-collection hardening
+  `experiments/20261207-evovla-stage-evidence/result_mve2_precollection.md`:
+  capture time-source and traceable clock-domain conversion checks, side-depth
+  calibration, per-frame depth sequence validation, duplicate `episode_id`
+  detection with retained conflicts, and a formal/constructed/fixture
+  denominator split. Three constructed cases pass 3/3, the mixed denominator
+  fixture 19/19, and the nine MVE-1 artifacts remain byte-identical to
+  `b4fcb43`. No hardware.
+- Draft report `reports/20261206-skill-contract-generation1.md`, source record
+  `references/datasets-benchmarks/jcheng-skills-generation1.md` and the
+  pre-registered MVE-0 `experiments/20261206-skill-false-success/design.md`:
+  whether the Generation-1 skill contract, traditional offline providers and
+  replay corpus are a sound basis for offline provider development and a
+  hardware-validation plan. The record is graded, and no hardware was used.
+- OCU Generation-1 evidence (2026-12-06): the offline capability report, the
+  pre-registered OCU-B01 retrieval experiment design and result (H1 not
+  supported; ZOH beats cross-episode retrieval), the claim-evidence matrix, the
+  offline capability matrix and baseline SHAs, the real-robot validation plan
+  (not executed) and the reproducibility guide. All work is offline; no robot,
+  DDS domain, device or Skills repository was touched.
+- Draft report `reports/20261130-nanoastra-vlm-manipulation.md`, source record
+  `references/manipulation/nanoastra.md` and primitive-audit design
+  `experiments/20261130-nanoastra-primitive-audit/design.md`: a semantic-action
+  VLM release assessment. The 17.8% headline is the paused protocol and
+  simulation-only; closed-loop 11.2%/12.9% use a simulated H20 latency model.
+  Recommendation is borrow/reject for the PiPER cell, with no real-robot run;
+  MVE-1 (prompt-only 9B probe) is blocked on a serving host.
+- Draft report `reports/20261203-hxm-historical-experience.md`: mining and
+  integration of the historical JCR-MMR-002 dual-arm corpus — data truth, primitive
+  grammar, action/visual learning, runtime compatibility and cross-embodiment
+  limits. Recorded result: classical CV beats the neural baseline at h8, ACT
+  underfits, and SE(3) orientation fails; HXM-20261202/HXI-20261203 live in
+  `jcheng-learning`. Draft; self-review only.
+- Reproducible analysis-scene replay reference
+  (`experiments/20261203-piper-v11-replay/repro_analysis_variant.md`;
+  `references/manipulation/piper-v11-replay.md`): `jcheng-simulation` PR #13
+  rebuilds the analysis scene with `--scene-variant analysis`. The 2026-12-04
+  full run is 64/101 picked, 68/101 placed, 0 errors, per-episode identical to
+  the 2026-12-03 run. The checked-in default scene differs (124x82x45 mm box,
+  25 mm pads), and the 44 mm analysis box is not the measured 42.93 mm.
 
 - Source record `references/manipulation/piper-x-sim-sync-v11.md`: the 5090
   working tree's Piper X geometric sync (v1.1 printed fingers, rubber pad, two flat

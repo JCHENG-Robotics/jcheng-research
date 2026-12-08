@@ -1,0 +1,6 @@
+# v2 acceptance regression (offline, synthetic only)
+# 2026-12-07T12:50:07Z
+## validator self-test
+self-test OK: counts={'trials': 21, 'qualified': 8, 'unresolvable': 4, 'missing_label': 1, 'rejected': 8} gate={'mode': 'feasibility', 'scope': ['dev', 'val'], 'passed': False, 'reasons': ['positives_lt_10', 'negatives_lt_10', 'sessions_lt_2', 'slip_lt_2', 'empty_or_other_lt_2'], 'warnings': [], 'positives': 6, 'negatives': 2, 'sessions': 1, 'negative_subtypes': {'empty_close': 1, 'slip': 1}, 'excluded_qualified': 0, 'zero_false_upper_bound': 0.7764, 'bound_note': 'One-sided 95% binomial upper bound for zero false confirmations; trial correlation weakens it.'}
+## plan checker self-test
+self-test OK: cases=7 valid_counts={'slots': 20, 'held': 10, 'negatives': 10, 'negative_subtypes': {'empty_close': 6, 'slip': 4}, 'sessions': 2, 'objects': 2, 'reviewers': 2, 'second_review': 20, 'second_review_required': 4, 'rejection_samples': 5, 'observability_samples': 1}

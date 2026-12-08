@@ -1,0 +1,159 @@
+{
+ "cases": [
+  "30 distinct camera frames, offsets 0-29 ms: accepted",
+  "one timestamp pair repeated 30 times: samples=1, rejected",
+  "30 distinct camera frames sharing one bus sample: accepted",
+  "30 distinct frames with a 10 s offset: rejected",
+  "29 distinct frames: rejected",
+  "30 distinct frames all at 60 ms: rejected"
+ ],
+ "outlier_result": {
+  "accepted": false,
+  "block": {
+   "max_abs_ms": 9971.0,
+   "median_abs_ms": 14.5,
+   "method": "hardware-trigger",
+   "p95_abs_ms": 28.0,
+   "samples": 30,
+   "status": "measured"
+  },
+  "duplicate_camera_rows": 0,
+  "input_rows": 30,
+  "method": "hardware-trigger",
+  "read_only": true,
+  "reasons": [
+   "max_out_of_tolerance"
+  ],
+  "schema": "jcheng.pcp_camera_bus_sync.v1",
+  "thresholds": {
+   "max_abs_max_ms": 50.0,
+   "min_samples": 30,
+   "p95_abs_max_ms": 33.3
+  },
+  "unique_camera_frames": 30
+ },
+ "passed": true,
+ "repeated_result": {
+  "accepted": false,
+  "block": {
+   "max_abs_ms": 0.0,
+   "median_abs_ms": 0.0,
+   "method": "hardware-trigger",
+   "p95_abs_ms": 0.0,
+   "samples": 1,
+   "status": "measured"
+  },
+  "duplicate_camera_rows": 29,
+  "input_rows": 30,
+  "method": "hardware-trigger",
+  "read_only": true,
+  "reasons": [
+   "samples_lt_30"
+  ],
+  "schema": "jcheng.pcp_camera_bus_sync.v1",
+  "thresholds": {
+   "max_abs_max_ms": 50.0,
+   "min_samples": 30,
+   "p95_abs_max_ms": 33.3
+  },
+  "unique_camera_frames": 1
+ },
+ "shared_bus_result": {
+  "accepted": true,
+  "block": {
+   "max_abs_ms": 29.0,
+   "median_abs_ms": 14.5,
+   "method": "hardware-trigger",
+   "p95_abs_ms": 28.0,
+   "samples": 30,
+   "status": "measured"
+  },
+  "duplicate_camera_rows": 0,
+  "input_rows": 30,
+  "method": "hardware-trigger",
+  "read_only": true,
+  "reasons": [],
+  "schema": "jcheng.pcp_camera_bus_sync.v1",
+  "thresholds": {
+   "max_abs_max_ms": 50.0,
+   "min_samples": 30,
+   "p95_abs_max_ms": 33.3
+  },
+  "unique_camera_frames": 30
+ },
+ "short_result": {
+  "accepted": false,
+  "block": {
+   "max_abs_ms": 28.0,
+   "median_abs_ms": 14.0,
+   "method": "hardware-trigger",
+   "p95_abs_ms": 27.0,
+   "samples": 29,
+   "status": "measured"
+  },
+  "duplicate_camera_rows": 0,
+  "input_rows": 29,
+  "method": "hardware-trigger",
+  "read_only": true,
+  "reasons": [
+   "samples_lt_30"
+  ],
+  "schema": "jcheng.pcp_camera_bus_sync.v1",
+  "thresholds": {
+   "max_abs_max_ms": 50.0,
+   "min_samples": 30,
+   "p95_abs_max_ms": 33.3
+  },
+  "unique_camera_frames": 29
+ },
+ "slow_result": {
+  "accepted": false,
+  "block": {
+   "max_abs_ms": 60.0,
+   "median_abs_ms": 60.0,
+   "method": "hardware-trigger",
+   "p95_abs_ms": 60.0,
+   "samples": 30,
+   "status": "measured"
+  },
+  "duplicate_camera_rows": 0,
+  "input_rows": 30,
+  "method": "hardware-trigger",
+  "read_only": true,
+  "reasons": [
+   "p95_out_of_tolerance",
+   "max_out_of_tolerance"
+  ],
+  "schema": "jcheng.pcp_camera_bus_sync.v1",
+  "thresholds": {
+   "max_abs_max_ms": 50.0,
+   "min_samples": 30,
+   "p95_abs_max_ms": 33.3
+  },
+  "unique_camera_frames": 30
+ },
+ "synthetic": true,
+ "valid_result": {
+  "accepted": true,
+  "block": {
+   "max_abs_ms": 29.0,
+   "median_abs_ms": 14.5,
+   "method": "hardware-trigger",
+   "p95_abs_ms": 28.0,
+   "samples": 30,
+   "status": "measured"
+  },
+  "duplicate_camera_rows": 0,
+  "input_rows": 30,
+  "method": "hardware-trigger",
+  "read_only": true,
+  "reasons": [],
+  "schema": "jcheng.pcp_camera_bus_sync.v1",
+  "thresholds": {
+   "max_abs_max_ms": 50.0,
+   "min_samples": 30,
+   "p95_abs_max_ms": 33.3
+  },
+  "unique_camera_frames": 30
+ }
+}

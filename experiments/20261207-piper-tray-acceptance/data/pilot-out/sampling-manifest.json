@@ -1,0 +1,152 @@
+{
+  "cases": [
+    {
+      "capture_time_utc": "2026-12-04T02:54:56Z",
+      "clock_comparable": true,
+      "clock_domain": "host_utc",
+      "evidence_paths": [
+        "servo_session/wrist_capture_20261203/evidence_20261204_insert_softseat/README.md",
+        "servo_session/wrist_capture_20261203/evidence_20261204_insert_softseat/top_final_zoom.png"
+      ],
+      "group": "blind_real",
+      "lateral_assessed": null,
+      "lateral_dy_mm": null,
+      "lateral_pass": null,
+      "observation_age_ms": 100,
+      "observation_count": 1,
+      "observation_status": "missing",
+      "outcome": "invalid_observation",
+      "partition": "blind_real_pilot",
+      "prediction": "unknown",
+      "reference_label": "not_seated",
+      "reference_scored": true,
+      "skill_only_prediction": null,
+      "stratum": "pilot_invalid",
+      "trial_id": "A-20261204-P01",
+      "unknown_reasons": [
+        "unsupported_observation_type"
+      ],
+      "validator_verdict": null,
+      "vertical_assessed": null,
+      "vertical_pass": null
+    },
+    {
+      "capture_time_utc": "2026-12-01T10:41:00Z",
+      "clock_comparable": true,
+      "clock_domain": "orin_session_20261201",
+      "evidence_paths": [
+        "jcheng-system/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/README.md",
+        "jcheng-system/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/session_place.json"
+      ],
+      "group": "blind_real",
+      "lateral_assessed": null,
+      "lateral_dy_mm": null,
+      "lateral_pass": null,
+      "observation_age_ms": 100,
+      "observation_count": 1,
+      "observation_status": "rejected",
+      "outcome": "invalid_rejected",
+      "partition": "blind_real_pilot",
+      "prediction": "rejected",
+      "reference_label": null,
+      "reference_scored": false,
+      "skill_only_prediction": null,
+      "stratum": "pilot_invalid",
+      "trial_id": "A-20261201-P03",
+      "unknown_reasons": [
+        "raw_hash_count_mismatch"
+      ],
+      "validator_verdict": null,
+      "vertical_assessed": null,
+      "vertical_pass": null
+    }
+  ],
+  "coverage": {
+    "counts": {},
+    "gap": {
+      "invalid": 10,
+      "near_threshold": 4,
+      "offset_left": 4,
+      "offset_right": 4,
+      "seated": 20,
+      "vertical_fail_lateral_aligned": 4
+    },
+    "targets": {
+      "invalid": 10,
+      "near_threshold": 4,
+      "offset_left": 4,
+      "offset_right": 4,
+      "seated": 20,
+      "vertical_fail_lateral_aligned": 4
+    },
+    "uncovered": [
+      "seated",
+      "offset_left",
+      "offset_right",
+      "near_threshold",
+      "vertical_fail_lateral_aligned",
+      "invalid"
+    ]
+  },
+  "partitions": {
+    "blind_real": [],
+    "blind_real_pilot": [
+      "A-20261204-P01",
+      "A-20261201-P03"
+    ],
+    "historical": [],
+    "regression": [],
+    "synthetic_branch": [],
+    "synthetic_invalid": []
+  },
+  "readiness": {
+    "count_basis": "unique blind_real trial_id; regression/historical/synthetic excluded",
+    "gap": {
+      "invalid": 10,
+      "not_seated": 20,
+      "seated": 20
+    },
+    "met": false,
+    "reference_ready_unique_trials": {
+      "invalid": 0,
+      "not_seated": 0,
+      "seated": 0
+    },
+    "required": {
+      "invalid": 10,
+      "not_seated": 20,
+      "seated": 20
+    },
+    "scoreable_unique_trials": {
+      "invalid": 0,
+      "not_seated": 0,
+      "seated": 0
+    },
+    "verdict": "not_met"
+  },
+  "real_invalid_observations": [
+    {
+      "evidence_paths": [
+        "servo_session/wrist_capture_20261203/evidence_20261204_insert_softseat/README.md",
+        "servo_session/wrist_capture_20261203/evidence_20261204_insert_softseat/top_final_zoom.png"
+      ],
+      "partition": "blind_real_pilot",
+      "reason": [
+        "unsupported_observation_type"
+      ],
+      "trial_id": "A-20261204-P01"
+    },
+    {
+      "evidence_paths": [
+        "jcheng-system/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/README.md",
+        "jcheng-system/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/session_place.json"
+      ],
+      "partition": "blind_real_pilot",
+      "reason": [
+        "raw_hash_count_mismatch"
+      ],
+      "trial_id": "A-20261201-P03"
+    }
+  ],
+  "schema": "jcheng.research.tray.sampling_manifest.v3"
+}

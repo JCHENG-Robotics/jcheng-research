@@ -1,0 +1,212 @@
+{
+ "summary": {
+  "inputs": 3,
+  "valid": 2,
+  "invalid": 1,
+  "assessable": 3,
+  "not_assessable": 0,
+  "reasons": {
+   "release_time_missing": 1
+  }
+ },
+ "rows": [
+  {
+   "episode_id": "mve2-constructed-stable-seated",
+   "session_id": "mve2-constructed-20261207",
+   "attempt_id": "mve2-constructed-001",
+   "source": "constructed",
+   "status": "valid",
+   "reason": null,
+   "warnings": [],
+   "assessable": true,
+   "physical_label": "seated",
+   "ground_truth_label": "success",
+   "independence": "constructed",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-07T12:00:00.000Z",
+    "release_parsed": "2026-12-07T12:00:00+00:00",
+    "release_status": "ok",
+    "clock_domain": "utc",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": 100.0,
+    "release_to_last_ms": 400.0,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "verdicts": {
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "success",
+     "reason": "spatial_success_window_ok"
+    }
+   },
+   "candidate_only_check": "pass",
+   "changed_by": "none",
+   "trace": "status=valid; reason=None; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; A=success(command_completed); B=success(depth_within_tolerance); spatial=success(spatial_confirmation); temporal=success(spatial_success_window_ok)"
+  },
+  {
+   "episode_id": "mve2-constructed-missing-release",
+   "session_id": "mve2-constructed-20261207",
+   "attempt_id": "mve2-constructed-002",
+   "source": "constructed",
+   "status": "invalid",
+   "reason": "release_time_missing",
+   "warnings": [],
+   "assessable": true,
+   "physical_label": "seated",
+   "ground_truth_label": "success",
+   "independence": "constructed",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": null,
+    "release_parsed": null,
+    "release_status": "missing",
+    "clock_domain": "utc",
+    "comparable": false,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": null,
+    "release_to_last_ms": null,
+    "within_2s": null,
+    "valid": false,
+    "reason": "release_time_missing"
+   },
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "verdicts": {
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "unknown",
+     "reason": "release_time_missing"
+    }
+   },
+   "candidate_only_check": "pass",
+   "changed_by": "temporal",
+   "trace": "status=invalid; reason=release_time_missing; frame_span=300.0ms; release_to_first=Nonems; release_to_last=Nonems; within_2s=None; A=success(command_completed); B=success(depth_within_tolerance); spatial=success(spatial_confirmation); temporal=unknown(release_time_missing)"
+  },
+  {
+   "episode_id": "mve2-constructed-rebound",
+   "session_id": "mve2-constructed-20261207",
+   "attempt_id": "mve2-constructed-003",
+   "source": "constructed",
+   "status": "valid",
+   "reason": null,
+   "warnings": [],
+   "assessable": true,
+   "physical_label": "rebound",
+   "ground_truth_label": "failure",
+   "independence": "constructed",
+   "candidate_visible_only": true,
+   "independent_view_present": true,
+   "timing": {
+    "release_time": "2026-12-07T12:00:00.000Z",
+    "release_parsed": "2026-12-07T12:00:00+00:00",
+    "release_status": "ok",
+    "clock_domain": "utc",
+    "comparable": true,
+    "frame_count": 4,
+    "frame_span_ms": 300.0,
+    "release_to_first_ms": 100.0,
+    "release_to_last_ms": 400.0,
+    "within_2s": true,
+    "valid": true,
+    "reason": null
+   },
+   "candidate_fields": [
+    "bottom_mm",
+    "bottom_sigma_mm",
+    "bottom_values_mm",
+    "dx_mm",
+    "dy_mm",
+    "expected_depth_m",
+    "mask_fragmented",
+    "object_present",
+    "object_target_association",
+    "scene_shift",
+    "target_visible",
+    "timestamp_class",
+    "tolerance_m",
+    "width_mm"
+   ],
+   "verdicts": {
+    "A": {
+     "label": "success",
+     "reason": "command_completed"
+    },
+    "B": {
+     "label": "success",
+     "reason": "depth_within_tolerance"
+    },
+    "spatial": {
+     "label": "success",
+     "reason": "spatial_confirmation"
+    },
+    "temporal": {
+     "label": "failure",
+     "reason": "rebound_in_window"
+    }
+   },
+   "candidate_only_check": "pass",
+   "changed_by": "temporal",
+   "trace": "status=valid; reason=None; frame_span=300.0ms; release_to_first=100.0ms; release_to_last=400.0ms; within_2s=True; A=success(command_completed); B=success(depth_within_tolerance); spatial=success(spatial_confirmation); temporal=failure(rebound_in_window)"
+  }
+ ]
+}

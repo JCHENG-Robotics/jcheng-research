@@ -1,0 +1,4 @@
+episodes=51 frames=25541 labelled=0 outcomes={'unknown': 51} close=51 lift_proxy=51 empty_close=0 counts_agree=True monotonic=True skew_ms_max=0.0 camera_cal=False
+grasp_plateau_mm min/median/max [35.0, 37.8, 42.6]; close_travel_mm [21.0, 35.8, 53.9]
+evidence <workspace>/jcheng-system/deploy/piper-cell/evidence: 14 candidate directories
+evidence <workspace>/servo_session: 95 candidate directories

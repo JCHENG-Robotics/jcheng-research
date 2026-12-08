@@ -1,0 +1,432 @@
+{
+  "backend": "applications-mock-gateway",
+  "benchmark": {
+    "command": "/usr/bin/python3 -m jcheng_benchmark run --spec benchmark-suite.yaml --data benchmark-samples.jsonl --json benchmark-report.json --markdown benchmark-report.md --operator mve1-harness --host offline-workstation --note MVE-1 deterministic mock baseline; four device x layout cells.",
+    "groups": [
+      {
+        "id": "armpi_ultra|L1",
+        "metrics": {
+          "task_success_rate": {
+            "count": 10,
+            "rate": 1.0
+          }
+        },
+        "samples": 10
+      },
+      {
+        "id": "armpi_ultra|L2",
+        "metrics": {
+          "task_success_rate": {
+            "count": 10,
+            "rate": 1.0
+          }
+        },
+        "samples": 10
+      },
+      {
+        "id": "piper_x|L1",
+        "metrics": {
+          "task_success_rate": {
+            "count": 10,
+            "rate": 1.0
+          }
+        },
+        "samples": 10
+      },
+      {
+        "id": "piper_x|L2",
+        "metrics": {
+          "task_success_rate": {
+            "count": 10,
+            "rate": 1.0
+          }
+        },
+        "samples": 10
+      }
+    ],
+    "report_path": "benchmark-report.json",
+    "result": "inconclusive",
+    "result_reason": "suite declares no thresholds; the result is informational",
+    "returncode": 2,
+    "stderr": "",
+    "stdout": "suite: hexashell-mve1-cross-device-v1 (L2, mock)\ndataset: benchmark-samples.jsonl (40 samples)\nresult: inconclusive — suite declares no thresholds; the result is informational\ntask_success_rate: rate=1 (count=40)\njson: benchmark-report.json\nmarkdown: benchmark-report.md"
+  },
+  "catalog": {
+    "path": "jcheng-applications/tests/fixtures/skill_consumer/catalog-export.json",
+    "sha256": "sha256:accf6baabff5a06794dda47d69f461c0f96c36f091ea92e0b768fdc8d312a804",
+    "source": {
+      "command": "PYTHONPATH=src python3 -m jcheng_skills export-catalog --root . --output catalog-export.json",
+      "commit": "07c4080f02abe002b01c784432f483b148623e8c",
+      "repo": "jcheng-skills"
+    }
+  },
+  "config": {
+    "devices_sha256": "sha256:45e60dd8235b121dff2795aad580dca08f0c572e976818c3393934d90d9cfb5b",
+    "harness_sha256": "sha256:bfb6ab3b57baa034ef88e12bf53af109706701fc306010104ea99f2c5ee28526",
+    "scenes_sha256": "sha256:21a850d6f33c4d5ae20642c5862da0224eee9bf03d09793b2767b6b6b91fb731",
+    "task_sha256": "sha256:f4bc542dbfcb33f78dbd5a5ebe3725fd2b2cdb34b7ed06799607bffa7209792a"
+  },
+  "created_at": "2026-12-07T12:07:30.068813+00:00",
+  "data_source": "synthetic",
+  "expected_classification_failures": [],
+  "groups": [
+    {
+      "binding_id": "binding.mock.armpi5",
+      "device": "armpi_ultra",
+      "group": "armpi_ultra|L1",
+      "normal": {
+        "acceptance_failures": 0,
+        "attempted": 10,
+        "recipe_sha256": "sha256:de66533f6f1f0d60efabf836472fd6e9500f319f1d28f9cf235bfabbd8908a95",
+        "status_counts": {
+          "SUCCEEDED": 10
+        },
+        "success": 10
+      },
+      "profile_id": "mock.embodiment.armpi5",
+      "scene": "L1",
+      "skill_resolution": {
+        "manipulation.pick": {
+          "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+          "error": null,
+          "provider_kind": "replay",
+          "required_postconditions": [
+            "grasp_closed",
+            "grasp_established"
+          ],
+          "status": "resolved"
+        },
+        "manipulation.place": {
+          "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+          "error": null,
+          "provider_kind": "replay",
+          "required_postconditions": [
+            "object_released_at_target"
+          ],
+          "status": "resolved"
+        },
+        "manipulation.transport": {
+          "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+          "error": null,
+          "provider_kind": "replay",
+          "required_postconditions": [
+            "object_at_goal",
+            "object_held_at_goal"
+          ],
+          "status": "resolved"
+        }
+      },
+      "special": {
+        "authorization-failure": {
+          "status": "AUTHORIZATION_FAILED",
+          "success": false
+        },
+        "capability-boundary": {
+          "status": "CAPABILITY_UNMET",
+          "success": false
+        },
+        "grasp-failure": {
+          "status": "GRASP_FAILED",
+          "success": false
+        },
+        "no-target": {
+          "status": "NO_TARGET",
+          "success": false
+        },
+        "stop-request": {
+          "status": "STOP_REQUESTED",
+          "success": false
+        },
+        "timeout": {
+          "status": "TIMEOUT",
+          "success": false
+        },
+        "unreachable": {
+          "status": "UNREACHABLE",
+          "success": false
+        }
+      }
+    },
+    {
+      "binding_id": "binding.mock.armpi5",
+      "device": "armpi_ultra",
+      "group": "armpi_ultra|L2",
+      "normal": {
+        "acceptance_failures": 0,
+        "attempted": 10,
+        "recipe_sha256": "sha256:de66533f6f1f0d60efabf836472fd6e9500f319f1d28f9cf235bfabbd8908a95",
+        "status_counts": {
+          "SUCCEEDED": 10
+        },
+        "success": 10
+      },
+      "profile_id": "mock.embodiment.armpi5",
+      "scene": "L2",
+      "skill_resolution": {
+        "manipulation.pick": {
+          "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+          "error": null,
+          "provider_kind": "replay",
+          "required_postconditions": [
+            "grasp_closed",
+            "grasp_established"
+          ],
+          "status": "resolved"
+        },
+        "manipulation.place": {
+          "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+          "error": null,
+          "provider_kind": "replay",
+          "required_postconditions": [
+            "object_released_at_target"
+          ],
+          "status": "resolved"
+        },
+        "manipulation.transport": {
+          "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+          "error": null,
+          "provider_kind": "replay",
+          "required_postconditions": [
+            "object_at_goal",
+            "object_held_at_goal"
+          ],
+          "status": "resolved"
+        }
+      },
+      "special": {
+        "authorization-failure": {
+          "status": "AUTHORIZATION_FAILED",
+          "success": false
+        },
+        "capability-boundary": {
+          "status": "CAPABILITY_UNMET",
+          "success": false
+        },
+        "grasp-failure": {
+          "status": "GRASP_FAILED",
+          "success": false
+        },
+        "no-target": {
+          "status": "NO_TARGET",
+          "success": false
+        },
+        "stop-request": {
+          "status": "STOP_REQUESTED",
+          "success": false
+        },
+        "timeout": {
+          "status": "TIMEOUT",
+          "success": false
+        },
+        "unreachable": {
+          "status": "UNREACHABLE",
+          "success": false
+        }
+      }
+    },
+    {
+      "binding_id": "binding.mock.piper6",
+      "device": "piper_x",
+      "group": "piper_x|L1",
+      "normal": {
+        "acceptance_failures": 0,
+        "attempted": 10,
+        "recipe_sha256": "sha256:98d09edc3964ad453d72e0c4cff802cfcd7ad63d15eec05e10883e5ace67ac71",
+        "status_counts": {
+          "SUCCEEDED": 10
+        },
+        "success": 10
+      },
+      "profile_id": "mock.embodiment.piper6",
+      "scene": "L1",
+      "skill_resolution": {
+        "manipulation.pick": {
+          "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+          "error": null,
+          "provider_kind": "replay",
+          "required_postconditions": [
+            "grasp_closed",
+            "grasp_established"
+          ],
+          "status": "resolved"
+        },
+        "manipulation.place": {
+          "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+          "error": null,
+          "provider_kind": "replay",
+          "required_postconditions": [
+            "object_released_at_target"
+          ],
+          "status": "resolved"
+        },
+        "manipulation.transport": {
+          "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+          "error": null,
+          "provider_kind": "replay",
+          "required_postconditions": [
+            "object_at_goal",
+            "object_held_at_goal"
+          ],
+          "status": "resolved"
+        }
+      },
+      "special": {
+        "authorization-failure": {
+          "status": "AUTHORIZATION_FAILED",
+          "success": false
+        },
+        "capability-boundary": {
+          "status": "SUCCEEDED",
+          "success": true
+        },
+        "grasp-failure": {
+          "status": "GRASP_FAILED",
+          "success": false
+        },
+        "no-target": {
+          "status": "NO_TARGET",
+          "success": false
+        },
+        "stop-request": {
+          "status": "STOP_REQUESTED",
+          "success": false
+        },
+        "timeout": {
+          "status": "TIMEOUT",
+          "success": false
+        },
+        "unreachable": {
+          "status": "UNREACHABLE",
+          "success": false
+        }
+      }
+    },
+    {
+      "binding_id": "binding.mock.piper6",
+      "device": "piper_x",
+      "group": "piper_x|L2",
+      "normal": {
+        "acceptance_failures": 0,
+        "attempted": 10,
+        "recipe_sha256": "sha256:98d09edc3964ad453d72e0c4cff802cfcd7ad63d15eec05e10883e5ace67ac71",
+        "status_counts": {
+          "SUCCEEDED": 10
+        },
+        "success": 10
+      },
+      "profile_id": "mock.embodiment.piper6",
+      "scene": "L2",
+      "skill_resolution": {
+        "manipulation.pick": {
+          "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+          "error": null,
+          "provider_kind": "replay",
+          "required_postconditions": [
+            "grasp_closed",
+            "grasp_established"
+          ],
+          "status": "resolved"
+        },
+        "manipulation.place": {
+          "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+          "error": null,
+          "provider_kind": "replay",
+          "required_postconditions": [
+            "object_released_at_target"
+          ],
+          "status": "resolved"
+        },
+        "manipulation.transport": {
+          "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+          "error": null,
+          "provider_kind": "replay",
+          "required_postconditions": [
+            "object_at_goal",
+            "object_held_at_goal"
+          ],
+          "status": "resolved"
+        }
+      },
+      "special": {
+        "authorization-failure": {
+          "status": "AUTHORIZATION_FAILED",
+          "success": false
+        },
+        "capability-boundary": {
+          "status": "SUCCEEDED",
+          "success": true
+        },
+        "grasp-failure": {
+          "status": "GRASP_FAILED",
+          "success": false
+        },
+        "no-target": {
+          "status": "NO_TARGET",
+          "success": false
+        },
+        "stop-request": {
+          "status": "STOP_REQUESTED",
+          "success": false
+        },
+        "timeout": {
+          "status": "TIMEOUT",
+          "success": false
+        },
+        "unreachable": {
+          "status": "UNREACHABLE",
+          "success": false
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Mock gateway only; no camera, perception, IK, contact, friction or physics.",
+    "Task success is a deterministic object-state model over command outcomes.",
+    "The same recipe is used for every seed in a group; object positions only affect the semantic acceptance state.",
+    "PiPER X uses binding.mock.piper6; the measured candidate binding is not admitted.",
+    "ArmPi Ultra uses binding.mock.armpi5; the published ore_sorting geometry is infeasible for it.",
+    "No common task-level simulation backend exists for both devices; the loopback mock gateway is the only shared backend.",
+    "The real PiPER X binding is not admitted; the piper6 mock binding is used.",
+    "The published ore_sorting geometry is outside the ArmPi mock workspace; L1/L2 are scaled experiment fixtures.",
+    "The recipe is open-loop: object positions are not fed into motion, only into acceptance.",
+    "The skill consumer resolves and validates catalog records but does not execute skills."
+  ],
+  "repositories": {
+    "applications": {
+      "dirty_entries": 0,
+      "head": "eb7749dbe493ec244087dff26480d9faade20617"
+    },
+    "benchmark": {
+      "dirty_entries": 0,
+      "head": "8c7e6389636aaaa122e2491688d14dc389e4390e"
+    },
+    "declared_shas": {
+      "devices": "9feed00ecc71d9648be8fd4216b994ad14807e95",
+      "interfaces": "0dc7f73",
+      "perception": "7a496cf84fc38b06231abc9cf4a55cf38980ffb0",
+      "scenarios": "aa2d2114a082b7ca4e1c9f665a1d7b65614485f5",
+      "system": "3bcc22eea93ad8e4ffe9d7963630b2194239383f"
+    },
+    "skills": {
+      "dirty_entries": 0,
+      "head": "93bfea6ac0891f593d4cfc7cfe121fbb18cac681"
+    }
+  },
+  "schema": "jcheng.research.mve1.manifest.v1",
+  "task": {
+    "acceptance": {
+      "definition": "For every input object: the run state is SUCCEEDED, the place step completed, the object is released, and the final object position is inside the footprint of the station mapped from its class. Every object must pass; any missing object or wrong station fails the task.",
+      "evidence_scope": "task_semantics_only",
+      "id": "class_station_released.v1",
+      "physical_observation": "none"
+    },
+    "graph_sha256": "sha256:15432132ad2e6db216281ee61c9081bb61a860f49d40aec2dc44e9922022cab6",
+    "id": "tabletop.category_sort",
+    "skills": {
+      "manipulation.pick": "0.2.0",
+      "manipulation.place": "0.1.0",
+      "manipulation.transport": "0.2.0"
+    },
+    "version": "1.0.0"
+  }
+}

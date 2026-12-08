@@ -1,0 +1,220 @@
+{
+  "batch_id": "blind-20261207-synthetic-v1",
+  "gaps": [
+    "formal blind_real count is separate from regression and synthetic",
+    "no independently confirmed seated actual placement yet",
+    "no real invalid observation in this batch"
+  ],
+  "holdout_coverage": {
+    "blind_real": "NOT COVERED",
+    "confirmed_seated_actual": "NOT COVERED",
+    "left_offset": "covered synthetic; no real",
+    "near_threshold": "covered synthetic (2); no real",
+    "real_invalid": "NOT COVERED",
+    "right_offset": "covered synthetic; no real",
+    "vertical_fail_lateral_aligned": "covered synthetic; no real"
+  },
+  "import": {
+    "conflicts_rejected": 1,
+    "duplicates_collapsed": 1,
+    "imported_unique_trials": 10,
+    "raw_rows": 13,
+    "real_invalid_rejected": 0,
+    "rejected_unique_trials": 1,
+    "splits": {
+      "blind_real": 0,
+      "blind_real_pilot": 0,
+      "blind_synthetic": 8,
+      "regression": 2
+    },
+    "strata": {
+      "age_missing": 1,
+      "both_pass": 1,
+      "lateral_unassessed": 1,
+      "left_offset": 1,
+      "near_threshold": 2,
+      "regression": 2,
+      "right_offset": 1,
+      "vertical_fail_lateral_aligned": 1
+    }
+  },
+  "schema": "jcheng.research.tray.blind_run.v2",
+  "score": {
+    "blind_real": {
+      "coverage": {
+        "counts": {},
+        "gap": {
+          "invalid": 10,
+          "near_threshold": 4,
+          "offset_left": 4,
+          "offset_right": 4,
+          "seated": 20,
+          "vertical_fail_lateral_aligned": 4
+        },
+        "targets": {
+          "invalid": 10,
+          "near_threshold": 4,
+          "offset_left": 4,
+          "offset_right": 4,
+          "seated": 20,
+          "vertical_fail_lateral_aligned": 4
+        },
+        "uncovered": [
+          "seated",
+          "offset_left",
+          "offset_right",
+          "near_threshold",
+          "vertical_fail_lateral_aligned",
+          "invalid"
+        ]
+      },
+      "performance": {
+        "confirmed_negative": 0,
+        "confirmed_positive": 0,
+        "false_negative": 0,
+        "false_negative_rate": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null,
+          "status": "not_estimable"
+        },
+        "false_positive": 0,
+        "false_positive_rate": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null,
+          "status": "not_estimable"
+        },
+        "invalid_observations": 0,
+        "judgeable": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null,
+          "status": "not_estimable"
+        },
+        "quarantined": 0,
+        "scoreable": 0,
+        "seated_recall": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null,
+          "status": "not_estimable"
+        },
+        "true_negative": 0,
+        "true_positive": 0,
+        "unscored_unknown": 0
+      },
+      "readiness": {
+        "count_basis": "unique blind_real trial_id; regression/historical/synthetic excluded",
+        "gap": {
+          "invalid": 10,
+          "not_seated": 20,
+          "seated": 20
+        },
+        "met": false,
+        "reference_ready_unique_trials": {
+          "invalid": 0,
+          "not_seated": 0,
+          "seated": 0
+        },
+        "required": {
+          "invalid": 10,
+          "not_seated": 20,
+          "seated": 20
+        },
+        "scoreable_unique_trials": {
+          "invalid": 0,
+          "not_seated": 0,
+          "seated": 0
+        },
+        "verdict": "not_met"
+      },
+      "verdict": "not_evaluable",
+      "verdict_reason": "no scoreable blind_real trials"
+    },
+    "partitions": {
+      "regression": 2,
+      "synthetic_branch": 9
+    },
+    "regression": {
+      "confirmed_negative": 2,
+      "confirmed_positive": 0,
+      "false_negative": 0,
+      "false_negative_rate": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null,
+        "status": "not_estimable"
+      },
+      "false_positive": 0,
+      "false_positive_rate": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": 0.0,
+        "status": "estimated"
+      },
+      "invalid_observations": 0,
+      "judgeable": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": 1.0,
+        "status": "estimated"
+      },
+      "quarantined": 0,
+      "scoreable": 2,
+      "seated_recall": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null,
+        "status": "not_estimable"
+      },
+      "true_negative": 2,
+      "true_positive": 0,
+      "unscored_unknown": 0
+    },
+    "sample_readiness": {
+      "count_basis": "unique blind_real trial_id; regression/historical/synthetic excluded",
+      "gap": {
+        "invalid": 10,
+        "not_seated": 20,
+        "seated": 20
+      },
+      "met": false,
+      "reference_ready_unique_trials": {
+        "invalid": 0,
+        "not_seated": 0,
+        "seated": 0
+      },
+      "required": {
+        "invalid": 10,
+        "not_seated": 20,
+        "seated": 20
+      },
+      "scoreable_unique_trials": {
+        "invalid": 0,
+        "not_seated": 0,
+        "seated": 0
+      },
+      "verdict": "not_met"
+    },
+    "synthetic": {
+      "branch": {
+        "outcomes": {
+          "branch_match": 8,
+          "invalid_rejected": 1
+        },
+        "trials": 9
+      },
+      "invalid": {
+        "outcomes": {},
+        "trials": 0
+      }
+    }
+  },
+  "verdict": {
+    "physical_performance": "not_evaluable",
+    "physical_reason": "no scoreable blind_real trials",
+    "pipeline": "passed: import, dedup, conflict rejection and scoring ran",
+    "sample_readiness": "not_met"
+  }
+}

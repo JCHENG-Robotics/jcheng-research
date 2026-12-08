@@ -1,0 +1,31 @@
+{
+  "schema": "jcheng.pcp_retention_acceptance_policy.v1",
+  "policy_id": "pcp-acceptance-20261207-v2",
+  "status": "draft for offline preparation; the time bounds must be re-bound if the observation chain changes",
+  "gate_scope": {
+    "feasibility": ["dev", "val"],
+    "confirmation": ["holdout"],
+    "rule": "Feasibility counts only dev/val; an all-holdout 10+10 cannot pass. Confirmation counts only holdout; dev/val cannot substitute."
+  },
+  "primary_metric": {
+    "decision_at": "lift_s + 1.0",
+    "question": "Is the same object still held by the gripper at the decision time?",
+    "no_lift_rule": "For a no-lift empty close, decision_s = close_s + 1.0 and the trial can qualify as lost-or-empty/empty_close. A closed-but-not-lifted trial whose object is still in the jaws is labelled held but is unresolvable for the lift+1.0 primary metric; it is not a retention negative.",
+    "post_decision": "A slip after decision_s goes in post_decision_slip_s and does not change the primary label. place_outcome is recorded separately."
+  },
+  "duplicate_rule": {
+    "definition": "Two rows with the same video_sha256 and overlapping observation windows are the same physical trial.",
+    "observation_window": "[close_s - 0.5, decision_s]",
+    "resolution": "Keep the highest-priority row (qualified > unresolvable > missing_label) in a connected overlap group; reject the rest as duplicate_physical_trial. Non-overlapping windows in one long recording are allowed and both count.",
+    "split_note": "A long recording split into trials must use traceable, non-overlapping windows; the manifest keeps the same video hash and distinct window bounds."
+  },
+  "camera_bus_sync": {
+    "statistic": "Per session: distinct original camera frames paired with bus-state timestamps; repeated rows for the same camera frame count once; different camera frames may share one bus sample when the bus rate is lower. Report sample count, median absolute offset, p95 absolute offset and maximum absolute offset in milliseconds. The per-line imported-file skew is a separate field and is not a substitute.",
+    "min_samples": 30,
+    "p95_abs_max_ms": 33.3,
+    "max_abs_max_ms": 50.0,
+    "rationale": "The current chain is 30 fps (33.3 ms per frame) and PiPER bus feedback is about 20 Hz (50 ms per sample). A p95 error above one camera frame, or a maximum above one bus period, can attribute an object observation to the wrong frame/bus sample. The 5 Hz candidate decision interval is 200 ms, so these bounds consume at most one sixth of one decision interval. A 10 s error is rejected.",
+    "denominator_rule": "Missing, fewer than 30 distinct camera frames, or out-of-tolerance sync is unresolvable and is excluded before the denominator is formed.",
+    "sample_unit": "distinct camera frame"
+  }
+}

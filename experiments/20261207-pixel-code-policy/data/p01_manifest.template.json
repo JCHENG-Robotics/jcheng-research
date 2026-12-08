@@ -1,0 +1,57 @@
+{
+  "schema": "jcheng.pcp_retention_label_manifest.v2",
+  "dataset_id": "TEMPLATE-P01-NOT-EVIDENCE",
+  "frozen_at": "TBD",
+  "policy_id": "pcp-acceptance-20261207-v2",
+  "notes": "TEMPLATE ONLY. Copy to the authorized session directory and replace every TBD and placeholder value. This file is not a label, not evidence and must not be counted.",
+  "sessions": {
+    "S-dev-01": {
+      "split": "dev",
+      "calibration_id": "TBD",
+      "calibration_sha256": "sha256:TBD",
+      "notes": "Freeze the session calibration before labelling."
+    }
+  },
+  "trials": [
+    {
+      "trial_id": "batch1-P01",
+      "session_id": "S-dev-01",
+      "object_id": "tray-128x86",
+      "object_width_mm": 86.0,
+      "video_path": "raw/P01.mp4",
+      "video_sha256": "sha256:TBD",
+      "frames": 1,
+      "fps": 30.0,
+      "window": {
+        "close_s": 0.0,
+        "lift_s": 1.0,
+        "decision_s": 2.0,
+        "release_s": 4.0,
+        "slip_s": null,
+        "post_decision_slip_s": null,
+        "clip_duration_s": 5.0
+      },
+      "time_quality": {
+        "imported_frame_state_skew_ms": 0.0,
+        "camera_bus_sync": {
+          "status": "missing",
+          "method": null,
+          "samples": null,
+          "median_abs_ms": null,
+          "p95_abs_ms": null,
+          "max_abs_ms": null
+        }
+      },
+      "calibration_id": "TBD",
+      "label": null,
+      "label_confidence": null,
+      "label_source": null,
+      "labeler": null,
+      "label_evidence": null,
+      "negative_kind": null,
+      "place_outcome": "unknown",
+      "rejections": [],
+      "notes": "TEMPLATE ONLY: fill close/lift/decision/release, sync block, hash, calibration and the independent label."
+    }
+  ]
+}

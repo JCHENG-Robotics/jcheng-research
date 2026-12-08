@@ -1,0 +1,1 @@
+passed=True counts={'slots': 20, 'held': 10, 'negatives': 10, 'negative_subtypes': {'empty_close': 4, 'not_lifted': 2, 'slip': 4}, 'sessions': 2, 'objects': 2, 'reviewers': 2, 'second_review': 4, 'second_review_required': 4, 'rejection_samples': 5} reasons=[]

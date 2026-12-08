@@ -1,0 +1,24 @@
+{
+  "by_group": {
+    "linked_place": 2,
+    "synthetic_branch": 8
+  },
+  "inputs": {
+    "known_trials_sha256": "sha256:6299b2a2fb200df13b361d25d3a0c4e5ddf7b53dae6eb7b376d87c16676cbefc",
+    "observations_sha256": "sha256:0c26feace02ae95b3732cc4fea55d54212673113f4d4c1da02d26896527caa35",
+    "perception_head": "7a496cf84fc38b06231abc9cf4a55cf38980ffb0",
+    "side_depth_sha256": "sha256:21e804d2f95f1a4e55721e2fef7a7317d0c91a09470017ebe43ed05d7eb8857d",
+    "skills_head": "93bfea6ac0891f593d4cfc7cfe121fbb18cac681"
+  },
+  "observations": 10,
+  "prediction_counts": {
+    "not_seated": 5,
+    "seated": 3,
+    "unknown": 2
+  },
+  "schema": "jcheng.research.tray.validator_summary.v1",
+  "skill_only_counts": {
+    "not_seated": 1,
+    "seated": 8
+  }
+}

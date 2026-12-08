@@ -1,0 +1,11 @@
+{
+  "classification_matches": 4,
+  "consumer_accepted": 4,
+  "data_source": "replay",
+  "evidence_level": "L4",
+  "note": "Offline scenario\u2192applications\u2192skills\u2192replay plumbing only. No robot, camera, DDS or motion. The scenario remains Unverified.",
+  "run_id": "sgc-e2e-20261206",
+  "samples": 4,
+  "scenario_success_assessed": false,
+  "scenario_verification": "Unverified"
+}

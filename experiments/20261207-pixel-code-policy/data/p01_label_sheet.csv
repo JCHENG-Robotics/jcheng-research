@@ -1,0 +1,3 @@
+trial_id,labeler,role,close_s,lift_s,decision_s,slip_s,post_decision_slip_s,release_s,label,confidence,evidence,place_outcome,notes
+batch1-P01,L1,primary,,,,,,,,,,
+batch1-P01,L2,second_review,,,,,,,,,,

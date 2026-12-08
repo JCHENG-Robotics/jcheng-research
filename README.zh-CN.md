@@ -6,11 +6,14 @@
 预注册实验设计。本仓库产出**报告与决策，而不是运行时代码**：本目录中的任何内容都
 不会被机器人导入、部署或执行。
 
-> 状态：**Experimental** — v0.1.0，2026-12-03。仓库包含调研规范、报告模板和产出
-> 目录约定，以及 **18 份带日期的调研报告和 12 份实验记录**（6 份含 `result.md`，
-> 6 份仅设计）。近期草案覆盖 Xiaomi-Robotics-U1、净化后的 JCR-MMR-002-AGX 指令抓取交付
-> 文档（检测 99.83%，实机未验证）、ERCS JCR-MMR-002 事件流，以及 5090 π₀.₅/RL-token 与
-> Jetson AGX Thor 部署记录（只读工作树审计：未训练、未加载权重、未复现指标）。
+> 状态：**Experimental** — v0.1.0，2026-12-06。仓库包含调研规范、报告模板和产出
+> 目录约定，以及 **20 份带日期的调研报告和 13 份实验记录**（6 份含 `result.md`；
+> 5 份仅设计；2 份为回放/证据目录）。近期草案覆盖 nanoAstra（仅仿真、已暂停的
+> 协议）、JCR-MMR-002 历史经验挖掘与整合报告（h8 上 CV 优于神经网络；ACT 欠拟合）、
+> 可复现的分析场景回放（64 picked / 68 placed，逐局与 2026-12-03 相同）、
+> Xiaomi-Robotics-U1、净化后的 JCR-MMR-002-AGX 指令抓取交付文档（检测 99.83%，实机未
+> 验证）、ERCS JCR-MMR-002 事件流，以及 5090 π₀.₅/RL-token 与 Jetson AGX Thor 部署记录
+> （只读工作树审计：未训练、未加载权重、未复现指标）。
 > 早期草案覆盖 Contact Harness、Mibot-RUA / RoboDojo、Eden、RoboUniverse-10K、
 > SmolVLA TensorRT、Manifold AI WorldScape 以及时间质量/时钟域。**所有报告仍是
 > 草案，评审人待定；没有任何
@@ -18,6 +21,10 @@
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 ---
+
+## 离线实验结果（2026-12-07）
+
+[HexaShell Mock 基线](experiments/20261207-hexashell-transfer/result.md)覆盖四组设备与布局，40/40 个正常用例被接受。[EvoVLA 启发的门禁](reports/20261207-evovla-stage-evidence.md)正式结论仍不确定，[托盘验收工作流](experiments/20261207-piper-tray-acceptance/result.md)暂无可评分的正式盲测试次。
 
 ## 1. 为什么需要这个仓库
 

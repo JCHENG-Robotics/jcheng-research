@@ -1,0 +1,31 @@
+{
+  "baseline_tests": {
+    "jcheng-applications": "218 passed, 5 skipped",
+    "jcheng-benchmark": "62 passed",
+    "jcheng-learning": "376 passed, 11 skipped (after pyarrow)",
+    "jcheng-research": "gate OK",
+    "jcheng-simulation": "86 passed, 2 skipped",
+    "jcheng-system": "634 passed"
+  },
+  "environment": {
+    "cuda": "RTX 3060 6GB (unused)",
+    "os": "linux",
+    "python": "3.12.3",
+    "ros": "jazzy"
+  },
+  "initial_shas": {
+    "jcheng-applications": "4d474f9d9ea8ff6367aebd0771fe57809b95e825",
+    "jcheng-benchmark": "f71d9ac36640a7a1ff522cba46176aa1fdc4455b",
+    "jcheng-interfaces": "494a1eb750b636ade87f312834415e4a9aec2ff7",
+    "jcheng-learning": "963aa477500d42a8e2770a1d2db167b5d9dc39c9",
+    "jcheng-research": "3bb92e5578f48ddf9bcd6f5b57e1fb83d1761cb8",
+    "jcheng-scenarios": "aa2d2114a082b7ca4e1c9f665a1d7b65614485f5",
+    "jcheng-simulation": "17edc90a01a90698fa240a8b0342a0c76c8510af",
+    "jcheng-system": "c35fc1f5446040f80e2c4ca8eaccbff9c2fa2994"
+  },
+  "notes": [
+    "learning tests required the declared pyarrow dependency",
+    "no baseline was modified or weakened"
+  ],
+  "schema": "jcheng.research.ocu_baseline.v1"
+}
