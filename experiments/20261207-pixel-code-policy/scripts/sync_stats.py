@@ -5,11 +5,16 @@ The input is a JSONL file with one object per line, for example::
 
     {"camera_ns": 1000000000, "bus_ns": 1004000000}
 
-or a CSV with a ``camera_ns,bus_ns`` header. The tool computes the absolute
-offset in milliseconds, then reports the sample count, median, p95
-(nearest-rank) and maximum. It accepts the session only when:
+or a CSV with a ``camera_ns,bus_ns`` header. Samples are counted by
+**distinct original camera frames**: repeated rows for the same ``camera_ns``
+count once (the first row for that frame is used), even if the repetition is
+30 identical lines. Different camera
+frames may pair to the same ``bus_ns`` when the bus rate is lower than the
+camera rate; those are distinct samples. The tool computes the absolute offset
+in milliseconds over the distinct frames, then reports the sample count,
+median, p95 (nearest-rank) and maximum. It accepts the session only when:
 
-- samples >= 30;
+- samples >= 30 distinct camera frames;
 - p95_abs_ms <= 33.3 (one 30 fps camera frame);
 - max_abs_ms <= 50.0 (one ~20 Hz bus sample).
 
@@ -69,7 +74,20 @@ def _parse_pairs(path: Path) -> list[tuple[int, int]]:
 def compute(pairs: list[tuple[int, int]], method: str) -> dict:
     if not isinstance(method, str) or not method.strip():
         raise ValueError("method must be non-empty")
-    offsets = [abs(camera - bus) / 1e6 for camera, bus in pairs]
+
+    # Count distinct original camera frames. The first row for a camera_ns
+    # wins; repeated rows are reported but do not enter the denominator.
+    unique: list[tuple[int, int]] = []
+    seen_camera: set[int] = set()
+    duplicate_rows = 0
+    for camera_ns, bus_ns in pairs:
+        if camera_ns in seen_camera:
+            duplicate_rows += 1
+            continue
+        seen_camera.add(camera_ns)
+        unique.append((camera_ns, bus_ns))
+
+    offsets = [abs(camera - bus) / 1e6 for camera, bus in unique]
     samples = len(offsets)
     median = statistics.median(offsets) if offsets else None
     p95 = _percentile_nearest_rank(offsets, 0.95) if offsets else None
@@ -88,6 +106,9 @@ def compute(pairs: list[tuple[int, int]], method: str) -> dict:
         "method": method,
         "accepted": accepted,
         "reasons": reasons,
+        "input_rows": len(pairs),
+        "unique_camera_frames": samples,
+        "duplicate_camera_rows": duplicate_rows,
         "block": {
             "status": "measured",
             "method": method,
@@ -106,34 +127,54 @@ def compute(pairs: list[tuple[int, int]], method: str) -> dict:
 
 def run_self_test() -> dict:
     cases = []
-    good = [(1_000_000_000 + index * 33_000_000, 1_000_000_000 + index * 33_000_000 + index * 1_000_000) for index in range(30)]
+    good = [
+        (1_000_000_000 + index * 33_000_000, 1_000_000_000 + index * 33_000_000 + index * 1_000_000)
+        for index in range(30)
+    ]
     good_result = compute(good, "hardware-trigger")
     assert good_result["accepted"], good_result
-    cases.append("30 pairs, offsets 0-29 ms: accepted")
+    assert good_result["block"]["samples"] == 30
+    cases.append("30 distinct camera frames, offsets 0-29 ms: accepted")
+
+    repeated_result = compute([good[0]] * 30, "hardware-trigger")
+    assert not repeated_result["accepted"]
+    assert "samples_lt_30" in repeated_result["reasons"]
+    assert repeated_result["block"]["samples"] == 1
+    assert repeated_result["input_rows"] == 30
+    assert repeated_result["duplicate_camera_rows"] == 29
+    cases.append("one timestamp pair repeated 30 times: samples=1, rejected")
+
+    shared_bus = [(1_000_000_000 + index * 1_000_000, 1_000_000_000) for index in range(30)]
+    shared_bus_result = compute(shared_bus, "hardware-trigger")
+    assert shared_bus_result["accepted"], shared_bus_result
+    assert shared_bus_result["block"]["samples"] == 30
+    cases.append("30 distinct camera frames sharing one bus sample: accepted")
 
     outlier = list(good)
     outlier[-1] = (outlier[-1][0], outlier[-1][1] - 10_000_000_000)
     outlier_result = compute(outlier, "hardware-trigger")
     assert not outlier_result["accepted"]
     assert "max_out_of_tolerance" in outlier_result["reasons"]
-    cases.append("30 pairs with a 10 s offset: rejected")
+    cases.append("30 distinct frames with a 10 s offset: rejected")
 
     short_result = compute(good[:29], "hardware-trigger")
     assert not short_result["accepted"]
     assert "samples_lt_30" in short_result["reasons"]
-    cases.append("29 pairs: rejected")
+    cases.append("29 distinct frames: rejected")
 
-    slow = [(1_000_000_000, 1_000_000_000 + 60_000_000) for _ in range(30)]
+    slow = [(1_000_000_000 + index * 33_000_000, 1_000_000_000 + index * 33_000_000 + 60_000_000) for index in range(30)]
     slow_result = compute(slow, "hardware-trigger")
     assert not slow_result["accepted"]
     assert "p95_out_of_tolerance" in slow_result["reasons"]
-    cases.append("30 pairs all at 60 ms: rejected")
+    cases.append("30 distinct frames all at 60 ms: rejected")
 
     return {
         "synthetic": True,
         "passed": True,
         "cases": cases,
         "valid_result": good_result,
+        "repeated_result": repeated_result,
+        "shared_bus_result": shared_bus_result,
         "outlier_result": outlier_result,
         "short_result": short_result,
         "slow_result": slow_result,
@@ -170,9 +211,12 @@ def main() -> int:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(text + "\n", encoding="utf-8")
     print(
-        "accepted={accepted} samples={samples} median={median} p95={p95} max={max} reasons={reasons}".format(
+        "accepted={accepted} rows={rows} unique_frames={unique} duplicates={dupes} "
+        "median={median} p95={p95} max={max} reasons={reasons}".format(
             accepted=report["accepted"],
-            samples=report["block"]["samples"],
+            rows=report["input_rows"],
+            unique=report["unique_camera_frames"],
+            dupes=report["duplicate_camera_rows"],
             median=report["block"]["median_abs_ms"],
             p95=report["block"]["p95_abs_ms"],
             max=report["block"]["max_abs_ms"],

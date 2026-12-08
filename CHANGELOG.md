@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- P01 sync sample counting (2026-12-08): count distinct original camera
+  frames; repeated rows for the same `camera_ns` count once, while different
+  camera frames may share one bus sample when the bus rate is lower. The
+  regression covers 30 repeats of one pair (`samples=1`, rejected) and 30
+  distinct frames (accepted under the existing p95/max gate). No capture or
+  labelling was performed; P01 remains uncounted.
 - Pixel Code Policy P01 offline packet (2026-12-07): a collection/sync/labelling/
   acceptance runbook, a camera-bus sync statistics tool (>=30 paired samples,
   p95 <=33.3 ms, max <=50 ms; a 10 s offset fails), a v2 single-trial manifest

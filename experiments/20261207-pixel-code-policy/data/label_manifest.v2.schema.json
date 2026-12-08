@@ -94,7 +94,7 @@
                 "properties": {
                   "status": {"enum": ["measured", "missing"]},
                   "method": {"type": ["string", "null"]},
-                  "samples": {"type": ["integer", "null"], "minimum": 0},
+                  "samples": {"type": ["integer", "null"], "minimum": 0, "description": "Distinct original camera frames. Repeated rows for the same camera_ns count once; different camera frames may share one bus sample."},
                   "median_abs_ms": {"type": ["number", "null"], "minimum": 0},
                   "p95_abs_ms": {"type": ["number", "null"], "minimum": 0},
                   "max_abs_ms": {"type": ["number", "null"], "minimum": 0}

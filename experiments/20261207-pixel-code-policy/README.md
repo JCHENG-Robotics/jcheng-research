@@ -39,7 +39,8 @@ d040 时 −21.29 mm，始终未落座；`place_result.json` 仍写 `insert_ok: 
    在可行性下计 0 正 0 负，不能通过；dev/val 的 30+60 不能通过确认。
 2. **物理试次去重**：同一 `video_sha256` 且观察窗口 `[close−0.5, decision]` 重叠的
    行只计一次；长录像的非重叠切片允许各自计数。重复 `trial_id` 全部拒绝。
-3. **相机—总线同步**：每会话 ≥30 对样本，统计 `median/p95/max`；**p95 ≤33.3 ms**
+3. **相机—总线同步**：每会话 ≥30 个**不同原始相机帧**（同一 `camera_ns` 重复行只计
+   一次；不同相机帧可配同一总线样本），统计 `median/p95/max`；**p95 ≤33.3 ms**
    （30 fps 一帧）、**max ≤50.0 ms**（约 20 Hz 总线一个采样）。未测、样本不足或
    超差在进入分母前剔除；**10 s 同步差判不合格**。导入文件的逐行差值单独记录。
 4. **主指标固定在 `lift + 1.0 s`**：此刻是否仍夹持同一物体。之后的滑移写入
@@ -140,8 +141,9 @@ python3 -I scripts/validate_labels.py \
 
 - `imported_frame_state_skew_ms`：导入文件内部的逐行差值（51 集为 0.0 ms），只是
   文件属性；
-- `camera_bus_sync`：每会话 ≥30 对相机帧/总线状态时间戳，报 `samples`、
-  `median_abs_ms`、`p95_abs_ms`、`max_abs_ms`。验收 **p95 ≤33.3 ms、max ≤50.0 ms**
+- `camera_bus_sync`：每会话 ≥30 个**不同原始相机帧**（同一 `camera_ns` 重复只计一次；
+  不同帧可共享一个总线样本），报 `samples`、`median_abs_ms`、`p95_abs_ms`、
+  `max_abs_ms`。验收 **p95 ≤33.3 ms、max ≤50.0 ms**
   （当前 30 fps / 约 20 Hz 链）；未测、样本不足或超差记 `unresolvable`，在进入
   分母前剔除。10 s 同步差明确不合格。见
   [data/acceptance_policy.v1.json](data/acceptance_policy.v1.json)。
@@ -182,7 +184,7 @@ v1 自检 [data/label_acceptance.selftest.json](data/label_acceptance.selftest.j
 | 复核 | 4/20（20%）由 `L2` 第二复核 |
 | 拒绝分支 | 5 个样本（遮挡/陈旧/乱序/错目标/丢帧各 1），不计入 10+10 |
 | 主判定 | `decision_s = lift_s + 1.0`；之后的滑移/落座分别记录 |
-| 同步门禁 | ≥30 对样本，p95 ≤33.3 ms，max ≤50.0 ms |
+| 同步门禁 | ≥30 个不同相机帧，p95 ≤33.3 ms，max ≤50.0 ms |
 | 落座 | `place_outcome` 另记；`held + not_seated` 仍是正例，不是负例 |
 
 v1 计划 [data/batch1_plan.json](data/batch1_plan.json) 保留为快照；v2 仅把 N09/N10
@@ -198,7 +200,8 @@ v1 计划 [data/batch1_plan.json](data/batch1_plan.json) 保留为快照；v2 �
 离线包已就绪：
 
 - [p01_runbook.md](p01_runbook.md)：授权 → 录像 → 标定 → 同步 → 双标注 → 单条验收；
-- [scripts/sync_stats.py](scripts/sync_stats.py)：≥30 对相机—总线时间戳统计，
+- [scripts/sync_stats.py](scripts/sync_stats.py)：≥30 个不同相机帧的同步统计，
+  同一帧重复只计一次、不同帧可共享总线样本；
   p95 ≤33.3 ms、max ≤50.0 ms；10 s 偏移判失败；
 - [data/p01_manifest.template.json](data/p01_manifest.template.json)：v2 单条 manifest 模板；
 - [data/p01_label_sheet.csv](data/p01_label_sheet.csv)：L1/L2 两位标注者的空白记录表。
@@ -222,7 +225,8 @@ python3 -I scripts/validate_labels.py \
 1. P01 的 per-session 授权（日期、操作者、范围、存储位置）。
 2. 连续录像（`close−0.5 s` 到 `decision+2 s`）、原始文件与 `sha256`。
 3. 会话标定包（相机/cell/TCP/夹爪）与 `calibration_id`/`hash`。
-4. ≥30 对 `camera_bus_sync` 样本，p95 ≤33.3 ms、max ≤50.0 ms。
+4. ≥30 个**不同相机帧**的 `camera_bus_sync` 样本（重复帧只计一次，不同帧可共享
+   总线样本），p95 ≤33.3 ms、max ≤50.0 ms。
 5. `L1` 与 `L2` 两位独立标注（`decision=lift+1.0`；后段滑移/落座单列）。
 6. 填好 manifest 后单条验收；`qualified=1` 且 `fatal=[]` 才计入首批第 1 个正例。
 
@@ -313,7 +317,7 @@ cd "$JCHENG_ROOT/.worktrees/pcp-benchmark-20261207" && bash scripts/check_repo_g
 | 标签校验自检 v2 | **self-test OK**，21 行 / 8 qualified / 4 unresolvable / 1 missing / 8 rejected | [logs/label_validation_selftest.v2.log](logs/label_validation_selftest.v2.log) |
 | 首批计划检查 v2 | **passed=True**，10+10 / 4 滑移 + 6 空夹 / 2 观测样本 / 2 会话 / 4 复核 | [logs/batch1_plan_check.v2.log](logs/batch1_plan_check.v2.log) |
 | v2 回归（validator + plan self-test） | 7 个计划用例 + 15 个标签用例全部通过 | [logs/acceptance_regression.v2.log](logs/acceptance_regression.v2.log) |
-| camera-bus sync 自检 | 4 个用例：30 对有效通过、10 s 偏移拒绝、29 对拒绝、60 ms 拒绝 | [logs/sync_stats_selftest.log](logs/sync_stats_selftest.log) |
+| camera-bus sync 自检 | 6 个用例：30 个不同帧通过、同一对重复 30 次判样本不足、30 帧共享一个总线样本通过、10 s 偏移拒绝、29 帧拒绝、60 ms 拒绝 | [logs/sync_stats_selftest.log](logs/sync_stats_selftest.log) |
 | P01 单条命令 dry-run（合成） | `qualified=1`、`fatal=[]`、`gate=None`、p95/max 5/10 ms；**非证据** | [logs/p01_command_dryrun_synthetic.log](logs/p01_command_dryrun_synthetic.log) |
 | research gate | **gate OK** | [logs/research_gate.log](logs/research_gate.log) |
 
@@ -334,8 +338,8 @@ cd "$JCHENG_ROOT/.worktrees/pcp-benchmark-20261207" && bash scripts/check_repo_g
 1. 10 正 + 10 负全部 `qualified`，覆盖 dev/val ≥2 个录制会话；
 2. 每个试次的视频哈希、标定版本、`decision_s` 窗口通过
    `validate_labels.py --check-files`；
-3. `camera_bus_sync` 按 ≥30 对样本统计，p95 ≤33.3 ms、max ≤50.0 ms；导入文件
-   逐行差值单独记录；
+3. `camera_bus_sync` 按 ≥30 个不同相机帧统计（重复帧只计一次），p95 ≤33.3 ms、
+   max ≤50.0 ms；导入文件逐行差值单独记录；
 4. 同一物理试次无重复计数；长录像切片窗口互不重叠；
 5. 遮挡/陈旧/乱序/错目标/丢帧的拒绝分支已单独验证；
 6. 标签清单与哈希已冻结，标签未泄漏给 B/C；

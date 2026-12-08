@@ -20,11 +20,12 @@
     "split_note": "A long recording split into trials must use traceable, non-overlapping windows; the manifest keeps the same video hash and distinct window bounds."
   },
   "camera_bus_sync": {
-    "statistic": "Per session: paired camera-frame and bus-state timestamps; report sample count, median absolute offset, p95 absolute offset and maximum absolute offset in milliseconds. The per-line imported-file skew is a separate field and is not a substitute.",
+    "statistic": "Per session: distinct original camera frames paired with bus-state timestamps; repeated rows for the same camera frame count once; different camera frames may share one bus sample when the bus rate is lower. Report sample count, median absolute offset, p95 absolute offset and maximum absolute offset in milliseconds. The per-line imported-file skew is a separate field and is not a substitute.",
     "min_samples": 30,
     "p95_abs_max_ms": 33.3,
     "max_abs_max_ms": 50.0,
     "rationale": "The current chain is 30 fps (33.3 ms per frame) and PiPER bus feedback is about 20 Hz (50 ms per sample). A p95 error above one camera frame, or a maximum above one bus period, can attribute an object observation to the wrong frame/bus sample. The 5 Hz candidate decision interval is 200 ms, so these bounds consume at most one sixth of one decision interval. A 10 s error is rejected.",
-    "denominator_rule": "Missing, fewer than 30 samples, or out-of-tolerance sync is unresolvable and is excluded before the denominator is formed."
+    "denominator_rule": "Missing, fewer than 30 distinct camera frames, or out-of-tolerance sync is unresolvable and is excluded before the denominator is formed.",
+    "sample_unit": "distinct camera frame"
   }
 }

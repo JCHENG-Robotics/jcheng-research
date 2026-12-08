@@ -43,9 +43,11 @@
 - [ ] 生成 `calibration_id` 与 `calibration_sha256`；写入 manifest 的 session 与 trial。
 - [ ] 标定变更后必须新开会话；不得把 2026-11-30 的旧包直接套到新会话。
 
-## 3. 相机—总线同步（≥30 对）
+## 3. 相机—总线同步（≥30 个不同相机帧）
 
-- [ ] 采集 ≥30 对相机帧/总线状态时间戳；方法必须写明（例如硬件触发、同一时钟源）。
+- [ ] 采集 ≥30 个**不同原始相机帧**的配对时间戳；同一 `camera_ns` 重复出现只计一次，
+      不同相机帧可以配到同一个总线样本（总线率低于相机率时允许）。方法必须写明
+      （例如硬件触发、同一时钟源）。
 - [ ] 保存为 JSONL（`{"camera_ns":..., "bus_ns":...}`）或 CSV（`camera_ns,bus_ns`）。
 - [ ] 运行统计工具，得到 manifest 需要的 `block`：
 
@@ -56,8 +58,10 @@ python3 -I scripts/sync_stats.py \
   --out "<authorized-root>/S-dev-01/sync/sync_stats.json"
 ```
 
-- [ ] `accepted=true`，且 `samples ≥30`、`p95_abs_ms ≤33.3`、`max_abs_ms ≤50.0`。
-- [ ] 10 s 偏移、样本 <30、p95/max 超差 → **P01 不合格**，先解决同步问题。
+- [ ] `accepted=true`，且 `samples ≥30`（不同相机帧；`duplicate_camera_rows` 不计入）、
+      `p95_abs_ms ≤33.3`、`max_abs_ms ≤50.0`。
+- [ ] 同一对时间戳重复 30 次只会得到 `samples=1`，必须判样本不足。
+- [ ] 10 s 偏移、不同帧 <30、p95/max 超差 → **P01 不合格**，先解决同步问题。
 - [ ] 只记录导入文件逐行差值（`imported_frame_state_skew_ms`）**不能**替代本节。
 
 ## 4. 两位独立标注者
