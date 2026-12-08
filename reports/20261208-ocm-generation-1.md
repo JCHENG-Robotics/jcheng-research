@@ -64,6 +64,8 @@ H1/H6 比较同工况下末端跟踪与物体反馈的实际托盘误差。H2/H4
 
 运行现有 Perception 侧视离线检查器处理四张本机历史帧。侧视参考跨度的允许差为 4 px，`side_seated` 和 `side_now` 超限而被拒绝。`sideB` 的下降量 44 px，低于 54 px 阈值。`hover1_side` 在槽上方缺少相应轮廓覆盖。数据提供二维占据和参考有效性证据。DTC 的 51 集 / 25,541 帧原本用于关节状态与回放完整性，KIC 归档仍缺少独立六自由度物体真值。本次无该历史集的有效物体姿态会话，且原始实拍帧未进入 GitHub。 [Perception 侧视工具](https://github.com/JCHENG-Robotics/jcheng-perception/blob/d64470b971099464701899d964f20a0d912223ce/scripts/side_slot_check.py) · [Retention 数据盘点](https://github.com/JCHENG-Robotics/jcheng-perception/blob/d64470b971099464701899d964f20a0d912223ce/docs/RETENTION_OBSERVABILITY.md)
 
+**视觉扰动复核。** 对 10 组已渲染帧执行 19 档配对回放。无扰动输出复现原物理运行。顶视外参沿世界 X 偏移 0.5 mm 时，门禁接纳 10/10，但三个混合视图帧的槽口相对 XY 误差超过 0.4 mm。仅侧视时 10/10 可估，最大相对误差 0.038 mm。该补充提供像素到姿态的诊断，C5 阶段的动态稳定性仍待验证。 [扰动与复现](../experiments/20261208-ocm-generation-1/vision-robustness.md)
+
 ## 6. 局部可控性（F）
 
 每个窗口使用从完整物理抓取链重新开始的 ±1 mm 经验证水平指令、零动作响应和现场实测法兰位移。拟合 `Δp_O = J_OE Δp_E`，扣除同阶段零动作漂移。
