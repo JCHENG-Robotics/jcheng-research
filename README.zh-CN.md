@@ -22,6 +22,10 @@
 
 ---
 
+## 离线实验结果（2026-12-07）
+
+[HexaShell Mock 基线](experiments/20261207-hexashell-transfer/result.md)覆盖四组设备与布局，40/40 个正常用例被接受。[EvoVLA 启发的门禁](reports/20261207-evovla-stage-evidence.md)正式结论仍不确定，[托盘验收工作流](experiments/20261207-piper-tray-acceptance/result.md)暂无可评分的正式盲测试次。
+
 ## 1. 为什么需要这个仓库
 
 生态里的调研工作与代码有相同的失效模式：结论被引用却没有来源，mock 结果被记成
