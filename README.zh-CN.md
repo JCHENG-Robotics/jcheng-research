@@ -22,6 +22,10 @@
 
 ---
 
+## 持稳与托盘采样准备 (2026-12-08)
+
+[retention preregistration](https://github.com/JCHENG-Robotics/jcheng-research/pull/49) 与 [MVE2 precollection](https://github.com/JCHENG-Robotics/jcheng-research/pull/52) 记录试次定义和采样准备检查。托盘正式验收仍缺少由独立人员标注且可评分的盲测试次。
+
 ## 离线实验结果（2026-12-07）
 
 [HexaShell Mock 基线](experiments/20261207-hexashell-transfer/result.md)覆盖四组设备与布局，40/40 个正常用例被接受。[EvoVLA 启发的门禁](reports/20261207-evovla-stage-evidence.md)正式结论仍不确定，[托盘验收工作流](experiments/20261207-piper-tray-acceptance/result.md)暂无可评分的正式盲测试次。
