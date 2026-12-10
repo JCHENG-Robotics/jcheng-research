@@ -10,6 +10,7 @@ draft is never upgraded by appearing here. Themes follow
 
 | Report | Theme | Decision it informs | Status | Related experiment |
 |---|---|---|---|---|
+| [OCM Generation-1](20261208-ocm-generation-1.md) | manipulation | tagged RGB-D tray alignment, local response and conditional C5 admission | L2; in review; Benchmark v2 thresholds fail | [frozen runs and results](../experiments/20261208-ocm-generation-1/result.md) |
 | [LingBot-VLA 2.0 / SST foreground-prompting evaluation](20261125-lingbot-vla-sst-foreground-prompting.md) | manipulation | whether to adopt the RoboTwin post-training recipe: foreground prompting, module learning rates, data repair | draft; review pending | [MVE-0 desk re-analysis](../experiments/20261125-lingbot-sst-reanalysis/result.md) |
 | [GloVLA factorization assessment](20261125-glovla-hybrid-factorization-eval.md) | manipulation | whether to adopt the geometry-move + local-VLA factorization; GPU and demo prerequisites | reviewed (self-review only); independent review pending | [MVE-0 handoff budget](../experiments/20261125-glovla-handoff-budget/result.md) |
 | [10-paper mobile-manipulation batch assessment](20261125-paper-batch-mobile-manipulation.md) | manipulation (cross: perception, mobile) | which segmentation/6D-pose/VLA components to prototype offline; what to reject or defer | reviewed (self-review only); independent review pending | MVE-0…3 designed in §11; not run |
