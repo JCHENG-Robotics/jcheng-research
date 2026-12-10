@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **2026-12-10 (sync).** Documentation sync through 2026-12-10 for the 13
+  commits after the 2026-12-06 sync, with the counts and gate outcomes the
+  records actually contain. Nothing is reviewed or promoted.
+
+  - PiPER retention MVE audit (read-only, offline): 57 recorded grasps, 52
+    replay-eligible, 4 static-image only, 1 excluded, **0 independently
+    labelled**, 56 unresolvable; the 51/51 DTC observation replay is not a
+    retention replay and the 10+10 data gate fails. No `result.md`, no C
+    generation; B stays the offline baseline.
+  - Label gate v2 and the P01 first-positive packet: duplicate trials count
+    once, feasibility is dev/val-only, camera-bus sync needs ≥30 distinct paired
+    frames (p95 ≤33.3 ms, max ≤50 ms), the primary metric is lift + 1.0 s with
+    place outcome separate. P01 was not captured (no session authorization); the
+    only dry run was synthetic and P01 stays uncounted.
+  - Tray acceptance round 3: 0 formal `blind_real` trials, performance
+    `not_evaluable`, readiness 0/0/0 `not_met`; regression P03/P04 2/2 true
+    negatives; 7 partition-scoring tests pass.
+  - MVE-2 precollection importer: 3/3 constructed cases and 19/19
+    mixed-denominator fixture pass; nine MVE-1 artifacts byte-identical to
+    `b4fcb43`.
+  - Report and experiment counts refreshed to 27 reports (25 drafts, 2
+    self-reviewed only) and 23 experiment records (12 with `result.md`). The new
+    PixelCodePolicy draft is added to the recent-draft list.
+
 - **2026-12-08.** The [retention preregistration](https://github.com/JCHENG-Robotics/jcheng-research/pull/49) and [MVE2 precollection](https://github.com/JCHENG-Robotics/jcheng-research/pull/52) record trial definitions and precollection checks. The formal tray evidence still lacks independently labelled, scoreable blind trials.
 
 - The [HexaShell mock baseline](experiments/20261207-hexashell-transfer/result.md) accepted 40/40 nominal cases over four device/layout groups. The [EvoVLA-inspired gate](reports/20261207-evovla-stage-evidence.md) is formally inconclusive; the [tray acceptance workflow](experiments/20261207-piper-tray-acceptance/result.md) has zero formally scoreable blind trials.

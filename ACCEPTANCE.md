@@ -3,8 +3,9 @@
 > Status: **pass (L0 only)** — v0.1.0, 2026-12-06.
 > Operator: `JerichoCheng`. Reviewer: `pending`.
 > This report covers repository structure and document gates only. It accepts no
-> research or hardware claim: 20 investigation reports are drafts and 13
-> experiment records exist, but none has been independently reviewed. The newest
+> research or hardware claim: 27 investigation reports exist (25 drafts, 2
+> self-reviewed only) and 23 experiment records, but none has been
+> independently reviewed. The newest
 > drafts — nanoAstra, the JCR-MMR-002 historical experience mining/integration report,
 > the analysis-scene replay reference, Xiaomi-Robotics-U1, the sanitized JCR-MMR-002-AGX
 > instruction-grasp absorption, the ERCS JCR-MMR-002 event stream and the 5090
@@ -13,9 +14,20 @@
 > static reading only (no training, no weights loaded, no metric reproduced),
 > and the nanoAstra headline is a paused simulation-only protocol.
 
-## Retention and tray precollection (2026-12-08)
+## Retention and tray precollection (2026-12-08, synced 2026-12-10)
 
-The merged precollection work is scoped to protocol and data checks. The prior formal tray scorer has zero scoreable blind trials. No new physical result is accepted here.
+Protocol and data checks only; no new physical result is accepted here.
+
+| Item | Recorded outcome | Status |
+|---|---|---|
+| PiPER retention data audit | 57 recorded grasps, 52 replay-eligible, 0 independently labelled, 56 unresolvable; 10+10 gate fails | data gate not met; no `result.md` |
+| Label gate v2 | duplicate trials counted once; dev/val-only feasibility; ≥30 distinct paired frames with p95 ≤33.3 ms and max ≤50 ms; lift + 1.0 s primary metric | accepted as a rule set; not exercised on real labels |
+| P01 first-positive packet | runbook, manifest template, two-labeler sheet and sync tool with self-tests; no capture | not captured (no session authorization); P01 uncounted |
+| Tray acceptance round 3 | 0 formal `blind_real` trials; performance `not_evaluable`; readiness 0/0/0 `not_met`; regression 2/2 true negatives | inconclusive |
+| MVE-2 precollection | 3/3 constructed cases, 19/19 mixed-denominator fixture, nine MVE-1 artifacts byte-identical to `b4fcb43` | pass for the importer only |
+
+The prior formal tray scorer still has zero scoreable blind trials. None of
+these rows supports a performance, reliability or hardware claim.
 
 ## Offline experiment results (2026-12-07)
 
@@ -48,13 +60,13 @@ hardware behaviour.
 | Document set, protocol, template, output directories present | L0 | gate output |
 | No `LICENSE` while the review is open | L0 | gate output |
 | No secrets, model weights, recorded data, files > 5 MB tracked | L0 | gate output |
-| 20 dated reports and 13 experiment records are present with indexes | L0 | `reports/README.md`; `experiments/` |
+| 27 dated reports (25 drafts, 2 self-reviewed only) and 23 experiment records (12 with `result.md`) are present with indexes | L0 | `reports/README.md`; `experiments/` |
 
 ## 4. Not verified
 
 | Item | Reason | Risk |
 |---|---|---|
-| Any research conclusion | 20 draft reports; none independently reviewed; conclusions are author-assigned grades | A draft must be reviewed before its conclusions are cited. |
+| Any research conclusion | 27 reports, none independently reviewed; conclusions are author-assigned grades | A draft must be reviewed before its conclusions are cited. |
 | Any hardware claim | The repository has no robot hardware path | Cannot arise here; must be accepted by the owning repository |
 | Compute-host measurements (AGX Orin, laptop) | Recorded in experiments, not robot validation and not task-success results | Must not be cited as hardware or product validation |
 | Report accuracy | Draft reports only; reviewer pending | A draft must be reviewed before its conclusions are cited elsewhere |
@@ -73,7 +85,7 @@ hardware behaviour.
   written down.
 - **Self-assessed grades.** Evidence grades in the reports are assigned by the
   author. They become citable only after the reviewer line is signed.
-- **Draft backlog.** Twenty reports are drafts and several contain S-grade
+- **Draft backlog.** Twenty-seven reports are drafts or self-reviewed only, and several contain S-grade
   measurements from compute hosts; draft status is not acceptance and does not
   make a product or robot claim.
 - **No runtime path.** Nothing in this repository is validated on the robot, and
@@ -85,4 +97,5 @@ hardware behaviour.
 |---|---|---|---|
 | Operator | `JerichoCheng` | 2026-11-25 | local gate run |
 | Documentation sync | ZCode agent | 2026-12-06 | gate re-run only; no research acceptance |
+| Documentation sync | ZCode agent | 2026-12-10 | gate re-run only; no research acceptance |
 | Reviewer | `pending` | — | — |

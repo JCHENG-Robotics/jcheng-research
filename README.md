@@ -7,30 +7,62 @@ technology selection, root-cause analysis and pre-registered experiment design f
 the ArmPi Ultra platform. This repository produces **reports and decisions, not
 runtime code**: nothing here is imported by, shipped to, or executed on the robot.
 
-> Status: **Experimental** — v0.1.0 as of 2026-12-06. The repository contains the
-> investigation protocol, the report template and the output-directory contract,
-> plus **20 dated investigation reports and 13 experiment records** (6 with
-> `result.md`; 5 design-only; 2 replay/evidence directories). Recent drafts
+> Status: **Experimental** — v0.1.0 as of 2026-12-06; counts refreshed
+> 2026-12-10. The repository contains the investigation protocol, the report
+> template and the output-directory contract, plus **27 dated investigation
+> reports and 23 experiment records** (12 with `result.md`; the rest are
+> design-only or replay/evidence directories). Recent drafts
 > cover nanoAstra (simulation-only, paused protocol), the JCR-MMR-002 historical
 > experience mining/integration report (CV beats neural at h8; ACT underfit),
 > the reproducible analysis-scene replay (64 picked / 68 placed, per-episode
 > identical to 2026-12-03), Xiaomi-Robotics-U1, the sanitized JCR-MMR-002-AGX
 > instruction-grasp delivery (detection 99.83%, real robot unverified), the
-> ERCS JCR-MMR-002 event stream, and the 5090 π₀.₅/RL-token + Jetson AGX Thor
+> ERCS JCR-MMR-002 event stream, the 5090 π₀.₅/RL-token + Jetson AGX Thor
 > deployment records (a read-only working-tree audit: no training, no weights
-> loaded, no metric reproduced). Earlier drafts cover Contact Harness,
-> Mibot-RUA / RoboDojo, Eden, RoboUniverse-10K, SmolVLA TensorRT, Manifold AI
-> WorldScape and time quality / clock domains. **Every report remains a
-> draft with the reviewer pending; none is accepted as a technical, product or
-> hardware claim.** The repository is public and sits outside the runtime
-> dependency graph.
+> loaded, no metric reproduced), and PixelCodePolicy (a frozen-SHA source
+> review plus a retention MVE whose data gate is unmet). Earlier drafts cover
+> Contact Harness, Mibot-RUA / RoboDojo, Eden, RoboUniverse-10K, SmolVLA
+> TensorRT, Manifold AI WorldScape and time quality / clock domains. **Every
+> report remains a draft with the reviewer pending; none is accepted as a
+> technical, product or hardware claim.** The repository is public and sits
+> outside the runtime dependency graph.
 > English canonical; the Chinese README is a translation.
 
 ---
 
-## Retention and tray precollection (2026-12-08)
+## Retention and tray precollection (2026-12-08, synced 2026-12-10)
 
-The [retention preregistration](https://github.com/JCHENG-Robotics/jcheng-research/pull/49) and [MVE2 precollection](https://github.com/JCHENG-Robotics/jcheng-research/pull/52) record trial definitions and precollection checks. The formal tray evidence still lacks independently labelled, scoreable blind trials.
+All numbers below come from offline, read-only audits of existing records. No
+robot, camera, DDS domain or motion was used, and none of it is a new physical
+measurement.
+
+- **PiPER retention MVE** ([PR #49](https://github.com/JCHENG-Robotics/jcheng-research/pull/49)):
+  57 recorded PiPER grasps, 52 with continuous frames and measured state, 4 with
+  static images and logs only, 1 excluded by `studio_edits`; **0 independently
+  labelled** and 56 unresolvable. The 51/51 DTC observation replay is not a
+  retention replay, and the 10+10 data gate fails. No `result.md`, no C
+  generation; B stays the offline baseline and the decision is to collect and
+  independently label data.
+- **Label gate v2:** duplicate physical trials (same video hash, overlapping
+  window) count once; feasibility counts dev/val only and confirmation holdout
+  only; camera-bus sync needs ≥30 distinct paired frames with p95 ≤33.3 ms and
+  max ≤50 ms; the primary metric is lift + 1.0 s with place outcome separate; a
+  closed-but-not-lifted trial is an observability sample, not a negative.
+- **P01 first-positive packet** is prepared (runbook, manifest template,
+  two-labeler sheet, sync-statistics tool with self-tests) but was **not
+  captured**: no session authorization was available, the only dry run was
+  synthetic, and P01 stays uncounted.
+- **Tray acceptance round 3** ([result](experiments/20261207-piper-tray-acceptance/result.md)):
+  0 formal `blind_real` trials, performance `not_evaluable`, readiness 0/0/0
+  `not_met` against the pre-registered 20/20/10; the P03/P04 regression stays
+  2/2 true negatives and 7 partition-scoring tests pass.
+- **MVE-2 precollection** ([PR #52](https://github.com/JCHENG-Robotics/jcheng-research/pull/52)):
+  the importer validates capture-time sources, traceable clock conversions,
+  side-depth calibration, per-frame depth sequences and duplicate episode ids;
+  3/3 constructed cases and the 19/19 mixed-denominator fixture pass, and the
+  nine MVE-1 artifacts remain byte-identical to `b4fcb43`.
+
+Every item remains a draft or an inconclusive record; no review is recorded.
 
 ## Offline experiment results (2026-12-07)
 
@@ -160,8 +192,8 @@ firmware, third-party confidential material, secrets, and the private plan.
 |---|---|---|
 | Required document set, protocol, template and output directories exist | Verified (L0, 2026-11-30) | `scripts/check_repo_gate.sh`, CI `research-gate` |
 | No secrets, model weights, recorded data or files > 5 MB are tracked | Verified (L0, 2026-11-30) | same gate |
-| Investigation reports exist with the 13-section structure and recorded sources | 13 drafts, reviewer pending (2026-11-27 to 2026-11-29) | [reports index](reports/README.md) |
-| Minimum viable experiments are pre-registered with design, data and logs | 9 records: 5 with `result.md`, 4 design-only (2026-11-29) | [experiments](experiments/) |
+| Investigation reports exist with the 13-section structure and recorded sources | 27 reports: 25 drafts and 2 self-reviewed only, independent reviewer pending (2026-11-25 to 2026-12-07) | [reports index](reports/README.md) |
+| Minimum viable experiments are pre-registered with design, data and logs | 23 records: 12 with `result.md`, 11 design-only or replay/evidence (2026-12-07) | [experiments](experiments/) |
 | Any research conclusion | Draft, not reviewed (2026-11-30) | [reports/README.md](reports/README.md); no report is upgraded by this table |
 
 There is no robot hardware path in this repository, so no L1–L5 robot result can
