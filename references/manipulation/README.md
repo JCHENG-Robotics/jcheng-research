@@ -34,11 +34,9 @@ gripper control strategies, adapting learned policies to the 5-DoF platform.
 | [piper-x-sim-sync-v11.md](piper-x-sim-sync-v11.md) | 5090 owner working tree: Piper X v1.1 finger / wrist-camera / tray sync (`wyt/piper_kit/runs/sim_sync_09`) | 2026-12-03 | — |
 | [piper-x-rlt.md](piper-x-rlt.md) | 5090 owner working tree: π₀.₅ + RL-token stage 1 (`~/rjx/rlt_piper_x`, no git history) | 2026-12-03 | — |
 | [piper-x-rlt-thor.md](piper-x-rlt-thor.md) | ums-piper owner working tree: π₀.₅ + RL-token stage 2 on Thor, 7-D single arm / 2 cameras (`~/piper_RLtoken`, no git history) | 2026-12-06 | — |
+| [flowdagger-piper.md](flowdagger-piper.md) | ums-piper owner working tree: Microsoft FlowDAgger ported to LeRobot π₀.₅ + single-arm PiPER (`~/PycharmProjects/DAgger`, no git history) | 2026-12-06 | — |
 | [piper-v11-replay.md](piper-v11-replay.md) | 5090 owner working tree: 1124-100 replay root cause (action–state gap) and the 64/101 baseline | 2026-12-03 | — |
 | [piper-v11-sim-sync.md](piper-v11-sim-sync.md) | 5090 owner working tree: v1.1 sim-sync evidence (finger/camera/tray + B12 placement) | 2026-12-03 | — |
-| [hexashell.md](hexashell.md) | HexaShell (arXiv:2610.23479, versioned repo and official evaluations) | 2026-12-07 | — |
-| [pixel-code-policy.md](pixel-code-policy.md) | Pixel Code Policy (arXiv:2611.40331v1, repo @ `40cc4d5e`) + JCHENG retention/replay/skill sources | 2026-12-07 | — |
-| [20261207-evovla-stage-hallucination.md](20261207-evovla-stage-hallucination.md) | EvoVLA (arXiv:2511.16166) + `AIGeeksGroup/EvoVLA` (MIT); stage hallucination and self-evolving VLA | 2026-12-07 | — |
 
 Cross-theme records used by this theme:
 [SAM 3](../perception/sam3.md) (perception),

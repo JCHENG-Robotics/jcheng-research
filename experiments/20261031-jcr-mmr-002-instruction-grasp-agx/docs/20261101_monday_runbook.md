@@ -36,7 +36,7 @@ tar xzf "$T" -C $HOME && cp "$M" $HOME/ && (cd $HOME && sha256sum -c "$M" | tail
 
 ## 3. check_imgs 拍摄规范（G2 能不能过的关键）
 
-放到 `~/jcr-mmr-002agx/check_imgs/`（gate 默认读 `$ROOT/check_imgs`；也可用 `JCR-MMR-002_IMGS` 覆盖）：
+放到 `~/jcr-mmr-002agx/check_imgs/`（gate 默认读 `$ROOT/check_imgs`；也可用 `K27_IMGS` 覆盖）：
 
 | 文件 | 要求 |
 |---|---|
@@ -71,13 +71,13 @@ bash jcr-mmr-002_monday_gate.sh            # G1 preflight → G2 calib → G3 �
 此时以工程验证模式继续，并在报告里记录腕部超差：
 
 ```bash
-export JCR-MMR-002_RESCUE_CKPT=~/jcr-mmr-002agx/ckpt/rescue_m13
-JCR-MMR-002_CKPT=$JCR-MMR-002_RESCUE_CKPT JCR-MMR-002_ALLOW_CALIB_FAIL=1 bash jcr-mmr-002_monday_gate.sh   # G2 记 PASS(FAIL→WARN)
+export K27_RESCUE_CKPT=~/jcr-mmr-002agx/ckpt/rescue_m13
+K27_CKPT=$K27_RESCUE_CKPT K27_ALLOW_CALIB_FAIL=1 bash jcr-mmr-002_monday_gate.sh   # G2 记 PASS(FAIL→WARN)
 python jcr-mmr-002_engine_image_check.py --front ~/jcr-mmr-002agx/check_imgs/front.png --wl ~/jcr-mmr-002agx/check_imgs/wl.png \
-    --wr ~/jcr-mmr-002agx/check_imgs/wr.png --instruction 拿一瓶玻璃瓶 --arm right --ckpt $JCR-MMR-002_RESCUE_CKPT --device cuda
+    --wr ~/jcr-mmr-002agx/check_imgs/wr.png --instruction 拿一瓶玻璃瓶 --arm right --ckpt $K27_RESCUE_CKPT --device cuda
 ```
 
-只做离线演练、明知用样例图时才加 `JCR-MMR-002_ALLOW_CALIB_FAIL=1` 前缀。
+只做离线演练、明知用样例图时才加 `K27_ALLOW_CALIB_FAIL=1` 前缀。
 
 ## 4.5 Plan B：AGX 装不上 torch/lerobot 时（策略跑 2080Ti）
 
@@ -97,9 +97,9 @@ python scripts/jcr-mmr-002_policy_client.py --check --url http://<site-ip>:8770
 python scripts/jcr-mmr-002_robot_adapter_template.py --replay-ep 6 --instruction 拿一瓶玻璃瓶 \
     --arm right --K 10 --policy-url http://<site-ip>:8770
 # ④ 策略机上一条命令验证整条 Plan B（自起服务→ep6→off-lane→三行汇总）：
-JCR-MMR-002_IMGS=$HOME/jcr-mmr-002agx/check_imgs bash scripts/jcr-mmr-002_planb_smoke.sh
+K27_IMGS=$HOME/jcr-mmr-002agx/check_imgs bash scripts/jcr-mmr-002_planb_smoke.sh
 # ⑤ 闸门加 G7 健康检查：
-JCR-MMR-002_POLICY_URL=http://127.0.0.1:8770 bash scripts/jcr-mmr-002_monday_gate.sh --skip-gpu
+K27_POLICY_URL=http://127.0.0.1:8770 bash scripts/jcr-mmr-002_monday_gate.sh --skip-gpu
 ```
 
 已实测（2026-11-01 08:2x 复验，包内权重）：`jcr-mmr-002_policy_client.py --check` → **CHECK PASS**（python 3.12.13 / numpy 2.2.6 / PNG 编码 OK / health OK）；
@@ -108,7 +108,7 @@ off-lane HTTP 返回 `policy=offlane / align.err_px=-128.3`、`/step` 延迟 p50
 注意：wrist_verify 的 `setpoint_ok` 只在**夹爪闭合帧**为 True，接近帧 False 属预期；该路径的 ndarray 500 bug 已修。
 
 **图像质量与腕部复核（2026-11-01 05:5x 加固，已在包内）**：
-- HTTP 客户端默认 **JPEG quality=95**（`JCR-MMR-002_JPEG_QUALITY` 可改；`JCR-MMR-002_IMG_CODEC=png` 强制无损）。q88 会把抓取前帧的芬达检出从 0.457 压到 0.145、同时留下夹爪手指的 glass 假阳性 0.318 → 复核翻成 WRONG_BRAND；q95 恢复（芬达 0.367 > 手指 0.331）。
+- HTTP 客户端默认 **JPEG quality=95**（`K27_JPEG_QUALITY` 可改；`K27_IMG_CODEC=png` 强制无损）。q88 会把抓取前帧的芬达检出从 0.457 压到 0.145、同时留下夹爪手指的 glass 假阳性 0.318 → 复核翻成 WRONG_BRAND；q95 恢复（芬达 0.367 > 手指 0.331）。
 - 引擎会丢弃「贴图像底边、高度 < 35%」的 **glass 假阳性框**（夹爪两根黑手指）。63 集离线回归：闭合帧正确 56→57/63，闭爪前一帧 54/63 持平（仅 1 例真玻璃瓶位置偏低变 UNVERIFIED，不否决抓取）。
 - 闭爪帧被瓶子挡住、检测不到时，adapter 自动用**闭爪前一帧**复核（verdict 里 `verify_source=preclose`）；芬达 ep20 实测 OK、setpoint_ok True。
 - **Plan B 全链路已按 8 集演练**（同一服务、q95+preclose）：brand 8/8、setpoint_ok 8/8、failures=[] → 与本地引擎路径结果一致（logs/rehearsal8_http.log）。
@@ -126,7 +126,7 @@ python jcr-mmr-002_calib_check.py --front ~/jcr-mmr-002agx/check_imgs/front.png 
     --wr ~/jcr-mmr-002agx/check_imgs/wr.png --arm right --device cuda
 #   输出里找 `engine fix option: --wrist_rescale 1.31`（或 JSON 的 views.wrist_right_best.engine_wrist_rescale）
 # ② 整条闸门带系数重跑：G2 会记 PASS+WARN（mitigation，不是真对齐）
-JCR-MMR-002_WRIST_RESCALE=1.31 bash jcr-mmr-002_monday_gate.sh
+K27_WRIST_RESCALE=1.31 bash jcr-mmr-002_monday_gate.sh
 # ③ 非闸门路径同样可用（三处读同一个数）：
 python jcr-mmr-002_engine_image_check.py ... --wrist_rescale 1.31
 python jcr-mmr-002_robot_adapter_template.py ... --wrist_rescale 1.31
@@ -174,7 +174,7 @@ cd ~/jcr-mmr-002agx
 python scripts/jcr-mmr-002_wrist_scale_check.py --wl check_imgs/wl.png --wr check_imgs/wr.png
 ```
 
-判据：PASS |s−1|≤0.05；WARN ≤0.10；FAIL 其余（会打印 `export JCR-MMR-002_WRIST_RESCALE=<scale>` 建议值）；UNKNOWN = 匹配点不足或 mad>0.03（通常是瓶子挡住夹爪 / 画面太暗，重拍即可，不是失败）。
+判据：PASS |s−1|≤0.05；WARN ≤0.10；FAIL 其余（会打印 `export K27_WRIST_RESCALE=<scale>` 建议值）；UNKNOWN = 匹配点不足或 mad>0.03（通常是瓶子挡住夹爪 / 画面太暗，重拍即可，不是失败）。
 **读法**：PASS 但 G2 瓶宽 FAIL ⇒ 相机安装没问题，问题是瓶子距离/位姿 → 按 §3 的预抓取位姿重拍；只有 FAIL 才动物理安装或做运行时 rescale。
 2080Ti 实测（2026-11-01 10:2x）：训练集内跨集 right 1.0002±0.0007、left 1.0017±0.0048；合成 zoom 1.2×/1.3× → 1.2033/1.3004；真实样例 wl 1.0212、wr 1.0010 → PASS（即样例图里安装本身正常，G2 FAIL 是瓶子太远）；近抓取帧被遮挡 → UNKNOWN(scale 0.83, mad 0.057)；空白图 → UNKNOWN(no_match)。
 鲁棒性（10:4x 实测）：±3° 倾斜、±20% 亮度、±20 px 平移、σ1.5 模糊、JPEG q95 下估计仍 ≈1.00（不误判）；1.05–1.3× 的估计误差 ≤2.4%；**1.5× 会一律 UNKNOWN**（夹爪出 ROI，如实拒绝）→ 遇到就先去物理/G2 修安装；单次 UNKNOWN 先按提示重拍一张，不要急着换相机。
@@ -222,12 +222,12 @@ python jcr-mmr-002_trial_runner.py --csv ~/trials_day1.csv --trial 7 --fill --br
 5. **默认权重 = M14**（包内 `ckpt/candidate_m14`，2026-11-01 08:3x 改判：clean/eval_act/同机三档闭环全胜 base）。**20 次检查点**：grasp <70% 且检测/夹爪正常（属策略问题）→ 回退旧 base 并重开 pilot 表：
 
 ```bash
-export JCR-MMR-002_CKPT=~/jcr-mmr-002agx/ckpt/base          # 或在 adapter/服务端加 --ckpt ckpt/base
+export K27_CKPT=~/jcr-mmr-002agx/ckpt/base          # 或在 adapter/服务端加 --ckpt ckpt/base
 # ① 先单帧确认能加载、能出动作（不动机器人）：
 python jcr-mmr-002_engine_image_check.py --front ~/jcr-mmr-002agx/check_imgs/front.png --wl ~/jcr-mmr-002agx/check_imgs/wl.png \
-    --wr ~/jcr-mmr-002agx/check_imgs/wr.png --instruction 拿一瓶玻璃瓶 --arm right --ckpt $JCR-MMR-002_CKPT --device cuda
+    --wr ~/jcr-mmr-002agx/check_imgs/wr.png --instruction 拿一瓶玻璃瓶 --arm right --ckpt $K27_CKPT --device cuda
 #    （指令必须与 front.png 里实际有的品牌一致；样例图是玻璃瓶；出错会显示 NO_ACTION 而非动作）
-# ② 机器人链路启动时带 --ckpt $JCR-MMR-002_CKPT（HTTP 策略服务则加在服务端 jcr-mmr-002_policy_service.py --ckpt ...）
+# ② 机器人链路启动时带 --ckpt $K27_CKPT（HTTP 策略服务则加在服务端 jcr-mmr-002_policy_service.py --ckpt ...）
 # ③ 重开 pilot 表（不混统计）：
 python trial_log.py new --out ~/trials_day1b.csv --n 60
 ```

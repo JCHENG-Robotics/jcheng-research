@@ -108,7 +108,7 @@
 - **坐标 token 路线已被数据否掉（M7）**：把检测框写成 6 维 `observation.environment_state` 重训一版（47 条，30k 步），离线动作 0.09747（比 base 好 2%，比 M6 差 9%）；关键探针里**只改 env 坐标**时预测差 1e-5、位移增益 0.000 —— 与 state 通道一样被稀释掉。因此位置泛化只能走图像通道（relocate 增强 / marker）或视觉伺服，不能指望坐标 token。
 - **闭环起点更弱**（§4.22 探索性探针，只改 front）：episode 起始（手臂在 home）M6 的位移响应只有 **0.27–0.54**（中段 0.69–0.79），base 仍为 −0.03–0.15；而且该探针里腕部图仍是数据集原图（瓶子在原货位），系统性低估 M6。⇒ **off-lane 能力只能由真机判定，离线不追加定量结论**；真机上建议先 lane servo 粗定位再交 M6。
 - **路由确实可达了（修在选择门）**：刚接路由时 `decide()` 还在选择阶段把 lane 外目标判成 `ask_user`，off-lane 分支永远走不到（2080Ti 合成场景实测 `IMAGE_CHECK NO_ACTION`）。现在 `decide(..., allow_offlane=)` 只在引擎加载了 `--offlane_ckpt` 时放行「离最近训练货位 ≤ 160 px」的目标（`decision=grasp, reason=off_lane`），更大距离仍交给 Agent ask_user；同一场景复测得到 `policy=offlane / lane_ok=False / align err_px=-128.4 / delta 已限幅 0.1 rad / actions (50,16)`。**这是 off-lane 预案能落地的前提**，周一自检命令见 checklist §12。
-- **路由已落到引擎里**（2026-10-31 补）：`PickEngine(offlane_ckpt=...)` 每帧按 lane 距离自动选模型——on-lane 用 on-lane 默认权重（2026-11-01 08:3x 起为 M14；`--ckpt ckpt/base` 后备）+ erase，off-lane 用 relocate 模型（M6/M13）+ 画绿框，并在返回里附带 `align`（`jcr-mmr-002_lane_servo.plan_step` 的粗定位建议）供 Agent 决定是否先伺服；`jcr-mmr-002_decide.policy_for()` 三分支单测通过（`test_offlane_routing.py` → ALL_OK）。机器相关路径改为环境变量（`JCR-MMR-002_CKPT/JCR-MMR-002_YOLO/JCR-MMR-002_REFS/JCR-MMR-002_REFS_NEG/JCR-MMR-002_ROOT/JCR-MMR-002_LEROBOT_SRC/JCR-MMR-002_OFFLANE_CKPT`），4090/AGX 上换机不改代码。
+- **路由已落到引擎里**（2026-10-31 补）：`PickEngine(offlane_ckpt=...)` 每帧按 lane 距离自动选模型——on-lane 用 on-lane 默认权重（2026-11-01 08:3x 起为 M14；`--ckpt ckpt/base` 后备）+ erase，off-lane 用 relocate 模型（M6/M13）+ 画绿框，并在返回里附带 `align`（`jcr-mmr-002_lane_servo.plan_step` 的粗定位建议）供 Agent 决定是否先伺服；`jcr-mmr-002_decide.policy_for()` 三分支单测通过（`test_offlane_routing.py` → ALL_OK）。机器相关路径改为环境变量（`K27_CKPT/K27_YOLO/K27_REFS/K27_REFS_NEG/K27_ROOT/K27_LEROBOT_SRC/K27_OFFLANE_CKPT`），4090/AGX 上换机不改代码。
 
 ### 5.4 腕部尺度（最高优先级部署风险）
 
@@ -124,7 +124,7 @@
   但闭环代理里 M9 比 base 差 ~28%（0.2566 vs 0.1997；排除夹爪维后 0.2472 vs 0.1900，终态相同 0.1684 vs 0.1670）→
   **只作「calib WARN/FAIL 时」的救援模型，不作默认**；正常情况用 M14+erase（on-lane 默认，见 §8 部署矩阵）。
 - TTA 仅作“标定 WARN/FAIL 时的推理端兜底”，PASS 时不开；M9 > TTA（TTA 在 1.3× 仍 +45%、clean 还 +2.6%）。
-- **位姿无关的安装尺度自检（2026-11-01 10:2x，`jcr-mmr-002_wrist_scale_check.py`，第 24 个脚本 + `wrist_scale_ref.npz`）**：用夹爪刚性锚 + 训练集 SIFT 基准，只量相机安装尺度而不依赖瓶子/位姿；训练集内跨集 right 1.0002±0.0007、left 1.0017±0.0048，合成 1.2×/1.3× 恢复 1.2033/1.3004（≤0.8%）；真实样例 wl 1.0212、wr 1.0010 → **相机安装正常，G2 FAIL 来自瓶子距离/位姿**（样例图瓶宽比 0.416/0.627）。用法：HOME 位姿、爪张开、爪前无瓶跑一次；PASS 却 G2 FAIL 就按预抓取位姿重拍，FAIL 才物理调或 `JCR-MMR-002_WRIST_RESCALE`。详见 experiments §4.39。鲁棒性（10:4x）：±3° 倾斜、±20% 亮度、±20 px 平移、σ1.5 模糊、JPEG q95 不误判；1.05–1.3× 误差 ≤2.4%；1.5× 一律 UNKNOWN。
+- **位姿无关的安装尺度自检（2026-11-01 10:2x，`jcr-mmr-002_wrist_scale_check.py`，第 24 个脚本 + `wrist_scale_ref.npz`）**：用夹爪刚性锚 + 训练集 SIFT 基准，只量相机安装尺度而不依赖瓶子/位姿；训练集内跨集 right 1.0002±0.0007、left 1.0017±0.0048，合成 1.2×/1.3× 恢复 1.2033/1.3004（≤0.8%）；真实样例 wl 1.0212、wr 1.0010 → **相机安装正常，G2 FAIL 来自瓶子距离/位姿**（样例图瓶宽比 0.416/0.627）。用法：HOME 位姿、爪张开、爪前无瓶跑一次；PASS 却 G2 FAIL 就按预抓取位姿重拍，FAIL 才物理调或 `K27_WRIST_RESCALE`。详见 experiments §4.39。鲁棒性（10:4x）：±3° 倾斜、±20% 亮度、±20 px 平移、σ1.5 模糊、JPEG q95 不误判；1.05–1.3× 误差 ≤2.4%；1.5× 一律 UNKNOWN。
 
 **2080Ti 重训后的开环实测（eval_ood_wrist，test8 stride100，direct 为基准）**：
 
@@ -151,7 +151,7 @@
 
 - 结论：**引擎侧 rescale 只是「已知尺度、物理调不动」的第二选择，不是默认**；闭环只恢复约 7 成，开环 base 1.3× 仍留 +27%，1.5× 任何补救都不够。
 - 救援顺序：**物理对齐（0.9–1.1）> 救援权重 M13（稳，但 clean 场景略差）> 运行时 rescale（就地、不换权重，只恢复约 7 成）**；M13 与 rescale **不要同时用**。
-- 落地开关：`JCR-MMR-002_WRIST_RESCALE=<calib 打印的 engine fix option>`（gate / planb smoke / 各脚本都认）；calib `--rescale` 会把校正后的 verdict 与 `mitigation_effective` 写进 JSON，gate 在「校正后 PASS」时记 `G2 PASS (calib FAIL→WARN mitigation)`、在「校正后 WARN」时走普通 WARN 分支。
+- 落地开关：`K27_WRIST_RESCALE=<calib 打印的 engine fix option>`（gate / planb smoke / 各脚本都认）；calib `--rescale` 会把校正后的 verdict 与 `mitigation_effective` 写进 JSON，gate 在「校正后 PASS」时记 `G2 PASS (calib FAIL→WARN mitigation)`、在「校正后 WARN」时走普通 WARN 分支。
 
 ### 5.5 夹爪闭合时机（部署规则，已校准）
 
@@ -177,7 +177,7 @@
 | M2 | mark,distract,jitter | 0.07887 | 0.2117 | 接近 base，仍不如 base+erase |
 | M3 | distract,jitter | 0.07665 | 0.2289 / val8 0.2111 | 离线 clean 最优、闭环最差 |
 | M6 | relocate,mark,jitter,photo | 0.09057（离线动作 0.08928，−42.2%） | erase 0.2079 / **mark+erase 0.2043** | **位置跟随 0.73（带框）/0.56（不带）**；货位代价 test8 +2.3% / val8 +11.3% → off-lane 候选 |
-| M6（2080Ti 重训） | 同 M6（relocate,mark,jitter,photo；batch8、JCR-MMR-002_ARM_SPLIT=32） | 0.09157（eval_act 0.09043，−41.4% / base2080 −15.4%） | 未重跑（GPU 被 M12 排队；离线排序与 5090 一致） | 2080Ti 上 relocate 增益 **0.63–0.78**（mark）/ 0.32–0.68（nomark），与 5090 的 0.73/0.56 同档；干扰成本基本消除（distract +7.0% vs base2080 +21.7%）；**唯一红灯：distract_erase 1.274×clean（base2080 1.017）** → 擦除+relocate 模型在单帧协议下互相干扰，闭环需重测 |
+| M6（2080Ti 重训） | 同 M6（relocate,mark,jitter,photo；batch8、K27_ARM_SPLIT=32） | 0.09157（eval_act 0.09043，−41.4% / base2080 −15.4%） | 未重跑（GPU 被 M12 排队；离线排序与 5090 一致） | 2080Ti 上 relocate 增益 **0.63–0.78**（mark）/ 0.32–0.68（nomark），与 5090 的 0.73/0.56 同档；干扰成本基本消除（distract +7.0% vs base2080 +21.7%）；**唯一红灯：distract_erase 1.274×clean（base2080 1.017）** → 擦除+relocate 模型在单帧协议下互相干扰，闭环需重测 |
 | M7 | env_state token（1012-env47，6 维 `observation.environment_state`） | 0.09811（eval_act 0.09747，−36.9%） | distract +23.7%、mark +11.4% | **坐标 token 在真数据上同样被忽略**：只改 env 的预测差 1e-5、增益 0.000；图像通道增益 0.17–0.34（< M6 0.73）→ 不采用 |
 | M9 | mark,jitter,distract,wzoom | 0.08877（离线动作 0.08959，−42.0%） | erase 0.2566 / val8 0.2380 | **腕部尺度鲁棒：1.3× 惩罚 +7.9%（base +70.5%）**，但闭环 +28%（瞬态差、终态同）→ 仅作腕部不匹配的救援模型 |
 | M10 | relocate+mark+jitter+distract+dscale+wzoom | — | — | **5090 关机，训练在 11,157/30,000 作废**；组合增强改由 M12（只 wzoom）+M6 分工验证 |
@@ -236,9 +236,9 @@
 | off-lane（货位外 ≤160 px） | **M6-2080Ti**（`ckpt/offlane`） | 画框+擦除（`--offlane_mode mark`） | 预注册 PARTIAL；M6 干扰/同品牌最稳（1.070/1.039） |
 | 腕部尺度失配 · 第一选择 | 物理对齐 | —（不改权重） | calib 瓶宽比 0.9–1.1；这是唯一能同时便宜且稳的解法 |
 | 腕部尺度失配 · 救援权重 | **M13-2080Ti**（`ckpt/rescue_m13`） | 同 on-lane | 开环 1.3× 仅 +7.7%（base 1.3× +53.2%）；闭环 1.3× 0.2339；1.5× 仍 +39%，只能救 1.2–1.3× |
-| 腕部尺度失配 · 运行时 rescale | 仍是 base（或 M6） | `JCR-MMR-002_WRIST_RESCALE=<calib engine fix>` | 就地、不换权重：闭环 base 1.3× 0.2617→0.2390（恢复约 7 成），开环仍 +27%；1.5× 无效；**M13 不要叠加**（0.2229→0.2420 变差） |
+| 腕部尺度失配 · 运行时 rescale | 仍是 base（或 M6） | `K27_WRIST_RESCALE=<calib engine fix>` | 就地、不换权重：闭环 base 1.3× 0.2617→0.2390（恢复约 7 成），开环仍 +27%；1.5× 无效；**M13 不要叠加**（0.2229→0.2420 变差） |
 
-- **切换链路已实测（2026-11-01 03:2x，包内权重 CPU/GPU 混合）**：候选三步（engine_image_check 单帧 → adapter `--replay-ep 6` → rehearsal）均通过：candidate_m14 replay `grasped` 26 iters + wrist setpoint_ok、rehearsal 1/1 ok；off-lane 备选 M14+erase 也能出动作（IMAGE_CHECK OK）。**2026-11-01 08:3x 因三档闭环矩阵改判：on-lane 默认 = M14（`export JCR-MMR-002_CKPT=$HOME/jcr-mmr-002agx/ckpt/candidate_m14`，包内零配置已指向它）；回退 base 用 `--ckpt ckpt/base`。**
+- **切换链路已实测（2026-11-01 03:2x，包内权重 CPU/GPU 混合）**：候选三步（engine_image_check 单帧 → adapter `--replay-ep 6` → rehearsal）均通过：candidate_m14 replay `grasped` 26 iters + wrist setpoint_ok、rehearsal 1/1 ok；off-lane 备选 M14+erase 也能出动作（IMAGE_CHECK OK）。**2026-11-01 08:3x 因三档闭环矩阵改判：on-lane 默认 = M14（`export K27_CKPT=$HOME/jcr-mmr-002agx/ckpt/candidate_m14`，包内零配置已指向它）；回退 base 用 `--ckpt ckpt/base`。**
 - **M13（combo）闭环 0.2339 / 框+擦 0.2290**：比 base+erase 差 17%、比 M6+erase 差 13%，但仍好于 M12/M9（0.2576/0.2566）。
   它的主要价值不在闭环，而在「绿框通道首次部分生效」（mark 0.925×clean、错框 1.29–1.54×clean）与全员最好的干扰鲁棒性（distract 0.996×clean）。
   → 部署用 M14+erase（on-lane，08:3x 改判）/ M6+mark（off-lane），M13 作为腕部 1.3× 失配的第一救援模型候选（+7.7%）。
@@ -289,12 +289,12 @@
 
 前置（任一不过不得上电）：
 0. **部署包**：AGX 开机后从 2080Ti 取 dist/ 里最新的包（以 `ls -t jcr-mmr-002agx_bundle_*.tar.gz | head -1` 为准；约 1.15 GB / 79 files、24 个脚本，含 on-lane 默认 M14（`ckpt/candidate_m14`）+ 后备 base + off-lane M6 + 腕部救援 M13 + monday gate v3（含腕部 rescale 复查 G2 语义；脚本含试次执行器 `jcr-mmr-002_trial_runner.py`、周一 wrapper `jcr-mmr-002_monday_run.sh`、数据集体检 `jcr-mmr-002_data_check.py`、验收报告 `jcr-mmr-002_accept.py`、前视几何自检 `jcr-mmr-002_front_lane_check.py`、腕部安装尺度自检 `jcr-mmr-002_wrist_scale_check.py`）+ 10 份文档（入口 `docs/20261101_final_delivery.md`）；脚本会自动找包内 ckpt/weights/refs，**零配置可跑**；最新包已做逐文件 sha 校验 + strict/allow 两种闸门演练 + 候选权重冒烟 + Plan B smoke），
-   解包到 ~/jcr-mmr-002agx 并按包内 README 设 env 变量（JCR-MMR-002_CKPT/JCR-MMR-002_OFFLANE_CKPT/JCR-MMR-002_RESCUE_CKPT/JCR-MMR-002_YOLO/JCR-MMR-002_REFS/JCR-MMR-002_REFS_NEG）；不在 AGX 上重训；一条命令闸门见 §11 步骤 0；
+   解包到 ~/jcr-mmr-002agx 并按包内 README 设 env 变量（K27_CKPT/K27_OFFLANE_CKPT/K27_RESCUE_CKPT/K27_YOLO/K27_REFS/K27_REFS_NEG）；不在 AGX 上重训；一条命令闸门见 §11 步骤 0；
 0.5 **环境预检**：`jcr-mmr-002_preflight.py`（27 项，含 shadow log / adapter 语法）FAIL=0，覆盖 torch/CUDA、依赖 import、ckpt 三件套、YOLO 权重、refs、数据集、指令解析、decide/稳定性/路由自检；另有 `jcr-mmr-002_calib_check.py` 腕部宽度比 0.9–1.1 PASS；
     若比值 WARN/FAIL 且物理调不到 0.9–1.1，三条路（按推荐顺序，别叠加）：
     ① 物理对齐（唯一根治，缩放 0.9–1.1，调高度/俯角/镜头）；
-    ② 运行时 rescale：calib 会打印 `engine fix option: --wrist_rescale 0.627 (wrist_right)`，用 `JCR-MMR-002_WRIST_RESCALE=0.627 bash jcr-mmr-002_monday_gate.sh` → gate 记 `G2 PASS (calib WARN)` 或 `G2 PASS (calib FAIL→WARN mitigation)`；效果见 §5.4（闭环 base 1.3× 0.2617→0.2390 恢复约 7 成；开环仍 +27%；1.5× 无效；**M13 不要叠加** 0.2229→0.2420）；报告写「工程补救、非物理对齐」；
-    ③ 救援权重：`JCR-MMR-002_CKPT=$JCR-MMR-002_RESCUE_CKPT JCR-MMR-002_ALLOW_CALIB_FAIL=1 bash jcr-mmr-002_monday_gate.sh`（工程验证模式，记录超差）；救援权重**不能把 G2 变 PASS**（G2 只量瓶宽、不经过 ACT），只能减轻 ACT 误差（M13：1.3× +7.7%、1.5× 仍 +39%、clean 场景差约 5%）；
+    ② 运行时 rescale：calib 会打印 `engine fix option: --wrist_rescale 0.627 (wrist_right)`，用 `K27_WRIST_RESCALE=0.627 bash jcr-mmr-002_monday_gate.sh` → gate 记 `G2 PASS (calib WARN)` 或 `G2 PASS (calib FAIL→WARN mitigation)`；效果见 §5.4（闭环 base 1.3× 0.2617→0.2390 恢复约 7 成；开环仍 +27%；1.5× 无效；**M13 不要叠加** 0.2229→0.2420）；报告写「工程补救、非物理对齐」；
+    ③ 救援权重：`K27_CKPT=$K27_RESCUE_CKPT K27_ALLOW_CALIB_FAIL=1 bash jcr-mmr-002_monday_gate.sh`（工程验证模式，记录超差）；救援权重**不能把 G2 变 PASS**（G2 只量瓶宽、不经过 ACT），只能减轻 ACT 误差（M13：1.3× +7.7%、1.5× 仍 +39%、clean 场景差约 5%）；
 0.6 **契约自检**：`jcr-mmr-002_pick_engine.py --self-test` + `jcr-mmr-002_robot_adapter_template.py` 的 DatasetIO 回放自检跑通；
 0.7 **软件在环 rehearsal**：`jcr-mmr-002_rehearsal.py --episodes 6,14,20,28,34,47,48,57`（数据集回放整条 loop，不碰硬件）→
     已在 2080Ti 上用 CPU 跑过：**8/8 ok（100%）、mean iters 22.5、腕部复核 8/8 OK**、单步延迟 p50 417–459 ms（CPU；GPU 应 ≈100 ms）；
@@ -312,7 +312,7 @@
     新增 `scripts/jcr-mmr-002_planb_smoke.sh` 一条命令自检（health→ep6 回放→off-lane→汇总，实测 PASS）；G7 实测 PASS。
     修掉 3 个阻断 bug：off-lane 返回 ndarray 使 `/step` 500（已 `_jsonable()`）、`--selftest` 漏传 offlane_mode/tta_wrist、解包目录 import `offline_annot`/`ultralytics` 失败（已 `_ensure_import_paths()`）。
 0.9 **off-lane 路由自检（有 M6 时做一次，不用搬瓶子）**：`jcr-mmr-002_make_offlane_probe.py` 把三张现场图里的目标瓶合成到货位之间，
-    再用 `jcr-mmr-002_engine_image_check.py --offlane_ckpt $JCR-MMR-002_OFFLANE_CKPT` 跑；期望 `reason=off_lane / policy=offlane / lane_ok=False`、
+    再用 `jcr-mmr-002_engine_image_check.py --offlane_ckpt $K27_OFFLANE_CKPT` 跑；期望 `reason=off_lane / policy=offlane / lane_ok=False`、
     `align.err_px` 符号与位移方向一致；不给 `--offlane_ckpt` 时应退回 `ask_user/target_outside_taught_lane`。
     2080Ti 已用替身权重验过这条链路（`err_px=-128.4`、delta 已按 0.10 rad 限幅）。
 1. P1–P9：先 `python jcr-mmr-002_robot_adapter_template.py --probe-io 3 --live` 做 P1–P4 只读自检（`PROBE_IO: PASS`：三相机 480×640×3 uint8 且 std>0、state16 有限、两臂夹爪可读）；再核关节顺序/符号/零位/rad 与夹爪刻度、选臂预检，空载单步回放误差 ≤0.02 rad；
@@ -323,7 +323,7 @@
 
 步骤：
 0. 闸门：`cd ~/jcr-mmr-002agx/scripts && bash jcr-mmr-002_monday_gate.sh` 一条命令跑完 preflight/calib/单帧/off-lane/rehearsal/shadow 汇总（`--list` 只看命令，`--skip-gpu` 只查环境）；通过后再做下面 1–5。
-   闸门已在 2080Ti 上用包内 scripts 做离线演练（2026-10-31 18:05，CPU）：G1/G3/G4/G5/G6 全通过，并据此修掉三个真机必踩的 bug——①ultralytics 只装在源码目录时自动补 PYTHONPATH；②脚本以绝对路径调用时 `offline_annot` 不在 sys.path（gate 导出 `PYTHONPATH=$ROOT:$ROOT/scripts`）；③G2 旧逻辑在 calib overall=FAIL 时仍打印 "G2 PASS"、却把汇总记成 FAIL=1 且继续跑（周一必踩），现在改为 **G2 overall=FAIL 当场停（exit 4）**并给"物理调相机"与"工程验证模式（救援权重+ALLOW）"两条路（救援不能把 G2 变 PASS）；WARN 记 WARN 继续。G2 用数据集抽帧会 FAIL 属预期：现场必须换当天相机实拍图；只做离线演练才加 `JCR-MMR-002_ALLOW_CALIB_FAIL=1`（此时 G2 记 PASS(FAIL→WARN) 继续，汇总 FAIL=0 WARN=1）。2026-10-31 23:30 实测：allow 模式 G1–G6 全过 RC=0，strict 模式 G2 FAIL exit 4。2026-11-01 凌晨在封版包上复验：gate 默认路径（IMGS=$ROOT/check_imgs、logs 写 $ROOT/logs，从 scripts/ 目录直接跑）与救援工程验证模式（JCR-MMR-002_CKPT=$JCR-MMR-002_RESCUE_CKPT + allow）均 G1–G5 PASS，strict 仍在 G2 硬停。
+   闸门已在 2080Ti 上用包内 scripts 做离线演练（2026-10-31 18:05，CPU）：G1/G3/G4/G5/G6 全通过，并据此修掉三个真机必踩的 bug——①ultralytics 只装在源码目录时自动补 PYTHONPATH；②脚本以绝对路径调用时 `offline_annot` 不在 sys.path（gate 导出 `PYTHONPATH=$ROOT:$ROOT/scripts`）；③G2 旧逻辑在 calib overall=FAIL 时仍打印 "G2 PASS"、却把汇总记成 FAIL=1 且继续跑（周一必踩），现在改为 **G2 overall=FAIL 当场停（exit 4）**并给"物理调相机"与"工程验证模式（救援权重+ALLOW）"两条路（救援不能把 G2 变 PASS）；WARN 记 WARN 继续。G2 用数据集抽帧会 FAIL 属预期：现场必须换当天相机实拍图；只做离线演练才加 `K27_ALLOW_CALIB_FAIL=1`（此时 G2 记 PASS(FAIL→WARN) 继续，汇总 FAIL=0 WARN=1）。2026-10-31 23:30 实测：allow 模式 G1–G6 全过 RC=0，strict 模式 G2 FAIL exit 4。2026-11-01 凌晨在封版包上复验：gate 默认路径（IMGS=$ROOT/check_imgs、logs 写 $ROOT/logs，从 scripts/ 目录直接跑）与救援工程验证模式（K27_CKPT=$K27_RESCUE_CKPT + allow）均 G1–G5 PASS，strict 仍在 G2 硬停。
 1. shadow 模式（只算不发）：同一帧跑 20 次，检查 select_target / tracker / erase / ACT 时延与决策；
    **必须开 `--shadow-log logs/shadow_<date>.jsonl`**（jcr-mmr-002_shadow_log.py 每次重规划记一条，跑完 `--summary` 出 grasp/abort/lane_ok/时延/目标分布）；
    判读门槛见部署清单 §3.2（grasp ≥85%、abort 0、lane_ok ≥90%、时延 p95 ≤250 ms）；
@@ -386,7 +386,7 @@
     $PY jcr-mmr-002_target_pipeline.py --self-test --ckpt runs/act_train47/checkpoints/030000/pretrained_model --mode erase
     $PY jcr-mmr-002_robot_adapter_template.py --replay-ep 6 --instruction 拿一瓶玻璃瓶 --arm right --K 10
     # 软件在环（8 集整条 loop 回放；2080Ti CPU 实测 8/8 ok）
-    $PY jcr-mmr-002_rehearsal.py --episodes 6,14,20,28,34,47,48,57 --ckpt $JCR-MMR-002_CKPT --device cpu --out-dir logs/rehearsal_cpu8
+    $PY jcr-mmr-002_rehearsal.py --episodes 6,14,20,28,34,47,48,57 --ckpt $K27_CKPT --device cpu --out-dir logs/rehearsal_cpu8
     # 策略 HTTP 服务（Plan B：AGX 只做相机/机器人 RPC；起服务后 AGX 用 PolicyClient）
     $PY jcr-mmr-002_policy_service.py --port 8770 --mode erase --K 10 --device cuda
     $PY jcr-mmr-002_policy_service.py --selftest --ep 6 --instruction 拿一瓶玻璃瓶 --arm right --device cpu
@@ -396,7 +396,7 @@
 - 事故：5090 被同事关机（非网络故障）；base/M6/M9 的 checkpoint 在 5090 磁盘，M10 训练在 11,157/30,000 作废；数据集、评测 JSON、脚本、文档本地都有备份，无信息损失。
 - 接管：2080Ti（<site-ip>，11 GB，24 核，31 GB 内存）已跑通训练/评测/检测/部署管线：
   - 训练 batch 8、2.95 step/s（30k 步 ≈ 2.8 h），数据集完整 1012-color 本机已有；
-  - 0.6.1 训练脚本没有 image_augmentation 机制 → 手动打钩子（`batch = next(dl_iter)` 之后调 `JCR-MMR-002_AUG` + `apply_aug`）；
+  - 0.6.1 训练脚本没有 image_augmentation 机制 → 手动打钩子（`batch = next(dl_iter)` 之后调 `K27_AUG` + `apply_aug`）；
   - eval_act / eval_mark / eval_relocate / eval_ood_wrist / sim_deploy_loop 全部验证可跑；
   - YOLO-World + DINOv2 检测在 ep6 fr0 判 glass conf 0.9（正确）；
   - jcr-mmr-002_target_pipeline.py --self-test 通过 → **检测+ACT 整套部署栈可在 2080Ti 上跑，作为周一 contingency**。

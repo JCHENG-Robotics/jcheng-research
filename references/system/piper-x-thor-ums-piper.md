@@ -26,9 +26,8 @@ RLT 项目本身另见 [piper-x-rlt-thor.md](../manipulation/piper-x-rlt-thor.md
 | conda | `miniforge3/`，env `lr`（主用）、`flashrt`、`lingbotvla`、`sla` |
 | 使用状态 | 读取时处于**有人在用**状态（ZCode server 以该账号运行；`piper_RLtoken` 当日仍有改动） |
 
-**接入方式**：口令是**单个 ASCII 空格**。`sshpass -f <只含一个空格的文件>` 可用；
-`rsync -e "sshpass -f … ssh"` 会失败（rsync 重新解析 `-f` 当作自己的 filter 参数），
-须用包装脚本作 `-e`。主机关机时表现为 ARP `FAILED`（不是超时），需先上电。
+**接入方式**：只读盘点通过 SSH 人工登录完成；账号口令与密钥不在本记录中保存，也不写入
+仓库或 shell 历史。主机关机时表现为 ARP `FAILED`（不是超时），需先上电。
 
 ## 2. 驱动栈状态
 
@@ -79,4 +78,5 @@ RLT 项目本身另见 [piper-x-rlt-thor.md](../manipulation/piper-x-rlt-thor.md
 |---|---|---|
 | 速度/限幅/队列常量 | 本记录 + 吸收台账 A16 | 可改写入 `0.6/0.7` 接口文档的 PiPER 章节 |
 | 数采台与 DAgger 接管（`piper_web.py`/`piper_dagger.py`） | 吸收台账 A16 | 仅记录，未入仓 |
+| **`lerobot` fork 的操作员暂停/复位补丁**（`rollout/pause.py` 386 行 + `strategies/base.py` 11 行；`PIPER_PAUSE_CMD`/`PIPER_RESET_CMD` 环境变量文件通道） | 吸收台账 A25 + `jcheng-interfaces` `docs/proposals/operator-pause-channel.md` | 已记录；暂停是会话概念（拒下发 + 保持，不录数据），复位是 ≈3 s 插值运动且仅暂停时生效 |
 | 主机身份 | `jcheng-devices` `registry/identity.yaml` | **已登记** `JCR-EDGE-002`（`kind: asset`，别名 `ums-piper`/`ums-piper-19`），2026-12-06 |
