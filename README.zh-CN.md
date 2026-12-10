@@ -6,14 +6,15 @@
 预注册实验设计。本仓库产出**报告与决策，而不是运行时代码**：本目录中的任何内容都
 不会被机器人导入、部署或执行。
 
-> 状态：**Experimental** — v0.1.0，2026-12-06。仓库包含调研规范、报告模板和产出
-> 目录约定，以及 **20 份带日期的调研报告和 13 份实验记录**（6 份含 `result.md`；
-> 5 份仅设计；2 份为回放/证据目录）。近期草案覆盖 nanoAstra（仅仿真、已暂停的
-> 协议）、JCR-MMR-002 历史经验挖掘与整合报告（h8 上 CV 优于神经网络；ACT 欠拟合）、
-> 可复现的分析场景回放（64 picked / 68 placed，逐局与 2026-12-03 相同）、
-> Xiaomi-Robotics-U1、净化后的 JCR-MMR-002-AGX 指令抓取交付文档（检测 99.83%，实机未
-> 验证）、ERCS JCR-MMR-002 事件流，以及 5090 π₀.₅/RL-token 与 Jetson AGX Thor 部署记录
-> （只读工作树审计：未训练、未加载权重、未复现指标）。
+> 状态：**Experimental** — v0.1.0，2026-12-06，计数于 2026-12-10 刷新。仓库包含
+> 调研规范、报告模板和产出目录约定，以及 **27 份带日期的调研报告和 23 份实验记录**
+> （12 份含 `result.md`；其余为仅设计或回放/证据目录）。近期草案覆盖 nanoAstra
+> （仅仿真、已暂停的协议）、JCR-MMR-002 历史经验挖掘与整合报告（h8 上 CV 优于
+> 神经网络；ACT 欠拟合）、可复现的分析场景回放（64 picked / 68 placed，逐局与
+> 2026-12-03 相同）、Xiaomi-Robotics-U1、净化后的 JCR-MMR-002-AGX 指令抓取交付文档
+> （检测 99.83%，实机未验证）、ERCS JCR-MMR-002 事件流、5090 π₀.₅/RL-token 与
+> Jetson AGX Thor 部署记录（只读工作树审计：未训练、未加载权重、未复现指标），以及
+> PixelCodePolicy（固定 SHA 的源码审查，加上数据门禁未满足的留持 MVE）。
 > 早期草案覆盖 Contact Harness、Mibot-RUA / RoboDojo、Eden、RoboUniverse-10K、
 > SmolVLA TensorRT、Manifold AI WorldScape 以及时间质量/时钟域。**所有报告仍是
 > 草案，评审人待定；没有任何
@@ -22,9 +23,17 @@
 
 ---
 
-## 持稳与托盘采样准备 (2026-12-08)
+## 持稳与托盘采样准备（2026-12-08，2026-12-10 同步）
 
-[retention preregistration](https://github.com/JCHENG-Robotics/jcheng-research/pull/49) 与 [MVE2 precollection](https://github.com/JCHENG-Robotics/jcheng-research/pull/52) 记录试次定义和采样准备检查。托盘正式验收仍缺少由独立人员标注且可评分的盲测试次。
+以下数字全部来自对既有记录的离线只读审计。没有使用机器人、相机、DDS 域或运动，也都不是新的物理测量。
+
+- **PiPER 留持 MVE**（[PR #49](https://github.com/JCHENG-Robotics/jcheng-research/pull/49)）：录制 57 次 PiPER 抓取，52 次具备连续帧与实测状态，4 次只有静态图与日志，1 次被 `studio_edits` 排除；**独立标注 0 次**，不可解析 56 次。51/51 的 DTC 观测回放不是留持回放，10+10 数据门禁未通过。没有 `result.md`，没有 C 生成；B 仍是离线基线，结论是先采集并独立标注数据。
+- **标签门禁 v2**：重复物理试次（同视频哈希、窗口重叠）只计一次；可行性只统计 dev/val，确认只统计 holdout；相机总线同步需要 ≥30 个不同配对帧，p95 ≤33.3 ms、最大 ≤50 ms；主指标为抬起后 1.0 s，放置结果单列；闭合但未抬起的试次属于可观测性样本，不是负例。
+- **P01 首个正例包**已准备（runbook、清单模板、双标注表、同步统计工具及自测），但**未采集**：没有会话授权，唯一一次演练是合成数据，P01 仍不计入。
+- **托盘验收第 3 轮**（[结果](experiments/20261207-piper-tray-acceptance/result.md)）：正式 `blind_real` 试次 0，性能 `not_evaluable`，相对预注册 20/20/10 的到位数为 0/0/0 `not_met`；P03/P04 回归仍为 2/2 真阴性，7 项分区评分测试通过。
+- **MVE-2 采样准备**（[PR #52](https://github.com/JCHENG-Robotics/jcheng-research/pull/52)）：导入器校验采集时间来源、可追溯的时钟域换算、侧向深度标定、逐帧深度序列与重复 `episode_id`；3/3 构造用例与 19/19 混合分母夹具通过，9 份 MVE-1 产物与 `b4fcb43` 逐字节一致。
+
+以上各项仍是草案或不确定记录；没有任何评审签字。
 
 ## 离线实验结果（2026-12-07）
 
@@ -144,8 +153,8 @@ mkdir -p experiments/$(date +%Y%m%d)-<slug>/{data,logs}
 |---|---|---|
 | 必需的文档集、规范、模板与产出目录齐备 | Verified（L0，2026-11-30） | `scripts/check_repo_gate.sh`、CI `research-gate` |
 | 未跟踪密钥、模型权重、录制数据或 > 5 MB 的文件 | Verified（L0，2026-11-30） | 同一门禁 |
-| 调研报告存在，采用 13 节结构并登记来源 | 13 份草案，评审人待定（2026-11-27 至 2026-11-29） | [报告索引](reports/README.md) |
-| 最小可行实验已预注册设计、数据与日志 | 9 份记录：5 份含 `result.md`，4 份仅设计（2026-11-29） | [experiments](experiments/) |
+| 调研报告存在，采用 13 节结构并登记来源 | 27 份：25 份草案、2 份仅自评，独立评审待定（2026-11-25 至 2026-12-07） | [报告索引](reports/README.md) |
+| 最小可行实验已预注册设计、数据与日志 | 23 份记录：12 份含 `result.md`，11 份仅设计或回放/证据（2026-12-07） | [experiments](experiments/) |
 | 任何调研结论 | 草案，未经评审（2026-11-30） | [reports/README.md](reports/README.md)；本表不会升级报告状态 |
 
 本仓库没有机器人硬件通路，因此不可能产生 L1–L5 机器人结果。部分实验记录的
