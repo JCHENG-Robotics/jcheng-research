@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **2026-12-11 — offline and simulation draft batch.** Added the DTC-CRM
+  contact-envelope experiment (H1/H2 supported, H3/H4 falsified; single engine),
+  the PiPER X kinematic-identity diagnostics (K1 passes; K2/K3 not
+  identifiable; evidence on unmerged branches), the OCM Generation-1 L2
+  simulation report (B3 0.677 mm vs B0 4.425 mm; all 12 Benchmark v2 decisions
+  fail; C5 rejected) and the G1.1/G2R and G1.2 lineage/bimanual records.
+  Counts rise to 28 reports (26 drafts, 2 self-reviewed only) and 29 experiment
+  records (18 with `result.md`). Nothing is reviewed or promoted; no hardware,
+  calibration or deployment claim is added.
+
 - **2026-12-10 (sync).** Documentation sync through 2026-12-10 for the 13
   commits after the 2026-12-06 sync, with the counts and gate outcomes the
   records actually contain. Nothing is reviewed or promoted.
