@@ -3,8 +3,8 @@
 > Status: **pass (L0 only)** — v0.1.0, 2026-12-06.
 > Operator: `JerichoCheng`. Reviewer: `pending`.
 > This report covers repository structure and document gates only. It accepts no
-> research or hardware claim: 27 investigation reports exist (25 drafts, 2
-> self-reviewed only) and 23 experiment records, but none has been
+> research or hardware claim: 28 investigation reports exist (26 drafts, 2
+> self-reviewed only) and 29 experiment records, but none has been
 > independently reviewed. The newest
 > drafts — nanoAstra, the JCR-MMR-002 historical experience mining/integration report,
 > the analysis-scene replay reference, Xiaomi-Robotics-U1, the sanitized JCR-MMR-002-AGX
@@ -13,6 +13,19 @@
 > reference numbers are the delivery docs' own, not re-run, the 5090 audit is
 > static reading only (no training, no weights loaded, no metric reproduced),
 > and the nanoAstra headline is a paused simulation-only protocol.
+
+## 2026-12-11 batch (drafts)
+
+Offline or MuJoCo simulation only; no robot, camera, DDS domain or motion. None
+of these rows is an accepted claim.
+
+| Item | Recorded outcome | Status |
+|---|---|---|
+| DTC-CRM contact envelope ([#53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53)) | H1 5/6 groups contact and lift; H2 slip 0.49–0.53 mm; H3 falsified at 7.12 mm vs 0.4 mm; H4 falsified (−3 mm arm → 0.005 mm tray); wedge failure 2.45 mm above the slot floor | draft; single engine; Gazebo diverges |
+| PiPER X kinematic identity ([#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54)) | K1 normalized-arm reconstruction passes (9,600/9,600 frames); K2 sign/offset and K3 TCP not identifiable | draft; evidence on unmerged feature branches |
+| OCM Generation-1 ([#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58)) | L2 frozen-scene simulation; B3 median final tray error 0.677 mm vs B0 4.425 mm over 10 pairs; all 12 Benchmark v2 decisions fail; C5 rejected | draft; in review; simulation only |
+
+No hardware, camera, calibration or deployment evidence is added by this batch.
 
 ## Retention and tray precollection (2026-12-08, synced 2026-12-10)
 
@@ -60,13 +73,13 @@ hardware behaviour.
 | Document set, protocol, template, output directories present | L0 | gate output |
 | No `LICENSE` while the review is open | L0 | gate output |
 | No secrets, model weights, recorded data, files > 5 MB tracked | L0 | gate output |
-| 27 dated reports (25 drafts, 2 self-reviewed only) and 23 experiment records (12 with `result.md`) are present with indexes | L0 | `reports/README.md`; `experiments/` |
+| 28 dated reports (26 drafts, 2 self-reviewed only) and 29 experiment records (18 with `result.md`) are present with indexes | L0 | `reports/README.md`; `experiments/` |
 
 ## 4. Not verified
 
 | Item | Reason | Risk |
 |---|---|---|
-| Any research conclusion | 27 reports, none independently reviewed; conclusions are author-assigned grades | A draft must be reviewed before its conclusions are cited. |
+| Any research conclusion | 28 reports, none independently reviewed; conclusions are author-assigned grades | A draft must be reviewed before its conclusions are cited. |
 | Any hardware claim | The repository has no robot hardware path | Cannot arise here; must be accepted by the owning repository |
 | Compute-host measurements (AGX Orin, laptop) | Recorded in experiments, not robot validation and not task-success results | Must not be cited as hardware or product validation |
 | Report accuracy | Draft reports only; reviewer pending | A draft must be reviewed before its conclusions are cited elsewhere |

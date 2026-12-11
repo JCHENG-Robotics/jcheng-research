@@ -8,9 +8,9 @@ the ArmPi Ultra platform. This repository produces **reports and decisions, not
 runtime code**: nothing here is imported by, shipped to, or executed on the robot.
 
 > Status: **Experimental** — v0.1.0 as of 2026-12-06; counts refreshed
-> 2026-12-10. The repository contains the investigation protocol, the report
-> template and the output-directory contract, plus **27 dated investigation
-> reports and 23 experiment records** (12 with `result.md`; the rest are
+> 2026-12-11. The repository contains the investigation protocol, the report
+> template and the output-directory contract, plus **28 dated investigation
+> reports and 29 experiment records** (18 with `result.md`; the rest are
 > design-only or replay/evidence directories). Recent drafts
 > cover nanoAstra (simulation-only, paused protocol), the JCR-MMR-002 historical
 > experience mining/integration report (CV beats neural at h8; ACT underfit),
@@ -29,6 +29,38 @@ runtime code**: nothing here is imported by, shipped to, or executed on the robo
 > English canonical; the Chinese README is a translation.
 
 ---
+
+## 2026-12-11 batch — offline and simulation drafts
+
+Offline or MuJoCo simulation only; no robot, camera, DDS domain or motion was
+used. None of these records is reviewed or accepted as a technical, hardware or
+product claim.
+
+- **DTC-CRM contact envelope** ([PR #53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53),
+  [result](experiments/20261208-dtc-crm-contact-envelope/result.md)): offline
+  MuJoCo 3.17 with the measured 55.25 x 20.85 mm tray/slot pair. Contact and
+  lift hold in 5/6 groups (H1), hold slip is 0.49–0.53 mm (H2), but the
+  7.12 mm transport error falsifies the 0.4 mm H3 bound and a −3 mm arm
+  correction moves the tray only 0.005 mm (H4 falsified). Insertion is a wedge
+  failure 2.45 mm above the slot floor. Single engine; pad collision geometry
+  approximated; Gazebo diverges (X-002). Draft, reviewer pending.
+- **PiPER X kinematic identity** ([PR #54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54),
+  [result](experiments/20261208-kic-kinematic-identity/result.md)): read-only
+  diagnostics. K1 normalized-arm reconstruction passes (26,033/26,127 reference
+  states; 9,600/9,600 frames valid for `1127-20`), while K2 sign/offset and K3
+  TCP are `NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA`. The batch also records the
+  G1.1/G2R and G1.2 lineage/bimanual diagnostics. Evidence is pinned to
+  unmerged feature-branch commits. Draft.
+- **OCM Generation-1** ([PR #58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58),
+  [report](reports/20261208-ocm-generation-1.md)): L2 frozen-scene MuJoCo
+  report. RGB-D feedback B3 lowers the median final horizontal tray error from
+  4.425 mm (B0) to 0.677 mm over 10 paired cases (9/10 improve), but all 12
+  Benchmark v2 decisions fail and C5 insertion stays rejected. Review found a
+  missing contact guard; revision `868e196` closes it and preserves every
+  measured trial. Simulation only; draft, in review.
+
+The metadata counts rise to 28 reports (26 drafts, 2 self-reviewed only) and 29
+experiment records (18 with `result.md`). No report has an independent review.
 
 ## Retention and tray precollection (2026-12-08, synced 2026-12-10)
 
@@ -192,8 +224,8 @@ firmware, third-party confidential material, secrets, and the private plan.
 |---|---|---|
 | Required document set, protocol, template and output directories exist | Verified (L0, 2026-11-30) | `scripts/check_repo_gate.sh`, CI `research-gate` |
 | No secrets, model weights, recorded data or files > 5 MB are tracked | Verified (L0, 2026-11-30) | same gate |
-| Investigation reports exist with the 13-section structure and recorded sources | 27 reports: 25 drafts and 2 self-reviewed only, independent reviewer pending (2026-11-25 to 2026-12-07) | [reports index](reports/README.md) |
-| Minimum viable experiments are pre-registered with design, data and logs | 23 records: 12 with `result.md`, 11 design-only or replay/evidence (2026-12-07) | [experiments](experiments/) |
+| Investigation reports exist with the 13-section structure and recorded sources | 28 reports: 26 drafts and 2 self-reviewed only, independent reviewer pending (2026-11-25 to 2026-12-08) | [reports index](reports/README.md) |
+| Minimum viable experiments are pre-registered with design, data and logs | 29 records: 18 with `result.md`, 11 design-only or replay/evidence (2026-12-11) | [experiments](experiments/) |
 | Any research conclusion | Draft, not reviewed (2026-11-30) | [reports/README.md](reports/README.md); no report is upgraded by this table |
 
 There is no robot hardware path in this repository, so no L1–L5 robot result can
