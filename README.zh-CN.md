@@ -29,15 +29,16 @@
 也不构成已验收的技术、硬件或产品结论。
 
 - **DTC-CRM 接触包络**（[PR #53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53)，
-  [结果](experiments/20261208-dtc-crm-contact-envelope/result.md)）：在实测
-  55.25 x 20.85 mm 托盘/槽口对上离线运行 MuJoCo 3.17。H1 接触与起吊在 5/6 组成立，
+  [结果](experiments/20261208-dtc-crm-contact-envelope/result.md)）：离线 MuJoCo 3.17
+  采用实测的 128 × 86 × 44 mm 托盘和 129 × 87 mm 槽口，每侧间隙为 0.5 mm。H1 接触与起吊在 5/6 组成立，
   H2 保持滑移 0.49–0.53 mm；但 7.12 mm 搬运误差否证 0.4 mm 的 H3 门限，−3 mm 机械臂
   修正只带动托盘 0.005 mm（H4 否证）。插入为卡边失败，距槽底 2.45 mm。单引擎；
   垫面碰撞几何为近似；Gazebo 结果相反（X-002）。草稿，复审待定。
 - **PiPER X 运动学身份**（[PR #54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54)，
   [结果](experiments/20261208-kic-kinematic-identity/result.md)）：只读诊断。
   K1 归一化机械臂重建通过（参考数据 26,033/26,127；`1127-20` 9,600/9,600 帧有效），
-  K2 符号/偏置与 K3 TCP 均为 `NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA`。该批还记录
+  K2（独立历史位姿验证）因缺少独立的位姿或物体观测、且 `1127-20` 的相机外参与时间同步
+  尚未核实而受阻。K3（指令回放验证）因控制模式、动作时序及会话初始状态未确认而受阻。该批还记录
   G1.1/G2R 与 G1.2 溯源/双臂诊断。证据固定在未合并的特性分支提交上。草稿。
 - **OCM Generation-1**（[PR #58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58)，
   [报告](reports/20261208-ocm-generation-1.md)）：L2 冻结场景 MuJoCo 报告。

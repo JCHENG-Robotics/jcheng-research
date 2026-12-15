@@ -8,8 +8,11 @@
   offline MuJoCo; H1/H2 supported, H3/H4 falsified, insertion a wedge failure.
   Single engine, approximated pad geometry, Gazebo divergence unresolved.
 - PiPER X kinematic identity ([#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54)):
-  K1 reconstruction passes; K2 sign/offset and K3 TCP not identifiable from the
-  available data; evidence pinned to unmerged feature branches.
+  K1 reconstruction passes. K2 independent historical pose verification is
+  blocked by missing independent observations and unverified camera extrinsics
+  and time sync. K3 command replay verification is blocked by unconfirmed control
+  mode, action timing and session initial state. Evidence is pinned to unmerged
+  feature branches.
 - OCM Generation-1 ([#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58)):
   L2 simulation, B3 0.677 mm vs B0 4.425 mm median final tray error, all 12
   Benchmark v2 decisions fail, C5 rejected. Draft, in review.

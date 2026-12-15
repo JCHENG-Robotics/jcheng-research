@@ -22,7 +22,7 @@ of these rows is an accepted claim.
 | Item | Recorded outcome | Status |
 |---|---|---|
 | DTC-CRM contact envelope ([#53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53)) | H1 5/6 groups contact and lift; H2 slip 0.49–0.53 mm; H3 falsified at 7.12 mm vs 0.4 mm; H4 falsified (−3 mm arm → 0.005 mm tray); wedge failure 2.45 mm above the slot floor | draft; single engine; Gazebo diverges |
-| PiPER X kinematic identity ([#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54)) | K1 normalized-arm reconstruction passes (9,600/9,600 frames); K2 sign/offset and K3 TCP not identifiable | draft; evidence on unmerged feature branches |
+| PiPER X kinematic identity ([#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54)) | K1 normalized-arm reconstruction passes (9,600/9,600 frames); K2 independent historical pose verification blocked by missing independent observations and unverified camera extrinsics/time sync; K3 command replay verification blocked by unconfirmed control mode, action timing and session initial state | draft; evidence on unmerged feature branches |
 | OCM Generation-1 ([#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58)) | L2 frozen-scene simulation; B3 median final tray error 0.677 mm vs B0 4.425 mm over 10 pairs; all 12 Benchmark v2 decisions fail; C5 rejected | draft; in review; simulation only |
 
 No hardware, camera, calibration or deployment evidence is added by this batch.

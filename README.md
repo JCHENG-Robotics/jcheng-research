@@ -38,8 +38,8 @@ product claim.
 
 - **DTC-CRM contact envelope** ([PR #53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53),
   [result](experiments/20261208-dtc-crm-contact-envelope/result.md)): offline
-  MuJoCo 3.17 with the measured 55.25 x 20.85 mm tray/slot pair. Contact and
-  lift hold in 5/6 groups (H1), hold slip is 0.49–0.53 mm (H2), but the
+  MuJoCo 3.17 with a measured 128 × 86 × 44 mm tray and a 129 × 87 mm slot
+  (0.5 mm clearance per side). Contact and lift hold in 5/6 groups (H1), hold slip is 0.49–0.53 mm (H2), but the
   7.12 mm transport error falsifies the 0.4 mm H3 bound and a −3 mm arm
   correction moves the tray only 0.005 mm (H4 falsified). Insertion is a wedge
   failure 2.45 mm above the slot floor. Single engine; pad collision geometry
@@ -47,8 +47,11 @@ product claim.
 - **PiPER X kinematic identity** ([PR #54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54),
   [result](experiments/20261208-kic-kinematic-identity/result.md)): read-only
   diagnostics. K1 normalized-arm reconstruction passes (26,033/26,127 reference
-  states; 9,600/9,600 frames valid for `1127-20`), while K2 sign/offset and K3
-  TCP are `NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA`. The batch also records the
+  states; 9,600/9,600 frames valid for `1127-20`). K2 (independent historical
+  pose verification) is blocked by missing independent pose/object observations
+  and unverified camera extrinsics and time sync for `1127-20`. K3 (command
+  replay verification) is blocked by unconfirmed control mode, action timing
+  and session initial state. The batch also records the
   G1.1/G2R and G1.2 lineage/bimanual diagnostics. Evidence is pinned to
   unmerged feature-branch commits. Draft.
 - **OCM Generation-1** ([PR #58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58),
