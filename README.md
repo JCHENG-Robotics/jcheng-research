@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+**2026-12-22 · Frozen hardware case** — [PyRUA-PiPER-X](experiments/20261222-pyrua-piper-x/README.md) documents a green-on-red placement and six separate verifier outputs.
+
 **Investigation workspace for the JCHENG Robotics ecosystem.** Literature review,
 technology selection, root-cause analysis and pre-registered experiment design for
 the ArmPi Ultra platform. This repository produces **reports and decisions, not
