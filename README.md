@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+**2026-12-24 · Frozen experiment** — [PyRUA-LabTray](experiments/20261224-pyrua-labtray/README.md) reviews 38 tray placement records and explains why seven A2 attempts were missing from the original summary.
+
 **2026-12-22 · Frozen hardware case** — [PyRUA-PiPER-X](experiments/20261222-pyrua-piper-x/README.md) documents a green-on-red placement and six separate verifier outputs.
 
 **Investigation workspace for the JCHENG Robotics ecosystem.** Literature review,
