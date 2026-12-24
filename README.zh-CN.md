@@ -2,6 +2,8 @@
 
 **简体中文** | [English](README.md)
 
+**2026-12-24 · 冻结实验记录** — [PyRUA-LabTray](experiments/20261224-pyrua-labtray/README.md) 复核 38 条透明托盘放置记录，说明旧汇总遗漏的 7 条 A2 未通过记录如何影响统计。
+
 **2026-12-22 · 已冻结实机案例** — [PyRUA-PiPER-X](experiments/20261222-pyrua-piper-x/README.md) 收录绿块叠红块的现场观察及六条独立判定记录。
 
 **JCHENG 生态的调研工作区。** 面向 ArmPi Ultra 平台的文献调研、技术选型、根因分析与
