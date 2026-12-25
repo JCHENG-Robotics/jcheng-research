@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+**2026-12-25 · Fixed-policy four-slot study** — [PyRUA-LabTray](experiments/20261225-pyrua-labtray/README.md) archives 120 fixed-policy attempts across A1–B2 (112/120 pass, 114/115 descents field-verified seated, 0 FP; plus 2 disclosed camera-interference aborts) and summarizes same-day `v3`–`v4.4.2` revisions.
+
 **2026-12-24 · Frozen experiment** — [PyRUA-LabTray](experiments/20261224-pyrua-labtray/README.md) reviews 38 tray placement records and explains why seven A2 attempts were missing from the original summary.
 
 **2026-12-22 · Frozen hardware case** — [PyRUA-PiPER-X](experiments/20261222-pyrua-piper-x/README.md) documents a green-on-red placement and six separate verifier outputs.

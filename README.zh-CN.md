@@ -2,6 +2,8 @@
 
 **简体中文** | [English](README.md)
 
+**2026-12-25 · 四槽固定策略实验** — [PyRUA-LabTray](experiments/20261225-pyrua-labtray/README.md) 归档 A1–B2 四槽 120 轮固定版本压测（112/120 通过、114/115 下降现场核验落座、0 假阳；另披露 2 次外部相机干扰作废）及同日 `v3`–`v4.4.2` 统一链路与提速迭代状态。
+
 **2026-12-24 · 冻结实验记录** — [PyRUA-LabTray](experiments/20261224-pyrua-labtray/README.md) 复核 38 条透明托盘放置记录，说明旧汇总遗漏的 7 条 A2 未通过记录如何影响统计。
 
 **2026-12-22 · 已冻结实机案例** — [PyRUA-PiPER-X](experiments/20261222-pyrua-piper-x/README.md) 收录绿块叠红块的现场观察及六条独立判定记录。
