@@ -2,9 +2,11 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**2026-12-25 · Fixed-policy four-slot study** — [PyRUA-LabTray](experiments/20261225-pyrua-labtray/README.md) archives 120 fixed-policy attempts across A1–B2 (112/120 pass, 114/115 descents field-verified seated, 0 FP; plus 2 disclosed camera-interference aborts) and summarizes same-day `v3`–`v4.4.2` revisions.
+**2026-12-26 · TrayBench engineering audit, vision fixes & stress loops** — [TrayBench](experiments/20261226-traybench/README.md) archives the de-identified rename from the legacy LabTray naming, 15 automated stress-loop batches (47/61 full cycles completed; up to 26/27 in one batch), and Stage 1–3 fixes (unified fault-code parsing, `cycle_id`/`parent_attempt_id` lineage, leave-third-camera-out stereo check, A2 side-wall centering yielding 48/48 dev & 24/24 blind TP with 0 FP, and 147/147 offline unit tests passing).
 
-**2026-12-24 · Frozen experiment** — [PyRUA-LabTray](experiments/20261224-pyrua-labtray/README.md) reviews 38 tray placement records and explains why seven A2 attempts were missing from the original summary.
+**2026-12-25 · Fixed-policy four-slot study** — [TrayBench](experiments/20261225-traybench/README.md) archives 120 fixed-policy attempts across A1–B2 (112/120 pass, 114/115 descents field-verified seated, 0 FP; plus 2 disclosed camera-interference aborts) and summarizes same-day `v3`–`v4.4.2` revisions.
+
+**2026-12-24 · Frozen experiment** — [TrayBench](experiments/20261224-traybench/README.md) reviews 38 tray placement records and explains why seven A2 attempts were missing from the original summary.
 
 **2026-12-22 · Frozen hardware case** — [PyRUA-PiPER-X](experiments/20261222-pyrua-piper-x/README.md) documents a green-on-red placement and six separate verifier outputs.
 
