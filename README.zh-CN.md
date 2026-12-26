@@ -2,9 +2,11 @@
 
 **简体中文** | [English](README.md)
 
-**2026-12-25 · 四槽固定策略实验** — [PyRUA-LabTray](experiments/20261225-pyrua-labtray/README.md) 归档 A1–B2 四槽 120 轮固定版本压测（112/120 通过、114/115 下降现场核验落座、0 假阳；另披露 2 次外部相机干扰作废）及同日 `v3`–`v4.4.2` 统一链路与提速迭代状态。
+**2026-12-26 · TrayBench 脱敏更名、三阶段工程与视觉修复及压测归档** — [TrayBench](experiments/20261226-traybench/README.md) 收录原 LabTray 体系全面更名为 TrayBench 后的当日 15 批 61 圈脱敏自动循环压测（47/61 整圈完成，单批最高 26/27）及阶段 1–3 工程与视觉修复验证（故障码解析、任务链路追踪、留出第三机独立交叉校验、A2 侧视窗居中达成 dev 48/48 与 blind 24/24 全通且 0 假阳、147/147 离线回归通过）。
 
-**2026-12-24 · 冻结实验记录** — [PyRUA-LabTray](experiments/20261224-pyrua-labtray/README.md) 复核 38 条透明托盘放置记录，说明旧汇总遗漏的 7 条 A2 未通过记录如何影响统计。
+**2026-12-25 · 四槽固定策略实验** — [TrayBench](experiments/20261225-traybench/README.md) 归档 A1–B2 四槽 120 轮固定版本压测（112/120 通过、114/115 下降现场核验落座、0 假阳；另披露 2 次外部相机干扰作废）及同日 `v3`–`v4.4.2` 统一链路与提速迭代状态。
+
+**2026-12-24 · 冻结实验记录** — [TrayBench](experiments/20261224-traybench/README.md) 复核 38 条透明托盘放置记录，说明旧汇总遗漏的 7 条 A2 未通过记录如何影响统计。
 
 **2026-12-22 · 已冻结实机案例** — [PyRUA-PiPER-X](experiments/20261222-pyrua-piper-x/README.md) 收录绿块叠红块的现场观察及六条独立判定记录。
 

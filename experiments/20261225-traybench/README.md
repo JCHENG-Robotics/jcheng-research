@@ -1,8 +1,8 @@
-# PyRUA-LabTray · 四槽固定策略 120 轮压测与统一链路迭代
+# TrayBench · 四槽固定策略 120 轮压测与统一链路迭代
 
 **2026-12-25 · 固定版本 `l1.0-staged-reauth-v2`（120 轮）+ 同日工程迭代 `v3`–`v4.4.2`**
 
-接续 [2026-12-24 冻结复核](../20261224-pyrua-labtray/README.md) 提出的四槽迁移与独立落座标注要求，本记录收录 `l1.0-staged-reauth-v2` 固定版本在 A1、A2、B1、B2 四个槽位各 30 次（共 120 轮有效记账，另透明披露 2 次外部相机干扰作废）的脱敏结果，并汇总同日随后完成的 `v3`–`v4.4.2` 工程迭代与自动循环压测状态。
+接续 [2026-12-24 冻结复核](../20261224-traybench/README.md) 提出的四槽迁移与独立落座标注要求，本记录收录 `l1.0-staged-reauth-v2` 固定版本在 A1、A2、B1、B2 四个槽位各 30 次（共 120 轮有效记账，另透明披露 2 次外部相机干扰作废）的脱敏结果，并汇总同日随后完成的 `v3`–`v4.4.2` 工程迭代与自动循环压测状态。
 
 | 槽位 | 链路 | 全程通过 (`full`) | 续接通过 (`continue`) | 算法通过 / 记账总数 | 现场人工核验落座 | 算法假阳 (FP) |
 |---|---|---:|---:|---:|---:|---:|
@@ -18,6 +18,6 @@
 
 ## Four-slot fixed-policy study and post-v2 engineering revisions
 
-This archive extends the [2026-12-24 LabTray review](../20261224-pyrua-labtray/README.md) with a fixed-policy, four-slot hardware run (`l1.0-staged-reauth-v2`, 30 counted attempts per slot across A1, A2, B1 and B2, plus two disclosed externally voided camera-interference aborts). Across the 120 counted attempts, 112 passed algorithmic verification (108/115 full runs, 4/5 continuations), 114/115 descents were field-verified as seated, and zero algorithmic false positives occurred. The three slots using mid-descent re-authorization at `z = 51 mm` achieved 85/85 physical seatings; the single rim contact occurred on the legacy single-correction B2 control path (R120) and was rejected by the fail-closed seating check. Subsequent same-day revisions (`v3`–`v4.4.2`) unified B2 onto the four-slot mid-descent path and added cycle-time and retreat-safety fixes, but remain multi-revision development records pending a new fixed-policy run.
+This archive extends the [2026-12-24 TrayBench review](../20261224-traybench/README.md) with a fixed-policy, four-slot hardware run (`l1.0-staged-reauth-v2`, 30 counted attempts per slot across A1, A2, B1 and B2, plus two disclosed externally voided camera-interference aborts). Across the 120 counted attempts, 112 passed algorithmic verification (108/115 full runs, 4/5 continuations), 114/115 descents were field-verified as seated, and zero algorithmic false positives occurred. The three slots using mid-descent re-authorization at `z = 51 mm` achieved 85/85 physical seatings; the single rim contact occurred on the legacy single-correction B2 control path (R120) and was rejected by the fail-closed seating check. Subsequent same-day revisions (`v3`–`v4.4.2`) unified B2 onto the four-slot mid-descent path and added cycle-time and retreat-safety fixes, but remain multi-revision development records pending a new fixed-policy run.
 
 [Study protocol](design.md) · [Results and limitations](result.md) · [122 de-identified records](data/verdicts.csv) · [Private source digests](logs/sources.sha256)
