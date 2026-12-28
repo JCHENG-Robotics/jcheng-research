@@ -37,3 +37,5 @@ In `data/speed-setting-experiment.csv`, `mid_speed_deg_s` is the mean speed from
 ## Not published
 
 Raw joint logs, the motion scripts and device identifiers stay private. The scripts command the arm directly, so they are not offered as reusable tools. Their digests are in [sources.sha256](logs/sources.sha256).
+
+Those files are held in the private `piper-nero` repository. Paths and digests in the list refer to revision `d4b668bd0f7f6182b20397b82d37328763a11f1d`, except the entry marked `@fc60698`, which is the earlier arm 1 report at `fc60698ec734e250d4957030898d94c705b2e884`. The owner can check each digest against these revisions.
