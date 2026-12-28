@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+**2026-12-28 · TrayBench `v7.2.0` safety audit remediation & fixed-policy regression** — [TrayBench](experiments/20261228-traybench/README.md) archives 38 de-identified cycles across three cohorts (`pre_audit_v714` 16/23, targeted `fault_injection_v720` gate checks, and `fixed_v720` **12/12** single-right-arm four-slot cycles, 0 self-heals, median 58.23 s), 191/191 offline tests passing, live A1/A4/B3/B4 safety-gate checks, phase-wise `max_tracking_error_deg` baselines, and `shadow` segmentation lock-in (Batch 5 drift gate `1.35/1.65 px` deferred pending re-calibration).
+
 **2026-12-26 · TrayBench engineering audit, vision fixes & stress loops** — [TrayBench](experiments/20261226-traybench/README.md) archives the de-identified rename from the legacy LabTray naming, 15 automated stress-loop batches (47/61 full cycles completed; up to 26/27 in one batch), and Stage 1–3 fixes (unified fault-code parsing, `cycle_id`/`parent_attempt_id` lineage, leave-third-camera-out stereo check, A2 side-wall centering yielding 48/48 dev & 24/24 blind TP with 0 FP, and 147/147 offline unit tests passing).
 
 **2026-12-25 · Fixed-policy four-slot study** — [TrayBench](experiments/20261225-traybench/README.md) archives 120 fixed-policy attempts across A1–B2 (112/120 pass, 114/115 descents field-verified seated, 0 FP; plus 2 disclosed camera-interference aborts) and summarizes same-day `v3`–`v4.4.2` revisions.
