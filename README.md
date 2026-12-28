@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**2026-12-28 · NERO joint limits and speeds** — [NERO joint limits](experiments/20261228-nero-joint-limits/README.md) compares one AgileX NERO arm with its manual: six of seven controller angle ranges differ, and J4 is limited to 180°/s where the manual says 225°/s. Draft; one arm, one round trip per setting, no payload.
+**2026-12-28 · NERO joint limits and speeds** — [NERO joint limits](experiments/20261228-nero-joint-limits/README.md) compares two AgileX NERO arms with the manual: six of seven controller angle ranges differ, J4 is limited to 180°/s where the manual says 225°/s, and moves repeated at an unchanged speed percentage run slower. Draft; one round trip per setting on each arm, no payload.
 
 **2026-12-28 · TrayBench `v7.2.0` safety audit remediation & fixed-policy regression** — [TrayBench](experiments/20261228-traybench/README.md) archives 38 de-identified cycles across three cohorts (`pre_audit_v714` 16/23, targeted `fault_injection_v720` gate checks, and `fixed_v720` **12/12** single-right-arm four-slot cycles, 0 self-heals, median 58.23 s), 191/191 offline tests passing, live A1/A4/B3/B4 safety-gate checks, phase-wise `max_tracking_error_deg` baselines, and `shadow` segmentation lock-in (Batch 5 drift gate `1.35/1.65 px` deferred pending re-calibration).
 

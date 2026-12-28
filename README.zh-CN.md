@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.md)
 
-**2026-12-28 · NERO 关节限位与速度实测** — [NERO 关节限位](experiments/20261228-nero-joint-limits/README.md) 将一台 AgileX NERO 与手册对照：七个关节中有六个的控制器角度限位与手册不同，J4 限速为 180°/s，而手册为 225°/s。草稿；仅一台臂，每个速度档往返一次，空载。
+**2026-12-28 · NERO 关节限位与速度实测** — [NERO 关节限位](experiments/20261228-nero-joint-limits/README.md) 将两台 AgileX NERO 与手册对照：七个关节中有六个的控制器角度限位与手册不同，J4 限速为 180°/s，而手册为 225°/s；速度百分比不变时，后续运动会变慢。草稿；每台臂每个速度档往返一次，空载。
 
 **2026-12-28 · TrayBench `v7.2.0` 安全审核修复、故障注入门禁与固定策略回归** — [TrayBench](experiments/20261228-traybench/README.md) 归档 2026-12-27 至 12-28 的 38 条脱敏记录（严格分列：`pre_audit_v714` 16/23、`fault_injection_v720` A1/A4/B3/B4 专项门禁验证、`fixed_v720` 单右臂四槽固定策略 **12/12** 全通且 0 自愈、中位 58.23 s）、191/191 离线回归、9 阶段跟随误差基线与分割 `shadow` 模式收口（批次 5 顶视漂移门限待重标定后恢复）。
 

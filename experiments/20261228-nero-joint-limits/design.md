@@ -2,19 +2,22 @@
 
 ## Setup
 
-One AgileX NERO 7-DoF arm, firmware 1.21, 1 Mbps CAN, vendor `pyAgxArm` SDK, no payload. Reference: NERO user manual V1.0.0, section 1.2. Controller limits were read back over CAN. No controller parameter was written.
+Two AgileX NERO 7-DoF arms, both firmware 1.21, 1 Mbps CAN, vendor `pyAgxArm` SDK, no payload. Reference: NERO user manual V1.0.0, section 1.2. Controller limits were read back over CAN on both arms on 28 December 2026 and are listed in [controller-limits.csv](data/controller-limits.csv). No controller parameter was written.
 
-The test sent commands **directly through the vendor SDK**, not through the ecosystem `ExecuteMotion` path. It is a bench measurement and not evidence for any system-layer motion path. The source record does not state who authorized the session, so that must be added before the result is cited as acceptance evidence.
+The test sent commands **directly through the vendor SDK**, not through the ecosystem `ExecuteMotion` path. It is a bench measurement and not evidence for any system-layer motion path. The on-site operator confirmed the surroundings and authorized the motion separately for each arm.
 
 ## Procedure
 
 - **Angle:** from the zero pose, each joint moved alone at 5% speed to 2° inside its controller limit, in both directions. J2 used a bent elbow to keep the forearm clear of the table.
-- **Speed:** each joint made one round trip at 25, 50, 75 and 100% speed (J7 also at 10%), staying 5° inside its limits. J2 covered 0° to 95° only.
+- **Speed:** each joint made one round trip at 25, 50, 75 and 100% speed (J7 of arm 1 also at 10%), staying 5° inside its limits. J2 covered 0° to 95° only.
 - **Stops:** the program held position on interruption, timeout or a 1 s stall, and used the damped electronic stop on a reported fault. None of these occurred.
 
-## Public data: `data/segments.csv`
+- **Speed-setting experiment (arm 2, J5):** moves between -75° and 75°, resending the speed command before every move. Conditions: unchanged 50% starting in either direction, a 3 s pause before each move, and alternating 49% and 50%.
+- **Gripper (arm 2):** two trial moves, then two full open and close cycles at a 1 N force target, with the arm holding a folded pose.
 
-One row per one-way movement, recomputed from the raw logs for this record. The logs hold one direction per angle movement; returns to the base pose were not logged.
+## Public data: `data/segments.csv` and `data/segments-arm2.csv`
+
+One row per one-way movement, recomputed from the raw logs for this record. The first file is arm 1 and the second is arm 2, calculated the same way. The logs hold one direction per angle movement; returns to the base pose were not logged.
 
 | Field | Meaning |
 |---|---|
@@ -28,6 +31,8 @@ One row per one-way movement, recomputed from the raw logs for this record. The 
 | `peak_diff200ms_deg_s` | highest speed from position over a window of at least 200 ms |
 
 `end_deg` is where logging stopped, within 0.3° of the target, not the settled position.
+
+In `data/speed-setting-experiment.csv`, `mid_speed_deg_s` is the mean speed from -12° to 12° and `scaled_to_100_deg_s` divides it by the setting. `previous_percent` is the setting of the move before.
 
 ## Not published
 
