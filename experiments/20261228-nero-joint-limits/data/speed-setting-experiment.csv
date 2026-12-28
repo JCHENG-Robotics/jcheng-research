@@ -1,0 +1,15 @@
+condition,leg,direction,percent,previous_percent,percent_changed,mid_speed_deg_s,scaled_to_100_deg_s
+same_setting_start_positive,1,+,50,5,yes,111.6,223
+same_setting_start_positive,2,-,50,50,no,83.8,168
+same_setting_start_positive,3,+,50,50,no,87.1,174
+same_setting_start_positive,4,-,50,50,no,85.3,171
+same_setting_start_negative,1,-,50,5,yes,112.1,224
+same_setting_start_negative,2,+,50,50,no,84.7,169
+same_setting_start_negative,3,-,50,50,no,84.7,169
+same_setting_start_negative,4,+,50,50,no,85.3,171
+same_setting_3s_pause,1,-,50,50,no,82.8,166
+same_setting_3s_pause,2,+,50,50,no,84.8,170
+setting_changed_each_leg,1,-,49,50,yes,110.2,225
+setting_changed_each_leg,2,+,50,49,yes,109.3,219
+setting_changed_each_leg,3,-,49,50,yes,107.8,220
+setting_changed_each_leg,4,+,50,49,yes,112.8,226
