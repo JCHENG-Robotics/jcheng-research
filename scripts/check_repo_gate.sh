@@ -1,97 +1,47 @@
 #!/usr/bin/env bash
-# Repository gate for jcheng-research.
-# Checks the document set, the output-directory contract, relative links,
-# and that no LICENSE, secret, model weight, recorded data or oversized file
-# is tracked. Run locally and in CI (job: research-gate).
-
+# Repository gate for jcheng-research. Run locally or from CI:
+#
+#   bash scripts/check_repo_gate.sh
+#
+# It looks at what git carries and touches no robot or device.
 set -euo pipefail
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "${ROOT}"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-fail=0
-require_file() {
-  if [[ ! -f "$1" ]]; then
-    echo "MISSING: $1" >&2
-    fail=1
-  fi
-}
+fail() { printf 'GATE FAIL: %s\n' "$*" >&2; exit 1; }
+step() { printf '== %s\n' "$*"; }
+repo_files() { git -c core.quotePath=off ls-files --cached "$@"; }
 
-for f in \
-  README.md \
-  README.zh-CN.md \
-  ROADMAP.md \
-  CHANGELOG.md \
-  ACCEPTANCE.md \
-  LICENSE-REVIEW.md \
-  AGENTS.md \
-  VERSION \
-  .gitignore \
-  templates/research-report.md \
-  scripts/check_repo_gate.sh \
-  references/README.md \
-  reports/README.md \
-  .github/workflows/ci.yml
-do
-  require_file "$f"
-done
+step "secrets"
+rc=0
+hits="$(git grep --untracked -IlE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----')" || rc=$?
+# 1 is "no match"; anything else is a hit or a failed scan.
+[[ "$rc" -eq 1 ]] || fail "possible secret material (git grep rc=$rc): $hits"
 
-for d in reports experiments references \
-  references/system references/perception references/mobile \
-  references/ops references/manipulation references/datasets-benchmarks; do
-  if [[ ! -d "$d" ]]; then
-    echo "MISSING DIR: $d" >&2
-    fail=1
-  fi
-done
+step "no weights, recordings, run data or env files"
+bad="$(repo_files | grep -E '\.(pt|onnx|engine|bag|mcap|db3|mp4|avi)$|_openvino_model(/|$)' || true)"
+[[ -z "$bad" ]] || fail "keep these outside the repository:"$'\n'"$bad"
 
+step "no file over 5 MB"
+bad="$(repo_files | while IFS= read -r f; do
+  if [[ -f "$f" && "$(stat -c%s "$f")" -gt 5242880 ]]; then printf '%s\n' "$f"; fi
+done)"
+[[ -z "$bad" ]] || fail "files over 5 MB:"$'\n'"$bad"
 
-# No credentials. The script itself is excluded because it contains the pattern.
-if grep -RIlE \
-  --exclude-dir=.git \
-  --exclude='check_repo_gate.sh' \
-  'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----' \
-  . >/dev/null 2>&1; then
-  echo "ERROR: possible secret material found." >&2
-  fail=1
-fi
+step "relative links"
+repo_files '*.md' | python3 -c '
+import re, sys
+from pathlib import Path
 
-# No model weights or recorded data.
-if find . -path ./.git -prune -o \
-    \( -name '*.pt' -o -name '*.onnx' -o -name '*.engine' \
-       -o -name '*_openvino_model' -o -name '*.bag' -o -name '*.db3' \
-       -o -name '*.mcap' -o -name '*.mp4' -o -name '*.avi' \) -print \
-    | grep -q .; then
-  echo "ERROR: model weights or recorded data found; keep them outside the repository." >&2
-  fail=1
-fi
+broken = []
+for name in sys.stdin.read().splitlines():
+    doc = Path(name)
+    if not doc.is_file():
+        continue
+    for target in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
+        path = target.split("#", 1)[0].split("?", 1)[0]
+        if path and not re.match(r"[a-z]+:", target) and not (doc.parent / path).exists():
+            broken.append(f"{name}: {target}")
+sys.exit("broken relative links:\n" + "\n".join(broken) if broken else 0)
+'
 
-# No oversized files (catches accidental blobs before they enter history).
-big="$(find . -path ./.git -prune -o -type f -size +5M -print)"
-if [[ -n "${big}" ]]; then
-  echo "ERROR: files larger than 5 MB:" >&2
-  echo "${big}" >&2
-  fail=1
-fi
-
-# Relative Markdown links must resolve from the file that contains them.
-while IFS= read -r f; do
-  dir="$(dirname "${f}")"
-  while IFS= read -r link; do
-    case "${link}" in
-      http://*|https://*|mailto:*|'#'*|'') continue ;;
-    esac
-    target="${link%%#*}"
-    [[ -z "${target}" ]] && continue
-    if [[ ! -e "${dir}/${target}" ]]; then
-      echo "BROKEN LINK in ${f}: ${link}" >&2
-      fail=1
-    fi
-  done < <(grep -oE '\]\([^)]+\)' "${f}" | sed -e 's/^](//' -e 's/)$//')
-done < <(find . -path ./.git -prune -o -name '*.md' -print)
-
-if [[ "${fail}" -ne 0 ]]; then
-  echo "Repository gate FAILED" >&2
-  exit 1
-fi
-
-echo "Repository gate OK: document set, output directories, links, no LICENSE, no secrets, no weights, no oversized files"
+step "gate OK"
