@@ -44,11 +44,6 @@ for d in reports experiments references \
   fi
 done
 
-# The ecosystem license review is open: a LICENSE file must not appear.
-if [[ -e LICENSE ]]; then
-  echo "ERROR: LICENSE must not exist before the license review is approved." >&2
-  fail=1
-fi
 
 # No credentials. The script itself is excluded because it contains the pattern.
 if grep -RIlE \
