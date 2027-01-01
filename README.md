@@ -157,7 +157,7 @@ jcheng-research/
 ├── ROADMAP.md                 # milestones and their exit criteria
 ├── CHANGELOG.md               # Keep a Changelog 1.1.0
 ├── ACCEPTANCE.md              # what is verified in this repository (L0 only so far)
-├── LICENSE-REVIEW.md          # license status while the ecosystem review is open
+├── LICENSE-REVIEW.md          # license status and third-party material rules
 ├── VERSION
 ├── templates/
 │   └── research-report.md     # 13-section report skeleton
@@ -265,5 +265,6 @@ workspace; it remains outside the runtime dependency graph.
 
 ## 9. License
 
-The license review is pending. This repository has no `LICENSE` and all rights
-are reserved; see [LICENSE-REVIEW.md](LICENSE-REVIEW.md).
+MIT; see [LICENSE](LICENSE). Excerpts, figures and tables quoted from
+third-party work stay under their owners' copyright and are not covered; see
+[LICENSE-REVIEW.md](LICENSE-REVIEW.md).
