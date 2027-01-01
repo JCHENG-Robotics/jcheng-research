@@ -52,7 +52,6 @@ Claims covered:
 
 - the required document set, investigation protocol, report template and output
   directories exist;
-- no `LICENSE` is present while the ecosystem license review is open;
 - no secrets, model weights, recorded data or files larger than 5 MB are tracked;
 - the repository contains dated draft reports and experiment records, without
   accepting their conclusions.
@@ -71,7 +70,6 @@ hardware behaviour.
 | Claim | Level | Evidence |
 |---|---|---|
 | Document set, protocol, template, output directories present | L0 | gate output |
-| No `LICENSE` while the review is open | L0 | gate output |
 | No secrets, model weights, recorded data, files > 5 MB tracked | L0 | gate output |
 | 28 dated reports (26 drafts, 2 self-reviewed only) and 29 experiment records (18 with `result.md`) are present with indexes | L0 | `reports/README.md`; `experiments/` |
 

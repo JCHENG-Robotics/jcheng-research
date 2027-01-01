@@ -116,7 +116,7 @@ jcheng-research/
 ├── ROADMAP.md                 # 里程碑与退出条件
 ├── CHANGELOG.md               # Keep a Changelog 1.1.0
 ├── ACCEPTANCE.md              # 本仓库已验证的内容（目前仅 L0）
-├── LICENSE-REVIEW.md          # 许可证审查未关闭前的状态
+├── LICENSE-REVIEW.md          # 许可证状态与第三方材料规则
 ├── VERSION
 ├── templates/
 │   └── research-report.md     # 13 节报告骨架
@@ -216,5 +216,5 @@ AGX Orin 与笔记本运行是计算主机测量，不是机器人验证。细�
 
 ## 9. 许可证
 
-许可证审查尚未完成。本仓库没有 `LICENSE`，保留所有权利；见
-[LICENSE-REVIEW.md](LICENSE-REVIEW.md)。
+MIT，见 [LICENSE](LICENSE)。引用的第三方摘录、图表版权归原作者，不受其覆盖；
+见 [LICENSE-REVIEW.md](LICENSE-REVIEW.md)。
